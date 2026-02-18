@@ -8,7 +8,7 @@ generator client {
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL") // For migrations (bypasses connection pooling)
+  directUrl = env("postgresql://postgres:[REDACTED_PASSWORD]@db.rpzuereuipdgmjsswdol.supabase.co:5432/postgres") // For migrations (bypasses connection pooling)
 }
 
 model User {
