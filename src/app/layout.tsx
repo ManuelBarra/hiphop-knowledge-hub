@@ -1,0 +1,85 @@
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/Navbar";
+import CustomCursor from "@/components/ui/CustomCursor";
+import { SessionProvider } from "@/components/providers/SessionProvider";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500"],
+});
+
+export const metadata: Metadata = {
+  title: "Hip Hop for Life - Tu Guia en la Cultura",
+  description: "La mejor guia para aprender y vivir la cultura Hip Hop. Desde el Bronx hasta tu barrio: MCing, DJing, Breaking, Graffiti, Conocimiento y Produccion.",
+  keywords: ["hip hop", "guia hip hop", "aprender hip hop", "MCing", "DJing", "breaking", "graffiti", "cultura urbana", "produccion musical", "do for love"],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es" className="dark">
+      <body
+        className={`${inter.variable} antialiased`}
+        style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
+      >
+        <SessionProvider>
+          {/* Custom Cursor */}
+          <CustomCursor />
+
+          {/* Navigation */}
+          <Navbar />
+
+          {/* Main Content */}
+          <main className="relative min-h-screen">
+            {children}
+          </main>
+
+          {/* Footer */}
+          <footer className="relative border-t border-[var(--border-subtle)] py-8 sm:py-10 lg:py-12 mt-0">
+            <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-12">
+              <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between">
+                {/* Brand */}
+                <div className="order-1">
+                  <p className="text-white text-xs sm:text-sm font-light tracking-wide mb-1">
+                    Hip Hop for Life
+                  </p>
+                  <p className="text-[var(--content-muted)] text-[10px] sm:text-xs font-light">
+                    Peace. Love. Unity. Having Fun.
+                  </p>
+                </div>
+
+                {/* Tagline - Hidden on mobile */}
+                <p className="hidden md:block text-[var(--content-muted)] text-[10px] sm:text-xs font-light order-2 lg:order-2">
+                  Preservando la cultura. Guiando el futuro.
+                </p>
+
+                {/* Links */}
+                <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 order-3">
+                  <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-white transition-colors duration-500 cursor-pointer">
+                    Terminos
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-white transition-colors duration-500 cursor-pointer">
+                    Privacidad
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-white transition-colors duration-500 cursor-pointer">
+                    Contacto
+                  </span>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </SessionProvider>
+      </body>
+    </html>
+  );
+}

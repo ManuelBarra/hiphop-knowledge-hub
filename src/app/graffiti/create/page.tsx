@@ -1,0 +1,572 @@
+'use client';
+
+import { useState, useRef, useEffect, useCallback, Suspense } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { ArrowLeft, HelpCircle, Save, Loader2, Check, X } from 'lucide-react';
+
+import SprayCanvas, { type SprayCanvasRef } from '@/components/graffiti/SprayCanvas';
+import CapSelector from '@/components/graffiti/CapSelector';
+import ColorPalette from '@/components/graffiti/ColorPalette';
+import DistanceIndicator from '@/components/graffiti/DistanceIndicator';
+import CanvasToolbar, { ShortcutsModal } from '@/components/graffiti/CanvasToolbar';
+
+import { type CapType, getCap, getCapByShortcut } from '@/data/spray-caps';
+import { getDefaultColor } from '@/data/spray-colors';
+import {
+  DEFAULT_DISTANCE,
+  MIN_DISTANCE,
+  MAX_DISTANCE,
+  DISTANCE_STEP,
+} from '@/lib/spray-engine';
+
+type GraffitiStyle = 'tag' | 'throwup' | 'piece' | 'wildstyle' | 'character';
+
+const styleOptions: { value: GraffitiStyle; label: string }[] = [
+  { value: 'tag', label: 'Tag' },
+  { value: 'throwup', label: 'Throw-up' },
+  { value: 'piece', label: 'Pieza' },
+  { value: 'wildstyle', label: 'Wildstyle' },
+  { value: 'character', label: 'Character' },
+];
+
+function GraffitiCreateContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const challenge = searchParams.get('challenge');
+
+  // Canvas ref
+  const canvasRef = useRef<SprayCanvasRef>(null);
+
+  // Tool state
+  const [selectedCap, setSelectedCap] = useState<CapType>('thin');
+  const [selectedColor, setSelectedColor] = useState(getDefaultColor());
+  const [distance, setDistance] = useState(DEFAULT_DISTANCE);
+
+  // View state
+  const [showGrid, setShowGrid] = useState(false);
+  const [zoom, setZoom] = useState(1);
+
+  // UI state
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showMobilePanel, setShowMobilePanel] = useState<'caps' | 'colors' | null>(null);
+
+  // Save modal state
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [pieceTitle, setPieceTitle] = useState('');
+  const [pieceStyle, setPieceStyle] = useState<GraffitiStyle>('piece');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+
+  // Update undo/redo state
+  const updateHistoryState = useCallback(() => {
+    if (canvasRef.current) {
+      setCanUndo(canvasRef.current.canUndo());
+      setCanRedo(canvasRef.current.canRedo());
+    }
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(updateHistoryState, 100);
+    return () => clearInterval(interval);
+  }, [updateHistoryState]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+
+      if ((e.ctrlKey || e.metaKey) && key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        canvasRef.current?.undo();
+        updateHistoryState();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && (key === 'y' || (key === 'z' && e.shiftKey))) {
+        e.preventDefault();
+        canvasRef.current?.redo();
+        updateHistoryState();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && key === 's') {
+        e.preventDefault();
+        handleOpenSaveModal();
+        return;
+      }
+
+      if (key === 'g' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setShowGrid(prev => !prev);
+        return;
+      }
+
+      if (key === 'delete' || key === 'backspace') {
+        e.preventDefault();
+        canvasRef.current?.clear();
+        updateHistoryState();
+        return;
+      }
+
+      if (key === '+' || key === '=') {
+        e.preventDefault();
+        setDistance(prev => Math.min(MAX_DISTANCE, prev + DISTANCE_STEP));
+        return;
+      }
+
+      if (key === '-') {
+        e.preventDefault();
+        setDistance(prev => Math.max(MIN_DISTANCE, prev - DISTANCE_STEP));
+        return;
+      }
+
+      if (key >= '1' && key <= '6') {
+        e.preventDefault();
+        const cap = getCapByShortcut(key);
+        if (cap) {
+          setSelectedCap(cap.type);
+        }
+        return;
+      }
+
+      if (key === '?' || (e.shiftKey && key === '/')) {
+        e.preventDefault();
+        setShowShortcuts(true);
+        return;
+      }
+
+      if (key === 'escape') {
+        setShowShortcuts(false);
+        setShowMobilePanel(null);
+        setShowSaveModal(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [updateHistoryState]);
+
+  // Scroll wheel for distance
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -DISTANCE_STEP : DISTANCE_STEP;
+        setDistance(prev => Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, prev + delta)));
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, []);
+
+  // Handlers
+  const handleUndo = () => {
+    canvasRef.current?.undo();
+    updateHistoryState();
+  };
+
+  const handleRedo = () => {
+    canvasRef.current?.redo();
+    updateHistoryState();
+  };
+
+  const handleClear = () => {
+    canvasRef.current?.clear();
+    updateHistoryState();
+  };
+
+  const handleDownload = () => {
+    canvasRef.current?.save();
+  };
+
+  const handleZoomIn = () => {
+    setZoom(prev => Math.min(2, prev + 0.25));
+  };
+
+  const handleZoomOut = () => {
+    setZoom(prev => Math.max(0.25, prev - 0.25));
+  };
+
+  const handleZoomReset = () => {
+    setZoom(1);
+  };
+
+  const handleOpenSaveModal = () => {
+    if (canvasRef.current?.isEmpty()) {
+      setSaveError('Dibuja algo antes de guardar');
+      setTimeout(() => setSaveError(null), 3000);
+      return;
+    }
+    setShowSaveModal(true);
+    setSaveError(null);
+  };
+
+  const handleSaveToGallery = async () => {
+    if (!pieceTitle.trim()) {
+      setSaveError('Ingresa un titulo para tu pieza');
+      return;
+    }
+
+    const imageData = canvasRef.current?.getImageData();
+    if (!imageData) {
+      setSaveError('Error al obtener la imagen');
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError(null);
+
+    try {
+      const response = await fetch('/api/graffiti', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: pieceTitle.trim(),
+          imageData,
+          style: pieceStyle,
+          challenge: challenge || null,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Error al guardar');
+      }
+
+      setSaveSuccess(true);
+
+      // Redirect to gallery after short delay
+      setTimeout(() => {
+        router.push('/graffiti');
+      }, 1500);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'Error al guardar la pieza');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const currentCap = getCap(selectedCap);
+
+  return (
+    <div className="min-h-screen bg-zinc-950 flex flex-col">
+      {/* Top Navigation */}
+      <header className="flex items-center justify-between px-4 py-3 bg-zinc-900/80 backdrop-blur-md border-b border-zinc-800">
+        <Link
+          href="/graffiti"
+          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          <span className="hidden sm:inline">Volver a Galeria</span>
+        </Link>
+
+        <div className="flex items-center gap-2">
+          {challenge && (
+            <span className="text-xs px-2 py-1 bg-amber-500/20 text-amber-400 rounded-full">
+              Reto: {challenge}
+            </span>
+          )}
+          <h1 className="text-lg font-bold text-white">
+            Crear Pieza
+          </h1>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleOpenSaveModal}
+            className="flex items-center gap-2 px-3 py-1.5 bg-amber-500 text-black rounded-lg hover:bg-amber-400 transition-colors font-medium text-sm"
+          >
+            <Save className="w-4 h-4" />
+            <span className="hidden sm:inline">Publicar</span>
+          </button>
+          <button
+            onClick={() => setShowShortcuts(true)}
+            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors p-2"
+          >
+            <HelpCircle className="w-5 h-5" />
+          </button>
+        </div>
+      </header>
+
+      {/* Toolbar */}
+      <CanvasToolbar
+        onUndo={handleUndo}
+        onRedo={handleRedo}
+        onClear={handleClear}
+        onSave={handleDownload}
+        onToggleGrid={() => setShowGrid(prev => !prev)}
+        onZoomIn={handleZoomIn}
+        onZoomOut={handleZoomOut}
+        onZoomReset={handleZoomReset}
+        onShowShortcuts={() => setShowShortcuts(true)}
+        canUndo={canUndo}
+        canRedo={canRedo}
+        showGrid={showGrid}
+        zoom={zoom}
+      />
+
+      {/* Error Toast */}
+      <AnimatePresence>
+        {saveError && !showSaveModal && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-red-500 text-white rounded-lg shadow-lg"
+          >
+            {saveError}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main Content */}
+      <div className="flex-1 flex overflow-hidden">
+        {/* Left Panel - Caps (Desktop) */}
+        <aside className="hidden lg:block w-64 p-4 bg-zinc-900/50 border-r border-zinc-800 overflow-y-auto">
+          <CapSelector
+            selectedCap={selectedCap}
+            onSelectCap={setSelectedCap}
+          />
+        </aside>
+
+        {/* Canvas Area */}
+        <main className="flex-1 flex flex-col min-w-0">
+          <div className="flex-1 flex items-center justify-center p-4 overflow-auto bg-zinc-950">
+            <SprayCanvas
+              ref={canvasRef}
+              width={1920}
+              height={1080}
+              cap={currentCap}
+              color={selectedColor}
+              distance={distance}
+              showGrid={showGrid}
+              zoom={zoom}
+              className="max-w-full"
+            />
+          </div>
+
+          <div className="px-4 py-3 bg-zinc-900/80 border-t border-zinc-800">
+            <DistanceIndicator
+              distance={distance}
+              onDistanceChange={setDistance}
+            />
+          </div>
+        </main>
+
+        {/* Right Panel - Colors (Desktop) */}
+        <aside className="hidden lg:block w-72 p-4 bg-zinc-900/50 border-l border-zinc-800 overflow-y-auto">
+          <ColorPalette
+            selectedColor={selectedColor}
+            onSelectColor={setSelectedColor}
+          />
+        </aside>
+      </div>
+
+      {/* Mobile Bottom Tabs */}
+      <div className="lg:hidden flex border-t border-zinc-800">
+        <button
+          onClick={() => setShowMobilePanel(showMobilePanel === 'caps' ? null : 'caps')}
+          className={`flex-1 py-3 text-center text-sm font-medium transition-colors
+            ${showMobilePanel === 'caps' ? 'bg-zinc-800 text-white' : 'bg-zinc-900 text-zinc-400'}`}
+        >
+          Capsulas
+        </button>
+        <button
+          onClick={() => setShowMobilePanel(showMobilePanel === 'colors' ? null : 'colors')}
+          className={`flex-1 py-3 text-center text-sm font-medium transition-colors
+            ${showMobilePanel === 'colors' ? 'bg-zinc-800 text-white' : 'bg-zinc-900 text-zinc-400'}`}
+        >
+          Colores
+        </button>
+      </div>
+
+      {/* Mobile Panel Overlay */}
+      <AnimatePresence>
+        {showMobilePanel && (
+          <motion.div
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            className="lg:hidden fixed bottom-12 left-0 right-0 max-h-[50vh] bg-zinc-900 border-t border-zinc-700 overflow-y-auto z-40"
+          >
+            <div className="p-4">
+              {showMobilePanel === 'caps' && (
+                <CapSelector
+                  selectedCap={selectedCap}
+                  onSelectCap={(cap) => {
+                    setSelectedCap(cap);
+                    setShowMobilePanel(null);
+                  }}
+                />
+              )}
+              {showMobilePanel === 'colors' && (
+                <ColorPalette
+                  selectedColor={selectedColor}
+                  onSelectColor={setSelectedColor}
+                />
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Shortcuts Modal */}
+      <AnimatePresence>
+        {showShortcuts && (
+          <ShortcutsModal
+            isOpen={showShortcuts}
+            onClose={() => setShowShortcuts(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Save Modal */}
+      <AnimatePresence>
+        {showSaveModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+            onClick={() => !isSaving && setShowSaveModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={e => e.stopPropagation()}
+              className="bg-zinc-900 rounded-2xl p-6 w-full max-w-md border border-zinc-700"
+            >
+              {saveSuccess ? (
+                <div className="text-center py-8">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: 'spring', damping: 10 }}
+                    className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
+                  >
+                    <Check className="w-8 h-8 text-white" />
+                  </motion.div>
+                  <h3 className="text-xl font-bold text-white mb-2">Pieza Publicada</h3>
+                  <p className="text-zinc-400">+50 XP en Graffiti</p>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-xl font-bold text-white">Publicar Pieza</h3>
+                    <button
+                      onClick={() => setShowSaveModal(false)}
+                      disabled={isSaving}
+                      className="text-zinc-400 hover:text-white disabled:opacity-50"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-zinc-300 mb-2">
+                        Titulo de la pieza
+                      </label>
+                      <input
+                        type="text"
+                        value={pieceTitle}
+                        onChange={e => setPieceTitle(e.target.value)}
+                        placeholder="Mi pieza increible"
+                        disabled={isSaving}
+                        className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 disabled:opacity-50"
+                        maxLength={50}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-zinc-300 mb-2">
+                        Estilo
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {styleOptions.map(option => (
+                          <button
+                            key={option.value}
+                            onClick={() => setPieceStyle(option.value)}
+                            disabled={isSaving}
+                            className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 ${
+                              pieceStyle === option.value
+                                ? 'bg-amber-500 text-black'
+                                : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {challenge && (
+                      <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
+                        <p className="text-sm text-amber-400">
+                          Esta pieza participara en el reto: <strong>{challenge}</strong>
+                        </p>
+                      </div>
+                    )}
+
+                    {saveError && (
+                      <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
+                        <p className="text-sm text-red-400">{saveError}</p>
+                      </div>
+                    )}
+
+                    <button
+                      onClick={handleSaveToGallery}
+                      disabled={isSaving || !pieceTitle.trim()}
+                      className="w-full py-3 bg-amber-500 text-black font-bold rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    >
+                      {isSaving ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          Publicando...
+                        </>
+                      ) : (
+                        <>
+                          <Save className="w-5 h-5" />
+                          Publicar en Galeria
+                        </>
+                      )}
+                    </button>
+
+                    <p className="text-xs text-zinc-500 text-center">
+                      Ganaras 50 XP al publicar tu pieza
+                    </p>
+                  </div>
+                </>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export default function GraffitiCreatePage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
+      </div>
+    }>
+      <GraffitiCreateContent />
+    </Suspense>
+  );
+}

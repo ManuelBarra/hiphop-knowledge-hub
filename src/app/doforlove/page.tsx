@@ -1,0 +1,265 @@
+'use client'
+
+import { useSession } from 'next-auth/react'
+import Link from 'next/link'
+import { BRANCHES } from '@/data/hiphop-data'
+import { useUserProgress } from '@/lib/hooks/useUserProgress'
+import { RANKS } from '@/types/ranks'
+import { ArrowUpRight, ArrowRight } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { jomorEase } from '@/lib/motion'
+
+export default function DoForLovePage() {
+  const { data: session } = useSession()
+  const {
+    isLoading,
+    isAuthenticated,
+    totalPoints,
+    currentRank,
+    currentStreak,
+    getBranchPoints,
+  } = useUserProgress()
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Header */}
+      <section className="pt-40 pb-24 px-6 lg:px-12">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: jomorEase }}
+          >
+            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
+              El Mapa Completo
+            </span>
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+              Do For{' '}
+              <span className="italic text-[var(--accent)]">Love</span>
+            </h1>
+            <div className="mt-8 max-w-xl">
+              <p className="text-[var(--content-secondary)] font-light leading-relaxed">
+                Cada elemento tiene su ruta trazada. Lecciones de Toy a Legend.
+                Documentales esenciales. Ejercicios practicos. Entra cuando quieras.
+                Avanza a tu ritmo.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Divider */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
+            className="h-px bg-[var(--border-default)] mt-16 origin-left"
+          />
+        </div>
+      </section>
+
+      {/* Login prompt */}
+      {!isAuthenticated && (
+        <section className="px-6 lg:px-12 pb-16">
+          <div className="max-w-[90rem] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: jomorEase, delay: 0.4 }}
+              className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 py-8 border-b border-[var(--border-subtle)]"
+            >
+              <div>
+                <p className="text-white font-light text-lg">Tu progreso, tu legado</p>
+                <p className="text-[var(--content-muted)] text-sm font-light mt-1">
+                  Inicia sesion para guardar tu avance y competir en el ranking
+                </p>
+              </div>
+              <Link href="/auth/login">
+                <span className="inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500">
+                  Entrar ahora
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* Stats Row */}
+      <section className="px-6 lg:px-12 pb-24">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: jomorEase, delay: 0.5 }}
+            className="grid grid-cols-1 md:grid-cols-3"
+          >
+            {/* Stat 1 */}
+            <div className="py-8 md:pr-12 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]">
+              <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-3">
+                Rango Global
+              </span>
+              {isLoading ? (
+                <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
+              ) : (
+                <p className="text-2xl font-light text-white">
+                  {currentRank.badge} {currentRank.name}
+                </p>
+              )}
+            </div>
+
+            {/* Stat 2 */}
+            <div className="py-8 md:px-12 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]">
+              <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-3">
+                Puntos Totales
+              </span>
+              {isLoading ? (
+                <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
+              ) : (
+                <p className="text-2xl font-light text-white">{totalPoints} XP</p>
+              )}
+            </div>
+
+            {/* Stat 3 */}
+            <div className="py-8 md:pl-12">
+              <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-3">
+                Racha Activa
+              </span>
+              {isLoading ? (
+                <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
+              ) : (
+                <p className="text-2xl font-light text-white">
+                  {currentStreak} {currentStreak === 1 ? 'dia' : 'dias'}
+                </p>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Rank System */}
+      <section className="px-6 lg:px-12 pb-12">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: jomorEase }}
+            className="flex flex-wrap items-center gap-8 py-6 border-y border-[var(--border-subtle)]"
+          >
+            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em]">
+              Sistema de Rangos
+            </span>
+            {RANKS.map((rank) => (
+              <span key={rank.name} className="text-sm text-[var(--content-secondary)] font-light flex items-center gap-2">
+                <span>{rank.badge}</span>
+                <span>{rank.title}</span>
+                <span className="text-[var(--content-muted)] text-xs">({rank.minPoints}+)</span>
+              </span>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Branches — jomor numbered list style */}
+      <section className="px-6 lg:px-12 py-24">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: jomorEase }}
+            className="mb-16"
+          >
+            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
+              Los Seis Caminos
+            </span>
+            <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-white tracking-tight">
+              Elige tu elemento,{' '}
+              <span className="italic text-[var(--accent)]">construye tu legado</span>
+            </h2>
+          </motion.div>
+
+          <div className="divide-y divide-[var(--border-subtle)]">
+            {BRANCHES.map((branch, index) => {
+              const branchPoints = getBranchPoints(branch.id)
+              const num = String(index + 1).padStart(2, '0')
+
+              return (
+                <motion.div
+                  key={branch.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.5, ease: jomorEase, delay: index * 0.05 }}
+                >
+                  <Link href={`/doforlove/${branch.id}`}>
+                    <div className="group grid grid-cols-12 items-center gap-4 py-8 md:py-10 cursor-pointer">
+                      {/* Number */}
+                      <div className="col-span-2 md:col-span-1">
+                        <span className="text-sm text-[var(--content-muted)] font-light">
+                          {num}
+                        </span>
+                      </div>
+
+                      {/* Emoji */}
+                      <div className="col-span-2 md:col-span-1">
+                        <span className="text-3xl">{branch.emoji}</span>
+                      </div>
+
+                      {/* Title & Description */}
+                      <div className="col-span-8 md:col-span-5">
+                        <h3 className="text-xl md:text-2xl font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
+                          {branch.title}
+                        </h3>
+                        <p className="text-sm text-[var(--content-muted)] font-light mt-1 line-clamp-1 hidden md:block">
+                          {branch.description}
+                        </p>
+                      </div>
+
+                      {/* Sub-branches */}
+                      <div className="hidden md:flex col-span-3 gap-2 flex-wrap">
+                        {branch.subBranches.slice(0, 2).map((sub) => (
+                          <span
+                            key={sub}
+                            className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light"
+                          >
+                            {sub}
+                          </span>
+                        ))}
+                        {branch.subBranches.length > 2 && (
+                          <span className="text-[10px] text-[var(--content-muted)]">
+                            +{branch.subBranches.length - 2}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* XP & Arrow */}
+                      <div className="hidden md:flex col-span-2 items-center justify-end gap-4">
+                        <span className="text-xs text-[var(--content-muted)] font-light">
+                          {branchPoints} XP
+                        </span>
+                        <ArrowUpRight className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom Divider */}
+      <section className="px-6 lg:px-12">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: jomorEase }}
+            className="h-px bg-[var(--border-default)] origin-left"
+          />
+        </div>
+      </section>
+    </div>
+  )
+}

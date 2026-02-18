@@ -1,0 +1,150 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { auth } from '@/lib/auth'
+import { prisma } from '@/lib/prisma'
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ exerciseId: string }> }
+) {
+  try {
+    const session = await auth()
+
+    if (!session?.user?.email) {
+      return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
+    }
+
+    const { exerciseId } = await params
+
+    const user = await prisma.user.findUnique({
+      where: { email: session.user.email },
+      include: { progress: true }
+    })
+
+    if (!user) {
+      return NextResponse.json({ error: 'Usuario no encontrado' }, { status: 404 })
+    }
+
+    let userProgress = user.progress
+    if (!userProgress) {
+      userProgress = await prisma.userProgress.create({
+        data: {
+          userId: user.id,
+          totalPoints: 0,
+          currentStreak: 0
+        }
+      })
+    }
+
+    // Verificar si existe y calcular streak
+    const existing = await prisma.exerciseCompletion.findUnique({
+      where: {
+        userProgressId_exerciseId: {
+          userProgressId: userProgress.id,
+          exerciseId
+        }
+      }
+    })
+
+    const now = new Date()
+    let newStreak = 1
+
+    if (existing) {
+      const lastCompleted = existing.lastCompleted
+      if (lastCompleted) {
+        const diffDays = Math.floor(
+          (now.getTime() - lastCompleted.getTime()) / (1000 * 60 * 60 * 24)
+        )
+        if (diffDays === 1) {
+          // Consecutivo
+          newStreak = existing.streak + 1
+        } else if (diffDays === 0) {
+          // Mismo dia
+          return NextResponse.json({
+            success: true,
+            alreadyCompletedToday: true,
+            streak: existing.streak
+          })
+        }
+        // Si es > 1, reinicia streak a 1
+      }
+
+      await prisma.exerciseCompletion.update({
+        where: { id: existing.id },
+        data: {
+          streak: newStreak,
+          lastCompleted: now,
+          selfVerified: true
+        }
+      })
+    } else {
+      await prisma.exerciseCompletion.create({
+        data: {
+          userProgressId: userProgress.id,
+          exerciseId,
+          selfVerified: true,
+          streak: 1,
+          lastCompleted: now
+        }
+      })
+    }
+
+    // Bonus XP por streak
+    const streakBonus = Math.min(newStreak * 5, 50) // Max 50 XP bonus
+
+    await prisma.userProgress.update({
+      where: { id: userProgress.id },
+      data: {
+        totalPoints: { increment: 10 + streakBonus },
+        lastActivity: now
+      }
+    })
+
+    return NextResponse.json({
+      success: true,
+      streak: newStreak,
+      xpEarned: 10 + streakBonus
+    })
+  } catch (error) {
+    console.error('Error completing exercise:', error)
+    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+  }
+}
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ exerciseId: string }> }
+) {
+  try {
+    const session = await auth()
+
+    if (!session?.user?.email) {
+      return NextResponse.json({ streak: 0 })
+    }
+
+    const { exerciseId } = await params
+
+    const user = await prisma.user.findUnique({
+      where: { email: session.user.email },
+      include: {
+        progress: {
+          include: {
+            exerciseCompletions: {
+              where: { exerciseId }
+            }
+          }
+        }
+      }
+    })
+
+    const exercise = user?.progress?.exerciseCompletions?.[0]
+
+    return NextResponse.json({
+      completed: !!exercise,
+      streak: exercise?.streak || 0,
+      lastCompleted: exercise?.lastCompleted
+    })
+  } catch (error) {
+    console.error('Error getting exercise progress:', error)
+    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+  }
+}

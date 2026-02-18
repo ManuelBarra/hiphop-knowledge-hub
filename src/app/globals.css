@@ -1,0 +1,535 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* ═══════════════════════════════════════════════════════════════
+   HIP HOP FOR LIFE
+   jomor.design Aesthetic - Minimal & Elegant
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  --color-background: var(--surface-base);
+  --color-foreground: var(--content-primary);
+  --font-sans: var(--font-inter);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface-base);
+  color: var(--content-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+  font-family: var(--font-body);
+}
+
+/* Hide default cursor when custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body.cursor-active {
+    cursor: none;
+  }
+
+  body.cursor-active a,
+  body.cursor-active button,
+  body.cursor-active [role="button"] {
+    cursor: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Base heading styles */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 300;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+/* Responsive headings */
+h1 {
+  font-size: var(--text-5xl);
+  font-weight: 200;
+  letter-spacing: var(--tracking-tighter);
+}
+
+h2 {
+  font-size: var(--text-4xl);
+  font-weight: 200;
+}
+
+h3 {
+  font-size: var(--text-3xl);
+  font-weight: 300;
+}
+
+h4 {
+  font-size: var(--text-2xl);
+  font-weight: 300;
+}
+
+h5 {
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+h6 {
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+/* Paragraph defaults */
+p {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── Display Typography Classes ─────────────────────────────── */
+
+/* Mega display - for landing page heroes */
+.text-mega {
+  font-size: var(--text-mega);
+  font-weight: 100;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+/* Display - large statement text */
+.text-display {
+  font-size: var(--text-display);
+  font-weight: 200;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+/* Hero - primary hero headlines */
+.text-hero {
+  font-size: var(--text-hero);
+  font-weight: 200;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+/* Title - section headlines */
+.text-title {
+  font-size: var(--text-6xl);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Subtitle - supporting headlines */
+.text-subtitle {
+  font-size: var(--text-3xl);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ── Body Typography Classes ────────────────────────────────── */
+
+/* Lead paragraph - intro text */
+.text-lead {
+  font-size: var(--text-xl);
+  font-weight: 300;
+  line-height: var(--leading-relaxed);
+  color: var(--content-secondary);
+}
+
+/* Body large */
+.text-body-lg {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+}
+
+/* Body default */
+.text-body {
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+}
+
+/* Body small */
+.text-body-sm {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+}
+
+/* ── Label & Caption Classes ────────────────────────────────── */
+
+/* Label - navigation, buttons */
+.text-label {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+/* Label small - micro labels */
+.text-label-sm {
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+}
+
+/* Caption - metadata, timestamps */
+.text-caption {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  color: var(--content-muted);
+}
+
+/* Overline - section labels */
+.text-overline {
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: var(--content-muted);
+}
+
+/* ── Text Utilities ─────────────────────────────────────────── */
+
+/* Text accent color */
+.text-gold {
+  color: var(--accent);
+}
+
+/* Text balance for better line breaks */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Text pretty for optimal paragraph breaks */
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, var(--white), var(--gray-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLLBAR - Minimal
+   ═══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-600);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: var(--gray-950);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TRANSITIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.transition-jomor {
+  transition: all var(--duration-slow) var(--ease-jomor);
+}
+
+.transition-subtle {
+  transition: all var(--duration-normal) var(--ease-jomor);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTONS - Minimal
+   ═══════════════════════════════════════════════════════════════ */
+
+.btn-primary {
+  background-color: var(--white);
+  color: var(--gray-950);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  transition: all var(--duration-normal) var(--ease-jomor);
+  border: none;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  background-color: var(--gray-200);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-default);
+  transition: all var(--duration-normal) var(--ease-jomor);
+  text-transform: uppercase;
+}
+
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--content-secondary);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  border: none;
+  transition: all var(--duration-normal) var(--ease-jomor);
+}
+
+.btn-ghost:hover {
+  color: var(--white);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--gray-950);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-full);
+  transition: all var(--duration-normal) var(--ease-jomor);
+  border: none;
+  text-transform: uppercase;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CARDS - Clean
+   ═══════════════════════════════════════════════════════════════ */
+
+.card {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  transition: all var(--duration-normal) var(--ease-jomor);
+}
+
+.card:hover {
+  border-color: var(--border-default);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INPUTS - Minimal
+   ═══════════════════════════════════════════════════════════════ */
+
+.input {
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  color: var(--content-primary);
+  transition: all var(--duration-normal) var(--ease-jomor);
+}
+
+.input::placeholder {
+  color: var(--content-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--white);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BADGES - Simple
+   ═══════════════════════════════════════════════════════════════ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--surface-overlay);
+  color: var(--content-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.badge-accent {
+  background: rgba(212, 168, 83, 0.1);
+  color: var(--accent);
+  border-color: rgba(212, 168, 83, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS BARS - Minimal
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-bar {
+  background: var(--surface-overlay);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  height: 4px;
+}
+
+.progress-bar-fill {
+  background: var(--accent);
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slow) var(--ease-jomor);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MIX BLEND MODE UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+
+.blend-exclusion {
+  mix-blend-mode: exclusion;
+}
+
+.blend-difference {
+  mix-blend-mode: difference;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LINK STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+.link {
+  color: var(--content-secondary);
+  transition: color var(--duration-normal) var(--ease-jomor);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--white);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--white);
+  transition: width var(--duration-normal) var(--ease-jomor);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOUCH DEVICE OPTIMIZATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (hover: none) {
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-ghost:hover,
+  .btn-accent:hover {
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELEMENT COLORS (for backward compatibility)
+   ═══════════════════════════════════════════════════════════════ */
+
+.text-hiphop-gold {
+  color: var(--accent);
+}
+
+.bg-hiphop-gold {
+  background-color: var(--accent);
+}
+
+.border-hiphop-gold {
+  border-color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLASSMORPHISM
+   ═══════════════════════════════════════════════════════════════ */
+
+.glass {
+  background: rgba(23, 23, 23, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRADIENT TEXT
+   ═══════════════════════════════════════════════════════════════ */
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
