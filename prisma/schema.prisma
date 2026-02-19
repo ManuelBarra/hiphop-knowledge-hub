@@ -8,23 +8,77 @@ generator client {
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
-  directUrl = env("postgresql://postgres:[REDACTED_PASSWORD]@db.rpzuereuipdgmjsswdol.supabase.co:5432/postgres") // For migrations (bypasses connection pooling)
 }
 
 model User {
-  id              String          @id @default(cuid())
+  id              String            @id @default(cuid())
   name            String?
-  email           String          @unique
+  email           String            @unique
   emailVerified   DateTime?
   image           String?
-  password        String?         // Hashed password for credentials auth
+  password        String?           // Hashed password for credentials auth
+  role            String            @default("user") // user, admin
   accounts        Account[]
   sessions        Session[]
   progress        UserProgress?
   certificates    Certificate[]
   graffitiPieces  GraffitiPiece[]
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  achievements    UserAchievement[]
+  subscription    Subscription?
+  stripeCustomerId String?          @unique
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+// ==================== ACHIEVEMENTS ====================
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  unlockedAt    DateTime @default(now())
+
+  @@unique([userId, achievementId])
+}
+
+// ==================== BLOG ====================
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  content     String   // Markdown content
+  coverImage  String?
+  category    String   // historia, tecnica, cultura, entrevistas, eventos
+  tags        String[] // Array of tags
+  authorId    String?
+  authorName  String   @default("HHKH Team")
+  published   Boolean  @default(false)
+  featured    Boolean  @default(false)
+  views       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  publishedAt DateTime?
+
+  @@index([category])
+  @@index([published])
+}
+
+// ==================== STRIPE SUBSCRIPTIONS ====================
+
+model Subscription {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeSubscriptionId String    @unique
+  stripePriceId        String
+  stripeCurrentPeriodEnd DateTime
+  status               String    // active, canceled, past_due, incomplete
+  plan                 String    // free, writer, king, legend
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
 }
 
 model Account {

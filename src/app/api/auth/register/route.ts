@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { hashPassword } from '@/lib/auth'
+import { sendVerificationEmail } from '@/lib/email'
+import crypto from 'crypto'
 
 // Validation helpers
 function isValidEmail(email: string): boolean {
@@ -97,14 +99,30 @@ export async function POST(request: NextRequest) {
       },
     })
 
+    // Create verification token and send email
+    const verificationToken = crypto.randomBytes(32).toString('hex')
+    const expires = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
+
+    await prisma.verificationToken.create({
+      data: {
+        identifier: user.email,
+        token: verificationToken,
+        expires
+      }
+    })
+
+    // Send verification email (don't await to not block response)
+    sendVerificationEmail(user.email, verificationToken, user.name || undefined)
+
     return NextResponse.json({
       success: true,
-      message: 'Cuenta creada exitosamente',
+      message: 'Cuenta creada. Revisa tu email para verificar tu cuenta.',
       user: {
         id: user.id,
         email: user.email,
         name: user.name,
       },
+      requiresVerification: true
     })
   } catch (error) {
     console.error('Registration error:', error)

@@ -12,6 +12,9 @@ import { MCING_QUIZ } from './mcing-quiz'
 import { DJING_QUIZ } from './djing-quiz'
 import { BREAKING_QUIZ } from './breaking-quiz'
 import { GRAFFITI_QUIZ } from './graffiti-quiz'
+import { PRODUCTION_QUIZ } from '../curriculum/production'
+
+export { PRODUCTION_QUIZ }
 
 // Obtener quiz por rama
 export function getQuizByBranch(branchId: string): QuizQuestion[] {
@@ -26,6 +29,8 @@ export function getQuizByBranch(branchId: string): QuizQuestion[] {
       return BREAKING_QUIZ
     case 'graffiti':
       return GRAFFITI_QUIZ
+    case 'production':
+      return PRODUCTION_QUIZ
     default:
       return []
   }
@@ -99,6 +104,7 @@ export function getAllQuizzes(): { branchId: string; questions: QuizQuestion[] }
     { branchId: 'mcing', questions: MCING_QUIZ },
     { branchId: 'djing', questions: DJING_QUIZ },
     { branchId: 'breaking', questions: BREAKING_QUIZ },
-    { branchId: 'graffiti', questions: GRAFFITI_QUIZ }
+    { branchId: 'graffiti', questions: GRAFFITI_QUIZ },
+    { branchId: 'production', questions: PRODUCTION_QUIZ }
   ]
 }

@@ -1,0 +1,377 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
+import { motion } from 'framer-motion'
+import {
+  User, Trophy, Flame, BookOpen, Award, Target,
+  Crown, Loader2, ArrowLeft, Lock, CheckCircle2,
+  Mic, Disc, Music2, Paintbrush, Brain, Sliders
+} from 'lucide-react'
+import Link from 'next/link'
+import { Achievement, getRarityColor, getRarityGradient } from '@/data/achievements'
+
+type UserStats = {
+  totalPoints: number
+  currentStreak: number
+  lessonsCompleted: number
+  quizzesPassed: number
+  certificatesEarned: number
+  graffitiPieces: number
+  branches: {
+    branchId: string
+    points: number
+  }[]
+}
+
+type AchievementWithStatus = Achievement & {
+  unlocked: boolean
+  unlockedAt?: string
+}
+
+const branchIcons: Record<string, typeof Mic> = {
+  mcing: Mic,
+  djing: Disc,
+  breaking: Music2,
+  graffiti: Paintbrush,
+  knowledge: Brain,
+  production: Sliders,
+}
+
+const branchColors: Record<string, string> = {
+  mcing: 'from-red-500 to-orange-500',
+  djing: 'from-blue-500 to-cyan-500',
+  breaking: 'from-yellow-500 to-amber-500',
+  graffiti: 'from-green-500 to-emerald-500',
+  knowledge: 'from-purple-500 to-violet-500',
+  production: 'from-pink-500 to-rose-500',
+}
+
+const branchNames: Record<string, string> = {
+  mcing: 'MCing',
+  djing: 'DJing',
+  breaking: 'Breaking',
+  graffiti: 'Graffiti',
+  knowledge: 'Knowledge',
+  production: 'Production',
+}
+
+function getRank(xp: number): { name: string; icon: string; color: string } {
+  if (xp >= 5000) return { name: 'Legend', icon: '🔥', color: 'text-orange-500' }
+  if (xp >= 2000) return { name: 'King', icon: '👑', color: 'text-amber-500' }
+  if (xp >= 500) return { name: 'Writer', icon: '✍️', color: 'text-purple-500' }
+  return { name: 'Toy', icon: '🧸', color: 'text-zinc-400' }
+}
+
+function getNextRank(xp: number): { name: string; required: number } | null {
+  if (xp >= 5000) return null
+  if (xp >= 2000) return { name: 'Legend', required: 5000 }
+  if (xp >= 500) return { name: 'King', required: 2000 }
+  return { name: 'Writer', required: 500 }
+}
+
+export default function ProfilePage() {
+  const { data: session, status } = useSession()
+  const router = useRouter()
+  const [stats, setStats] = useState<UserStats | null>(null)
+  const [achievements, setAchievements] = useState<AchievementWithStatus[]>([])
+  const [achievementStats, setAchievementStats] = useState({ unlocked: 0, total: 0 })
+  const [loading, setLoading] = useState(true)
+  const [activeTab, setActiveTab] = useState<'stats' | 'achievements'>('stats')
+
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/auth/login?callbackUrl=/profile')
+    }
+  }, [status, router])
+
+  useEffect(() => {
+    if (session?.user) {
+      loadProfile()
+    }
+  }, [session])
+
+  const loadProfile = async () => {
+    try {
+      const [progressRes, achievementsRes] = await Promise.all([
+        fetch('/api/user/progress'),
+        fetch('/api/achievements')
+      ])
+
+      const progressData = await progressRes.json()
+      const achievementsData = await achievementsRes.json()
+
+      if (progressData.progress) {
+        setStats({
+          totalPoints: progressData.progress.totalPoints || 0,
+          currentStreak: progressData.progress.currentStreak || 0,
+          lessonsCompleted: progressData.progress.lessonProgress?.length || 0,
+          quizzesPassed: progressData.progress.quizAttempts?.filter((q: { passed: boolean }) => q.passed).length || 0,
+          certificatesEarned: progressData.certificates?.length || 0,
+          graffitiPieces: progressData.graffitiCount || 0,
+          branches: progressData.progress.branches || []
+        })
+      }
+
+      if (achievementsData.achievements) {
+        setAchievements(achievementsData.achievements)
+        setAchievementStats({
+          unlocked: achievementsData.unlockedCount,
+          total: achievementsData.totalCount
+        })
+      }
+
+      // Check for new achievements
+      await fetch('/api/achievements', { method: 'POST' })
+    } catch (error) {
+      console.error('Error loading profile:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (status === 'loading' || loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-zinc-950 to-zinc-900 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-purple-500 animate-spin" />
+      </div>
+    )
+  }
+
+  if (!session?.user) return null
+
+  const rank = getRank(stats?.totalPoints || 0)
+  const nextRank = getNextRank(stats?.totalPoints || 0)
+  const progress = nextRank
+    ? ((stats?.totalPoints || 0) / nextRank.required) * 100
+    : 100
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
+      {/* Header */}
+      <header className="border-b border-white/10 bg-black/50 backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+          <Link href="/doforlove" className="flex items-center gap-2 text-zinc-400 hover:text-white">
+            <ArrowLeft className="w-5 h-5" />
+            <span>Hub</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <User className="w-5 h-5 text-purple-500" />
+            <span className="font-bold text-white">Perfil</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        {/* Profile Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6 mb-6"
+        >
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-4xl">
+              {rank.icon}
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-white">{session.user.name || 'Usuario'}</h1>
+              <p className={`font-medium ${rank.color}`}>{rank.name}</p>
+            </div>
+          </div>
+
+          {/* XP Progress */}
+          <div className="mb-4">
+            <div className="flex justify-between text-sm mb-1">
+              <span className="text-zinc-400">XP Total</span>
+              <span className="text-white font-bold">{stats?.totalPoints || 0} XP</span>
+            </div>
+            <div className="h-3 bg-zinc-800 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${Math.min(progress, 100)}%` }}
+                transition={{ duration: 1, ease: 'easeOut' }}
+                className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
+              />
+            </div>
+            {nextRank && (
+              <p className="text-xs text-zinc-500 mt-1">
+                {nextRank.required - (stats?.totalPoints || 0)} XP para {nextRank.name}
+              </p>
+            )}
+          </div>
+
+          {/* Quick Stats */}
+          <div className="grid grid-cols-3 gap-4">
+            <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
+              <Flame className="w-5 h-5 text-orange-500 mx-auto mb-1" />
+              <p className="text-2xl font-bold text-white">{stats?.currentStreak || 0}</p>
+              <p className="text-xs text-zinc-400">Racha</p>
+            </div>
+            <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
+              <BookOpen className="w-5 h-5 text-blue-500 mx-auto mb-1" />
+              <p className="text-2xl font-bold text-white">{stats?.lessonsCompleted || 0}</p>
+              <p className="text-xs text-zinc-400">Lecciones</p>
+            </div>
+            <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
+              <Trophy className="w-5 h-5 text-amber-500 mx-auto mb-1" />
+              <p className="text-2xl font-bold text-white">{achievementStats.unlocked}</p>
+              <p className="text-xs text-zinc-400">Logros</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Tabs */}
+        <div className="flex gap-2 mb-6">
+          <button
+            onClick={() => setActiveTab('stats')}
+            className={`flex-1 py-3 px-4 rounded-xl font-medium transition-all ${
+              activeTab === 'stats'
+                ? 'bg-purple-500 text-white'
+                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+            }`}
+          >
+            <Target className="w-4 h-4 inline mr-2" />
+            Estadísticas
+          </button>
+          <button
+            onClick={() => setActiveTab('achievements')}
+            className={`flex-1 py-3 px-4 rounded-xl font-medium transition-all ${
+              activeTab === 'achievements'
+                ? 'bg-purple-500 text-white'
+                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+            }`}
+          >
+            <Award className="w-4 h-4 inline mr-2" />
+            Logros ({achievementStats.unlocked}/{achievementStats.total})
+          </button>
+        </div>
+
+        {/* Stats Tab */}
+        {activeTab === 'stats' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="space-y-4"
+          >
+            {/* Branch Progress */}
+            <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
+              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <Crown className="w-5 h-5 text-amber-500" />
+                Progreso por Rama
+              </h2>
+              <div className="space-y-4">
+                {Object.keys(branchNames).map(branchId => {
+                  const Icon = branchIcons[branchId]
+                  const branchData = stats?.branches.find(b => b.branchId === branchId)
+                  const points = branchData?.points || 0
+                  const branchRank = getRank(points)
+
+                  return (
+                    <div key={branchId}>
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${branchColors[branchId]} flex items-center justify-center`}>
+                            <Icon className="w-4 h-4 text-white" />
+                          </div>
+                          <span className="text-white font-medium">{branchNames[branchId]}</span>
+                        </div>
+                        <span className="text-sm text-zinc-400">{points} XP · {branchRank.name}</span>
+                      </div>
+                      <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full bg-gradient-to-r ${branchColors[branchId]}`}
+                          style={{ width: `${Math.min((points / 5000) * 100, 100)}%` }}
+                        />
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Additional Stats */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
+                <p className="text-zinc-400 text-sm">Quizzes Aprobados</p>
+                <p className="text-2xl font-bold text-white">{stats?.quizzesPassed || 0}</p>
+              </div>
+              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
+                <p className="text-zinc-400 text-sm">Certificados</p>
+                <p className="text-2xl font-bold text-white">{stats?.certificatesEarned || 0}</p>
+              </div>
+              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
+                <p className="text-zinc-400 text-sm">Piezas de Graffiti</p>
+                <p className="text-2xl font-bold text-white">{stats?.graffitiPieces || 0}</p>
+              </div>
+              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
+                <p className="text-zinc-400 text-sm">Racha Máxima</p>
+                <p className="text-2xl font-bold text-white">{stats?.currentStreak || 0} días</p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Achievements Tab */}
+        {activeTab === 'achievements' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="space-y-4"
+          >
+            {['progress', 'mastery', 'social', 'special'].map(category => {
+              const categoryAchievements = achievements.filter(a => a.category === category)
+              if (categoryAchievements.length === 0) return null
+
+              return (
+                <div key={category} className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
+                  <h2 className="text-lg font-bold text-white mb-4 capitalize">
+                    {category === 'progress' && 'Progreso'}
+                    {category === 'mastery' && 'Maestría'}
+                    {category === 'social' && 'Social'}
+                    {category === 'special' && 'Especiales'}
+                  </h2>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {categoryAchievements.map(achievement => (
+                      <motion.div
+                        key={achievement.id}
+                        whileHover={{ scale: 1.02 }}
+                        className={`p-4 rounded-xl border-2 transition-all ${
+                          achievement.unlocked
+                            ? `bg-gradient-to-br ${getRarityGradient(achievement.rarity)} border-transparent`
+                            : 'bg-zinc-800/50 border-zinc-700 opacity-60'
+                        }`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <span className="text-3xl">{achievement.icon}</span>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1">
+                              <h3 className="font-bold text-white text-sm truncate">
+                                {achievement.name}
+                              </h3>
+                              {achievement.unlocked ? (
+                                <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0" />
+                              ) : (
+                                <Lock className="w-3 h-3 text-zinc-500 shrink-0" />
+                              )}
+                            </div>
+                            <p className="text-xs text-zinc-300 line-clamp-2">
+                              {achievement.description}
+                            </p>
+                            <p className={`text-xs mt-1 ${getRarityColor(achievement.rarity)}`}>
+                              +{achievement.xpReward} XP
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </motion.div>
+        )}
+      </main>
+    </div>
+  )
+}

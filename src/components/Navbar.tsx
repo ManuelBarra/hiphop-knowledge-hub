@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSession, signOut } from 'next-auth/react';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, User } from 'lucide-react';
 import { useUserProgress } from '@/lib/hooks/useUserProgress';
 import { jomorEase } from '@/lib/motion';
 
 const navLinks = [
   { href: '/doforlove', label: 'Do for Love' },
+  { href: '/blog', label: 'Blog' },
   { href: '/resources', label: 'Recursos' },
   { href: '/games', label: 'Juegos' },
   { href: '/graffiti', label: 'Graffiti Wall' },
@@ -84,9 +85,12 @@ export default function Navbar() {
                   </span>
                 </Link>
                 <span className="text-[var(--border-default)]">|</span>
-                <span className="text-[10px] xl:text-[11px] text-[var(--content-secondary)] font-light tracking-wide max-w-[120px] truncate">
-                  {session.user?.name || session.user?.email?.split('@')[0]}
-                </span>
+                <Link href="/profile" className="flex items-center gap-1.5 text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-white transition-colors duration-500 font-light tracking-wide">
+                  <User className="w-3 h-3" />
+                  <span className="max-w-[100px] truncate">
+                    {session.user?.name || session.user?.email?.split('@')[0]}
+                  </span>
+                </Link>
                 <button
                   onClick={() => signOut({ callbackUrl: '/' })}
                   className="text-[10px] xl:text-[11px] text-[var(--content-muted)] hover:text-white transition-colors duration-500 font-light tracking-wide uppercase"
@@ -158,16 +162,24 @@ export default function Navbar() {
                 {session ? (
                   <div className="space-y-3 sm:space-y-4">
                     <Link
-                      href="/doforlove"
+                      href="/profile"
                       onClick={() => setIsOpen(false)}
                       className="block"
                     >
-                      <span className="text-white font-light text-base sm:text-lg">
+                      <span className="text-white font-light text-base sm:text-lg flex items-center gap-2">
+                        <User className="w-4 h-4" />
                         {session.user?.name || session.user?.email?.split('@')[0]}
                       </span>
                       <span className="block text-xs sm:text-sm text-[var(--content-muted)] font-light mt-1">
                         {currentRank.badge} {currentRank.name} &middot; {totalPoints} XP
                       </span>
+                    </Link>
+                    <Link
+                      href="/pricing"
+                      onClick={() => setIsOpen(false)}
+                      className="block text-xs sm:text-sm text-[var(--accent)] hover:text-white transition-colors duration-500 font-light"
+                    >
+                      Planes Premium
                     </Link>
                     <button
                       onClick={() => {

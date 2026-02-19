@@ -15,8 +15,21 @@ export async function GET() {
       where: { userId: session.user.id },
       include: {
         branches: true,
+        lessonProgress: true,
+        quizAttempts: true,
       },
     })
+
+    // Get certificates and graffiti count
+    const [certificates, graffitiCount] = await Promise.all([
+      prisma.certificate.findMany({
+        where: { userId: session.user.id },
+        select: { id: true, branchId: true, level: true }
+      }),
+      prisma.graffitiPiece.count({
+        where: { userId: session.user.id }
+      })
+    ])
 
     if (!progress) {
       // Crear progreso inicial si no existe
@@ -38,12 +51,14 @@ export async function GET() {
         },
         include: {
           branches: true,
+          lessonProgress: true,
+          quizAttempts: true,
         },
       })
-      return NextResponse.json(newProgress)
+      return NextResponse.json({ progress: newProgress, certificates: [], graffitiCount: 0 })
     }
 
-    return NextResponse.json(progress)
+    return NextResponse.json({ progress, certificates, graffitiCount })
   } catch (error) {
     console.error('Error fetching progress:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })
