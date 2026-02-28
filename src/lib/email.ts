@@ -1,7 +1,18 @@
 // Email configuration - Hip Hop Knowledge Hub
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Lazy initialization to avoid build-time errors
+let resend: Resend | null = null
+
+function getResendClient(): Resend {
+  if (!resend) {
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error('RESEND_API_KEY is not configured')
+    }
+    resend = new Resend(process.env.RESEND_API_KEY)
+  }
+  return resend
+}
 
 const FROM_EMAIL = process.env.EMAIL_FROM || 'Hip Hop Knowledge Hub <noreply@hiphopknowledgehub.com>'
 const APP_URL = process.env.NEXTAUTH_URL || 'http://localhost:3000'
@@ -10,7 +21,7 @@ export async function sendVerificationEmail(email: string, token: string, name?:
   const verifyUrl = `${APP_URL}/auth/verify?token=${token}`
 
   try {
-    await resend.emails.send({
+    await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
       subject: 'Verifica tu cuenta - Hip Hop Knowledge Hub',
@@ -72,7 +83,7 @@ export async function sendPasswordResetEmail(email: string, token: string, name?
   const resetUrl = `${APP_URL}/auth/reset-password?token=${token}`
 
   try {
-    await resend.emails.send({
+    await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
       subject: 'Restablecer contraseña - Hip Hop Knowledge Hub',
@@ -125,7 +136,7 @@ export async function sendPasswordResetEmail(email: string, token: string, name?
 
 export async function sendWelcomeEmail(email: string, name?: string) {
   try {
-    await resend.emails.send({
+    await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
       subject: 'Bienvenido a Hip Hop Knowledge Hub!',
