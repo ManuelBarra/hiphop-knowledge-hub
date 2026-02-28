@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import Stripe from 'stripe'
-import { stripe, getPlanByPriceId } from '@/lib/stripe'
+import { getStripe, getPlanByPriceId } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 
 export async function POST(req: Request) {
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   let event: Stripe.Event
 
   try {
-    event = stripe.webhooks.constructEvent(
+    event = getStripe().webhooks.constructEvent(
       body,
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!
@@ -70,7 +70,7 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
     return
   }
 
-  const subscriptionData = await stripe.subscriptions.retrieve(subscriptionId)
+  const subscriptionData = await getStripe().subscriptions.retrieve(subscriptionId)
   const priceId = subscriptionData.items.data[0]?.price.id
   const plan = getPlanByPriceId(priceId) || session.metadata?.plan || 'writer'
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,7 +103,7 @@ async function handleSubscriptionUpdate(subscription: Stripe.Subscription) {
 
   if (!userId) {
     // Try to find user by customer ID
-    const customer = await stripe.customers.retrieve(subscription.customer as string)
+    const customer = await getStripe().customers.retrieve(subscription.customer as string)
     if ('deleted' in customer) return
 
     const user = await prisma.user.findFirst({

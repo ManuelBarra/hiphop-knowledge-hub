@@ -1,7 +1,7 @@
 // POST /api/stripe/checkout - Create checkout session
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
-import { stripe, PLANS, PlanType } from '@/lib/stripe'
+import { getStripe, PLANS, PlanType } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 
 export async function POST(req: Request) {
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
     let customerId = user?.stripeCustomerId
 
     if (!customerId) {
-      const customer = await stripe.customers.create({
+      const customer = await getStripe().customers.create({
         email: user?.email || session.user.email!,
         name: user?.name || session.user.name || undefined,
         metadata: {
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
     }
 
     // Create checkout session
-    const checkoutSession = await stripe.checkout.sessions.create({
+    const checkoutSession = await getStripe().checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',
       payment_method_types: ['card'],
