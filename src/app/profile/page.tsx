@@ -1,14 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
-  User, Trophy, Flame, BookOpen, Award, Target,
-  Crown, Loader2, ArrowLeft, Lock, CheckCircle2,
-  Mic, Disc, Music2, Paintbrush, Brain, Sliders
-} from 'lucide-react'
+  User, Trophy, Flame, BookOpen, Medal, Target,
+  Crown, SpinnerGap, ArrowLeft, Lock, CheckCircle,
+  Microphone, VinylRecord, Person, PaintBrush, Brain, SlidersHorizontal
+} from '@phosphor-icons/react'
 import Link from 'next/link'
 import { Achievement, getRarityColor, getRarityGradient } from '@/data/achievements'
 
@@ -30,13 +30,13 @@ type AchievementWithStatus = Achievement & {
   unlockedAt?: string
 }
 
-const branchIcons: Record<string, typeof Mic> = {
-  mcing: Mic,
-  djing: Disc,
-  breaking: Music2,
-  graffiti: Paintbrush,
+const branchIcons: Record<string, typeof Microphone> = {
+  mcing: Microphone,
+  djing: VinylRecord,
+  breaking: Person,
+  graffiti: PaintBrush,
   knowledge: Brain,
-  production: Sliders,
+  production: SlidersHorizontal,
 }
 
 const branchColors: Record<string, string> = {
@@ -80,19 +80,7 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'stats' | 'achievements'>('stats')
 
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/auth/login?callbackUrl=/profile')
-    }
-  }, [status, router])
-
-  useEffect(() => {
-    if (session?.user) {
-      loadProfile()
-    }
-  }, [session])
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
     try {
       const [progressRes, achievementsRes] = await Promise.all([
         fetch('/api/user/progress'),
@@ -129,12 +117,24 @@ export default function ProfilePage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/auth/login?callbackUrl=/profile')
+    }
+  }, [status, router])
+
+  useEffect(() => {
+    if (session?.user) {
+      loadProfile()
+    }
+  }, [session, loadProfile])
 
   if (status === 'loading' || loading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-zinc-950 to-zinc-900 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-purple-500 animate-spin" />
+        <SpinnerGap size={32} className="text-purple-500 animate-spin" />
       </div>
     )
   }
@@ -153,11 +153,11 @@ export default function ProfilePage() {
       <header className="border-b border-white/10 bg-black/50 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/doforlove" className="flex items-center gap-2 text-zinc-400 hover:text-white">
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft size={20} />
             <span>Hub</span>
           </Link>
           <div className="flex items-center gap-2">
-            <User className="w-5 h-5 text-purple-500" />
+            <User size={20} className="text-purple-500" />
             <span className="font-bold text-white">Perfil</span>
           </div>
         </div>
@@ -204,17 +204,17 @@ export default function ProfilePage() {
           {/* Quick Stats */}
           <div className="grid grid-cols-3 gap-4">
             <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
-              <Flame className="w-5 h-5 text-orange-500 mx-auto mb-1" />
+              <Flame size={20} className="text-orange-500 mx-auto mb-1" />
               <p className="text-2xl font-bold text-white">{stats?.currentStreak || 0}</p>
               <p className="text-xs text-zinc-400">Racha</p>
             </div>
             <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
-              <BookOpen className="w-5 h-5 text-blue-500 mx-auto mb-1" />
+              <BookOpen size={20} className="text-blue-500 mx-auto mb-1" />
               <p className="text-2xl font-bold text-white">{stats?.lessonsCompleted || 0}</p>
               <p className="text-xs text-zinc-400">Lecciones</p>
             </div>
             <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
-              <Trophy className="w-5 h-5 text-amber-500 mx-auto mb-1" />
+              <Trophy size={20} className="text-amber-500 mx-auto mb-1" />
               <p className="text-2xl font-bold text-white">{achievementStats.unlocked}</p>
               <p className="text-xs text-zinc-400">Logros</p>
             </div>
@@ -231,7 +231,7 @@ export default function ProfilePage() {
                 : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
             }`}
           >
-            <Target className="w-4 h-4 inline mr-2" />
+            <Target size={16} className="inline mr-2" />
             Estadísticas
           </button>
           <button
@@ -242,7 +242,7 @@ export default function ProfilePage() {
                 : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
             }`}
           >
-            <Award className="w-4 h-4 inline mr-2" />
+            <Medal size={16} className="inline mr-2" />
             Logros ({achievementStats.unlocked}/{achievementStats.total})
           </button>
         </div>
@@ -257,7 +257,7 @@ export default function ProfilePage() {
             {/* Branch Progress */}
             <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
               <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <Crown className="w-5 h-5 text-amber-500" />
+                <Crown size={20} className="text-amber-500" />
                 Progreso por Rama
               </h2>
               <div className="space-y-4">
@@ -272,7 +272,7 @@ export default function ProfilePage() {
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                           <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${branchColors[branchId]} flex items-center justify-center`}>
-                            <Icon className="w-4 h-4 text-white" />
+                            <Icon size={16} className="text-white" />
                           </div>
                           <span className="text-white font-medium">{branchNames[branchId]}</span>
                         </div>
@@ -350,9 +350,9 @@ export default function ProfilePage() {
                                 {achievement.name}
                               </h3>
                               {achievement.unlocked ? (
-                                <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0" />
+                                <CheckCircle size={16} className="text-green-400 shrink-0" weight="fill" />
                               ) : (
-                                <Lock className="w-3 h-3 text-zinc-500 shrink-0" />
+                                <Lock size={12} className="text-zinc-500 shrink-0" />
                               )}
                             </div>
                             <p className="text-xs text-zinc-300 line-clamp-2">

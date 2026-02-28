@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowsIn, ArrowsOut } from '@phosphor-icons/react';
 import { MIN_DISTANCE, MAX_DISTANCE, DISTANCE_STEP } from '@/lib/spray-engine';
 
 // ════════════════════════════════════════════════════════════════
@@ -50,7 +50,7 @@ export default function DistanceIndicator({
                    disabled:hover:bg-zinc-800 transition-colors"
         title="Acercar spray (-)"
       >
-        <Minimize2 className="w-4 h-4 text-zinc-300" />
+        <ArrowsIn size={16} className="text-zinc-300" />
       </motion.button>
 
       {/* Slider container */}
@@ -122,7 +122,7 @@ export default function DistanceIndicator({
                    disabled:hover:bg-zinc-800 transition-colors"
         title="Alejar spray (+)"
       >
-        <Maximize2 className="w-4 h-4 text-zinc-300" />
+        <ArrowsOut size={16} className="text-zinc-300" />
       </motion.button>
     </div>
   );

@@ -6,8 +6,8 @@ generator client {
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
+  provider  = "sqlite"
+  url       = "file:./dev.db"
 }
 
 model User {
@@ -52,7 +52,7 @@ model BlogPost {
   content     String   // Markdown content
   coverImage  String?
   category    String   // historia, tecnica, cultura, entrevistas, eventos
-  tags        String[] // Array of tags
+  tags        String   @default("[]") // JSON array of tags
   authorId    String?
   authorName  String   @default("HHKH Team")
   published   Boolean  @default(false)
@@ -116,6 +116,16 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
+model PasswordResetToken {
+  id         String   @id @default(cuid())
+  email      String
+  token      String   @unique
+  expires    DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([email])
+}
+
 model UserProgress {
   id                  String                @id @default(cuid())
   userId              String                @unique
@@ -138,6 +148,7 @@ model BranchProgress {
   points         Int          @default(0)
 
   @@unique([userProgressId, branchId])
+  @@index([branchId])
 }
 
 // ==================== NUEVOS MODELOS CURRICULUM ====================
@@ -152,6 +163,7 @@ model LessonProgress {
   attempts        Int          @default(1)
 
   @@unique([userProgressId, lessonId])
+  @@index([lessonId])
 }
 
 model ExerciseCompletion {
@@ -222,6 +234,9 @@ model GraffitiPiece {
   isHot        Boolean         @default(false)
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
 }
 
 model GraffitiLike {
@@ -242,4 +257,14 @@ model GraffitiComment {
   piece     GraffitiPiece @relation(fields: [pieceId], references: [id], onDelete: Cascade)
   text      String
   createdAt DateTime      @default(now())
+}
+
+// ==================== RATE LIMITING ====================
+
+model RateLimit {
+  id         String   @id
+  tokens     Int
+  lastRefill DateTime @default(now())
+
+  @@index([lastRefill])
 }

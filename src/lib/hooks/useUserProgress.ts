@@ -36,7 +36,7 @@ export function useUserProgress() {
       const response = await fetch('/api/user/progress')
       if (!response.ok) throw new Error('Error al cargar progreso')
       const data = await response.json()
-      setProgress(data)
+      setProgress(data.progress || data)
       setError(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error desconocido')
@@ -79,7 +79,7 @@ export function useUserProgress() {
   const progressInfo = calculateProgress(totalPoints)
 
   const getBranchPoints = (branchId: string) => {
-    return progress?.branches.find((b) => b.branchId === branchId)?.points ?? 0
+    return progress?.branches?.find((b) => b.branchId === branchId)?.points ?? 0
   }
 
   return {

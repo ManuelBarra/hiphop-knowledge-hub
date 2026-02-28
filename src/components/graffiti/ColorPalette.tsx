@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Pipette, ChevronDown, ChevronUp } from 'lucide-react';
+import { Eyedropper, CaretDown, CaretUp } from '@phosphor-icons/react';
 import {
   SPRAY_COLORS,
   COLOR_CATEGORIES,
@@ -37,22 +37,18 @@ export default function ColorPalette({
   onSelectColor,
   className = '',
 }: ColorPaletteProps) {
-  const [recentColors, setRecentColors] = useState<string[]>([]);
+  const [recentColors, setRecentColors] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const stored = localStorage.getItem(RECENT_COLORS_KEY);
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
   const [expandedCategory, setExpandedCategory] = useState<ColorCategory | null>('essentials');
   const [showCustomPicker, setShowCustomPicker] = useState(false);
   const [customColor, setCustomColor] = useState('#FF0000');
-
-  // Load recent colors from localStorage
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(RECENT_COLORS_KEY);
-      if (stored) {
-        setRecentColors(JSON.parse(stored));
-      }
-    } catch {
-      // Ignore localStorage errors
-    }
-  }, []);
 
   // Save color to recent and localStorage
   const addToRecent = (color: string) => {
@@ -142,7 +138,7 @@ export default function ColorPalette({
                      bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700
                      text-sm text-zinc-400 hover:text-white transition-colors"
         >
-          <Pipette className="w-4 h-4" />
+          <Eyedropper size={16} />
           <span>Color Personalizado</span>
         </button>
 
@@ -207,9 +203,9 @@ function CategorySection({
       >
         <span className="text-sm text-zinc-300">{category.nameEs}</span>
         {isExpanded ? (
-          <ChevronUp className="w-4 h-4 text-zinc-500" />
+          <CaretUp size={16} className="text-zinc-500" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-zinc-500" />
+          <CaretDown size={16} className="text-zinc-500" />
         )}
       </button>
 

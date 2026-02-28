@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Flame, CheckCircle, Clock, Target, Calendar } from 'lucide-react'
+import { Flame, CheckCircle, Clock, Target, Calendar } from '@phosphor-icons/react'
 import type { Exercise } from '@/types'
 
 interface ExerciseTrackerProps {
@@ -60,14 +60,14 @@ export function ExerciseTracker({
       <div className="px-4 py-3 bg-orange-500/10 border-b border-orange-500/20">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Target className="w-5 h-5 text-orange-400" />
+            <Target size={20} className="text-orange-400" />
             <span className="text-sm font-medium text-orange-400">
               {typeLabels[exercise.type] || 'Ejercicio'}
             </span>
           </div>
           {streak > 0 && (
             <div className="flex items-center gap-1 px-2 py-1 bg-orange-500/20 rounded-full">
-              <Flame className="w-4 h-4 text-orange-400" />
+              <Flame size={16} className="text-orange-400" />
               <span className="text-sm font-bold text-orange-400">{streak}</span>
               <span className="text-xs text-orange-400/70">dias</span>
             </div>
@@ -83,12 +83,12 @@ export function ExerciseTracker({
         {/* Meta info */}
         <div className="flex flex-wrap gap-3 mb-4">
           <div className="flex items-center gap-1 text-sm text-gray-500">
-            <Clock className="w-4 h-4" />
+            <Clock size={16} />
             {exercise.duration}
           </div>
           {getFrequencyLabel() && (
             <div className="flex items-center gap-1 text-sm text-gray-500">
-              <Calendar className="w-4 h-4" />
+              <Calendar size={16} />
               {getFrequencyLabel()}
             </div>
           )}
@@ -115,14 +115,14 @@ export function ExerciseTracker({
         >
           {completedToday ? (
             <>
-              <CheckCircle className="w-5 h-5" />
+              <CheckCircle size={20} weight="fill" />
               Completado hoy
             </>
           ) : isCompleting ? (
             <span className="animate-pulse">Guardando...</span>
           ) : (
             <>
-              <CheckCircle className="w-5 h-5" />
+              <CheckCircle size={20} weight="fill" />
               Marcar como completado
             </>
           )}

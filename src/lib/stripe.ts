@@ -53,8 +53,6 @@ export const PLANS = {
     features: [
       'Todo lo de Writer +',
       'Lecciones nivel King',
-      'Battle Arena PvP',
-      'DJ Simulator acceso',
       'Flow Analyzer (proximo)',
       'Crew System',
       'Soporte prioritario',
@@ -63,8 +61,6 @@ export const PLANS = {
       lessonsPerMonth: -1,
       graffitiPieces: -1,
       quizAttempts: -1,
-      battleArena: true,
-      djSimulator: true,
     }
   },
   legend: {
@@ -85,8 +81,6 @@ export const PLANS = {
       lessonsPerMonth: -1,
       graffitiPieces: -1,
       quizAttempts: -1,
-      battleArena: true,
-      djSimulator: true,
       mentorship: true,
     }
   }

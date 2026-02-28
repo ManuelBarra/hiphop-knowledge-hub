@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@phosphor-icons/react';
 import type { HipHopBranch } from '@/data/hiphop-data';
 import { calculateProgress } from '@/types/ranks';
 
@@ -70,7 +70,7 @@ export default function BranchCard({ branch, userPoints = 0 }: BranchCardProps) 
 
         {/* Arrow */}
         <div className="absolute top-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-400">
-          <ArrowRight className="w-5 h-5 text-[var(--accent)]" />
+          <ArrowRight size={20} className="text-[var(--accent)]" />
         </div>
       </div>
     </Link>

@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/ui/CustomCursor";
 import { SessionProvider } from "@/components/providers/SessionProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { ToastProvider } from "@/components/ui/Toast";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -33,8 +35,8 @@ export const viewport: Viewport = {
   themeColor: "#a855f7",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
+  userScalable: true,
 };
 
 export default function RootLayout({
@@ -72,51 +74,55 @@ export default function RootLayout({
         style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
       >
         <SessionProvider>
-          {/* Custom Cursor */}
-          <CustomCursor />
+          <ThemeProvider defaultTheme="dark">
+            <ToastProvider>
+              {/* Custom Cursor */}
+              <CustomCursor />
 
-          {/* Navigation */}
-          <Navbar />
+              {/* Navigation */}
+              <Navbar />
 
-          {/* Main Content */}
-          <main className="relative min-h-screen">
-            {children}
-          </main>
+              {/* Main Content */}
+              <main className="relative min-h-screen">
+                {children}
+              </main>
 
-          {/* Footer */}
-          <footer className="relative border-t border-[var(--border-subtle)] py-8 sm:py-10 lg:py-12 mt-0">
-            <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-12">
-              <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between">
-                {/* Brand */}
-                <div className="order-1">
-                  <p className="text-white text-xs sm:text-sm font-light tracking-wide mb-1">
-                    Hip Hop for Life
+              {/* Footer */}
+              <footer className="relative border-t border-[var(--border-subtle)] py-8 sm:py-10 lg:py-12 mt-0">
+              <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-12">
+                <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between">
+                  {/* Brand */}
+                  <div className="order-1">
+                    <p className="text-[var(--content-primary)] text-xs sm:text-sm font-light tracking-wide mb-1">
+                      Hip Hop for Life
+                    </p>
+                    <p className="text-[var(--content-muted)] text-[10px] sm:text-xs font-light">
+                      Peace. Love. Unity. Having Fun.
+                    </p>
+                  </div>
+
+                  {/* Tagline - Hidden on mobile */}
+                  <p className="hidden md:block text-[var(--content-muted)] text-[10px] sm:text-xs font-light order-2 lg:order-2">
+                    Preservando la cultura. Guiando el futuro.
                   </p>
-                  <p className="text-[var(--content-muted)] text-[10px] sm:text-xs font-light">
-                    Peace. Love. Unity. Having Fun.
-                  </p>
-                </div>
 
-                {/* Tagline - Hidden on mobile */}
-                <p className="hidden md:block text-[var(--content-muted)] text-[10px] sm:text-xs font-light order-2 lg:order-2">
-                  Preservando la cultura. Guiando el futuro.
-                </p>
-
-                {/* Links */}
-                <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 order-3">
-                  <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-white transition-colors duration-500 cursor-pointer">
-                    Terminos
-                  </span>
-                  <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-white transition-colors duration-500 cursor-pointer">
-                    Privacidad
-                  </span>
-                  <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-white transition-colors duration-500 cursor-pointer">
-                    Contacto
-                  </span>
+                  {/* Links */}
+                  <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 order-3">
+                    <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500 cursor-pointer">
+                      Terminos
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500 cursor-pointer">
+                      Privacidad
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500 cursor-pointer">
+                      Contacto
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </footer>
+            </footer>
+            </ToastProvider>
+          </ThemeProvider>
         </SessionProvider>
       </body>
     </html>

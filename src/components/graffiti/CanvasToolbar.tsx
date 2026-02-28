@@ -2,16 +2,16 @@
 
 import { motion } from 'framer-motion';
 import {
-  Undo2,
-  Redo2,
-  Trash2,
+  ArrowUUpLeft,
+  ArrowUUpRight,
+  Trash,
   Download,
-  Grid3X3,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
+  GridFour,
+  MagnifyingGlassPlus,
+  MagnifyingGlassMinus,
+  ArrowCounterClockwise,
   Keyboard,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 
 // ════════════════════════════════════════════════════════════════
 // TYPES
@@ -65,13 +65,13 @@ export default function CanvasToolbar({
       {/* Left: History controls */}
       <div className="flex items-center gap-1">
         <ToolButton
-          icon={Undo2}
+          icon={ArrowUUpLeft}
           onClick={onUndo}
           disabled={!canUndo}
           tooltip="Deshacer (Ctrl+Z)"
         />
         <ToolButton
-          icon={Redo2}
+          icon={ArrowUUpRight}
           onClick={onRedo}
           disabled={!canRedo}
           tooltip="Rehacer (Ctrl+Y)"
@@ -80,7 +80,7 @@ export default function CanvasToolbar({
         <div className="w-px h-6 bg-zinc-700 mx-2" />
 
         <ToolButton
-          icon={Trash2}
+          icon={Trash}
           onClick={onClear}
           tooltip="Limpiar (Del)"
           variant="danger"
@@ -90,7 +90,7 @@ export default function CanvasToolbar({
       {/* Center: View controls */}
       <div className="flex items-center gap-1">
         <ToolButton
-          icon={ZoomOut}
+          icon={MagnifyingGlassMinus}
           onClick={onZoomOut}
           disabled={zoom <= 0.25}
           tooltip="Alejar"
@@ -105,7 +105,7 @@ export default function CanvasToolbar({
         </button>
 
         <ToolButton
-          icon={ZoomIn}
+          icon={MagnifyingGlassPlus}
           onClick={onZoomIn}
           disabled={zoom >= 2}
           tooltip="Acercar"
@@ -114,7 +114,7 @@ export default function CanvasToolbar({
         <div className="w-px h-6 bg-zinc-700 mx-2" />
 
         <ToolButton
-          icon={Grid3X3}
+          icon={GridFour}
           onClick={onToggleGrid}
           active={showGrid}
           tooltip="Cuadricula (G)"

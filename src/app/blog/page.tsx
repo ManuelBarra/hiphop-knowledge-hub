@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Calendar, Eye, Tag, ArrowRight, Search } from 'lucide-react'
+import { Calendar, Eye, Tag, ArrowUpRight, MagnifyingGlass } from '@phosphor-icons/react'
 import { getPublishedPosts, getFeaturedPosts, CATEGORIES, BlogPost } from '@/data/blog-posts'
+import { jomorEase } from '@/lib/motion'
 
 export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
@@ -31,113 +32,157 @@ export default function BlogPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 pt-20">
-      <main className="max-w-6xl mx-auto px-4 py-12">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
-            El <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Blog</span>
-          </h1>
-          <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-            Historia, tecnica, cultura y todo lo que necesitas saber sobre el Hip Hop.
-          </p>
-        </motion.div>
-
-        {/* Search */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="max-w-xl mx-auto mb-8"
-        >
-          <div className="relative">
-            <Search className="w-5 h-5 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Buscar articulos..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-zinc-900/50 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500"
-            />
-          </div>
-        </motion.div>
-
-        {/* Categories */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-2 mb-12"
-        >
-          <button
-            onClick={() => setSelectedCategory(null)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-              !selectedCategory
-                ? 'bg-purple-500 text-white'
-                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
-            }`}
+    <div className="min-h-screen">
+      {/* Hero Header */}
+      <section className="pt-40 pb-16 px-6 lg:px-12">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: jomorEase }}
           >
-            Todos
-          </button>
-          {CATEGORIES.map(cat => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                selectedCategory === cat.id
-                  ? `bg-gradient-to-r ${cat.color} text-white`
-                  : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </motion.div>
+            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
+              Archivo Cultural
+            </span>
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+              El <span className="italic text-[var(--accent)]">Blog</span>
+            </h1>
+            <div className="mt-8 max-w-xl">
+              <p className="text-[var(--content-secondary)] font-light leading-relaxed text-lg">
+                Historia, tecnica, cultura y todo lo que necesitas saber sobre el Hip Hop.
+              </p>
+            </div>
+          </motion.div>
 
-        {/* Featured Posts */}
-        {!selectedCategory && !searchQuery && featuredPosts.length > 0 && (
-          <motion.section
+          {/* Divider */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
+            className="h-px bg-[var(--border-default)] mt-16 origin-left"
+          />
+        </div>
+      </section>
+
+      {/* Search & Filters */}
+      <section className="px-6 lg:px-12 pb-12">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mb-16"
+            transition={{ delay: 0.2, duration: 0.6, ease: jomorEase }}
+            className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between"
           >
-            <h2 className="text-xl font-bold text-white mb-6">Destacados</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredPosts.slice(0, 3).map((post, index) => (
-                <FeaturedCard key={post.id} post={post} index={index} formatDate={formatDate} />
+            {/* Search */}
+            <div className="relative w-full lg:w-80">
+              <MagnifyingGlass size={18} className="text-[var(--content-muted)] absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Buscar articulos..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-transparent border border-[var(--border-default)] rounded-full pl-12 pr-5 py-3 text-white placeholder-[var(--content-muted)] focus:outline-none focus:border-white transition-colors duration-500 text-sm font-light"
+              />
+            </div>
+
+            {/* Categories */}
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setSelectedCategory(null)}
+                className={`px-4 py-2 rounded-full text-xs font-light uppercase tracking-wider transition-all duration-500 ${
+                  !selectedCategory
+                    ? 'bg-white text-black'
+                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-white'
+                }`}
+              >
+                Todos
+              </button>
+              {CATEGORIES.map(cat => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-4 py-2 rounded-full text-xs font-light uppercase tracking-wider transition-all duration-500 ${
+                    selectedCategory === cat.id
+                      ? 'bg-[var(--accent)] text-black'
+                      : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-white'
+                  }`}
+                >
+                  {cat.name}
+                </button>
               ))}
             </div>
-          </motion.section>
-        )}
+          </motion.div>
+        </div>
+      </section>
 
-        {/* All Posts */}
-        <section>
-          <h2 className="text-xl font-bold text-white mb-6">
-            {selectedCategory
-              ? CATEGORIES.find(c => c.id === selectedCategory)?.name
-              : searchQuery
-              ? `Resultados para "${searchQuery}"`
-              : 'Todos los articulos'}
-          </h2>
+      {/* Featured Posts */}
+      {!selectedCategory && !searchQuery && featuredPosts.length > 0 && (
+        <section className="px-6 lg:px-12 pb-24">
+          <div className="max-w-[90rem] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.6, ease: jomorEase }}
+            >
+              <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-8">
+                Destacados
+              </span>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {featuredPosts.slice(0, 3).map((post, index) => (
+                  <FeaturedCard key={post.id} post={post} index={index} formatDate={formatDate} />
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* All Posts */}
+      <section className="px-6 lg:px-12 pb-24">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: jomorEase }}
+            className="mb-12"
+          >
+            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
+              {selectedCategory
+                ? CATEGORIES.find(c => c.id === selectedCategory)?.name
+                : searchQuery
+                ? `Resultados para "${searchQuery}"`
+                : 'Todos los articulos'}
+            </span>
+            <div className="h-px bg-[var(--border-subtle)]" />
+          </motion.div>
 
           {filteredPosts.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-zinc-400">No se encontraron articulos.</p>
+            <div className="text-center py-24">
+              <p className="text-[var(--content-muted)] font-light">No se encontraron articulos.</p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="divide-y divide-[var(--border-subtle)]">
               {filteredPosts.map((post, index) => (
                 <PostCard key={post.id} post={post} index={index} formatDate={formatDate} />
               ))}
             </div>
           )}
-        </section>
-      </main>
+        </div>
+      </section>
+
+      {/* Bottom Divider */}
+      <section className="px-6 lg:px-12">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: jomorEase }}
+            className="h-px bg-[var(--border-default)] origin-left"
+          />
+        </div>
+      </section>
     </div>
   )
 }
@@ -149,41 +194,42 @@ function FeaturedCard({ post, index, formatDate }: { post: BlogPost; index: numb
     <motion.article
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.1 * index }}
+      transition={{ delay: 0.1 * index, duration: 0.6, ease: jomorEase }}
     >
       <Link href={`/blog/${post.slug}`} className="block group">
-        <div className="bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all">
+        <div className="border border-[var(--border-subtle)] rounded-2xl overflow-hidden hover:border-[var(--border-default)] transition-all duration-500">
           {/* Cover Image Placeholder */}
-          <div className={`h-40 bg-gradient-to-br ${category?.color || 'from-purple-500 to-pink-500'} flex items-center justify-center`}>
-            <span className="text-6xl opacity-30">
+          <div className={`h-48 bg-gradient-to-br ${category?.color || 'from-purple-500 to-pink-500'} flex items-center justify-center relative overflow-hidden`}>
+            <span className="text-7xl opacity-20">
               {post.category === 'historia' && '📜'}
               {post.category === 'tecnica' && '🎛️'}
               {post.category === 'cultura' && '🎤'}
               {post.category === 'entrevistas' && '🎙️'}
               {post.category === 'eventos' && '🎪'}
             </span>
+            <div className="absolute inset-0 bg-black/20" />
           </div>
 
-          <div className="p-5">
-            <span className={`text-xs font-medium bg-gradient-to-r ${category?.color} bg-clip-text text-transparent`}>
+          <div className="p-6">
+            <span className="text-[10px] font-light text-[var(--accent)] uppercase tracking-[0.15em]">
               {category?.name}
             </span>
 
-            <h3 className="text-lg font-bold text-white mt-2 mb-2 group-hover:text-purple-400 transition-colors line-clamp-2">
+            <h3 className="text-xl font-light text-white mt-3 mb-3 group-hover:text-[var(--accent)] transition-colors duration-500 leading-snug line-clamp-2">
               {post.title}
             </h3>
 
-            <p className="text-sm text-zinc-400 line-clamp-2 mb-4">
+            <p className="text-sm text-[var(--content-muted)] font-light leading-relaxed line-clamp-2 mb-5">
               {post.excerpt}
             </p>
 
-            <div className="flex items-center justify-between text-xs text-zinc-500">
-              <span className="flex items-center gap-1">
-                <Calendar className="w-3 h-3" />
+            <div className="flex items-center justify-between text-xs text-[var(--content-muted)]">
+              <span className="flex items-center gap-2 font-light">
+                <Calendar size={14} />
                 {formatDate(post.publishedAt)}
               </span>
-              <span className="flex items-center gap-1">
-                <Eye className="w-3 h-3" />
+              <span className="flex items-center gap-2 font-light">
+                <Eye size={14} />
                 {post.views}
               </span>
             </div>
@@ -196,18 +242,27 @@ function FeaturedCard({ post, index, formatDate }: { post: BlogPost; index: numb
 
 function PostCard({ post, index, formatDate }: { post: BlogPost; index: number; formatDate: (d: string) => string }) {
   const category = CATEGORIES.find(c => c.id === post.category)
+  const num = String(index + 1).padStart(2, '0')
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.05 * index }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ delay: 0.05 * index, duration: 0.5, ease: jomorEase }}
     >
       <Link href={`/blog/${post.slug}`} className="block group">
-        <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-6 hover:border-purple-500/50 transition-all flex gap-6">
-          {/* Mini Cover */}
-          <div className={`hidden sm:flex w-24 h-24 shrink-0 rounded-lg bg-gradient-to-br ${category?.color || 'from-purple-500 to-pink-500'} items-center justify-center`}>
-            <span className="text-3xl opacity-50">
+        <div className="grid grid-cols-12 items-center gap-4 py-8 md:py-10">
+          {/* Number */}
+          <div className="col-span-2 md:col-span-1">
+            <span className="text-sm text-[var(--content-muted)] font-light">
+              {num}
+            </span>
+          </div>
+
+          {/* Category Icon */}
+          <div className="col-span-2 md:col-span-1">
+            <span className="text-2xl">
               {post.category === 'historia' && '📜'}
               {post.category === 'tecnica' && '🎛️'}
               {post.category === 'cultura' && '🎤'}
@@ -216,39 +271,40 @@ function PostCard({ post, index, formatDate }: { post: BlogPost; index: number; 
             </span>
           </div>
 
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-2">
-              <span className={`text-xs font-medium bg-gradient-to-r ${category?.color} bg-clip-text text-transparent`}>
+          {/* Title & Excerpt */}
+          <div className="col-span-8 md:col-span-5">
+            <div className="flex items-center gap-3 mb-1">
+              <span className="text-[10px] font-light text-[var(--accent)] uppercase tracking-[0.15em]">
                 {category?.name}
               </span>
-              <span className="text-xs text-zinc-500 flex items-center gap-1">
-                <Calendar className="w-3 h-3" />
-                {formatDate(post.publishedAt)}
-              </span>
             </div>
-
-            <h3 className="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
+            <h3 className="text-lg md:text-xl font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight leading-snug">
               {post.title}
             </h3>
-
-            <p className="text-sm text-zinc-400 line-clamp-2 mb-3">
+            <p className="text-sm text-[var(--content-muted)] font-light mt-2 line-clamp-1 hidden md:block leading-relaxed">
               {post.excerpt}
             </p>
+          </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex flex-wrap gap-2">
-                {post.tags.slice(0, 3).map(tag => (
-                  <span key={tag} className="text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded flex items-center gap-1">
-                    <Tag className="w-3 h-3" />
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <span className="text-purple-400 text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
-                Leer <ArrowRight className="w-4 h-4" />
+          {/* Tags */}
+          <div className="hidden md:flex col-span-3 gap-2 flex-wrap">
+            {post.tags.slice(0, 2).map(tag => (
+              <span
+                key={tag}
+                className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light flex items-center gap-1"
+              >
+                <Tag size={10} />
+                {tag}
               </span>
-            </div>
+            ))}
+          </div>
+
+          {/* Date & Arrow */}
+          <div className="hidden md:flex col-span-2 items-center justify-end gap-4">
+            <span className="text-xs text-[var(--content-muted)] font-light">
+              {formatDate(post.publishedAt)}
+            </span>
+            <ArrowUpRight size={18} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
       </Link>

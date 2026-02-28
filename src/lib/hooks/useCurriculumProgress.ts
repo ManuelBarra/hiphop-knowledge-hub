@@ -6,11 +6,19 @@ import type { RankLevel, Certificate } from '@/types'
 import { getLessonById, getLessonsByBranch } from '@/data/curriculum'
 import { getRequiredDocumentaries } from '@/data/resources'
 
+interface PassedQuiz {
+  branchId: string
+  level: string | null
+  score: number
+  percentage: number
+}
+
 interface ProgressState {
   completedLessons: string[]
   completedExercises: string[]
   watchedDocumentaries: string[]
   exerciseStreaks: Record<string, number>
+  passedQuizzes: PassedQuiz[]
   certificates: Certificate[]
   totalPoints: number
   loading: boolean
@@ -23,6 +31,7 @@ export function useCurriculumProgress(branchId: string) {
     completedExercises: [],
     watchedDocumentaries: [],
     exerciseStreaks: {},
+    passedQuizzes: [],
     certificates: [],
     totalPoints: 0,
     loading: true
@@ -45,6 +54,7 @@ export function useCurriculumProgress(branchId: string) {
             completedExercises: data.completedExercises || [],
             watchedDocumentaries: data.watchedDocumentaries || [],
             exerciseStreaks: data.exerciseStreaks || {},
+            passedQuizzes: data.passedQuizzes || [],
             certificates: data.certificates || [],
             totalPoints: data.totalPoints || 0,
             loading: false
@@ -271,15 +281,18 @@ export function useCurriculumProgress(branchId: string) {
       const requiredLevels = levelOrder.slice(0, levelIndex + 1)
 
       const requiredLessons = lessons.filter(l => requiredLevels.includes(l.level))
-      const allCompleted = requiredLessons.every(l =>
+      const allLessonsCompleted = requiredLessons.every(l =>
         state.completedLessons.includes(l.id)
       )
 
-      // TODO: Verificar quiz aprobado tambien
+      // Verificar que el quiz del nivel este aprobado
+      const quizPassed = state.passedQuizzes.some(
+        q => q.branchId === branchId && (q.level === level || q.level === null)
+      )
 
-      return allCompleted
+      return allLessonsCompleted && quizPassed
     },
-    [branchId, state.completedLessons]
+    [branchId, state.completedLessons, state.passedQuizzes]
   )
 
   return {
@@ -287,6 +300,7 @@ export function useCurriculumProgress(branchId: string) {
     completedLessons: state.completedLessons,
     completedExercises: state.completedExercises,
     watchedDocumentaries: state.watchedDocumentaries,
+    passedQuizzes: state.passedQuizzes,
     certificates: state.certificates,
     totalPoints: state.totalPoints,
     loading: state.loading,

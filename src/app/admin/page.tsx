@@ -5,11 +5,11 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
-  Users, TrendingUp, Award, BookOpen, DollarSign,
-  Loader2, Shield, Search, ChevronLeft, ChevronRight,
-  MoreVertical, CheckCircle2, Trash2, UserCog, RotateCcw,
-  Paintbrush, FileText, Flame
-} from 'lucide-react'
+  Users, TrendUp, Medal, BookOpen, CurrencyDollar,
+  SpinnerGap, Shield, MagnifyingGlass, CaretLeft, CaretRight,
+  DotsThreeVertical, CheckCircle, Trash, UserGear, ArrowCounterClockwise,
+  PaintBrush, FileText, Flame
+} from '@phosphor-icons/react'
 import Link from 'next/link'
 
 type Stats = {
@@ -155,7 +155,7 @@ export default function AdminDashboard() {
   if (status === 'loading' || loading) {
     return (
       <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-purple-500 animate-spin" />
+        <SpinnerGap size={32} className="text-purple-500 animate-spin" />
       </div>
     )
   }
@@ -174,7 +174,7 @@ export default function AdminDashboard() {
       <header className="border-b border-white/10 bg-black/50">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Shield className="w-6 h-6 text-purple-500" />
+            <Shield size={24} className="text-purple-500" />
             <h1 className="text-xl font-bold text-white">Admin Dashboard</h1>
           </div>
           <Link href="/" className="text-sm text-zinc-400 hover:text-white">
@@ -218,7 +218,7 @@ export default function AdminDashboard() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
                 <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                  <Users className="w-4 h-4" />
+                  <Users size={16} />
                   <span className="text-sm">Total Usuarios</span>
                 </div>
                 <p className="text-3xl font-bold text-white">{stats.overview.totalUsers}</p>
@@ -227,7 +227,7 @@ export default function AdminDashboard() {
 
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
                 <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle size={16} />
                   <span className="text-sm">Verificados</span>
                 </div>
                 <p className="text-3xl font-bold text-white">{stats.overview.verifiedUsers}</p>
@@ -236,7 +236,7 @@ export default function AdminDashboard() {
 
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
                 <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                  <TrendingUp className="w-4 h-4" />
+                  <TrendUp size={16} />
                   <span className="text-sm">Suscripciones</span>
                 </div>
                 <p className="text-3xl font-bold text-white">{stats.overview.activeSubscriptions}</p>
@@ -245,7 +245,7 @@ export default function AdminDashboard() {
 
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
                 <div className="flex items-center gap-2 text-zinc-400 mb-2">
-                  <DollarSign className="w-4 h-4" />
+                  <CurrencyDollar size={16} />
                   <span className="text-sm">MRR</span>
                 </div>
                 <p className="text-3xl font-bold text-white">${stats.overview.monthlyRevenue}</p>
@@ -256,22 +256,22 @@ export default function AdminDashboard() {
             {/* Engagement Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <BookOpen className="w-5 h-5 text-blue-500 mb-2" />
+                <BookOpen size={20} className="text-blue-500 mb-2" />
                 <p className="text-2xl font-bold text-white">{stats.engagement.lessonsCompleted}</p>
                 <p className="text-xs text-zinc-400">Lecciones completadas</p>
               </div>
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <FileText className="w-5 h-5 text-green-500 mb-2" />
+                <FileText size={20} className="text-green-500 mb-2" />
                 <p className="text-2xl font-bold text-white">{stats.engagement.quizAttempts}</p>
                 <p className="text-xs text-zinc-400">Quizzes realizados</p>
               </div>
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <Award className="w-5 h-5 text-amber-500 mb-2" />
+                <Medal size={20} className="text-amber-500 mb-2" />
                 <p className="text-2xl font-bold text-white">{stats.engagement.certificates}</p>
                 <p className="text-xs text-zinc-400">Certificados</p>
               </div>
               <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <Paintbrush className="w-5 h-5 text-pink-500 mb-2" />
+                <PaintBrush size={20} className="text-pink-500 mb-2" />
                 <p className="text-2xl font-bold text-white">{stats.engagement.graffitiPieces}</p>
                 <p className="text-xs text-zinc-400">Piezas de graffiti</p>
               </div>
@@ -293,7 +293,7 @@ export default function AdminDashboard() {
                       <div className="flex items-center gap-3 text-sm">
                         <span className="text-purple-400">{user.xp} XP</span>
                         <span className="text-orange-400 flex items-center gap-1">
-                          <Flame className="w-3 h-3" />
+                          <Flame size={12} />
                           {user.streak}
                         </span>
                       </div>
@@ -335,7 +335,7 @@ export default function AdminDashboard() {
             {/* Search */}
             <div className="flex gap-4">
               <div className="flex-1 relative">
-                <Search className="w-5 h-5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <MagnifyingGlass size={20} className="text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Buscar por nombre o email..."
@@ -404,7 +404,7 @@ export default function AdminDashboard() {
                           onClick={() => setActionMenu(actionMenu === user.id ? null : user.id)}
                           className="p-1 hover:bg-zinc-700 rounded"
                         >
-                          <MoreVertical className="w-4 h-4 text-zinc-400" />
+                          <DotsThreeVertical size={16} className="text-zinc-400" />
                         </button>
 
                         {actionMenu === user.id && (
@@ -414,7 +414,7 @@ export default function AdminDashboard() {
                                 onClick={() => handleUserAction(user.id, 'verifyEmail')}
                                 className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 flex items-center gap-2"
                               >
-                                <CheckCircle2 className="w-4 h-4" />
+                                <CheckCircle size={16} />
                                 Verificar email
                               </button>
                             )}
@@ -424,21 +424,21 @@ export default function AdminDashboard() {
                               })}
                               className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 flex items-center gap-2"
                             >
-                              <UserCog className="w-4 h-4" />
+                              <UserGear size={16} />
                               {user.role === 'admin' ? 'Quitar admin' : 'Hacer admin'}
                             </button>
                             <button
                               onClick={() => handleUserAction(user.id, 'resetProgress')}
                               className="w-full text-left px-4 py-2 text-sm text-yellow-400 hover:bg-zinc-700 flex items-center gap-2"
                             >
-                              <RotateCcw className="w-4 h-4" />
+                              <ArrowCounterClockwise size={16} />
                               Reset progreso
                             </button>
                             <button
                               onClick={() => handleUserAction(user.id, 'delete')}
                               className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-zinc-700 flex items-center gap-2"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash size={16} />
                               Eliminar
                             </button>
                           </div>
@@ -460,7 +460,7 @@ export default function AdminDashboard() {
                     disabled={usersPagination.page === 1}
                     className="p-2 rounded hover:bg-zinc-700 disabled:opacity-50"
                   >
-                    <ChevronLeft className="w-4 h-4 text-zinc-400" />
+                    <CaretLeft size={16} className="text-zinc-400" />
                   </button>
                   <span className="text-sm text-zinc-400">
                     {usersPagination.page} / {usersPagination.totalPages}
@@ -470,7 +470,7 @@ export default function AdminDashboard() {
                     disabled={usersPagination.page === usersPagination.totalPages}
                     className="p-2 rounded hover:bg-zinc-700 disabled:opacity-50"
                   >
-                    <ChevronRight className="w-4 h-4 text-zinc-400" />
+                    <CaretRight size={16} className="text-zinc-400" />
                   </button>
                 </div>
               </div>

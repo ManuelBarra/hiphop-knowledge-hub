@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Clock, CheckCircle, Circle, Timer } from 'lucide-react'
+import { Clock, CheckCircle, Circle, Timer } from '@phosphor-icons/react'
 import type { PracticeRoutineItem } from '@/types'
 
 interface PracticeRoutineProps {
@@ -37,14 +37,14 @@ export function PracticeRoutine({ title, items, onComplete }: PracticeRoutinePro
       {/* Header */}
       <div className="px-4 py-3 bg-green-500/10 border-b border-green-500/20 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Timer className="w-5 h-5 text-green-400" />
+          <Timer size={20} className="text-green-400" />
           <h4 className="font-semibold text-green-400">
             {title || 'Rutina de Practica'}
           </h4>
         </div>
         <div className="flex items-center gap-3 text-sm text-gray-400">
           <span className="flex items-center gap-1">
-            <Clock className="w-4 h-4" />
+            <Clock size={16} />
             ~{totalDuration} min
           </span>
           <span className="text-green-400 font-medium">{progress}%</span>
@@ -80,9 +80,9 @@ export function PracticeRoutine({ title, items, onComplete }: PracticeRoutinePro
               {/* Checkbox */}
               <div className="flex-shrink-0 mt-0.5">
                 {isCompleted ? (
-                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  <CheckCircle size={20} className="text-green-500" weight="fill" />
                 ) : (
-                  <Circle className="w-5 h-5 text-gray-500" />
+                  <Circle size={20} className="text-gray-500" />
                 )}
               </div>
 

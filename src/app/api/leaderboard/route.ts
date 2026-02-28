@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
 
     if (branchId) {
       // Leaderboard por branch específico
-      const validBranches = ['mcing', 'djing', 'breaking', 'graffiti', 'knowledge']
+      const validBranches = ['mcing', 'djing', 'breaking', 'graffiti', 'knowledge', 'production']
       if (!validBranches.includes(branchId)) {
         return NextResponse.json({ error: 'branchId inválido' }, { status: 400 })
       }
@@ -42,7 +42,12 @@ export async function GET(request: NextRequest) {
           image: entry.userProgress.user.image,
           points: entry.points,
           branchId: entry.branchId,
-        }))
+        })),
+        {
+          headers: {
+            'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600'
+          }
+        }
       )
     }
 
@@ -74,7 +79,12 @@ export async function GET(request: NextRequest) {
           (acc, b) => ({ ...acc, [b.branchId]: b.points }),
           {}
         ),
-      }))
+      })),
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600'
+        }
+      }
     )
   } catch (error) {
     console.error('Error fetching leaderboard:', error)

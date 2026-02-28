@@ -14,11 +14,13 @@ import {
   RotateCcw,
   ArrowUpRight,
   HelpCircle,
+  Loader2,
 } from 'lucide-react'
 import { BRANCHES } from '@/data/hiphop-data'
 import { getBranchLessons } from '@/data/lessons-data'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
 import { jomorEase } from '@/lib/motion'
+import { useToast } from '@/components/ui/Toast'
 
 const XP_PER_CORRECT = 10
 
@@ -27,6 +29,7 @@ export default function QuizPage() {
   const branchId = params.branchId as string
   const { data: session } = useSession()
   const { addXP } = useUserProgress()
+  const toast = useToast()
 
   const branch = BRANCHES.find((b) => b.id === branchId)
   const branchLessons = getBranchLessons(branchId)
@@ -38,6 +41,7 @@ export default function QuizPage() {
   const [score, setScore] = useState({ correct: 0, incorrect: 0 })
   const [answers, setAnswers] = useState<(boolean | null)[]>([])
   const [xpEarned, setXpEarned] = useState(0)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   if (!branch || !branchLessons) {
     notFound()
@@ -86,9 +90,19 @@ export default function QuizPage() {
   const finishQuiz = async () => {
     const totalXP = score.correct * XP_PER_CORRECT
     setXpEarned(totalXP)
-    setGameState('finished')
-    if (session && totalXP > 0) {
-      await addXP(branchId, totalXP)
+    setIsSubmitting(true)
+
+    try {
+      if (session && totalXP > 0) {
+        await addXP(branchId, totalXP)
+        toast.success(`+${totalXP} XP ganados!`)
+      }
+      setGameState('finished')
+    } catch (error) {
+      toast.error('Error al guardar tu progreso')
+      setGameState('finished')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -260,10 +274,20 @@ export default function QuizPage() {
                 ) : (
                   <button
                     onClick={handleNextQuestion}
-                    className="inline-flex items-center gap-2 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-2.5 hover:opacity-90 transition-opacity"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-2 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-2.5 hover:opacity-90 transition-opacity disabled:opacity-50"
                   >
-                    {isLastQuestion ? 'Ver resultados' : 'Siguiente'}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        Guardando...
+                      </>
+                    ) : (
+                      <>
+                        {isLastQuestion ? 'Ver resultados' : 'Siguiente'}
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </>
+                    )}
                   </button>
                 )}
               </div>

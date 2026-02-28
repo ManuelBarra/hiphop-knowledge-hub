@@ -6,14 +6,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   BookOpen,
   Wrench,
-  Film,
-  Library,
-  Search,
+  FilmStrip,
+  Books,
+  MagnifyingGlass,
   ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
+  CaretDown,
+  CaretRight,
   Play,
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { EXTERNAL_TOOLS, getToolsByBranch } from '@/data/resources/tools'
 import { DOCUMENTARIES } from '@/data/resources/documentaries'
 import { GLOSSARY, getGlossaryByCategory, searchGlossary, getAllCategories } from '@/data/resources/glossary'
@@ -31,9 +31,9 @@ export default function ResourcesPage() {
 
   const tabs = [
     { id: 'tools' as Tab, label: 'Herramientas', icon: Wrench },
-    { id: 'documentaries' as Tab, label: 'Filmografia', icon: Film },
+    { id: 'documentaries' as Tab, label: 'Filmografia', icon: FilmStrip },
     { id: 'glossary' as Tab, label: 'Glosario', icon: BookOpen },
-    { id: 'bibliography' as Tab, label: 'Biblioteca', icon: Library }
+    { id: 'bibliography' as Tab, label: 'Biblioteca', icon: Books }
   ]
 
   return (
@@ -83,7 +83,7 @@ export default function ResourcesPage() {
                     : 'border-transparent text-[var(--content-muted)] hover:text-white'
                 }`}
               >
-                <tab.icon className="w-3.5 h-3.5" />
+                <tab.icon size={14} />
                 {tab.label}
               </button>
             ))}
@@ -185,7 +185,7 @@ function ToolsSection({ selectedBranch, onBranchChange }: { selectedBranch: stri
                 </span>
               </div>
             </div>
-            <ArrowUpRight className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight size={20} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         ))}
       </div>
@@ -251,7 +251,7 @@ function DocumentariesSection({ selectedBranch, onBranchChange }: { selectedBran
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-5 py-2 hover:bg-white hover:text-black transition-all duration-500"
               >
-                <Play className="w-3.5 h-3.5" />
+                <Play size={14} weight="fill" />
                 Ver
               </a>
             </div>
@@ -276,7 +276,7 @@ function GlossarySection({ searchQuery, onSearchChange, expandedCategory, onCate
       {/* Search */}
       <div className="mb-12">
         <div className="relative max-w-lg">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+          <MagnifyingGlass size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
           <input
             type="text"
             placeholder="Buscar termino..."
@@ -331,9 +331,9 @@ function GlossarySection({ searchQuery, onSearchChange, expandedCategory, onCate
                     <span className="text-xs text-[var(--content-muted)] font-light">{terms.length}</span>
                   </div>
                   {isExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-[var(--content-muted)]" />
+                    <CaretDown size={16} className="text-[var(--content-muted)]" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-[var(--content-muted)]" />
+                    <CaretRight size={16} className="text-[var(--content-muted)]" />
                   )}
                 </button>
                 <AnimatePresence>
@@ -396,7 +396,7 @@ function BibliographySection() {
               </span>
             </div>
           </div>
-          <ArrowUpRight className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight size={20} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       ))}
     </div>

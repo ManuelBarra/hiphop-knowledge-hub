@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Mail, Lock, Loader2, ArrowLeft } from 'lucide-react'
+import { Envelope, Lock, SpinnerGap, ArrowLeft } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
 
@@ -93,7 +93,7 @@ export default function LoginPage() {
             <div>
               <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">Email</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+                <Envelope size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
                   type="email"
                   value={email}
@@ -106,11 +106,19 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
-                Contrasena
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em]">
+                  Contrasena
+                </label>
+                <Link
+                  href="/auth/reset-password"
+                  className="text-[11px] text-[var(--accent)] hover:underline"
+                >
+                  Olvidaste tu contrasena?
+                </Link>
+              </div>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
                   type="password"
                   value={password}
@@ -139,7 +147,7 @@ export default function LoginPage() {
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <SpinnerGap size={16} className="animate-spin" />
                   Entrando...
                 </>
               ) : (
@@ -163,7 +171,7 @@ export default function LoginPage() {
             href="/"
             className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft size={14} />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver al inicio</span>
           </Link>
         </div>

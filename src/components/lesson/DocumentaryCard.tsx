@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Play, ExternalLink, CheckCircle, Clock, Calendar, Pencil } from 'lucide-react'
+import { Play, ArrowSquareOut, CheckCircle, Clock, Calendar, Pencil } from '@phosphor-icons/react'
 import type { Documentary } from '@/types'
 
 interface DocumentaryCardProps {
@@ -44,16 +44,16 @@ export function DocumentaryCard({
             <h3 className="font-semibold text-lg flex items-center gap-2">
               {documentary.title}
               {watched && (
-                <CheckCircle className="w-5 h-5 text-green-500" />
+                <CheckCircle size={20} className="text-green-500" weight="fill" />
               )}
             </h3>
             <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
               <span className="flex items-center gap-1">
-                <Calendar className="w-4 h-4" />
+                <Calendar size={16} />
                 {documentary.year}
               </span>
               <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" />
+                <Clock size={16} />
                 {documentary.duration}
               </span>
             </div>
@@ -108,9 +108,9 @@ export function DocumentaryCard({
             rel="noopener noreferrer"
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg text-sm font-medium transition-colors"
           >
-            <Play className="w-4 h-4" />
+            <Play size={16} weight="fill" />
             Ver documental
-            <ExternalLink className="w-3 h-3" />
+            <ArrowSquareOut size={12} />
           </a>
 
           {!watched && onMarkWatched && (
@@ -128,7 +128,7 @@ export function DocumentaryCard({
                   onClick={() => setShowNotes(true)}
                   className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors"
                 >
-                  <CheckCircle className="w-4 h-4" />
+                  <CheckCircle size={16} weight="fill" />
                   Marcar visto
                 </button>
               )}

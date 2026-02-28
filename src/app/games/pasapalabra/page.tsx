@@ -1,25 +1,25 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import {
   ArrowLeft,
   Play,
-  RotateCcw,
+  ArrowCounterClockwise,
   Timer,
   Trophy,
-  Zap,
+  Lightning,
   CheckCircle,
   XCircle,
   SkipForward,
-  Volume2,
-  VolumeX,
-} from 'lucide-react'
+  SpeakerHigh,
+  SpeakerSlash,
+} from '@phosphor-icons/react'
 import { PASAPALABRA_QUESTIONS } from '@/data/hiphop-data'
 
-type LetterStatus = 'pending' | 'correct' | 'incorrect' | 'skipped' | 'current'
+type LetterStatus = 'pending' | 'correct' | 'incorrect' | 'skipped'
 
 interface LetterState {
   letter: string
@@ -44,8 +44,13 @@ export default function PasapalabraPage() {
   const [score, setScore] = useState({ correct: 0, incorrect: 0, skipped: 0 })
   const [showHint, setShowHint] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
-  const [xpEarned, setXpEarned] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+
+  // Calcular XP como valor derivado
+  const xpEarned = useMemo(() => {
+    if (gameState !== 'finished') return 0
+    return score.correct * XP_PER_CORRECT + (score.incorrect === 0 ? XP_BONUS_COMPLETE : 0)
+  }, [gameState, score.correct, score.incorrect])
 
   // Inicializar letras
   const initializeGame = useCallback(() => {
@@ -65,7 +70,6 @@ export default function PasapalabraPage() {
     setTimeLeft(INITIAL_TIME)
     setScore({ correct: 0, incorrect: 0, skipped: 0 })
     setShowHint(false)
-    setXpEarned(0)
   }, [])
 
   // Iniciar juego
@@ -109,41 +113,6 @@ export default function PasapalabraPage() {
     [letters]
   )
 
-  // Verificar si el juego terminó
-  useEffect(() => {
-    if (gameState !== 'playing') return
-
-    const remaining = letters.filter(
-      (l) => l.status === 'pending' || l.status === 'skipped'
-    ).length
-
-    if (remaining === 0) {
-      // Calcular XP
-      const totalXP =
-        score.correct * XP_PER_CORRECT +
-        (score.incorrect === 0 ? XP_BONUS_COMPLETE : 0)
-      setXpEarned(totalXP)
-      setGameState('finished')
-    }
-  }, [letters, gameState, score])
-
-  // Marcar letra actual
-  useEffect(() => {
-    if (gameState !== 'playing') return
-
-    setLetters((prev) =>
-      prev.map((l, i) => ({
-        ...l,
-        status:
-          i === currentIndex && l.status !== 'correct' && l.status !== 'incorrect'
-            ? 'current'
-            : l.status === 'current'
-            ? 'pending'
-            : l.status,
-      }))
-    )
-  }, [currentIndex, gameState])
-
   // Responder
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -174,6 +143,9 @@ export default function PasapalabraPage() {
     const nextIndex = findNextPending((currentIndex + 1) % letters.length)
     if (nextIndex !== -1) {
       setCurrentIndex(nextIndex)
+    } else {
+      // No quedan letras pendientes, terminar juego
+      setGameState('finished')
     }
 
     setTimeout(() => inputRef.current?.focus(), 50)
@@ -185,7 +157,7 @@ export default function PasapalabraPage() {
 
     setLetters((prev) =>
       prev.map((l, i) =>
-        i === currentIndex && l.status === 'current'
+        i === currentIndex && (l.status === 'pending' || l.status === 'skipped')
           ? { ...l, status: 'skipped' }
           : l
       )
@@ -244,6 +216,10 @@ export default function PasapalabraPage() {
           const x = centerX + radius * Math.cos((angle * Math.PI) / 180)
           const y = centerY + radius * Math.sin((angle * Math.PI) / 180)
 
+          // Determinar si esta letra es la actual (basado en índice, no en estado)
+          const isCurrent = gameState === 'playing' && index === currentIndex &&
+            letter.status !== 'correct' && letter.status !== 'incorrect'
+
           const colors = {
             pending: 'fill-zinc-700 stroke-zinc-600',
             current: 'fill-hiphop-gold stroke-yellow-400',
@@ -252,16 +228,18 @@ export default function PasapalabraPage() {
             skipped: 'fill-orange-600 stroke-orange-400',
           }
 
+          const displayStatus = isCurrent ? 'current' : letter.status
+
           return (
             <g key={letter.letter}>
               <motion.circle
                 cx={x}
                 cy={y}
                 r={16}
-                className={`${colors[letter.status]} stroke-2`}
+                className={`${colors[displayStatus]} stroke-2`}
                 initial={false}
                 animate={{
-                  scale: letter.status === 'current' ? 1.2 : 1,
+                  scale: isCurrent ? 1.2 : 1,
                 }}
                 transition={{ duration: 0.2 }}
               />
@@ -271,7 +249,7 @@ export default function PasapalabraPage() {
                 textAnchor="middle"
                 dominantBaseline="central"
                 className={`text-xs font-bold ${
-                  letter.status === 'current' ? 'fill-black' : 'fill-white'
+                  isCurrent ? 'fill-black' : 'fill-white'
                 }`}
               >
                 {letter.letter}
@@ -311,7 +289,7 @@ export default function PasapalabraPage() {
             href="/games"
             className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft size={20} />
             Volver a Juegos
           </Link>
 
@@ -320,9 +298,9 @@ export default function PasapalabraPage() {
             className="p-2 text-zinc-400 hover:text-white transition-colors"
           >
             {soundEnabled ? (
-              <Volume2 className="w-5 h-5" />
+              <SpeakerHigh size={20} />
             ) : (
-              <VolumeX className="w-5 h-5" />
+              <SpeakerSlash size={20} />
             )}
           </button>
         </div>
@@ -350,19 +328,19 @@ export default function PasapalabraPage() {
               <h2 className="text-xl font-semibold mb-4">Reglas del juego</h2>
               <ul className="text-left text-zinc-400 space-y-2 mb-6">
                 <li className="flex items-start gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                  <CheckCircle size={20} className="text-green-500 shrink-0 mt-0.5" weight="fill" />
                   Responde preguntas de la A a la Z sobre Hip Hop
                 </li>
                 <li className="flex items-start gap-2">
-                  <SkipForward className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
-                  Di "Pasapalabra" para saltar y volver después
+                  <SkipForward size={20} className="text-orange-500 shrink-0 mt-0.5" />
+                  Di &quot;Pasapalabra&quot; para saltar y volver después
                 </li>
                 <li className="flex items-start gap-2">
-                  <Timer className="w-5 h-5 text-hiphop-gold shrink-0 mt-0.5" />
+                  <Timer size={20} className="text-hiphop-gold shrink-0 mt-0.5" />
                   Tienes 3 minutos para completar el rosco
                 </li>
                 <li className="flex items-start gap-2">
-                  <Zap className="w-5 h-5 text-purple-500 shrink-0 mt-0.5" />
+                  <Lightning size={20} className="text-purple-500 shrink-0 mt-0.5" />
                   Gana {XP_PER_CORRECT} XP por respuesta correcta
                 </li>
               </ul>
@@ -371,7 +349,7 @@ export default function PasapalabraPage() {
                 onClick={startGame}
                 className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-hiphop-gold to-yellow-600 text-black font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity"
               >
-                <Play className="w-5 h-5" />
+                <Play size={20} weight="fill" />
                 Empezar Juego
               </button>
             </div>
@@ -399,11 +377,11 @@ export default function PasapalabraPage() {
                 </span>
                 <div className="flex items-center gap-4 text-sm text-zinc-400">
                   <span className="flex items-center gap-1">
-                    <CheckCircle className="w-4 h-4 text-green-500" />
+                    <CheckCircle size={16} className="text-green-500" weight="fill" />
                     {score.correct}
                   </span>
                   <span className="flex items-center gap-1">
-                    <XCircle className="w-4 h-4 text-red-500" />
+                    <XCircle size={16} className="text-red-500" weight="fill" />
                     {score.incorrect}
                   </span>
                 </div>
@@ -448,7 +426,7 @@ export default function PasapalabraPage() {
                     onClick={handleSkip}
                     className="flex-1 flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
                   >
-                    <SkipForward className="w-4 h-4" />
+                    <SkipForward size={16} />
                     Pasapalabra
                   </button>
                   {letters[currentIndex]?.hint && !showHint && (
@@ -474,7 +452,7 @@ export default function PasapalabraPage() {
             className="text-center"
           >
             <div className="glass rounded-2xl p-8 max-w-md mx-auto mb-8">
-              <Trophy className="w-16 h-16 text-hiphop-gold mx-auto mb-4" />
+              <Trophy size={64} className="text-hiphop-gold mx-auto mb-4" weight="fill" />
               <h2 className="text-2xl font-bold mb-2">
                 {score.incorrect === 0 && score.correct === 26
                   ? '¡ROSCO COMPLETO!'
@@ -532,7 +510,7 @@ export default function PasapalabraPage() {
                   onClick={startGame}
                   className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-hiphop-gold to-yellow-600 text-black font-bold py-3 px-4 rounded-xl hover:opacity-90 transition-opacity"
                 >
-                  <RotateCcw className="w-4 h-4" />
+                  <ArrowCounterClockwise size={16} />
                   Jugar de nuevo
                 </button>
                 <Link

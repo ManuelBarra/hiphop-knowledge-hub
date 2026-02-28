@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getQuizByBranch, calculateQuizScore, passedQuiz } from '@/data/quizzes'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 // GET - Obtener preguntas del quiz
 export async function GET(request: NextRequest) {
@@ -42,6 +43,15 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const session = await auth()
+
+    // Rate limiting - 10 intentos por minuto
+    const identifier = getClientIdentifier(request, session?.user?.id)
+    const rateLimitResult = await rateLimiters.quiz.check(`quiz:${identifier}`)
+
+    if (!rateLimitResult.success) {
+      return rateLimitResponse(rateLimitResult)
+    }
+
     const body = await request.json()
     const { branchId, level, answers } = body
 
@@ -66,12 +76,11 @@ export async function POST(request: NextRequest) {
     const result = calculateQuizScore(answeredQuestions, userAnswers)
     const passed = passedQuiz(result.percentage)
 
-    // Preparar respuestas con explicaciones
+    // Preparar respuestas con explicaciones (sin exponer correctAnswer)
     const results = answeredQuestions.map((q, index) => ({
       id: q.id,
       question: q.question,
       userAnswer: userAnswers[index],
-      correctAnswer: q.correctIndex,
       correct: userAnswers[index] === q.correctIndex,
       explanation: q.explanation
     }))

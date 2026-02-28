@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Mail, Lock, User, Loader2, ArrowLeft, Check, X } from 'lucide-react'
+import { Envelope, Lock, User, SpinnerGap, ArrowLeft, Check, X } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
 
@@ -138,7 +138,7 @@ export default function RegisterPage() {
                 Nombre (opcional)
               </label>
               <div className="relative">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
                   type="text"
                   value={name}
@@ -152,7 +152,7 @@ export default function RegisterPage() {
             <div>
               <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">Email</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+                <Envelope size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
                   type="email"
                   value={email}
@@ -169,7 +169,7 @@ export default function RegisterPage() {
                 Contrasena
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -221,7 +221,7 @@ export default function RegisterPage() {
                 Confirmar contrasena
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--content-muted)]" />
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
                   type="password"
                   value={confirmPassword}
@@ -259,7 +259,7 @@ export default function RegisterPage() {
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <SpinnerGap size={16} className="animate-spin" />
                   Creando cuenta...
                 </>
               ) : (
@@ -283,7 +283,7 @@ export default function RegisterPage() {
             href="/"
             className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft size={14} />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver al inicio</span>
           </Link>
         </div>

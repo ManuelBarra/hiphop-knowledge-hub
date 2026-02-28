@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from 'react'
 import { useSession } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Check, Zap, Crown, Star, Sparkles, Loader2 } from 'lucide-react'
+import { Check, Lightning, Crown, Star, Sparkle, SpinnerGap } from '@phosphor-icons/react'
 import Link from 'next/link'
 
 const plans = [
@@ -13,7 +13,7 @@ const plans = [
     name: 'Toy',
     price: 0,
     description: 'Empieza tu journey en el Hip Hop',
-    icon: Zap,
+    icon: Lightning,
     color: 'from-zinc-500 to-zinc-700',
     borderColor: 'border-zinc-500/50',
     features: [
@@ -52,8 +52,7 @@ const plans = [
     features: [
       'Todo lo de Writer +',
       'Lecciones nivel King',
-      'Battle Arena PvP',
-      'DJ Simulator',
+      'Flow Analyzer (proximo)',
       'Crew System',
       'Soporte prioritario',
     ],
@@ -63,7 +62,7 @@ const plans = [
     name: 'Legend',
     price: 29.99,
     description: 'Para verdaderos maestros',
-    icon: Sparkles,
+    icon: Sparkle,
     color: 'from-rose-500 to-rose-700',
     borderColor: 'border-rose-500/50',
     features: [
@@ -193,7 +192,7 @@ function PricingContent() {
         {session?.user && currentPlan !== 'free' && (
           <div className="text-center mb-8">
             <span className="inline-flex items-center gap-2 bg-purple-500/20 text-purple-400 px-4 py-2 rounded-full text-sm">
-              <Crown className="w-4 h-4" />
+              <Crown size={16} />
               Tu plan actual: <strong className="capitalize">{currentPlan}</strong>
             </span>
             <button
@@ -234,7 +233,7 @@ function PricingContent() {
 
                 {/* Icon & Name */}
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${plan.color} flex items-center justify-center mb-4`}>
-                  <Icon className="w-6 h-6 text-white" />
+                  <Icon size={24} className="text-white" />
                 </div>
 
                 <h3 className="text-xl font-bold text-white mb-1">{plan.name}</h3>
@@ -254,7 +253,7 @@ function PricingContent() {
                 <ul className="space-y-3 mb-6 flex-1">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-zinc-300">
-                      <Check className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+                      <Check size={16} className="text-green-500 mt-0.5 shrink-0" weight="bold" />
                       {feature}
                     </li>
                   ))}
@@ -273,7 +272,7 @@ function PricingContent() {
                   }`}
                 >
                   {loading === plan.id ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <SpinnerGap size={20} className="animate-spin" />
                   ) : isCurrentPlan ? (
                     'Plan Actual'
                   ) : plan.id === 'free' ? (

@@ -4,15 +4,13 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   Circle,
-  Beer,
-  Zap,
+  BeerBottle,
   Users,
   ArrowUpRight,
   Clock,
   Star,
-  Trophy,
   ArrowRight,
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { jomorEase } from '@/lib/motion'
 
 const games = [
@@ -20,7 +18,7 @@ const games = [
     id: 'pasapalabra',
     title: 'Pasapalabra Hip Hop',
     description: 'El clasico rosco adaptado a la cultura. Demuestra tu conocimiento de la A a la Z.',
-    icon: Circle,
+    Icon: Circle,
     players: '1 jugador',
     duration: '10-15 min',
     difficulty: 'Media',
@@ -30,31 +28,11 @@ const games = [
     id: 'drinking',
     title: 'Drinking Game',
     description: 'Preguntas, retos y reglas para pasarla bien con tu crew. Bebe con responsabilidad.',
-    icon: Beer,
+    Icon: BeerBottle,
     players: '2+ jugadores',
     duration: '30+ min',
     difficulty: 'Facil',
     available: true,
-  },
-  {
-    id: 'battle',
-    title: 'Battle Quiz',
-    description: 'Compite contra otros jugadores en tiempo real. Quien sabe mas de Hip Hop?',
-    icon: Zap,
-    players: '2 jugadores',
-    duration: '5-10 min',
-    difficulty: 'Alta',
-    available: false,
-  },
-  {
-    id: 'trivia',
-    title: 'Trivia por Equipos',
-    description: 'Forma crews y compite en rondas tematicas. Perfecto para eventos.',
-    icon: Users,
-    players: '4+ jugadores',
-    duration: '45+ min',
-    difficulty: 'Variable',
-    available: false,
   },
 ]
 
@@ -108,7 +86,7 @@ export default function GamesPage() {
 
                   {/* Icon */}
                   <div className="col-span-2 md:col-span-1">
-                    <game.icon className="w-6 h-6 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-colors duration-500" />
+                    <game.Icon size={24} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-colors duration-500" />
                   </div>
 
                   {/* Title & Description */}
@@ -131,20 +109,20 @@ export default function GamesPage() {
                   {/* Meta */}
                   <div className="hidden md:flex col-span-3 gap-4 items-center">
                     <span className="text-[10px] text-[var(--content-muted)] font-light flex items-center gap-1.5">
-                      <Users className="w-3 h-3" /> {game.players}
+                      <Users size={12} /> {game.players}
                     </span>
                     <span className="text-[10px] text-[var(--content-muted)] font-light flex items-center gap-1.5">
-                      <Clock className="w-3 h-3" /> {game.duration}
+                      <Clock size={12} /> {game.duration}
                     </span>
                     <span className="text-[10px] text-[var(--content-muted)] font-light flex items-center gap-1.5">
-                      <Star className="w-3 h-3" /> {game.difficulty}
+                      <Star size={12} /> {game.difficulty}
                     </span>
                   </div>
 
                   {/* Arrow */}
                   <div className="hidden md:flex col-span-2 justify-end">
                     {game.available && (
-                      <ArrowUpRight className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight size={20} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     )}
                   </div>
                 </div>
@@ -201,7 +179,7 @@ export default function GamesPage() {
                   className="group inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500"
                 >
                   Ver ranking completo
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-500" />
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-500" />
                 </Link>
               </div>
             </div>

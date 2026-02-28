@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Play, ExternalLink } from 'lucide-react'
+import { Play, ArrowSquareOut } from '@phosphor-icons/react'
 
 interface VideoEmbedProps {
   videoId?: string
@@ -41,9 +41,9 @@ export function VideoEmbed({ videoId, url, title }: VideoEmbedProps) {
         rel="noopener noreferrer"
         className="flex items-center gap-2 px-4 py-3 bg-red-600/20 border border-red-500/30 rounded-lg text-red-400 hover:bg-red-600/30 transition-colors"
       >
-        <Play className="w-5 h-5" />
+        <Play size={20} weight="fill" />
         <span>Ver video: {title || 'Video externo'}</span>
-        <ExternalLink className="w-4 h-4 ml-auto" />
+        <ArrowSquareOut size={16} className="ml-auto" />
       </a>
     )
   }
@@ -66,7 +66,7 @@ export function VideoEmbed({ videoId, url, title }: VideoEmbedProps) {
         />
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition-colors">
           <div className="w-16 h-16 flex items-center justify-center bg-red-600 rounded-full group-hover:scale-110 transition-transform">
-            <Play className="w-8 h-8 text-white ml-1" />
+            <Play size={32} className="text-white ml-1" weight="fill" />
           </div>
         </div>
         {title && (

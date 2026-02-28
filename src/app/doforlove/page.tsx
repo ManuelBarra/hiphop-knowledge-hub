@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { BRANCHES } from '@/data/hiphop-data'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
 import { RANKS } from '@/types/ranks'
-import { ArrowUpRight, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, ArrowRight } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { jomorEase } from '@/lib/motion'
 
@@ -75,7 +75,7 @@ export default function DoForLovePage() {
               <Link href="/auth/login">
                 <span className="inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500">
                   Entrar ahora
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight size={16} />
                 </span>
               </Link>
             </motion.div>
@@ -237,7 +237,7 @@ export default function DoForLovePage() {
                         <span className="text-xs text-[var(--content-muted)] font-light">
                           {branchPoints} XP
                         </span>
-                        <ArrowUpRight className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight size={20} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
                   </Link>

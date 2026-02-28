@@ -1,6 +1,6 @@
 'use client'
 
-import { Lock, PlayCircle, FileText, BookOpen } from 'lucide-react'
+import { Lock, PlayCircle, FileText, BookOpen } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { canAccessLesson } from '@/lib/prerequisites'
 import type { Lesson } from '@/types'
@@ -34,7 +34,7 @@ export function PrerequisiteGate({
       {/* Overlay de bloqueo */}
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-10 flex items-center justify-center rounded-lg">
         <div className="text-center p-4">
-          <Lock className="w-8 h-8 mx-auto mb-2 text-yellow-500" />
+          <Lock size={32} className="mx-auto mb-2 text-yellow-500" />
           <p className="text-sm font-medium text-white mb-3">Leccion bloqueada</p>
 
           {/* Prerequisitos faltantes */}
@@ -42,7 +42,7 @@ export function PrerequisiteGate({
             {check.blockedBy.lessons.length > 0 && (
               <div>
                 <p className="text-xs text-gray-400 mb-1 flex items-center gap-1">
-                  <BookOpen className="w-3 h-3" />
+                  <BookOpen size={12} />
                   Completa primero:
                 </p>
                 <ul className="space-y-1">
@@ -64,7 +64,7 @@ export function PrerequisiteGate({
             {check.blockedBy.documentaries.length > 0 && (
               <div>
                 <p className="text-xs text-gray-400 mb-1 flex items-center gap-1">
-                  <PlayCircle className="w-3 h-3" />
+                  <PlayCircle size={12} />
                   Ve estos documentales:
                 </p>
                 <ul className="space-y-1">
@@ -108,7 +108,7 @@ export function LockIndicator({
 
   return (
     <div className="absolute top-2 right-2 bg-black/70 rounded-full p-1">
-      <Lock className={`${sizeClasses[size]} text-yellow-500`} />
+      <Lock size={size === 'sm' ? 12 : size === 'md' ? 16 : 20} className="text-yellow-500" />
     </div>
   )
 }
@@ -132,7 +132,7 @@ export function PrerequisiteBadge({
 
   return (
     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
-      <Lock className="w-3 h-3" />
+      <Lock size={12} />
       {totalMissing} prerequisito{totalMissing > 1 ? 's' : ''}
     </span>
   )

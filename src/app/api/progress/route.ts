@@ -27,7 +27,11 @@ export async function GET(request: NextRequest) {
           include: {
             lessonProgress: true,
             exerciseCompletions: true,
-            documentaryWatches: true
+            documentaryWatches: true,
+            quizAttempts: {
+              where: { passed: true },
+              orderBy: { attemptedAt: 'desc' }
+            }
           }
         },
         certificates: branchId
@@ -58,11 +62,22 @@ export async function GET(request: NextRequest) {
       exerciseStreaks[ec.exerciseId] = ec.streak
     })
 
+    // Get passed quizzes by branch and level
+    const passedQuizzes = user.progress.quizAttempts
+      .filter(qa => branchId ? qa.branchId === branchId : true)
+      .map(qa => ({
+        branchId: qa.branchId,
+        level: qa.level,
+        score: qa.score,
+        percentage: qa.percentage
+      }))
+
     return NextResponse.json({
       completedLessons: lessonProgress.map(lp => lp.lessonId),
       completedExercises: user.progress.exerciseCompletions.map(ec => ec.exerciseId),
       watchedDocumentaries: user.progress.documentaryWatches.map(dw => dw.documentaryId),
       exerciseStreaks,
+      passedQuizzes,
       certificates: user.certificates.map(c => ({
         id: c.id,
         branchId: c.branchId,

@@ -6,13 +6,13 @@ import {
   Pause,
   SkipForward,
   SkipBack,
-  Volume2,
+  SpeakerHigh,
   Heart,
-  Share2,
-  Music,
-  Disc3,
+  ShareNetwork,
+  MusicNote,
+  VinylRecord,
   ArrowUpRight,
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { jomorEase } from '@/lib/motion'
 
@@ -46,14 +46,14 @@ function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: nu
       <div className="col-span-1">
         <button onClick={onPlay} className="w-8 h-8 flex items-center justify-center">
           {isPlaying ? (
-            <Pause className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <Pause size={14} weight="fill" className="text-[var(--accent)]" />
           ) : (
             <span className="text-sm text-[var(--content-muted)] font-light group-hover:hidden">
               {String(index + 1).padStart(2, '0')}
             </span>
           )}
           {!isPlaying && (
-            <Play className="w-3.5 h-3.5 text-[var(--content-muted)] hidden group-hover:block" />
+            <Play size={14} weight="fill" className="text-[var(--content-muted)] hidden group-hover:block" />
           )}
         </button>
       </div>
@@ -84,10 +84,10 @@ function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: nu
             liked ? 'text-[var(--feedback-error)]' : 'text-[var(--content-muted)] hover:text-white'
           }`}
         >
-          <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
+          <Heart size={16} weight={liked ? 'fill' : 'regular'} />
         </button>
         <button className="p-2 text-[var(--content-muted)] hover:text-white transition-colors duration-300">
-          <Share2 className="w-4 h-4" />
+          <ShareNetwork size={16} />
         </button>
       </div>
     </div>
@@ -167,7 +167,7 @@ export default function SelloPage() {
 
               <div className="flex items-center gap-8 mt-8">
                 <div className="w-24 h-24 bg-[var(--surface-overlay)] rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Disc3 className={`w-12 h-12 text-[var(--content-muted)] ${isPlaying ? 'animate-spin' : ''}`} style={{ animationDuration: '3s' }} />
+                  <VinylRecord size={48} className={`text-[var(--content-muted)] ${isPlaying ? 'animate-spin' : ''}`} style={{ animationDuration: '3s' }} />
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -190,19 +190,19 @@ export default function SelloPage() {
                   {/* Controls */}
                   <div className="flex items-center gap-4 mt-4">
                     <button className="p-2 text-[var(--content-muted)] hover:text-white transition-colors duration-300">
-                      <SkipBack className="w-4 h-4" />
+                      <SkipBack size={16} />
                     </button>
                     <button
                       onClick={() => setIsPlaying(!isPlaying)}
                       className="w-10 h-10 bg-[var(--accent)] text-[var(--gray-950)] rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
                     >
-                      {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+                      {isPlaying ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" className="ml-0.5" />}
                     </button>
                     <button className="p-2 text-[var(--content-muted)] hover:text-white transition-colors duration-300">
-                      <SkipForward className="w-4 h-4" />
+                      <SkipForward size={16} />
                     </button>
                     <div className="flex items-center gap-2 ml-4">
-                      <Volume2 className="w-3.5 h-3.5 text-[var(--content-muted)]" />
+                      <SpeakerHigh size={14} className="text-[var(--content-muted)]" />
                       <input
                         type="range"
                         min="0"
@@ -289,7 +289,7 @@ export default function SelloPage() {
             <div className="flex justify-start md:justify-end">
               <button className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity duration-400">
                 Enviar mi musica
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight size={16} />
               </button>
             </div>
           </div>

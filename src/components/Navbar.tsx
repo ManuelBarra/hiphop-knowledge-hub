@@ -4,17 +4,18 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSession, signOut } from 'next-auth/react';
-import { Menu, X, ArrowRight, User } from 'lucide-react';
+import { List, X, ArrowRight, User } from '@phosphor-icons/react';
 import { useUserProgress } from '@/lib/hooks/useUserProgress';
 import { jomorEase } from '@/lib/motion';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const navLinks = [
-  { href: '/doforlove', label: 'Do for Love' },
+  { href: '/doforlove', label: 'El Camino' },
+  { href: '/graffiti', label: 'Graffiti Challenge' },
+  { href: '/games', label: 'Juegos' },
+  { href: '/leaderboard', label: 'Ranking' },
   { href: '/blog', label: 'Blog' },
   { href: '/resources', label: 'Recursos' },
-  { href: '/games', label: 'Juegos' },
-  { href: '/graffiti', label: 'Graffiti Wall' },
-  { href: '/leaderboard', label: 'Ranking' },
 ];
 
 export default function Navbar() {
@@ -54,7 +55,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 sm:h-[72px] lg:h-20">
           {/* Logo - Responsive sizing */}
           <Link href="/" className="group flex-shrink-0">
-            <span className="text-white font-light tracking-[0.04em] text-[11px] sm:text-xs lg:text-sm uppercase transition-opacity duration-500 group-hover:opacity-60">
+            <span className="text-[var(--content-primary)] font-light tracking-[0.04em] text-[11px] sm:text-xs lg:text-sm uppercase transition-opacity duration-500 group-hover:opacity-60">
               Hip Hop <span className="text-[var(--accent)]">for Life</span>
             </span>
           </Link>
@@ -65,16 +66,17 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative text-[var(--content-secondary)] hover:text-white text-[10px] xl:text-[11px] font-light uppercase tracking-[0.08em] xl:tracking-[0.1em] transition-colors duration-500 group"
+                className="relative text-[var(--content-secondary)] hover:text-[var(--content-primary)] text-[10px] xl:text-[11px] font-light uppercase tracking-[0.08em] xl:tracking-[0.1em] transition-colors duration-500 group"
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-500" />
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-[var(--content-primary)] group-hover:w-full transition-all duration-500" />
               </Link>
             ))}
           </div>
 
           {/* User Section (Desktop) - Hidden below lg */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+            <ThemeToggle />
             {status === 'loading' ? (
               <div className="w-16 h-6 bg-[var(--surface-overlay)] rounded-full animate-pulse" />
             ) : session ? (
@@ -86,7 +88,7 @@ export default function Navbar() {
                 </Link>
                 <span className="text-[var(--border-default)]">|</span>
                 <Link href="/profile" className="flex items-center gap-1.5 text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-white transition-colors duration-500 font-light tracking-wide">
-                  <User className="w-3 h-3" />
+                  <User size={12} />
                   <span className="max-w-[100px] truncate">
                     {session.user?.name || session.user?.email?.split('@')[0]}
                   </span>
@@ -104,20 +106,24 @@ export default function Navbar() {
                 className="flex items-center gap-2 text-[10px] xl:text-[11px] text-white font-light tracking-[0.08em] xl:tracking-[0.1em] uppercase hover:opacity-60 transition-opacity duration-500"
               >
                 Iniciar Sesion
-                <ArrowRight className="w-3 h-3 xl:w-3.5 xl:h-3.5" />
+                <ArrowRight size={12} className="xl:hidden" /><ArrowRight size={14} className="hidden xl:block" />
               </Link>
             )}
           </div>
 
-          {/* Mobile Menu Button - Visible below lg */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 -mr-2 text-[var(--content-secondary)] hover:text-white transition-colors duration-500"
-            aria-label={isOpen ? 'Cerrar menu' : 'Abrir menu'}
-          >
-            {isOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
-          </motion.button>
+          {/* Mobile: Theme Toggle + Menu Button */}
+          <div className="lg:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 -mr-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-500"
+              aria-label={isOpen ? 'Cerrar menu' : 'Abrir menu'}
+            >
+              {isOpen ? <X size={20} className="sm:hidden" /> : <List size={20} className="sm:hidden" />}
+              {isOpen ? <X size={24} className="hidden sm:block" /> : <List size={24} className="hidden sm:block" />}
+            </motion.button>
+          </div>
         </div>
       </div>
 
@@ -167,7 +173,7 @@ export default function Navbar() {
                       className="block"
                     >
                       <span className="text-white font-light text-base sm:text-lg flex items-center gap-2">
-                        <User className="w-4 h-4" />
+                        <User size={16} />
                         {session.user?.name || session.user?.email?.split('@')[0]}
                       </span>
                       <span className="block text-xs sm:text-sm text-[var(--content-muted)] font-light mt-1">
@@ -198,7 +204,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 text-white font-light text-base sm:text-lg"
                   >
                     Iniciar Sesion
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight size={16} />
                   </Link>
                 )}
               </motion.div>

@@ -3,7 +3,17 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Eye,
+  Lightning,
+  Certificate,
+  Gift,
+  ChartLineUp,
+  Hexagon,
+  Scroll
+} from '@phosphor-icons/react';
 import {
   textRevealStagger,
   letterReveal,
@@ -79,6 +89,17 @@ const stats = [
 ];
 
 // ════════════════════════════════════════════════════════════════
+// HERO BADGES DATA
+// ════════════════════════════════════════════════════════════════
+
+const heroBadges = [
+  { icon: Gift, label: 'Gratis para empezar', color: 'var(--element-mcing)' },
+  { icon: ChartLineUp, label: 'Sistema de progresión XP', color: 'var(--element-djing)' },
+  { icon: Hexagon, label: '6 elementos', color: 'var(--element-graffiti)' },
+  { icon: Certificate, label: 'Certificaciones', color: 'var(--element-knowledge)' },
+];
+
+// ════════════════════════════════════════════════════════════════
 // HERO SECTION
 // ════════════════════════════════════════════════════════════════
 
@@ -92,7 +113,7 @@ function HeroSection() {
   const y = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] flex flex-col justify-end pb-8 sm:pb-12 lg:pb-16 px-4 sm:px-6 lg:px-12 pt-20 sm:pt-24 lg:pt-28">
+    <section ref={ref} className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12">
       <motion.div style={{ opacity, y }} className="max-w-[90rem] mx-auto w-full">
         {/* Fragmented large typography - Responsive sizes */}
         <motion.div
@@ -121,29 +142,171 @@ function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Bottom bar with tagline and scroll indicator */}
+        {/* Explanatory subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.8, ease: jomorEase }}
+          className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light tracking-wide max-w-2xl leading-relaxed mt-8 sm:mt-10"
+        >
+          La guía definitiva de los 6 elementos del Hip Hop.
+          <span className="block mt-1">Aprende a tu ritmo. Sube de nivel. Certifícate.</span>
+        </motion.p>
+
+        {/* Badges */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 0.8, ease: jomorEase }}
+          className="flex flex-wrap gap-3 sm:gap-4 mt-8 sm:mt-10"
+        >
+          {heroBadges.map((badge, index) => (
+            <motion.div
+              key={badge.label}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.1 + index * 0.1, duration: 0.5, ease: jomorEase }}
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-[var(--border-default)] bg-[var(--surface-raised)]/50 backdrop-blur-sm"
+            >
+              <badge.icon size={16} style={{ color: badge.color }} weight="duotone" />
+              <span className="text-xs sm:text-sm text-[var(--content-secondary)] font-light">
+                {badge.label}
+              </span>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4, duration: 0.8, ease: jomorEase }}
+          className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10 sm:mt-12"
+        >
+          <Link
+            href="/doforlove"
+            className="inline-flex items-center gap-2.5 sm:gap-3 text-sm text-[var(--gray-950)] font-medium tracking-wide bg-[var(--accent)] rounded-full px-6 sm:px-8 py-3 sm:py-4 hover:opacity-90 transition-all duration-300 shadow-lg shadow-[var(--accent)]/20"
+          >
+            Empieza Gratis
+            <ArrowRight size={18} weight="bold" />
+          </Link>
+          <Link
+            href="/pricing"
+            className="inline-flex items-center gap-2.5 text-sm text-[var(--content-secondary)] font-light tracking-wide border border-[var(--border-default)] rounded-full px-6 sm:px-8 py-3 sm:py-4 hover:border-[var(--border-strong)] hover:text-white transition-all duration-300"
+          >
+            Ver planes
+          </Link>
+        </motion.div>
+
+        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1, ease: jomorEase }}
-          className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 sm:gap-8 mt-10 sm:mt-12 lg:mt-16 pt-6 sm:pt-8 border-t border-[var(--border-subtle)]"
+          transition={{ delay: 1.8, duration: 1, ease: jomorEase }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
         >
-          <p className="text-[var(--content-secondary)] text-xs sm:text-sm font-light tracking-wide max-w-sm sm:max-w-md leading-relaxed">
-            Desde el Bronx hasta tu barrio. El conocimiento real de los seis elementos. No vendemos cursos. Te mostramos el mapa.
-          </p>
-
           <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="hidden sm:flex items-center gap-3"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <span className="text-[9px] sm:text-[10px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
-              Scroll
-            </span>
-            <div className="w-px h-6 sm:h-8 bg-[var(--border-default)]" />
+            <Scroll size={20} className="text-[var(--content-muted)]" />
           </motion.div>
+          <span className="text-[9px] text-[var(--content-muted)] uppercase tracking-[0.2em] font-light">
+            Scroll
+          </span>
         </motion.div>
       </motion.div>
+    </section>
+  );
+}
+
+// ════════════════════════════════════════════════════════════════
+// METHODOLOGY SECTION
+// ════════════════════════════════════════════════════════════════
+
+const methodologyPillars = [
+  {
+    icon: Eye,
+    title: 'Observa',
+    description: 'Estudia a los maestros, documéntate, absorbe la cultura. El conocimiento empieza con la curiosidad.',
+    color: 'var(--element-knowledge)',
+  },
+  {
+    icon: Lightning,
+    title: 'Practica',
+    description: 'El conocimiento sin acción es entretenimiento. La repetición consciente forja la maestría.',
+    color: 'var(--element-mcing)',
+  },
+  {
+    icon: ArrowRight,
+    title: 'Comparte',
+    description: 'Enseñar es la forma más alta de aprender. Cada uno enseña uno. La cultura crece cuando se comparte.',
+    color: 'var(--element-graffiti)',
+  },
+];
+
+function MethodologySection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-10%' });
+
+  return (
+    <section ref={ref} className="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div className="max-w-[90rem] mx-auto">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: jomorEase }}
+          className="text-center mb-16 sm:mb-20"
+        >
+          <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
+            El Método
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight">
+            Aprende como se aprende{' '}
+            <span className="text-[var(--accent)] italic">en la calle</span>
+          </h2>
+          <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-xl mx-auto leading-relaxed">
+            Tu consciencia de la práctica define tu progreso. No hay atajos, pero sí hay un camino probado.
+          </p>
+        </motion.div>
+
+        {/* Pillars grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-16">
+          {methodologyPillars.map((pillar, index) => (
+            <motion.div
+              key={pillar.title}
+              initial={{ opacity: 0, y: 40 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, ease: jomorEase, delay: 0.2 + index * 0.15 }}
+              className="relative group"
+            >
+              {/* Number indicator */}
+              <span className="absolute -top-2 -left-2 text-[80px] sm:text-[100px] font-extralight text-[var(--surface-overlay)] opacity-50 select-none leading-none">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              {/* Content */}
+              <div className="relative pt-8 sm:pt-10">
+                <div
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundColor: `${pillar.color}15`, border: `1px solid ${pillar.color}30` }}
+                >
+                  <pillar.icon size={24} style={{ color: pillar.color }} weight="duotone" />
+                </div>
+
+                <h3 className="text-xl sm:text-2xl text-white font-light tracking-tight mb-3 sm:mb-4">
+                  {pillar.title}
+                </h3>
+
+                <p className="text-[var(--content-secondary)] text-sm font-light leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -215,7 +378,7 @@ function FeaturedElementCard({
               className="mt-1 sm:mt-2 lg:mt-3 opacity-0 group-hover:opacity-100 transition-all duration-700"
               whileHover={{ x: 4 }}
             >
-              <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
+              <ArrowUpRight size={16} className="sm:hidden text-[var(--accent)]" /><ArrowUpRight size={20} className="hidden sm:block text-[var(--accent)]" />
             </motion.div>
           </div>
 
@@ -385,9 +548,111 @@ function DoForLoveSection() {
               className="group inline-flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-white font-light tracking-[0.08em] sm:tracking-[0.1em] uppercase border border-[var(--border-default)] rounded-full px-6 sm:px-10 py-3 sm:py-4 hover:border-white hover:bg-white hover:text-[var(--gray-950)] transition-all duration-700"
             >
               Explora el Mapa
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-500" />
+              <ArrowRight size={14} className="sm:hidden group-hover:translate-x-1 transition-transform duration-500" /><ArrowRight size={16} className="hidden sm:block group-hover:translate-x-1 transition-transform duration-500" />
             </Link>
           </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ════════════════════════════════════════════════════════════════
+// MINDSET SECTION - Psychological Motivation
+// ════════════════════════════════════════════════════════════════
+
+const mindsetPrinciples = [
+  {
+    title: 'El camino no es lineal',
+    description: 'Los bloqueos creativos son parte del proceso. Cada artista que admiras ha tenido días donde nada funciona. Eso no te hace menos capaz—te hace humano.',
+    quote: '"I have not failed. I\'ve just found 10,000 ways that won\'t work."',
+    author: 'Thomas Edison (citado por DJ Premier)',
+  },
+  {
+    title: 'La disciplina supera a la motivación',
+    description: 'La motivación es un visitante, no un residente. La disciplina es lo que te mantiene practicando cuando la emoción se desvanece. Los grandes no esperan inspiración—la crean.',
+    quote: '"El que practica un día si y otro no, nunca aprende."',
+    author: 'Proverbio de la Zulu Nation',
+  },
+  {
+    title: 'No compitas, evoluciona',
+    description: 'Tu único rival eres tú de ayer. Compararte con otros solo roba energía que podrías usar para mejorar. Celebra el progreso de los demás—eleva el nivel para todos.',
+    quote: '"Stay in your lane. Focus on your game."',
+    author: 'KRS-One',
+  },
+];
+
+function MindsetSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-10%' });
+
+  return (
+    <section ref={ref} className="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-12 bg-gradient-to-b from-transparent via-[var(--surface-raised)]/30 to-transparent">
+      <div className="max-w-[90rem] mx-auto">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: jomorEase }}
+          className="text-center mb-16 sm:mb-20"
+        >
+          <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
+            Mentalidad
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight">
+            El juego es{' '}
+            <span className="text-[var(--accent)] italic">mental</span>
+          </h2>
+          <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-xl mx-auto leading-relaxed">
+            Antes de dominar cualquier elemento, necesitas entender cómo piensa un verdadero estudiante de la cultura.
+          </p>
+        </motion.div>
+
+        {/* Principles */}
+        <div className="space-y-8 sm:space-y-12">
+          {mindsetPrinciples.map((principle, index) => (
+            <motion.div
+              key={principle.title}
+              initial={{ opacity: 0, y: 40 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, ease: jomorEase, delay: 0.2 + index * 0.15 }}
+              className="relative"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-base)]/50 backdrop-blur-sm">
+                {/* Number */}
+                <div className="lg:col-span-1">
+                  <span className="text-4xl sm:text-5xl font-extralight text-[var(--accent)]/30">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="lg:col-span-6">
+                  <h3 className="text-xl sm:text-2xl text-white font-light tracking-tight mb-3 sm:mb-4">
+                    {principle.title}
+                  </h3>
+                  <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light leading-relaxed">
+                    {principle.description}
+                  </p>
+                </div>
+
+                {/* Quote */}
+                <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
+                  <blockquote className="relative">
+                    <span className="absolute -top-2 -left-2 text-4xl text-[var(--accent)]/20 font-serif">"</span>
+                    <p className="text-[var(--content-secondary)] text-sm italic leading-relaxed pl-4">
+                      {principle.quote}
+                    </p>
+                    <footer className="mt-3 pl-4">
+                      <span className="text-xs text-[var(--content-muted)] uppercase tracking-wider">
+                        — {principle.author}
+                      </span>
+                    </footer>
+                  </blockquote>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
@@ -430,7 +695,7 @@ function CTASection() {
               className="inline-flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-[var(--gray-950)] font-light tracking-[0.08em] sm:tracking-[0.1em] uppercase bg-[var(--accent)] rounded-full px-6 sm:px-10 py-3 sm:py-4 hover:opacity-90 transition-all duration-700"
             >
               Unete al Movimiento
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowRight size={14} className="sm:hidden" /><ArrowRight size={16} className="hidden sm:block" />
             </Link>
           </motion.div>
 
@@ -456,9 +721,11 @@ export default function HomePage() {
   return (
     <div className="relative">
       <HeroSection />
+      <MethodologySection />
       <TaglineSection />
       <FeaturedSection />
       <AboutSection />
+      <MindsetSection />
       <DoForLoveSection />
       <CTASection />
     </div>

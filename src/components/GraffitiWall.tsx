@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, MessageCircle, Share2, Flame, Loader2, X } from 'lucide-react';
+import { Heart, ChatCircle, ShareNetwork, Flame, SpinnerGap, X } from '@phosphor-icons/react';
 import Image from 'next/image';
 
 interface GraffitiPiece {
@@ -94,7 +94,7 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
         {/* Hot Badge */}
         {piece.isHot && (
           <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-red-600 rounded-full">
-            <Flame className="w-3 h-3 text-white" />
+            <Flame size={12} className="text-white" />
             <span className="text-xs font-bold text-white">HOT</span>
           </div>
         )}
@@ -124,11 +124,11 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
               liked ? 'text-red-500' : 'text-zinc-500 hover:text-red-500'
             }`}
           >
-            <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
+            <Heart size={16} weight={liked ? 'fill' : 'regular'} />
             <span className="text-sm">{likes}</span>
           </button>
           <button className="flex items-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors">
-            <MessageCircle className="w-4 h-4" />
+            <ChatCircle size={16} />
             <span className="text-sm">{piece.commentsCount}</span>
           </button>
           <button
@@ -138,7 +138,7 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
             }}
             className="flex items-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors ml-auto"
           >
-            <Share2 className="w-4 h-4" />
+            <ShareNetwork size={16} />
           </button>
         </div>
       </div>
@@ -209,7 +209,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
       >
         {loading ? (
           <div className="flex items-center justify-center h-96">
-            <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
+            <SpinnerGap size={32} className="animate-spin text-amber-500" />
           </div>
         ) : piece ? (
           <div className="flex flex-col md:flex-row h-full">
@@ -238,17 +238,17 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
                   onClick={onClose}
                   className="text-zinc-400 hover:text-white"
                 >
-                  <X className="w-5 h-5" />
+                  <X size={20} />
                 </button>
               </div>
 
               <div className="flex items-center gap-4 py-3 border-y border-zinc-800">
                 <div className="flex items-center gap-1 text-zinc-400">
-                  <Heart className={`w-4 h-4 ${piece.liked ? 'fill-red-500 text-red-500' : ''}`} />
+                  <Heart size={16} weight={piece.liked ? 'fill' : 'regular'} className={piece.liked ? 'text-red-500' : ''} />
                   <span className="text-sm">{piece.likesCount}</span>
                 </div>
                 <div className="flex items-center gap-1 text-zinc-400">
-                  <MessageCircle className="w-4 h-4" />
+                  <ChatCircle size={16} />
                   <span className="text-sm">{piece.commentsCount}</span>
                 </div>
                 <span className="text-xs text-zinc-500 ml-auto capitalize">{piece.style}</span>
@@ -361,7 +361,7 @@ export default function GraffitiWall() {
       {/* Loading State */}
       {loading && (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
+          <SpinnerGap size={32} className="animate-spin text-amber-500" />
         </div>
       )}
 

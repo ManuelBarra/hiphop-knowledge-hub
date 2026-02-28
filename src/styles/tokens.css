@@ -310,3 +310,53 @@
 .text-element-graffiti { color: var(--element-graffiti); }
 .text-element-knowledge { color: var(--element-knowledge); }
 .text-element-production { color: var(--element-production); }
+
+/* ================================================================
+   LIGHT MODE THEME
+   ================================================================ */
+
+[data-theme="light"] {
+  /* ── SEMANTIC SURFACES (Inverted) ────────────────────────────── */
+  --surface-base: var(--white);
+  --surface-raised: var(--gray-100);
+  --surface-overlay: var(--gray-200);
+  --surface-elevated: var(--gray-300);
+
+  /* ── CONTENT / TEXT (Inverted) ───────────────────────────────── */
+  --content-primary: var(--gray-950);
+  --content-secondary: var(--gray-600);
+  --content-tertiary: var(--gray-500);
+  --content-muted: var(--gray-400);
+  --content-inverse: var(--white);
+
+  /* ── INTERACTIVE ELEMENTS (Adjusted) ─────────────────────────── */
+  --interactive-primary: var(--gray-950);
+  --interactive-primary-hover: var(--gray-800);
+  --interactive-secondary: var(--gray-600);
+  --interactive-secondary-hover: var(--gray-700);
+  --interactive-accent: var(--accent-dark);
+  --interactive-accent-hover: var(--accent);
+
+  /* ── BORDERS (Inverted) ──────────────────────────────────────── */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --border-interactive: var(--gray-950);
+
+  /* ── SHADOWS (Adjusted for light) ────────────────────────────── */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08);
+}
+
+/* Light mode body background */
+[data-theme="light"] body {
+  background-color: var(--white);
+  color: var(--gray-950);
+}
+
+/* Light mode text color override for .text-white elements */
+[data-theme="light"] .text-white {
+  color: var(--gray-950);
+}

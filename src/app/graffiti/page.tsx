@@ -1,6 +1,8 @@
+'use client'
+
 import Link from 'next/link'
 import GraffitiWall from '@/components/GraffitiWall'
-import { Plus, ArrowUpRight } from 'lucide-react'
+import { Plus, ArrowUpRight } from '@phosphor-icons/react'
 
 export default function GraffitiPage() {
   const stats = [
@@ -55,7 +57,7 @@ export default function GraffitiPage() {
                 href="/graffiti/create"
                 className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-2.5 hover:opacity-90 transition-opacity duration-400"
               >
-                <Plus className="w-4 h-4" />
+                <Plus size={16} />
                 Crear Pieza
               </Link>
             </div>
@@ -118,7 +120,7 @@ export default function GraffitiPage() {
                 className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity duration-400"
               >
                 Participar en el Reto
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight size={16} />
               </Link>
             </div>
           </div>

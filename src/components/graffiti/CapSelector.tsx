@@ -8,15 +8,15 @@ import {
   Circle,
   Square,
   Feather,
-  type LucideIcon
-} from 'lucide-react';
+  type Icon as PhosphorIcon
+} from '@phosphor-icons/react';
 import { getAllCaps, type CapType, type CapDefinition } from '@/data/spray-caps';
 
 // ════════════════════════════════════════════════════════════════
 // ICON MAPPING
 // ════════════════════════════════════════════════════════════════
 
-const ICON_MAP: Record<string, LucideIcon> = {
+const ICON_MAP: Record<string, PhosphorIcon> = {
   Pencil,
   Minus,
   Cloud,

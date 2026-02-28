@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 // GET - List graffiti pieces
 export async function GET(request: NextRequest) {
@@ -111,6 +112,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Rate limiting - 5 uploads por minuto
+    const identifier = getClientIdentifier(request, session.user.id)
+    const rateLimitResult = await rateLimiters.graffitiUpload.check(`graffiti:${identifier}`)
+
+    if (!rateLimitResult.success) {
+      return rateLimitResponse(rateLimitResult)
+    }
+
     const body = await request.json()
     const { title, imageData, style, challenge } = body
 
@@ -125,6 +134,19 @@ export async function POST(request: NextRequest) {
     if (!imageData.startsWith('data:image/')) {
       return NextResponse.json(
         { error: 'Formato de imagen invalido' },
+        { status: 400 }
+      )
+    }
+
+    // Validate image size (max 5MB)
+    const MAX_SIZE_MB = 5
+    const MAX_SIZE_BYTES = MAX_SIZE_MB * 1024 * 1024
+    const base64Data = imageData.split(',')[1] || ''
+    const sizeInBytes = Math.ceil((base64Data.length * 3) / 4)
+
+    if (sizeInBytes > MAX_SIZE_BYTES) {
+      return NextResponse.json(
+        { error: `La imagen es demasiado grande. Maximo ${MAX_SIZE_MB}MB` },
         { status: 400 }
       )
     }
@@ -148,22 +170,20 @@ export async function POST(request: NextRequest) {
     // Award XP for creating a piece
     const XP_FOR_PIECE = 50
 
-    await prisma.userProgress.update({
+    const userProgress = await prisma.userProgress.update({
       where: { userId: session.user.id },
       data: {
         totalPoints: { increment: XP_FOR_PIECE },
         lastActivity: new Date(),
       },
+      select: { id: true },
     })
 
     // Also update graffiti branch progress
     await prisma.branchProgress.upsert({
       where: {
         userProgressId_branchId: {
-          userProgressId: (await prisma.userProgress.findUnique({
-            where: { userId: session.user.id },
-            select: { id: true },
-          }))!.id,
+          userProgressId: userProgress.id,
           branchId: 'graffiti',
         },
       },
@@ -171,10 +191,7 @@ export async function POST(request: NextRequest) {
         points: { increment: XP_FOR_PIECE },
       },
       create: {
-        userProgressId: (await prisma.userProgress.findUnique({
-          where: { userId: session.user.id },
-          select: { id: true },
-        }))!.id,
+        userProgressId: userProgress.id,
         branchId: 'graffiti',
         points: XP_FOR_PIECE,
       },

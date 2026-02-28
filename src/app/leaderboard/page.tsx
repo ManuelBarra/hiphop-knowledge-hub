@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowLeft, Crown, Medal, Flame, User } from 'lucide-react'
+import { ArrowLeft, Crown, Medal, Flame, User } from '@phosphor-icons/react'
 import { BRANCHES } from '@/data/hiphop-data'
 import { calculateRank } from '@/types/ranks'
 import { jomorEase } from '@/lib/motion'
@@ -28,28 +28,28 @@ export default function LeaderboardPage() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
-  useEffect(() => {
-    const fetchLeaderboard = async () => {
-      setIsLoading(true)
-      try {
-        const url =
-          activeTab === 'global'
-            ? '/api/leaderboard?limit=50'
-            : `/api/leaderboard?branch=${activeTab}&limit=50`
-        const response = await fetch(url)
-        if (response.ok) {
-          const data = await response.json()
-          setLeaderboard(data)
-        }
-      } catch (error) {
-        console.error('Error fetching leaderboard:', error)
-      } finally {
-        setIsLoading(false)
+  const fetchLeaderboard = useCallback(async () => {
+    setIsLoading(true)
+    try {
+      const url =
+        activeTab === 'global'
+          ? '/api/leaderboard?limit=50'
+          : `/api/leaderboard?branch=${activeTab}&limit=50`
+      const response = await fetch(url)
+      if (response.ok) {
+        const data = await response.json()
+        setLeaderboard(data)
       }
+    } catch (error) {
+      console.error('Error fetching leaderboard:', error)
+    } finally {
+      setIsLoading(false)
     }
-
-    fetchLeaderboard()
   }, [activeTab])
+
+  useEffect(() => {
+    fetchLeaderboard()
+  }, [fetchLeaderboard])
 
   return (
     <div className="min-h-screen">
@@ -60,7 +60,7 @@ export default function LeaderboardPage() {
             href="/"
             className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-16"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft size={16} />
             <span className="text-[11px] uppercase tracking-[0.1em]">Inicio</span>
           </Link>
 
@@ -125,7 +125,7 @@ export default function LeaderboardPage() {
             </div>
           ) : leaderboard.length === 0 ? (
             <div className="py-24 text-center border-y border-[var(--border-subtle)]">
-              <User className="w-12 h-12 text-[var(--content-muted)] mx-auto mb-6" />
+              <User size={48} className="text-[var(--content-muted)] mx-auto mb-6" />
               <h3 className="text-xl font-light text-white mb-2">No hay datos todavia</h3>
               <p className="text-[var(--content-muted)] font-light mb-8">
                 Se el primero en aparecer en el leaderboard
@@ -179,7 +179,7 @@ export default function LeaderboardPage() {
                         <span>{userRank.badge} {userRank.name}</span>
                         {entry.currentStreak > 0 && (
                           <span className="flex items-center gap-1 text-[var(--element-mcing)]">
-                            <Flame className="w-3 h-3" />
+                            <Flame size={12} />
                             {entry.currentStreak}
                           </span>
                         )}
