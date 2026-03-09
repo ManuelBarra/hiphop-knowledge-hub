@@ -503,10 +503,10 @@ export default function HipHopHeadsPage() {
         <div className="max-w-[90rem] mx-auto">
           <div className="border border-[var(--border-subtle)] rounded-3xl p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
-              <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-widest mb-3">¿Sos parte de la escena?</p>
-              <h2 className="text-2xl font-extralight text-white mb-2">Sumá tu perfil</h2>
+              <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-widest mb-3">¿Eres parte de la escena?</p>
+              <h2 className="text-2xl font-extralight text-white mb-2">Agrega tu perfil</h2>
               <p className="text-sm text-[var(--content-muted)] font-light max-w-md">
-                Si sos artista, productor, b-boy o graffer y querés un perfil verificado en Hip Hop Heads, escribinos.
+                Si eres artista, productor, b-boy o graffer y quieres un perfil verificado en Hip Hop Heads, escríbenos.
               </p>
             </div>
             <a

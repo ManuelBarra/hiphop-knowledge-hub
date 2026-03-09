@@ -249,7 +249,7 @@ const explainerCards = [
   {
     icon: Certificate,
     title: 'Certificaciones reales',
-    description: 'Al completar cada rama obtenés un certificado verificable con código único. Algo concreto que mostrar.',
+    description: 'Al completar cada rama obtienes un certificado verificable con código único. Algo concreto que compartir.',
     color: 'var(--element-graffiti)',
   },
 ];
@@ -273,10 +273,10 @@ function ExplainerSection() {
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight max-w-3xl">
             Una academia digital de Hip Hop.{' '}
-            <span className="text-[var(--accent)] italic">Con las herramientas que necesitás.</span>
+            <span className="text-[var(--accent)] italic">Con las herramientas que necesitas.</span>
           </h2>
           <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-2xl leading-relaxed">
-            No es un blog ni un canal de YouTube. Es una plataforma construida para que puedas aprender, practicar y demostrar lo que sabés. Desde el primer tag hasta el certificado.
+            No es un blog ni un canal de YouTube. Es una plataforma construida para que puedas aprender, practicar y demostrar lo que sabes. Desde el primer tag hasta el certificado.
           </p>
         </motion.div>
 
