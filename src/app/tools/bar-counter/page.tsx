@@ -3,10 +3,17 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { TextAa, ArrowLeft, X, Info, FloppyDisk, ClockCounterClockwise, SpinnerGap, CheckCircle } from '@phosphor-icons/react'
+import {
+  TextAa, ArrowLeft, X, Info, FloppyDisk,
+  ClockCounterClockwise, SpinnerGap, CheckCircle,
+} from '@phosphor-icons/react'
 import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
 import type { BarAnalysisResult, SyllableVerse, RhymeScheme } from '@/types'
+
+// ────────────────────────────────────────────────────
+// LOCAL TYPES
+// ────────────────────────────────────────────────────
 
 interface SavedAnalysis {
   id: string
@@ -16,6 +23,20 @@ interface SavedAnalysis {
   totalBars: number
   avgSyllables: number
   createdAt: string
+}
+
+type RhymeType = 'consonante' | 'asonante' | 'interna' | 'libre'
+
+interface FiguraRetorica {
+  type: 'aliteracion' | 'anafora' | 'metafora' | 'simil'
+  label: string
+  lines: number[]
+}
+
+interface ExtendedAnalysis extends BarAnalysisResult {
+  rhymeTypes: RhymeType[]
+  schemeLabels: string[]
+  figuras: FiguraRetorica[]
 }
 
 // ────────────────────────────────────────────────────
@@ -31,14 +52,11 @@ function countSyllablesSpanish(word: string): number {
   const w = word.toLowerCase().replace(/[^a-záéíóúüñ]/g, '')
   if (!w) return 0
 
-  // Basic syllable count: vowel clusters
   let count = 0
   let i = 0
-
   while (i < w.length) {
     if (VOWELS.includes(w[i])) {
       count++
-      // Handle diphthongs: strong+weak or weak+strong (same syllable)
       if (i + 1 < w.length && VOWELS.includes(w[i + 1])) {
         const a = w[i], b = w[i + 1]
         const isDiphthong =
@@ -50,7 +68,6 @@ function countSyllablesSpanish(word: string): number {
     }
     i++
   }
-
   return Math.max(1, count)
 }
 
@@ -60,22 +77,17 @@ function countLineSyllables(line: string): number {
 
   let total = words.reduce((sum, w) => sum + countSyllablesSpanish(w), 0)
 
-  // Sinalefa: merge final vowel of word with initial vowel of next word (subtract 1 per merge)
+  // Sinalefa: merge final vowel of word with initial vowel of next
   for (let i = 0; i < words.length - 1; i++) {
-    const current = words[i].toLowerCase().replace(/[^a-záéíóúü]/g, '')
-    const next    = words[i + 1].toLowerCase().replace(/[^a-záéíóúü]/g, '')
-    if (current && next && VOWELS.includes(current[current.length - 1]) && VOWELS.includes(next[0])) {
-      total--
-    }
+    const cur  = words[i].toLowerCase().replace(/[^a-záéíóúü]/g, '')
+    const next = words[i + 1].toLowerCase().replace(/[^a-záéíóúü]/g, '')
+    if (cur && next && VOWELS.includes(cur[cur.length - 1]) && VOWELS.includes(next[0])) total--
   }
 
-  // Compensación final: if last syllable is stressed, add 1 (oxítona rule)
-  // Simple heuristic: if last word ends in consonant (not s or n), add 1
+  // Oxítona rule: if last word ends in consonant (not s/n), add 1
   const lastWord = words[words.length - 1].toLowerCase().replace(/[^a-záéíóúüñ]/g, '')
   const lastChar = lastWord[lastWord.length - 1]
-  if (lastChar && !'aeiouáéíóúüsn'.includes(lastChar)) {
-    total++
-  }
+  if (lastChar && !'aeiouáéíóúüsn'.includes(lastChar)) total++
 
   return Math.max(1, total)
 }
@@ -84,66 +96,13 @@ function getRhymeEnd(line: string): string {
   const words = line.trim().split(/\s+/).filter(Boolean)
   const last = words[words.length - 1]
   if (!last) return ''
-
-  // Get the last vowel group + following consonants
   const clean = last.toLowerCase().replace(/[^a-záéíóúüñ]/g, '')
-  // Find last stressed vowel group (simplified: last 2-4 chars starting at last vowel)
   let vowelIdx = -1
   for (let i = clean.length - 1; i >= 0; i--) {
-    if (VOWELS.includes(clean[i])) {
-      vowelIdx = i
-      break
-    }
+    if (VOWELS.includes(clean[i])) { vowelIdx = i; break }
   }
   if (vowelIdx === -1) return clean.slice(-2)
   return clean.slice(vowelIdx)
-}
-
-function detectRhymeScheme(ends: string[]): { scheme: RhymeScheme; groups: Record<string, number[]> } {
-  const groups: Record<string, number[]> = {}
-
-  // Group lines by rhyme endings (fuzzy match: normalize)
-  const normalized = ends.map((e) =>
-    e.replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i').replace(/ó/g, 'o').replace(/ú/g, 'u')
-  )
-
-  normalized.forEach((end, i) => {
-    if (!end) return
-    const match = Object.keys(groups).find((k) => k === end || levenshtein(k, end) <= 1)
-    if (match) {
-      groups[match].push(i)
-    } else {
-      groups[end] = [i]
-    }
-  })
-
-  // Determine scheme from first 4 lines
-  const lineToGroup: Record<number, string> = {}
-  Object.entries(groups).forEach(([g, lines]) => {
-    lines.forEach((l) => { lineToGroup[l] = g })
-  })
-
-  const n = Math.min(4, ends.length)
-  const labels: string[] = []
-  const seen: Record<string, string> = {}
-  let next = 'A'
-
-  for (let i = 0; i < n; i++) {
-    const g = lineToGroup[i] || `_${i}`
-    if (!seen[g]) { seen[g] = next; next = String.fromCharCode(next.charCodeAt(0) + 1) }
-    labels.push(seen[g])
-  }
-
-  const pattern = labels.join('')
-  let scheme: RhymeScheme = 'free'
-
-  if (pattern === 'AABB' || pattern === 'AAB' || pattern === 'AA') scheme = 'AABB'
-  else if (pattern === 'ABAB') scheme = 'ABAB'
-  else if (pattern === 'ABBA') scheme = 'ABBA'
-  else if (pattern === 'AAAA' || pattern === 'AAA') scheme = 'AAAA'
-  else if (Object.keys(groups).length <= n * 0.6) scheme = 'mixed'
-
-  return { scheme, groups }
 }
 
 function levenshtein(a: string, b: string): number {
@@ -162,15 +121,177 @@ function levenshtein(a: string, b: string): number {
   return m[a.length][b.length]
 }
 
-function analyzeText(text: string): BarAnalysisResult {
-  const lines = text.split('\n').filter((l) => l.trim())
+function detectRhymeScheme(ends: string[]): { scheme: RhymeScheme; groups: Record<string, number[]> } {
+  const groups: Record<string, number[]> = {}
+  const normalized = ends.map((e) =>
+    e.replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i').replace(/ó/g, 'o').replace(/ú/g, 'u')
+  )
 
-  const verses: SyllableVerse[] = lines.map((line) => {
-    const syllables = countLineSyllables(line)
-    const words = line.trim().split(/\s+/).filter(Boolean).length
-    const rhymeEnd = getRhymeEnd(line)
-    return { text: line, syllables, words, rhymeEnd }
+  normalized.forEach((end, i) => {
+    if (!end) return
+    const match = Object.keys(groups).find((k) => k === end || levenshtein(k, end) <= 1)
+    if (match) groups[match].push(i)
+    else groups[end] = [i]
   })
+
+  const lineToGroup: Record<number, string> = {}
+  Object.entries(groups).forEach(([g, lines]) => {
+    lines.forEach((l) => { lineToGroup[l] = g })
+  })
+
+  const n = Math.min(4, ends.length)
+  const labels: string[] = []
+  const seen: Record<string, string> = {}
+  let next = 'A'
+  for (let i = 0; i < n; i++) {
+    const g = lineToGroup[i] || `_${i}`
+    if (!seen[g]) { seen[g] = next; next = String.fromCharCode(next.charCodeAt(0) + 1) }
+    labels.push(seen[g])
+  }
+
+  const pattern = labels.join('')
+  let scheme: RhymeScheme = 'free'
+  if (pattern === 'AABB' || pattern === 'AAB' || pattern === 'AA') scheme = 'AABB'
+  else if (pattern === 'ABAB') scheme = 'ABAB'
+  else if (pattern === 'ABBA') scheme = 'ABBA'
+  else if (pattern === 'AAAA' || pattern === 'AAA') scheme = 'AAAA'
+  else if (Object.keys(groups).length <= n * 0.6) scheme = 'mixed'
+
+  return { scheme, groups }
+}
+
+// ────────────────────────────────────────────────────
+// EXTENDED ANALYSIS FUNCTIONS
+// ────────────────────────────────────────────────────
+
+function normalizeEnd(s: string): string {
+  return s.replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i').replace(/ó/g, 'o').replace(/ú/g, 'u')
+}
+
+function getAssonantEnd(end: string): string {
+  return normalizeEnd(end).replace(/[^aeiou]/g, '')
+}
+
+function getRhymeType(
+  lineIdx: number,
+  verses: SyllableVerse[],
+  groups: Record<string, number[]>
+): RhymeType {
+  const group = Object.entries(groups).find(([, lines]) => lines.includes(lineIdx))
+
+  if (!group || group[1].length < 2) {
+    // Check for internal rhyme: 2 non-adjacent words share a rhyme ending
+    const words = verses[lineIdx].text.trim().split(/\s+/).filter(Boolean)
+    if (words.length >= 4) {
+      const wordEnds = words.map(getRhymeEnd)
+      for (let i = 0; i < wordEnds.length - 2; i++) {
+        for (let j = i + 2; j < wordEnds.length; j++) {
+          const e1 = normalizeEnd(wordEnds[i])
+          const e2 = normalizeEnd(wordEnds[j])
+          if (e1.length >= 2 && e2.length >= 2 && levenshtein(e1, e2) <= 1) return 'interna'
+        }
+      }
+    }
+    return 'libre'
+  }
+
+  const [, lines] = group
+  const otherIdx = lines.find((l) => l !== lineIdx) ?? lines[0]
+  const end1 = normalizeEnd(verses[lineIdx].rhymeEnd || '')
+  const end2 = normalizeEnd(verses[otherIdx].rhymeEnd || '')
+
+  if (levenshtein(end1, end2) <= 1) return 'consonante'
+
+  const vow1 = getAssonantEnd(end1)
+  const vow2 = getAssonantEnd(end2)
+  if (vow1.length >= 1 && vow2.length >= 1 && levenshtein(vow1, vow2) <= 1) return 'asonante'
+
+  return 'libre'
+}
+
+function getSchemeLabels(verses: SyllableVerse[], groups: Record<string, number[]>): string[] {
+  const lineToGroup: Record<number, string> = {}
+  Object.entries(groups).forEach(([g, lines]) => {
+    if (lines.length >= 2) lines.forEach((l) => { lineToGroup[l] = g })
+  })
+  const seen: Record<string, string> = {}
+  let next = 'A'
+  return verses.map((_, i) => {
+    const g = lineToGroup[i]
+    if (!g) return '—'
+    if (!seen[g]) { seen[g] = next; next = String.fromCharCode(next.charCodeAt(0) + 1) }
+    return seen[g]
+  })
+}
+
+function detectFiguras(lines: string[]): FiguraRetorica[] {
+  const result: FiguraRetorica[] = []
+
+  // ANÁFORA: same word starts 2+ consecutive lines
+  {
+    let run: number[] = []
+    let runWord = ''
+    for (let i = 0; i < lines.length; i++) {
+      const w = lines[i].trim().split(/\s+/)[0]?.toLowerCase().replace(/[^a-záéíóúüñ]/g, '') || ''
+      const continues = run.length > 0 && w === runWord && w.length > 2
+      if (continues) {
+        run.push(i)
+      } else {
+        if (run.length >= 2) result.push({ type: 'anafora', label: `"${runWord}"`, lines: [...run] })
+        run = w.length > 2 ? [i] : []
+        runWord = w
+      }
+    }
+    if (run.length >= 2) result.push({ type: 'anafora', label: `"${runWord}"`, lines: [...run] })
+  }
+
+  // ALITERACIÓN: 3+ words in a line start with same consonant
+  lines.forEach((line, i) => {
+    const words = line.trim().split(/\s+/).filter((w) => w.length > 2)
+    const initCons = words.map((w) => {
+      const c = w.toLowerCase().replace(/[^a-záéíóúüñ]/g, '')[0]
+      return c && !VOWELS.includes(c) ? c : null
+    }).filter((c): c is string => c !== null)
+
+    const freq: Record<string, number> = {}
+    initCons.forEach((c) => { freq[c] = (freq[c] || 0) + 1 })
+    for (const [c, count] of Object.entries(freq)) {
+      if (count >= 3) {
+        result.push({ type: 'aliteracion', label: `"/${c}/"`, lines: [i] })
+        break
+      }
+    }
+  })
+
+  // METÁFORA: "es/eres/soy + un/una/el/la" without "como"
+  lines.forEach((line, i) => {
+    if (/\b(es|eres|soy|somos)\s+(un|una|el|la|mi|tu)\b/i.test(line) && !/\bcomo\b/i.test(line)) {
+      result.push({ type: 'metafora', label: '', lines: [i] })
+    }
+  })
+
+  // SÍMIL: "como + word", "igual que", "parece", "semejante a"
+  lines.forEach((line, i) => {
+    if (/\bcomo\s+\w|\bigual que\b|\bparece\b|\bsemejante\s+a\b/i.test(line)) {
+      result.push({ type: 'simil', label: '', lines: [i] })
+    }
+  })
+
+  return result
+}
+
+// ────────────────────────────────────────────────────
+// MAIN ANALYSIS (returns extended result)
+// ────────────────────────────────────────────────────
+
+function analyzeText(text: string): ExtendedAnalysis {
+  const lines = text.split('\n').filter((l) => l.trim())
+  const verses: SyllableVerse[] = lines.map((line) => ({
+    text: line,
+    syllables: countLineSyllables(line),
+    words: line.trim().split(/\s+/).filter(Boolean).length,
+    rhymeEnd: getRhymeEnd(line),
+  }))
 
   const sylCounts = verses.map((v) => v.syllables)
   const avg = sylCounts.length ? sylCounts.reduce((a, b) => a + b, 0) / sylCounts.length : 0
@@ -185,11 +306,14 @@ function analyzeText(text: string): BarAnalysisResult {
     maxSyllables: sylCounts.length ? Math.max(...sylCounts) : 0,
     rhymeScheme: scheme,
     rhymeGroups: groups,
+    rhymeTypes: verses.map((_, i) => getRhymeType(i, verses, groups)),
+    schemeLabels: getSchemeLabels(verses, groups),
+    figuras: detectFiguras(lines),
   }
 }
 
 // ────────────────────────────────────────────────────
-// RHYME COLORS
+// COLORS & CONFIG
 // ────────────────────────────────────────────────────
 
 const RHYME_PALETTE = [
@@ -198,11 +322,48 @@ const RHYME_PALETTE = [
   '#f97316', '#a855f7',
 ]
 
+const RHYME_TYPE_CONFIG: Record<RhymeType, { short: string; color: string }> = {
+  consonante: { short: 'C', color: '#10b981' },
+  asonante:   { short: 'A', color: '#f59e0b' },
+  interna:    { short: 'I', color: '#3b82f6' },
+  libre:      { short: '—', color: '#3f3f46' },
+}
+
+const FIGURA_CONFIG: Record<FiguraRetorica['type'], { label: string; color: string }> = {
+  aliteracion: { label: 'Aliteración', color: '#8b5cf6' },
+  anafora:     { label: 'Anáfora',     color: '#06b6d4' },
+  metafora:    { label: 'Metáfora',    color: '#f43f5e' },
+  simil:       { label: 'Símil',       color: '#f97316' },
+}
+
 function getRhymeColor(lineIdx: number, groups: Record<string, number[]>): string | null {
   const entry = Object.entries(groups).find(([, lines]) => lines.includes(lineIdx))
   if (!entry || entry[1].length < 2) return null
   const groupIdx = Object.keys(groups).indexOf(entry[0])
   return RHYME_PALETTE[groupIdx % RHYME_PALETTE.length]
+}
+
+// Split last word of a line into [before-rhyme, rhyme-suffix]
+function splitLastWordAtRhyme(line: string, rhymeEnd: string): [string, string] {
+  if (!rhymeEnd || rhymeEnd.length === 0) return [line, '']
+  const trimmed = line.trimEnd()
+  const lastSpaceIdx = trimmed.lastIndexOf(' ')
+  const beforeWord = lastSpaceIdx >= 0 ? line.slice(0, lastSpaceIdx + 1) : ''
+  const lastWord = lastSpaceIdx >= 0 ? trimmed.slice(lastSpaceIdx + 1) : trimmed
+
+  if (!lastWord.match(/[a-záéíóúüñ]/i)) return [line, '']
+
+  // Count rhymeEnd.length alpha chars from end of lastWord to find boundary
+  let alphaCount = 0
+  let boundary = lastWord.length
+  for (let i = lastWord.length - 1; i >= 0; i--) {
+    if (/[a-záéíóúüñ]/i.test(lastWord[i])) {
+      alphaCount++
+      if (alphaCount >= rhymeEnd.length) { boundary = i; break }
+    }
+  }
+
+  return [beforeWord + lastWord.slice(0, boundary), lastWord.slice(boundary)]
 }
 
 // ────────────────────────────────────────────────────
@@ -214,47 +375,75 @@ function SyllableBar({ count, avg }: { count: number; avg: number }) {
   const pct = (count / max) * 100
   const diff = count - avg
   const color = Math.abs(diff) <= 1 ? '#10b981' : Math.abs(diff) <= 3 ? '#f59e0b' : '#f43f5e'
-
   return (
     <div className="flex items-center gap-2 flex-1 min-w-0">
-      <div className="flex-1 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-        <div
-          className="h-full rounded-full transition-all duration-300"
-          style={{ width: `${pct}%`, backgroundColor: color }}
-        />
+      <div className="flex-1 h-1 bg-zinc-800 rounded-full overflow-hidden">
+        <div className="h-full rounded-full transition-all duration-300" style={{ width: `${pct}%`, backgroundColor: color }} />
       </div>
-      <span className="text-xs font-mono w-6 text-right" style={{ color }}>
-        {count}
-      </span>
+      <span className="text-[10px] font-mono w-5 text-right" style={{ color }}>{count}</span>
     </div>
   )
 }
 
-function VerseRow({ verse, idx, rhymeColor, avg }: {
+function VerseRow({ verse, idx, schemeLabel, rhymeType, rhymeColor, avg }: {
   verse: SyllableVerse
   idx: number
+  schemeLabel: string
+  rhymeType: RhymeType
   rhymeColor: string | null
   avg: number
 }) {
-  return (
-    <div className="flex items-start gap-3 py-2 group">
-      {/* Line number */}
-      <span className="text-[10px] font-mono text-zinc-700 w-5 flex-shrink-0 mt-1">{idx + 1}</span>
+  const [before, highlight] = rhymeColor && verse.rhymeEnd
+    ? splitLastWordAtRhyme(verse.text, verse.rhymeEnd)
+    : [verse.text, '']
+  const typeConfig = RHYME_TYPE_CONFIG[rhymeType]
 
-      {/* Rhyme indicator */}
+  return (
+    <div className="flex items-start gap-2 py-2 group">
+      {/* Line number */}
+      <span className="text-[10px] font-mono text-zinc-700 w-4 flex-shrink-0 mt-1 text-right">{idx + 1}</span>
+
+      {/* Scheme label (A/B/C/—) */}
+      <span
+        className="text-[10px] font-mono w-4 flex-shrink-0 mt-1 font-semibold text-center"
+        style={{ color: rhymeColor || '#3f3f46' }}
+        title={`Grupo de rima ${schemeLabel}`}
+      >
+        {schemeLabel}
+      </span>
+
+      {/* Vertical rhyme color bar */}
       <div
-        className="w-1 self-stretch rounded-full flex-shrink-0 transition-all duration-300"
+        className="w-0.5 self-stretch rounded-full flex-shrink-0 transition-colors duration-300"
         style={{ backgroundColor: rhymeColor || '#27272a' }}
       />
 
-      {/* Verse text */}
+      {/* Content */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-zinc-300 font-light leading-relaxed truncate">{verse.text}</p>
-        <div className="flex items-center gap-3 mt-1">
+        <p className="text-sm font-light leading-relaxed">
+          {highlight ? (
+            <>
+              <span className="text-zinc-500">{before}</span>
+              <span
+                className="rounded-sm"
+                style={{ backgroundColor: rhymeColor + '30', color: rhymeColor || undefined }}
+              >
+                {highlight}
+              </span>
+            </>
+          ) : (
+            <span className="text-zinc-400">{verse.text}</span>
+          )}
+        </p>
+        <div className="flex items-center gap-2 mt-1">
           <SyllableBar count={verse.syllables} avg={avg} />
-          <span className="text-[10px] text-zinc-600 flex-shrink-0">
-            {verse.words} {verse.words === 1 ? 'pal.' : 'pal.'}
-          </span>
+          {/* Rhyme type dot */}
+          <span
+            className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+            style={{ backgroundColor: typeConfig.color }}
+            title={rhymeType}
+            aria-label={`Rima ${rhymeType}`}
+          />
         </div>
       </div>
     </div>
@@ -283,12 +472,22 @@ export default function BarCounterPage() {
   const { data: session } = useSession()
   const [tab, setTab] = useState<'analyze' | 'history'>('analyze')
   const [text, setText] = useState('')
-  const [result, setResult] = useState<BarAnalysisResult | null>(null)
+  const [result, setResult] = useState<ExtendedAnalysis | null>(null)
   const [showInfo, setShowInfo] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [history, setHistory] = useState<SavedAnalysis[]>([])
   const [loadingHistory, setLoadingHistory] = useState(false)
+
+  // Real-time analysis with 300ms debounce
+  useEffect(() => {
+    if (!text.trim()) { setResult(null); return }
+    const timer = setTimeout(() => {
+      setResult(analyzeText(text))
+      setSaved(false)
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [text])
 
   const loadHistory = useCallback(async () => {
     if (!session) return
@@ -304,21 +503,12 @@ export default function BarCounterPage() {
     if (tab === 'history') loadHistory()
   }, [tab, loadHistory])
 
-  const handleAnalyze = useCallback(() => {
-    if (!text.trim()) return
-    setResult(analyzeText(text))
-    setSaved(false)
-  }, [text])
-
-  const handleClear = () => {
-    setText('')
-    setResult(null)
-    setSaved(false)
-  }
+  const handleClear = () => { setText(''); setResult(null); setSaved(false) }
 
   const handleExample = () => {
+    const r = analyzeText(EXAMPLE)
     setText(EXAMPLE)
-    setResult(analyzeText(EXAMPLE))
+    setResult(r)
     setSaved(false)
   }
 
@@ -348,6 +538,8 @@ export default function BarCounterPage() {
     setSaved(true)
     setTab('analyze')
   }
+
+  const versoCount = text.split('\n').filter((l) => l.trim()).length
 
   return (
     <div className="min-h-screen bg-zinc-950">
@@ -381,7 +573,7 @@ export default function BarCounterPage() {
           )}
           <button
             onClick={() => setShowInfo(!showInfo)}
-            aria-label="Información"
+            aria-label="Información sobre el analizador"
             className="text-zinc-600 hover:text-white transition-colors"
           >
             <Info size={18} />
@@ -389,7 +581,7 @@ export default function BarCounterPage() {
         </div>
       </header>
 
-      {/* Info tooltip */}
+      {/* Info panel */}
       <AnimatePresence>
         {showInfo && (
           <motion.div
@@ -403,11 +595,13 @@ export default function BarCounterPage() {
                 <div>
                   <p className="text-sm text-white font-light mb-2">Cómo funciona</p>
                   <ul className="space-y-1 text-xs text-zinc-400 font-light">
-                    <li>— Cuenta sílabas en español con reglas de sinalefa</li>
-                    <li>— Aplica compensación de verso agudo/esdrújulo</li>
-                    <li>— Detecta esquema de rimas con distancia de Levenshtein</li>
-                    <li>— Colorea grupos de rima coincidentes</li>
-                    <li>— Cada línea = un verso / 2 versos = 1 barra</li>
+                    <li>— Análisis en tiempo real mientras escribes (300ms)</li>
+                    <li>— Cuenta sílabas en español con sinalefa y compensación aguda</li>
+                    <li>— Detecta esquema de rimas (AABB, ABAB...) con distancia Levenshtein</li>
+                    <li>— Tipo de rima por verso: <span style={{ color: '#10b981' }}>C</span> consonante · <span style={{ color: '#f59e0b' }}>A</span> asonante · <span style={{ color: '#3b82f6' }}>I</span> interna · <span style={{ color: '#3f3f46' }}>—</span> libre</li>
+                    <li>— Colorea la sílaba de rima al final de cada verso</li>
+                    <li>— Detecta figuras retóricas: aliteración, anáfora, metáfora, símil</li>
+                    <li>— 2 versos = 1 barra</li>
                   </ul>
                 </div>
                 <button onClick={() => setShowInfo(false)} className="text-zinc-600 hover:text-white ml-4">
@@ -468,185 +662,224 @@ export default function BarCounterPage() {
         )}
       </AnimatePresence>
 
+      {/* Main layout */}
       {tab === 'analyze' && (
-      <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Input panel */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <p className="text-xs text-zinc-600 uppercase tracking-widest flex items-center gap-2">
-              <TextAa size={12} />
-              Tus barras
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={handleExample}
-                className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors"
-              >
-                Ejemplo
-              </button>
-              {text && (
-                <button
-                  onClick={handleClear}
-                  className="text-xs text-zinc-600 hover:text-red-400 transition-colors"
-                >
-                  Limpiar
+        <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          {/* ── Left: input ── */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-zinc-600 uppercase tracking-widest flex items-center gap-2">
+                <TextAa size={12} />
+                Tus barras
+              </p>
+              <div className="flex gap-3">
+                <button onClick={handleExample} className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">
+                  Ejemplo
                 </button>
-              )}
+                {text && (
+                  <button onClick={handleClear} className="text-xs text-zinc-600 hover:text-red-400 transition-colors">
+                    Limpiar
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              aria-label="Escribe tus barras aquí"
+              placeholder={`Escribe tus letras aquí...\n\nCada línea = un verso\nMáx. recomendado: 24 versos`}
+              className="flex-1 min-h-[320px] w-full bg-zinc-900/60 border border-zinc-800 rounded-2xl p-5 text-sm text-zinc-300 font-light leading-relaxed placeholder-zinc-700 focus:outline-none focus:border-zinc-600 resize-none transition-colors font-mono"
+              spellCheck={false}
+            />
+
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-zinc-700">
+                {versoCount} {versoCount === 1 ? 'verso' : 'versos'}
+                {result && <> · {result.totalBars} barras</>}
+              </span>
+              {/* Rhyme type legend */}
+              <div className="flex items-center gap-3">
+                {(['consonante', 'asonante', 'interna', 'libre'] as RhymeType[]).map((t) => (
+                  <span key={t} className="flex items-center gap-1" title={t}>
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: RHYME_TYPE_CONFIG[t].color }}
+                    />
+                    <span className="text-[9px] text-zinc-600">{t.slice(0, 3)}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            aria-label="Escribe tus barras aquí"
-            placeholder={`Pegá tus letras acá...\n\nCada línea = un verso\nMáx. recomendado: 24 versos`}
-            className="flex-1 min-h-[320px] w-full bg-zinc-900/60 border border-zinc-800 rounded-2xl p-5 text-sm text-zinc-300 font-light leading-relaxed placeholder-zinc-700 focus:outline-none focus:border-zinc-600 resize-none transition-colors"
-            spellCheck={false}
-          />
-
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-zinc-700">
-              {text.split('\n').filter((l) => l.trim()).length} versos
-            </span>
-            <button
-              onClick={handleAnalyze}
-              disabled={!text.trim()}
-              className="px-6 py-2.5 bg-[var(--accent)] text-black text-sm font-light rounded-full hover:opacity-90 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              Analizar barras
-            </button>
-          </div>
-        </div>
-
-        {/* Results panel */}
-        <div>
-          <AnimatePresence mode="wait">
-            {!result ? (
-              <motion.div
-                key="empty"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex flex-col items-center justify-center h-full min-h-[400px] text-center"
-              >
-                <div className="w-16 h-16 rounded-full border border-zinc-800 flex items-center justify-center mb-4">
-                  <TextAa size={24} className="text-zinc-700" />
-                </div>
-                <p className="text-sm text-zinc-600 font-light">
-                  Pegá tus letras y presioná analizar
-                </p>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="results"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: jomorEase }}
-                className="space-y-6"
-              >
-                {/* Stats row */}
-                <div className="grid grid-cols-4 gap-px bg-zinc-800 rounded-2xl overflow-hidden">
-                  {[
-                    { label: 'Barras', value: result.totalBars },
-                    { label: 'Síl. prom.', value: result.avgSyllables },
-                    { label: 'Mín.', value: result.minSyllables },
-                    { label: 'Máx.', value: result.maxSyllables },
-                  ].map((stat) => (
-                    <div key={stat.label} className="bg-zinc-900 px-4 py-4 text-center">
-                      <p className="text-xl font-extralight text-white">{stat.value}</p>
-                      <p className="text-[10px] text-zinc-600 uppercase tracking-wider mt-0.5">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Rhyme scheme */}
-                <div className="flex items-center gap-3 p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl">
-                  <div className="text-center">
-                    <p className="text-2xl font-mono font-extralight text-[var(--accent)]">
-                      {result.rhymeScheme}
-                    </p>
-                    <p className="text-[9px] text-zinc-600 uppercase tracking-widest">Esquema</p>
+          {/* ── Right: results ── */}
+          <div>
+            <AnimatePresence mode="wait">
+              {!result ? (
+                <motion.div
+                  key="empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex flex-col items-center justify-center h-full min-h-[400px] text-center"
+                >
+                  <div className="w-16 h-16 rounded-full border border-zinc-800 flex items-center justify-center mb-4">
+                    <TextAa size={24} className="text-zinc-700" />
                   </div>
-                  <p className="text-xs text-zinc-400 font-light leading-relaxed flex-1">
-                    {SCHEME_DESCRIPTIONS[result.rhymeScheme]}
-                  </p>
-                </div>
-
-                {/* Verse analysis */}
-                <div>
-                  <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-3">
-                    Análisis verso a verso
-                  </p>
-                  <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-4 divide-y divide-zinc-800/50">
-                    {result.verses.map((verse, i) => (
-                      <VerseRow
-                        key={i}
-                        verse={verse}
-                        idx={i}
-                        rhymeColor={getRhymeColor(i, result.rhymeGroups)}
-                        avg={result.avgSyllables}
-                      />
+                  <p className="text-sm text-zinc-600 font-light">Empieza a escribir para ver el análisis</p>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="results"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, ease: jomorEase }}
+                  className="space-y-6"
+                >
+                  {/* Stats */}
+                  <div className="grid grid-cols-4 gap-px bg-zinc-800 rounded-2xl overflow-hidden">
+                    {[
+                      { label: 'Barras',     value: result.totalBars },
+                      { label: 'Síl. prom.', value: result.avgSyllables },
+                      { label: 'Mín.',       value: result.minSyllables },
+                      { label: 'Máx.',       value: result.maxSyllables },
+                    ].map((stat) => (
+                      <div key={stat.label} className="bg-zinc-900 px-4 py-4 text-center">
+                        <p className="text-xl font-extralight text-white">{stat.value}</p>
+                        <p className="text-[10px] text-zinc-600 uppercase tracking-wider mt-0.5">{stat.label}</p>
+                      </div>
                     ))}
                   </div>
-                </div>
 
-                {/* Rhyme legend */}
-                {Object.entries(result.rhymeGroups).filter(([, lines]) => lines.length >= 2).length > 0 && (
+                  {/* Rhyme scheme */}
+                  <div className="flex items-center gap-3 p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl">
+                    <div className="text-center min-w-[64px]">
+                      <p className="text-2xl font-mono font-extralight text-[var(--accent)]">
+                        {result.rhymeScheme}
+                      </p>
+                      <p className="text-[9px] text-zinc-600 uppercase tracking-widest">Esquema</p>
+                    </div>
+                    <p className="text-xs text-zinc-400 font-light leading-relaxed flex-1">
+                      {SCHEME_DESCRIPTIONS[result.rhymeScheme]}
+                    </p>
+                  </div>
+
+                  {/* Verse-by-verse analysis */}
                   <div>
-                    <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-3">Grupos de rima</p>
-                    <div className="flex flex-wrap gap-2">
-                      {Object.entries(result.rhymeGroups)
-                        .filter(([, lines]) => lines.length >= 2)
-                        .map(([end, lines], i) => (
-                          <div
-                            key={end}
-                            className="flex items-center gap-2 px-3 py-1.5 bg-zinc-900 rounded-full"
-                          >
-                            <div
-                              className="w-2 h-2 rounded-full flex-shrink-0"
-                              aria-hidden="true"
-                              style={{ backgroundColor: RHYME_PALETTE[i % RHYME_PALETTE.length] }}
-                            />
-                            <span className="text-xs font-mono text-zinc-300">-{end}</span>
-                            <span className="text-[10px] text-zinc-600">
-                              ({lines.map((l) => l + 1).join(', ')})
-                            </span>
-                          </div>
-                        ))}
+                    <div className="flex items-center justify-between mb-3">
+                      <p className="text-[10px] text-zinc-600 uppercase tracking-widest">Análisis verso a verso</p>
+                      <p className="text-[9px] text-zinc-700">nº · esquema · verso · síl. · tipo</p>
+                    </div>
+                    <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-4 divide-y divide-zinc-800/40">
+                      {result.verses.map((verse, i) => (
+                        <VerseRow
+                          key={i}
+                          verse={verse}
+                          idx={i}
+                          schemeLabel={result.schemeLabels[i]}
+                          rhymeType={result.rhymeTypes[i]}
+                          rhymeColor={getRhymeColor(i, result.rhymeGroups)}
+                          avg={result.avgSyllables}
+                        />
+                      ))}
                     </div>
                   </div>
-                )}
 
-                {/* Save button */}
-                {session ? (
-                  <button
-                    onClick={handleSave}
-                    disabled={saving || saved}
-                    className={`flex items-center gap-2 text-xs px-4 py-2 rounded-full transition-all ${
-                      saved
-                        ? 'text-emerald-400 border border-emerald-400/30 cursor-default'
-                        : 'text-zinc-500 border border-zinc-800 hover:text-white hover:border-zinc-600'
-                    }`}
-                  >
-                    {saving ? (
-                      <SpinnerGap size={13} className="animate-spin" />
-                    ) : saved ? (
-                      <CheckCircle size={13} />
-                    ) : (
-                      <FloppyDisk size={13} />
-                    )}
-                    {saved ? 'Guardado' : 'Guardar análisis'}
-                  </button>
-                ) : (
-                  <p className="text-xs text-zinc-700">
-                    <a href="/auth/login" className="text-[var(--accent)] hover:underline">Inicia sesión</a> para guardar análisis
-                  </p>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+                  {/* Rhyme groups legend */}
+                  {Object.entries(result.rhymeGroups).filter(([, l]) => l.length >= 2).length > 0 && (
+                    <div>
+                      <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-3">Grupos de rima</p>
+                      <div className="flex flex-wrap gap-2">
+                        {Object.entries(result.rhymeGroups)
+                          .filter(([, lines]) => lines.length >= 2)
+                          .map(([end, lines], i) => (
+                            <div key={end} className="flex items-center gap-2 px-3 py-1.5 bg-zinc-900 rounded-full">
+                              <div
+                                className="w-2 h-2 rounded-full flex-shrink-0"
+                                aria-hidden="true"
+                                style={{ backgroundColor: RHYME_PALETTE[i % RHYME_PALETTE.length] }}
+                              />
+                              <span className="text-xs font-mono text-zinc-300">-{end}</span>
+                              <span className="text-[10px] text-zinc-600">
+                                ({lines.map((l) => l + 1).join(', ')})
+                              </span>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Figuras retóricas */}
+                  {result.figuras.length > 0 && (
+                    <div>
+                      <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-3">
+                        Figuras retóricas ({result.figuras.length})
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {result.figuras.map((fig, i) => {
+                          const cfg = FIGURA_CONFIG[fig.type]
+                          return (
+                            <div
+                              key={i}
+                              className="flex items-center gap-2 px-3 py-1.5 rounded-full border"
+                              style={{ borderColor: cfg.color + '40', backgroundColor: cfg.color + '12' }}
+                            >
+                              <span className="text-xs font-light" style={{ color: cfg.color }}>
+                                {cfg.label}
+                              </span>
+                              {fig.label && (
+                                <span className="text-xs text-zinc-400 font-mono">{fig.label}</span>
+                              )}
+                              <span className="text-[10px] text-zinc-600">
+                                v.{fig.lines.map((l) => l + 1).join(', ')}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                        {(['aliteracion', 'anafora', 'metafora', 'simil'] as const).map((type) => (
+                          <span key={type} className="text-[9px] text-zinc-700">
+                            <span style={{ color: FIGURA_CONFIG[type].color }}>■ </span>
+                            {FIGURA_CONFIG[type].label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Save */}
+                  {session ? (
+                    <button
+                      onClick={handleSave}
+                      disabled={saving || saved}
+                      className={`flex items-center gap-2 text-xs px-4 py-2 rounded-full transition-all ${
+                        saved
+                          ? 'text-emerald-400 border border-emerald-400/30 cursor-default'
+                          : 'text-zinc-500 border border-zinc-800 hover:text-white hover:border-zinc-600'
+                      }`}
+                    >
+                      {saving ? (
+                        <SpinnerGap size={13} className="animate-spin" />
+                      ) : saved ? (
+                        <CheckCircle size={13} />
+                      ) : (
+                        <FloppyDisk size={13} />
+                      )}
+                      {saved ? 'Guardado' : 'Guardar análisis'}
+                    </button>
+                  ) : (
+                    <p className="text-xs text-zinc-700">
+                      <a href="/auth/login" className="text-[var(--accent)] hover:underline">Inicia sesión</a> para guardar análisis
+                    </p>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
-      </div>
       )}
     </div>
   )
