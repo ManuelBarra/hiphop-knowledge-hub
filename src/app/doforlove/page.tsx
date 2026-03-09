@@ -23,7 +23,7 @@ export default function DoForLovePage() {
   return (
     <div className="min-h-screen">
       {/* Hero Header */}
-      <section className="pt-40 pb-24 px-6 lg:px-12">
+      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

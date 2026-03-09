@@ -198,14 +198,16 @@ function CategorySection({
     <div className="rounded-lg overflow-hidden">
       <button
         onClick={onToggle}
+        aria-expanded={isExpanded}
+        aria-label={`${isExpanded ? 'Contraer' : 'Expandir'} categoría ${category.nameEs}`}
         className="flex items-center justify-between w-full px-3 py-2
                    bg-zinc-800/50 hover:bg-zinc-800 transition-colors text-left"
       >
         <span className="text-sm text-zinc-300">{category.nameEs}</span>
         {isExpanded ? (
-          <CaretUp size={16} className="text-zinc-500" />
+          <CaretUp size={16} className="text-zinc-500" aria-hidden="true" />
         ) : (
-          <CaretDown size={16} className="text-zinc-500" />
+          <CaretDown size={16} className="text-zinc-500" aria-hidden="true" />
         )}
       </button>
 
@@ -264,6 +266,8 @@ function ColorButton({
       onClick={onClick}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
+      aria-label={name ? `Color ${name} (${color})` : `Color ${color}`}
+      aria-pressed={isSelected}
       className={`
         ${sizeClasses} rounded-md transition-all duration-150
         ${isSelected

@@ -7,8 +7,10 @@ import { motion } from 'framer-motion'
 import {
   User, Trophy, Flame, BookOpen, Medal, Target,
   Crown, SpinnerGap, ArrowLeft, Lock, CheckCircle,
-  Microphone, VinylRecord, Person, PaintBrush, Brain, SlidersHorizontal
+  Microphone, VinylRecord, Person, PaintBrush, Brain, SlidersHorizontal,
+  PencilSimple, X
 } from '@phosphor-icons/react'
+import { AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { Achievement, getRarityColor, getRarityGradient } from '@/data/achievements'
 
@@ -79,6 +81,10 @@ export default function ProfilePage() {
   const [achievementStats, setAchievementStats] = useState({ unlocked: 0, total: 0 })
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'stats' | 'achievements'>('stats')
+  const [showEditModal, setShowEditModal] = useState(false)
+  const [editName, setEditName] = useState('')
+  const [editImage, setEditImage] = useState('')
+  const [editSaving, setEditSaving] = useState(false)
 
   const loadProfile = useCallback(async () => {
     try {
@@ -156,9 +162,20 @@ export default function ProfilePage() {
             <ArrowLeft size={20} />
             <span>Hub</span>
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <User size={20} className="text-purple-500" />
             <span className="font-bold text-white">Perfil</span>
+            <button
+              onClick={() => {
+                setEditName(session?.user?.name ?? '')
+                setEditImage(session?.user?.image ?? '')
+                setShowEditModal(true)
+              }}
+              aria-label="Editar perfil"
+              className="p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-800 transition-colors"
+            >
+              <PencilSimple size={16} />
+            </button>
           </div>
         </div>
       </header>
@@ -372,6 +389,93 @@ export default function ProfilePage() {
           </motion.div>
         )}
       </main>
+
+      {/* Edit Profile Modal */}
+      <AnimatePresence>
+        {showEditModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+            onClick={() => setShowEditModal(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Editar perfil"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={e => e.stopPropagation()}
+              className="bg-zinc-900 rounded-2xl border border-white/10 p-6 w-full max-w-md"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-lg font-bold text-white">Editar perfil</h2>
+                <button onClick={() => setShowEditModal(false)} aria-label="Cerrar" className="text-zinc-400 hover:text-white">
+                  <X size={20} />
+                </button>
+              </div>
+
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault()
+                  setEditSaving(true)
+                  try {
+                    const res = await fetch('/api/user/profile', {
+                      method: 'PATCH',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ name: editName, image: editImage }),
+                    })
+                    if (res.ok) {
+                      setShowEditModal(false)
+                      // Refresh session data via page reload (simplest approach)
+                      window.location.reload()
+                    }
+                  } catch {}
+                  finally { setEditSaving(false) }
+                }}
+                className="space-y-4"
+              >
+                <div>
+                  <label htmlFor="edit-name" className="block text-xs text-zinc-400 uppercase tracking-wider mb-1.5">
+                    Nombre
+                  </label>
+                  <input
+                    id="edit-name"
+                    type="text"
+                    value={editName}
+                    onChange={e => setEditName(e.target.value)}
+                    maxLength={50}
+                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:border-purple-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="edit-image" className="block text-xs text-zinc-400 uppercase tracking-wider mb-1.5">
+                    URL de avatar
+                  </label>
+                  <input
+                    id="edit-image"
+                    type="url"
+                    value={editImage}
+                    onChange={e => setEditImage(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:border-purple-500 focus:outline-none placeholder:text-zinc-600"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={editSaving || !editName.trim()}
+                  className="w-full py-2.5 bg-purple-500 text-white rounded-lg text-sm font-medium hover:bg-purple-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {editSaving ? <SpinnerGap size={16} className="animate-spin" /> : null}
+                  {editSaving ? 'Guardando...' : 'Guardar cambios'}
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

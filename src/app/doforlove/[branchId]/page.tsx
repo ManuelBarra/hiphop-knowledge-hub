@@ -16,7 +16,9 @@ import {
   BookOpen,
   Gamepad2,
   Trophy,
+  Crown,
 } from 'lucide-react'
+import { canAccessLevel } from '@/lib/stripe'
 import { jomorEase } from '@/lib/motion'
 
 export default function BranchRoadmapPage() {
@@ -24,7 +26,7 @@ export default function BranchRoadmapPage() {
   const branchId = params.branchId as string
   const branch = BRANCHES.find((b) => b.id === branchId)
 
-  const { getBranchPoints, isLoading, isAuthenticated } = useUserProgress()
+  const { getBranchPoints, isLoading, isAuthenticated, isPremium } = useUserProgress()
 
   if (!branch) {
     notFound()
@@ -59,7 +61,7 @@ export default function BranchRoadmapPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="pt-32 pb-16 px-6 lg:px-12">
+      <section className="pt-10 sm:pt-12 lg:pt-16 pb-16 px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/doforlove"
@@ -242,7 +244,7 @@ export default function BranchRoadmapPage() {
                     {/* Content */}
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <div className="flex items-center gap-4 mb-3">
+                        <div className="flex items-center gap-4 mb-3 flex-wrap">
                           <span className="text-xs text-[var(--content-muted)] font-light">{num}</span>
                           <h3 className={`text-xl font-light tracking-tight ${
                             isCurrent ? 'text-[var(--accent)]'
@@ -260,6 +262,16 @@ export default function BranchRoadmapPage() {
                             <span className="text-[10px] px-2.5 py-1 border border-[var(--feedback-success)]/30 text-[var(--feedback-success)] rounded-full uppercase tracking-wider font-light">
                               Completado
                             </span>
+                          )}
+                          {/* Premium badge for King/Legend when XP ok but no premium */}
+                          {!canAccessLevel(isPremium, level.rank) && !isLocked && (
+                            <a
+                              href="/pricing"
+                              className="inline-flex items-center gap-1.5 text-[10px] px-2.5 py-1 border border-[var(--accent)]/40 text-[var(--accent)] rounded-full uppercase tracking-wider font-light hover:bg-[var(--accent)]/10 transition-colors"
+                            >
+                              <Crown className="w-3 h-3" />
+                              Premium
+                            </a>
                           )}
                         </div>
                         <p className="text-[var(--content-secondary)] font-light text-sm mb-6">{level.description}</p>
@@ -286,7 +298,7 @@ export default function BranchRoadmapPage() {
                           </div>
                         </div>
 
-                        {isCurrent && !isLocked && (
+                        {isCurrent && !isLocked && canAccessLevel(isPremium, level.rank) && (
                           <Link
                             href={`/doforlove/${branchId}/lessons`}
                             className="mt-8 inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-2.5 hover:opacity-90 transition-opacity duration-400"
@@ -294,6 +306,15 @@ export default function BranchRoadmapPage() {
                             Continuar aprendiendo
                             <ArrowUpRight className="w-4 h-4" />
                           </Link>
+                        )}
+                        {!canAccessLevel(isPremium, level.rank) && !isLocked && (
+                          <a
+                            href="/pricing"
+                            className="mt-8 inline-flex items-center gap-3 text-sm font-light text-[var(--accent)] border border-[var(--accent)]/40 rounded-full px-6 py-2.5 hover:bg-[var(--accent)]/10 transition-all duration-400"
+                          >
+                            <Crown className="w-4 h-4" />
+                            Activar Premium — €10 de por vida
+                          </a>
                         )}
                       </div>
 

@@ -11,14 +11,22 @@ export async function GET() {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
 
-    const progress = await prisma.userProgress.findUnique({
-      where: { userId: session.user.id },
-      include: {
-        branches: true,
-        lessonProgress: true,
-        quizAttempts: true,
-      },
-    })
+    const [progress, userPremium] = await Promise.all([
+      prisma.userProgress.findUnique({
+        where: { userId: session.user.id },
+        include: {
+          branches: true,
+          lessonProgress: true,
+          quizAttempts: true,
+        },
+      }),
+      prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { isPremium: true }
+      })
+    ])
+
+    const isPremium = userPremium?.isPremium ?? false
 
     // Get certificates and graffiti count
     const [certificates, graffitiCount] = await Promise.all([
@@ -55,10 +63,10 @@ export async function GET() {
           quizAttempts: true,
         },
       })
-      return NextResponse.json({ progress: newProgress, certificates: [], graffitiCount: 0 })
+      return NextResponse.json({ progress: newProgress, certificates: [], graffitiCount: 0, isPremium })
     }
 
-    return NextResponse.json({ progress, certificates, graffitiCount })
+    return NextResponse.json({ progress, certificates, graffitiCount, isPremium })
   } catch (error) {
     console.error('Error fetching progress:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

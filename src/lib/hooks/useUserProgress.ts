@@ -22,6 +22,7 @@ interface UserProgress {
 export function useUserProgress() {
   const { data: session, status } = useSession()
   const [progress, setProgress] = useState<UserProgress | null>(null)
+  const [isPremium, setIsPremium] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -37,6 +38,7 @@ export function useUserProgress() {
       if (!response.ok) throw new Error('Error al cargar progreso')
       const data = await response.json()
       setProgress(data.progress || data)
+      setIsPremium(data.isPremium ?? false)
       setError(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error desconocido')
@@ -84,6 +86,7 @@ export function useUserProgress() {
 
   return {
     progress,
+    isPremium,
     isLoading,
     error,
     isAuthenticated: status === 'authenticated',

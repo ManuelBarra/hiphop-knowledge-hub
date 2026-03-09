@@ -1,26 +1,50 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import GraffitiWall from '@/components/GraffitiWall'
 import { Plus, ArrowUpRight } from '@phosphor-icons/react'
 
-export default function GraffitiPage() {
-  const stats = [
-    { label: 'Piezas totales', value: '156' },
-    { label: 'Esta semana', value: '23' },
-    { label: 'Hasta votacion', value: '48h' },
-  ]
+const FILTERS = [
+  { label: 'Todas', value: '' },
+  { label: 'Tags', value: 'tag' },
+  { label: 'Throw-ups', value: 'throwup' },
+  { label: 'Piezas', value: 'piece' },
+  { label: 'Wildstyle', value: 'wildstyle' },
+  { label: 'Characters', value: 'character' },
+]
 
-  const tips = [
-    { num: '01', title: 'Herramientas', desc: 'Usa nuestro canvas digital con diferentes brochas, sprays y efectos para crear tu arte.' },
-    { num: '02', title: 'Votaciones', desc: 'La comunidad vota las mejores piezas. Mientras mas votos, mas XP ganas.' },
-    { num: '03', title: 'Hall of Fame', desc: 'Las piezas mas votadas entran al Hall of Fame permanente de la plataforma.' },
+const tips = [
+  { num: '01', title: 'Herramientas', desc: 'Usa nuestro canvas digital con diferentes brochas, sprays y efectos para crear tu arte.' },
+  { num: '02', title: 'Votaciones', desc: 'La comunidad vota las mejores piezas. Mientras mas votos, mas XP ganas.' },
+  { num: '03', title: 'Hall of Fame', desc: 'Las piezas mas votadas entran al Hall of Fame permanente de la plataforma.' },
+]
+
+export default function GraffitiPage() {
+  const [activeFilter, setActiveFilter] = useState('')
+  const [stats, setStats] = useState({ total: '—', thisWeek: '—', hotCount: '—' })
+
+  useEffect(() => {
+    fetch('/api/graffiti/stats')
+      .then(r => r.json())
+      .then(data => setStats({
+        total: String(data.total),
+        thisWeek: String(data.thisWeek),
+        hotCount: String(data.hotCount),
+      }))
+      .catch(() => {})
+  }, [])
+
+  const statItems = [
+    { label: 'Piezas totales', value: stats.total },
+    { label: 'Esta semana', value: stats.thisWeek },
+    { label: 'Piezas HOT', value: stats.hotCount },
   ]
 
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="pt-40 pb-24 px-6 lg:px-12">
+      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">
           <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
             Graffiti Wall
@@ -44,7 +68,7 @@ export default function GraffitiPage() {
       <section className="px-6 lg:px-12 pb-16">
         <div className="max-w-[90rem] mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[var(--border-subtle)]">
-            {stats.map((stat) => (
+            {statItems.map((stat) => (
               <div key={stat.label} className="py-6 px-6 first:pl-0">
                 <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-2">
                   {stat.label}
@@ -69,16 +93,18 @@ export default function GraffitiPage() {
       <section className="px-6 lg:px-12 pb-12">
         <div className="max-w-[90rem] mx-auto">
           <div className="flex flex-wrap gap-2 py-6 border-y border-[var(--border-subtle)]">
-            {['Todas', 'Tags', 'Throw-ups', 'Piezas', 'Wildstyle', 'Characters'].map((filter) => (
+            {FILTERS.map((filter) => (
               <button
-                key={filter}
+                key={filter.value}
+                onClick={() => setActiveFilter(filter.value)}
+                aria-pressed={activeFilter === filter.value}
                 className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
-                  filter === 'Todas'
+                  activeFilter === filter.value
                     ? 'bg-white text-black'
                     : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-white hover:border-[var(--border-default)]'
                 }`}
               >
-                {filter}
+                {filter.label}
               </button>
             ))}
           </div>
@@ -88,7 +114,7 @@ export default function GraffitiPage() {
       {/* Gallery */}
       <section className="px-6 lg:px-12 pb-24">
         <div className="max-w-[90rem] mx-auto">
-          <GraffitiWall />
+          <GraffitiWall style={activeFilter} />
         </div>
       </section>
 

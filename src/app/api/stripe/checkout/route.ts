@@ -1,10 +1,10 @@
-// POST /api/stripe/checkout - Create checkout session
+// POST /api/stripe/checkout - Create one-time premium checkout session
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
-import { getStripe, PLANS, PlanType } from '@/lib/stripe'
+import { getStripe, PREMIUM_PLAN } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 
-export async function POST(req: Request) {
+export async function POST() {
   try {
     const session = await auth()
 
@@ -12,33 +12,28 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
 
-    const { plan } = await req.json() as { plan: PlanType }
-
-    if (!plan || !PLANS[plan] || plan === 'free') {
-      return NextResponse.json({ error: 'Plan invalido' }, { status: 400 })
-    }
-
-    const selectedPlan = PLANS[plan]
-
-    if (!selectedPlan.priceId) {
+    if (!PREMIUM_PLAN.priceId) {
       return NextResponse.json({ error: 'Price ID no configurado' }, { status: 500 })
     }
 
-    // Get or create Stripe customer
+    // Check if already premium
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { stripeCustomerId: true, email: true, name: true }
+      select: { stripeCustomerId: true, email: true, name: true, isPremium: true }
     })
 
+    if (user?.isPremium) {
+      return NextResponse.json({ error: 'Ya tienes acceso premium' }, { status: 400 })
+    }
+
+    // Get or create Stripe customer
     let customerId = user?.stripeCustomerId
 
     if (!customerId) {
       const customer = await getStripe().customers.create({
         email: user?.email || session.user.email!,
         name: user?.name || session.user.name || undefined,
-        metadata: {
-          userId: session.user.id
-        }
+        metadata: { userId: session.user.id }
       })
 
       customerId = customer.id
@@ -49,30 +44,27 @@ export async function POST(req: Request) {
       })
     }
 
-    // Create checkout session
+    // Create one-time payment checkout session
     const checkoutSession = await getStripe().checkout.sessions.create({
       customer: customerId,
-      mode: 'subscription',
+      mode: 'payment',
       payment_method_types: ['card'],
       line_items: [
         {
-          price: selectedPlan.priceId,
+          price: PREMIUM_PLAN.priceId,
           quantity: 1,
         },
       ],
-      success_url: `${process.env.NEXTAUTH_URL}/pricing?success=true&plan=${plan}`,
+      success_url: `${process.env.NEXTAUTH_URL}/doforlove?premium=success`,
       cancel_url: `${process.env.NEXTAUTH_URL}/pricing?canceled=true`,
       metadata: {
         userId: session.user.id,
-        plan: plan,
       },
-      subscription_data: {
+      payment_intent_data: {
         metadata: {
           userId: session.user.id,
-          plan: plan,
         }
       },
-      allow_promotion_codes: true,
     })
 
     return NextResponse.json({ url: checkoutSession.url })

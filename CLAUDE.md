@@ -4,7 +4,7 @@ Este archivo proporciona orientación a Claude Code (claude.ai/code) para trabaj
 
 ## Descripción del Proyecto
 
-Hip Hop Knowledge Hub (HHKH) - Academia digital inmersiva para la educación en cultura Hip Hop. La plataforma enseña las 6 ramas del Hip Hop (MCing, DJing, Breaking, Graffiti, Conocimiento, Producción) con un sistema de progresión gamificado (Toy → Writer → King → Legend).
+Hip Hop Knowledge Hub (HHKH) - Academia digital inmersiva para la educación en cultura Hip Hop. La plataforma enseña las ramas del Hip Hop (MCing, DJing, Breaking, Graffiti, Conocimiento, Producción) con un sistema de progresión gamificado (Toy → Writer → King → Legend).
 
 ## Comandos
 

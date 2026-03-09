@@ -54,7 +54,7 @@ export default function LeaderboardPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="pt-32 pb-16 px-6 lg:px-12">
+      <section className="pt-10 sm:pt-12 lg:pt-16 pb-16 px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/"

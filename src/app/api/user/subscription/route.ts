@@ -1,4 +1,4 @@
-// GET /api/user/subscription - Get current user subscription
+// GET /api/user/subscription - Get current user premium status
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
@@ -11,32 +11,24 @@ export async function GET() {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
 
-    const subscription = await prisma.subscription.findUnique({
-      where: { userId: session.user.id },
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
       select: {
-        plan: true,
-        status: true,
-        stripeCurrentPeriodEnd: true,
+        isPremium: true,
+        premiumSource: true,
+        premiumGrantedAt: true,
       }
     })
 
-    if (!subscription || subscription.status !== 'active') {
-      return NextResponse.json({
-        plan: 'free',
-        status: 'active',
-        periodEnd: null,
-      })
-    }
-
     return NextResponse.json({
-      plan: subscription.plan,
-      status: subscription.status,
-      periodEnd: subscription.stripeCurrentPeriodEnd,
+      isPremium: user?.isPremium ?? false,
+      source: user?.premiumSource ?? null,
+      grantedAt: user?.premiumGrantedAt ?? null,
     })
   } catch (error) {
     console.error('Subscription fetch error:', error)
     return NextResponse.json(
-      { error: 'Error al obtener suscripcion' },
+      { error: 'Error al obtener estado premium' },
       { status: 500 }
     )
   }

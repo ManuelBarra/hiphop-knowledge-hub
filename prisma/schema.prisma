@@ -6,28 +6,35 @@ generator client {
 }
 
 datasource db {
-  provider  = "sqlite"
-  url       = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
-  id              String            @id @default(cuid())
-  name            String?
-  email           String            @unique
-  emailVerified   DateTime?
-  image           String?
-  password        String?           // Hashed password for credentials auth
-  role            String            @default("user") // user, admin
-  accounts        Account[]
-  sessions        Session[]
-  progress        UserProgress?
-  certificates    Certificate[]
-  graffitiPieces  GraffitiPiece[]
-  achievements    UserAchievement[]
-  subscription    Subscription?
-  stripeCustomerId String?          @unique
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  id               String            @id @default(cuid())
+  name             String?
+  email            String            @unique
+  emailVerified    DateTime?
+  image            String?
+  password         String?           // Hashed password for credentials auth
+  role             String            @default("user") // user, admin
+  isPremium        Boolean           @default(false)
+  premiumGrantedAt DateTime?
+  premiumSource    String?           // 'stripe' | 'promo_code' | 'admin'
+  accounts         Account[]
+  sessions         Session[]
+  progress         UserProgress?
+  certificates     Certificate[]
+  graffitiPieces   GraffitiPiece[]
+  achievements     UserAchievement[]
+  premiumAccess    PremiumAccess?
+  stripeCustomerId String?           @unique
+  artistProfile    Artist?
+  freestyleSessions FreestyleSession[]
+  barAnalyses      BarAnalysis[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 }
 
 // ==================== ACHIEVEMENTS ====================
@@ -66,19 +73,30 @@ model BlogPost {
   @@index([published])
 }
 
-// ==================== STRIPE SUBSCRIPTIONS ====================
+// ==================== PREMIUM ACCESS ====================
 
-model Subscription {
-  id                   String    @id @default(cuid())
-  userId               String    @unique
-  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  stripeSubscriptionId String    @unique
-  stripePriceId        String
-  stripeCurrentPeriodEnd DateTime
-  status               String    // active, canceled, past_due, incomplete
-  plan                 String    // free, writer, king, legend
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
+model PremiumAccess {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeSessionId       String?  @unique
+  stripePaymentIntentId String?
+  promoCode             String?
+  source                String   // 'stripe' | 'promo_code'
+  grantedAt             DateTime @default(now())
+  createdAt             DateTime @default(now())
+}
+
+model PromoCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  batch     String    @default("launch")
+  usedBy    String?
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([code])
+  @@index([usedBy])
 }
 
 model Account {
@@ -257,6 +275,160 @@ model GraffitiComment {
   piece     GraffitiPiece @relation(fields: [pieceId], references: [id], onDelete: Cascade)
   text      String
   createdAt DateTime      @default(now())
+}
+
+// ==================== GRAFFITI BACKGROUNDS ====================
+
+model GraffitiBackground {
+  id          String   @id @default(cuid())
+  name        String
+  city        String
+  country     String
+  imageUrl    String
+  type        String   // 'wall' | 'train' | 'tunnel' | 'outdoor'
+  description String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([type])
+  @@index([isActive])
+}
+
+// ==================== HIP HOP HEADS (ARTISTAS PREMIUM) ====================
+
+model Artist {
+  id          String         @id @default(cuid())
+  userId      String         @unique
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stageName   String
+  bio         String?
+  city        String?
+  country     String?
+  branches    String         @default("[]") // JSON array: ['mcing', 'djing', ...]
+  instagram   String?
+  soundcloud  String?
+  spotify     String?
+  youtube     String?
+  website     String?
+  avatarUrl   String?
+  coverUrl    String?
+  isVerified  Boolean        @default(false)
+  isActive    Boolean        @default(true)
+  tracks      ArtistTrack[]
+  events      ArtistEvent[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([isActive])
+  @@index([isVerified])
+}
+
+model ArtistTrack {
+  id          String   @id @default(cuid())
+  artistId    String
+  artist      Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  title       String
+  soundcloudUrl String?
+  spotifyUrl  String?
+  youtubeUrl  String?
+  coverUrl    String?
+  genre       String?  // boom-bap, trap, lo-fi, drill, conscious, freestyle
+  bpm         Int?
+  releaseYear Int?
+  isForSale   Boolean  @default(false)
+  price       Float?
+  createdAt   DateTime @default(now())
+
+  @@index([artistId])
+}
+
+model ArtistEvent {
+  id          String   @id @default(cuid())
+  artistId    String
+  artist      Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  venue       String?
+  city        String?
+  country     String?
+  eventDate   DateTime
+  ticketUrl   String?
+  imageUrl    String?
+  isOnline    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([artistId])
+  @@index([eventDate])
+}
+
+// ==================== FREESTYLE TRAINER ====================
+
+model Producer {
+  id          String   @id @default(cuid())
+  name        String
+  city        String?
+  country     String?
+  instagram   String?
+  email       String?
+  website     String?
+  soundcloud  String?
+  avatarUrl   String?
+  bio         String?
+  beats       Beat[]
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Beat {
+  id            String   @id @default(cuid())
+  producerId    String
+  producer      Producer @relation(fields: [producerId], references: [id], onDelete: Cascade)
+  title         String
+  bpm           Int
+  key           String?  // 'Am', 'C#m', etc.
+  style         String   // boom-bap, trap, lo-fi, cloud-rap, drill, jazz-rap
+  duration      Int      // segundos
+  audioUrl      String   // URL del audio (SoundCloud embed, S3, etc.)
+  coverUrl      String?
+  price         Float?
+  isExclusive   Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  @@index([style])
+  @@index([isActive])
+}
+
+model FreestyleSession {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  beatId     String
+  durationSec Int     @default(0)
+  wordsUsed  String   @default("[]") // JSON array of words shown
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ==================== ANALIZADOR DE BARRAS ====================
+
+model BarAnalysis {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String?
+  rawText      String   // Texto original del MC
+  syllableData String   @default("{}") // JSON con conteos por verso
+  rhymeScheme  String?  // "AABB", "ABAB", etc.
+  totalBars    Int      @default(0)
+  avgSyllables Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
 }
 
 // ==================== RATE LIMITING ====================

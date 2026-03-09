@@ -84,6 +84,8 @@ function CapButton({ cap, isSelected, onClick }: CapButtonProps) {
       onClick={onClick}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
+      aria-label={`Cápsula ${cap.nameEs}, atajo ${cap.shortcut}`}
+      aria-pressed={isSelected}
       className={`
         relative flex items-center gap-3 px-3 py-2.5 rounded-xl
         transition-all duration-200 text-left group

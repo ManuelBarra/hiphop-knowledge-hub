@@ -37,7 +37,7 @@ export async function GET() {
       totalQuizAttempts,
       totalCertificates,
       totalGraffitiPieces,
-      activeSubscriptions,
+      activePremiumUsers,
       usersByRole,
       recentUsers,
       topUsersByXP,
@@ -52,7 +52,7 @@ export async function GET() {
       prisma.quizAttempt.count(),
       prisma.certificate.count(),
       prisma.graffitiPiece.count(),
-      prisma.subscription.count({ where: { status: 'active' } }),
+      prisma.user.count({ where: { isPremium: true } }),
       prisma.user.groupBy({ by: ['role'], _count: true }),
       prisma.user.findMany({
         take: 10,
@@ -71,29 +71,16 @@ export async function GET() {
       })
     ])
 
-    // Calculate revenue estimate (if subscriptions exist)
-    const subscriptions = await prisma.subscription.findMany({
-      where: { status: 'active' },
-      select: { plan: true }
-    })
-
-    const planPrices: Record<string, number> = {
-      writer: 9.99,
-      king: 19.99,
-      legend: 29.99
-    }
-
-    const monthlyRevenue = subscriptions.reduce((sum, sub) => {
-      return sum + (planPrices[sub.plan] || 0)
-    }, 0)
+    // Revenue estimate: €10 per premium user (one-time, approximate)
+    const estimatedRevenue = activePremiumUsers * 10
 
     return NextResponse.json({
       overview: {
         totalUsers,
         verifiedUsers,
         verificationRate: totalUsers > 0 ? Math.round((verifiedUsers / totalUsers) * 100) : 0,
-        activeSubscriptions,
-        monthlyRevenue: monthlyRevenue.toFixed(2)
+        activePremiumUsers,
+        estimatedRevenue: estimatedRevenue.toFixed(2)
       },
       growth: {
         today: newUsersToday,
@@ -106,14 +93,14 @@ export async function GET() {
         certificates: totalCertificates,
         graffitiPieces: totalGraffitiPieces
       },
-      usersByRole: usersByRole.map(r => ({ role: r.role, count: r._count })),
+      usersByRole: usersByRole.map((r) => ({ role: r.role, count: r._count })),
       recentUsers,
-      topUsers: topUsersByXP.map(p => ({
+      topUsers: topUsersByXP.map((p) => ({
         name: p.user.name || p.user.email,
         xp: p.totalPoints,
         streak: p.currentStreak
       })),
-      branchStats: lessonsByBranch.map(b => ({
+      branchStats: lessonsByBranch.map((b) => ({
         branch: b.branchId,
         totalXP: b._sum.points || 0,
         users: b._count

@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, HelpCircle, Save, Loader2, Check, X } from 'lucide-react';
 
-import SprayCanvas, { type SprayCanvasRef } from '@/components/graffiti/SprayCanvas';
+import SprayCanvas, { type SprayCanvasRef, type ToolType } from '@/components/graffiti/SprayCanvas';
 import CapSelector from '@/components/graffiti/CapSelector';
 import ColorPalette from '@/components/graffiti/ColorPalette';
 import DistanceIndicator from '@/components/graffiti/DistanceIndicator';
 import CanvasToolbar, { ShortcutsModal } from '@/components/graffiti/CanvasToolbar';
+import BackgroundSelector from '@/components/graffiti/BackgroundSelector';
 
 import { type CapType, getCap, getCapByShortcut } from '@/data/spray-caps';
 import { getDefaultColor } from '@/data/spray-colors';
@@ -20,8 +21,10 @@ import {
   MAX_DISTANCE,
   DISTANCE_STEP,
 } from '@/lib/spray-engine';
+import type { GraffitiBackground } from '@/types';
 
 type GraffitiStyle = 'tag' | 'throwup' | 'piece' | 'wildstyle' | 'character';
+type Step = 'select-background' | 'draw';
 
 const styleOptions: { value: GraffitiStyle; label: string }[] = [
   { value: 'tag', label: 'Tag' },
@@ -36,6 +39,10 @@ function GraffitiCreateContent() {
   const searchParams = useSearchParams();
   const challenge = searchParams.get('challenge');
 
+  // Step flow
+  const [step, setStep] = useState<Step>('select-background');
+  const [selectedBackground, setSelectedBackground] = useState<GraffitiBackground | null>(null);
+
   // Canvas ref
   const canvasRef = useRef<SprayCanvasRef>(null);
 
@@ -43,6 +50,8 @@ function GraffitiCreateContent() {
   const [selectedCap, setSelectedCap] = useState<CapType>('thin');
   const [selectedColor, setSelectedColor] = useState(getDefaultColor());
   const [distance, setDistance] = useState(DEFAULT_DISTANCE);
+  const [activeTool, setActiveTool] = useState<ToolType>('spray');
+  const [blendMode, setBlendMode] = useState<GlobalCompositeOperation>('source-over');
 
   // View state
   const [showGrid, setShowGrid] = useState(false);
@@ -135,6 +144,36 @@ function GraffitiCreateContent() {
         if (cap) {
           setSelectedCap(cap.type);
         }
+        return;
+      }
+
+      if (key === 'a' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        handleZoomIn();
+        return;
+      }
+
+      if (key === 'z' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        handleZoomOut();
+        return;
+      }
+
+      if (key === 's' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setActiveTool('spray');
+        return;
+      }
+
+      if (key === 'f' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setActiveTool('fill');
+        return;
+      }
+
+      if (key === 'e' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setActiveTool('eraser');
         return;
       }
 
@@ -259,6 +298,22 @@ function GraffitiCreateContent() {
 
   const currentCap = getCap(selectedCap);
 
+  // Step 1: background selector
+  if (step === 'select-background') {
+    return (
+      <BackgroundSelector
+        onSelect={(bg) => {
+          setSelectedBackground(bg);
+          setStep('draw');
+        }}
+        onSkip={() => {
+          setSelectedBackground(null);
+          setStep('draw');
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-zinc-950 flex flex-col">
       {/* Top Navigation */}
@@ -275,6 +330,11 @@ function GraffitiCreateContent() {
           {challenge && (
             <span className="text-xs px-2 py-1 bg-amber-500/20 text-amber-400 rounded-full">
               Reto: {challenge}
+            </span>
+          )}
+          {selectedBackground && (
+            <span className="text-xs px-2 py-1 bg-zinc-800 text-zinc-300 rounded-full hidden sm:inline">
+              📍 {selectedBackground.city}
             </span>
           )}
           <h1 className="text-lg font-bold text-white">
@@ -310,10 +370,16 @@ function GraffitiCreateContent() {
         onZoomOut={handleZoomOut}
         onZoomReset={handleZoomReset}
         onShowShortcuts={() => setShowShortcuts(true)}
+        onApplyOutline={() => { canvasRef.current?.applyOutline(); updateHistoryState(); }}
+        onApplyDropShadow={() => { canvasRef.current?.applyDropShadow(); updateHistoryState(); }}
         canUndo={canUndo}
         canRedo={canRedo}
         showGrid={showGrid}
         zoom={zoom}
+        activeTool={activeTool}
+        onToolChange={setActiveTool}
+        blendMode={blendMode}
+        onBlendModeChange={setBlendMode}
       />
 
       {/* Error Toast */}
@@ -341,8 +407,19 @@ function GraffitiCreateContent() {
         </aside>
 
         {/* Canvas Area */}
-        <main className="flex-1 flex flex-col min-w-0">
-          <div className="flex-1 flex items-center justify-center p-4 overflow-auto bg-zinc-950">
+        <main className="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+          {/* Blurred location atmosphere behind the canvas */}
+          {selectedBackground && (
+            <div
+              className="absolute inset-0 bg-cover bg-center scale-110"
+              style={{
+                backgroundImage: `url(${selectedBackground.imageUrl})`,
+                filter: 'blur(12px) brightness(0.35)',
+              }}
+            />
+          )}
+
+          <div className="relative flex-1 flex items-center justify-center p-4 overflow-auto">
             <SprayCanvas
               ref={canvasRef}
               width={1920}
@@ -353,6 +430,9 @@ function GraffitiCreateContent() {
               showGrid={showGrid}
               zoom={zoom}
               className="max-w-full"
+              backgroundImageUrl={selectedBackground?.imageUrl}
+              activeTool={activeTool}
+              blendMode={blendMode}
             />
           </div>
 

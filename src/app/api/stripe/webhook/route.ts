@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import Stripe from 'stripe'
-import { getStripe, getPlanByPriceId } from '@/lib/stripe'
+import { getStripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 
 export async function POST(req: Request) {
@@ -35,21 +35,9 @@ export async function POST(req: Request) {
         break
       }
 
-      case 'customer.subscription.updated': {
-        const subscription = event.data.object as Stripe.Subscription
-        await handleSubscriptionUpdate(subscription)
-        break
-      }
-
-      case 'customer.subscription.deleted': {
-        const subscription = event.data.object as Stripe.Subscription
-        await handleSubscriptionDeleted(subscription)
-        break
-      }
-
-      case 'invoice.payment_failed': {
-        const invoice = event.data.object as Stripe.Invoice
-        await handlePaymentFailed(invoice)
+      case 'payment_intent.payment_failed': {
+        const paymentIntent = event.data.object as Stripe.PaymentIntent
+        console.error('Payment failed for user:', paymentIntent.metadata?.userId)
         break
       }
     }
@@ -63,113 +51,37 @@ export async function POST(req: Request) {
 
 async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
   const userId = session.metadata?.userId
-  const subscriptionId = session.subscription as string
-
-  if (!userId || !subscriptionId) {
-    console.error('Missing userId or subscriptionId in checkout session')
-    return
-  }
-
-  const subscriptionData = await getStripe().subscriptions.retrieve(subscriptionId)
-  const priceId = subscriptionData.items.data[0]?.price.id
-  const plan = getPlanByPriceId(priceId) || session.metadata?.plan || 'writer'
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const periodEnd = (subscriptionData as any).current_period_end as number
-
-  await prisma.subscription.upsert({
-    where: { userId },
-    create: {
-      userId,
-      stripeSubscriptionId: subscriptionId,
-      stripePriceId: priceId,
-      stripeCurrentPeriodEnd: new Date(periodEnd * 1000),
-      status: subscriptionData.status,
-      plan: plan,
-    },
-    update: {
-      stripeSubscriptionId: subscriptionId,
-      stripePriceId: priceId,
-      stripeCurrentPeriodEnd: new Date(periodEnd * 1000),
-      status: subscriptionData.status,
-      plan: plan,
-    }
-  })
-}
-
-async function handleSubscriptionUpdate(subscription: Stripe.Subscription) {
-  const userId = subscription.metadata?.userId
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const periodEnd = (subscription as any).current_period_end as number
 
   if (!userId) {
-    // Try to find user by customer ID
-    const customer = await getStripe().customers.retrieve(subscription.customer as string)
-    if ('deleted' in customer) return
-
-    const user = await prisma.user.findFirst({
-      where: { stripeCustomerId: customer.id }
-    })
-
-    if (!user) {
-      console.error('User not found for subscription update')
-      return
-    }
-
-    const priceId = subscription.items.data[0]?.price.id
-    const plan = getPlanByPriceId(priceId) || subscription.metadata?.plan || 'writer'
-
-    await prisma.subscription.upsert({
-      where: { userId: user.id },
-      create: {
-        userId: user.id,
-        stripeSubscriptionId: subscription.id,
-        stripePriceId: priceId,
-        stripeCurrentPeriodEnd: new Date(periodEnd * 1000),
-        status: subscription.status,
-        plan: plan,
-      },
-      update: {
-        stripePriceId: priceId,
-        stripeCurrentPeriodEnd: new Date(periodEnd * 1000),
-        status: subscription.status,
-        plan: plan,
-      }
-    })
+    console.error('Missing userId in checkout session metadata')
     return
   }
 
-  const priceId = subscription.items.data[0]?.price.id
-  const plan = getPlanByPriceId(priceId) || subscription.metadata?.plan || 'writer'
+  const now = new Date()
 
-  await prisma.subscription.update({
-    where: { userId },
-    data: {
-      stripePriceId: priceId,
-      stripeCurrentPeriodEnd: new Date(periodEnd * 1000),
-      status: subscription.status,
-      plan: plan,
-    }
-  })
-}
-
-async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
-  await prisma.subscription.updateMany({
-    where: { stripeSubscriptionId: subscription.id },
-    data: {
-      status: 'canceled',
-      plan: 'free',
-    }
-  })
-}
-
-async function handlePaymentFailed(invoice: Stripe.Invoice) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const subscriptionId = (invoice as any).subscription as string | null
-
-  if (subscriptionId) {
-    await prisma.subscription.updateMany({
-      where: { stripeSubscriptionId: subscriptionId },
-      data: { status: 'past_due' }
-    })
-  }
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: userId },
+      data: {
+        isPremium: true,
+        premiumGrantedAt: now,
+        premiumSource: 'stripe',
+      },
+    }),
+    prisma.premiumAccess.upsert({
+      where: { userId },
+      create: {
+        userId,
+        stripeSessionId: session.id,
+        stripePaymentIntentId: session.payment_intent as string | undefined,
+        source: 'stripe',
+        grantedAt: now,
+      },
+      update: {
+        stripeSessionId: session.id,
+        stripePaymentIntentId: session.payment_intent as string | undefined,
+        grantedAt: now,
+      },
+    }),
+  ])
 }

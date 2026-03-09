@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import {
   Circle,
   BeerBottle,
+  Microphone,
   Users,
   ArrowUpRight,
   Clock,
@@ -25,6 +26,16 @@ const games = [
     available: true,
   },
   {
+    id: 'freestyle',
+    title: 'Freestyle Trainer',
+    description: '10 beats de productores reales. Palabras aleatorias del universo Hip Hop para entrenar tu freestyle.',
+    Icon: Microphone,
+    players: '1 jugador',
+    duration: 'Libre',
+    difficulty: 'Variable',
+    available: true,
+  },
+  {
     id: 'drinking',
     title: 'Drinking Game',
     description: 'Preguntas, retos y reglas para pasarla bien con tu crew. Bebe con responsabilidad.',
@@ -40,7 +51,7 @@ export default function GamesPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="pt-40 pb-24 px-6 lg:px-12">
+      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -51,8 +62,8 @@ export default function GamesPage() {
               Having Fun
             </span>
             <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
-              Juegos{' '}
-              <span className="italic text-[var(--accent)]">Hip Hop</span>
+              For{' '}
+              <span className="italic text-[var(--accent)]">Fun</span>
             </h1>
             <div className="mt-8 max-w-xl">
               <p className="text-[var(--content-secondary)] font-light leading-relaxed">

@@ -20,6 +20,9 @@ export type LessonCategory =
   | 'teoria'
   | 'practica'
   | 'profesional'
+  | 'vocabulario'
+  | 'sound-design'
+  | 'conocimiento'
 
 export const CATEGORY_LABELS: Record<LessonCategory, string> = {
   fundamentos: 'Fundamentos',
@@ -27,7 +30,10 @@ export const CATEGORY_LABELS: Record<LessonCategory, string> = {
   historia: 'Historia',
   teoria: 'Teoría',
   practica: 'Práctica',
-  profesional: 'Profesional'
+  profesional: 'Profesional',
+  vocabulario: 'Vocabulario',
+  'sound-design': 'Sound Design',
+  conocimiento: 'Conocimiento'
 }
 
 // ==================== EJERCICIOS ====================
@@ -134,6 +140,7 @@ export interface Resource {
   title: string
   url: string
   description?: string
+  duration?: string
 }
 
 // ==================== LECCIONES ====================
@@ -241,6 +248,144 @@ export interface BibliographyEntry {
   url: string
   type: 'book' | 'article' | 'archive' | 'documentary' | 'website'
   description: string
+}
+
+// ==================== GRAFFITI BACKGROUNDS ====================
+export type GraffitiBackgroundType = 'wall' | 'train' | 'tunnel' | 'outdoor'
+
+export interface GraffitiBackground {
+  id: string
+  name: string
+  city: string
+  country: string
+  imageUrl: string
+  type: GraffitiBackgroundType
+  description?: string
+}
+
+// ==================== HIP HOP HEADS ====================
+export type ArtistBranch = 'mcing' | 'djing' | 'breaking' | 'graffiti' | 'knowledge' | 'production'
+
+export interface ArtistTrack {
+  id: string
+  artistId: string
+  title: string
+  soundcloudUrl?: string
+  spotifyUrl?: string
+  youtubeUrl?: string
+  coverUrl?: string
+  genre?: string
+  bpm?: number
+  releaseYear?: number
+  isForSale: boolean
+  price?: number
+}
+
+export interface ArtistEvent {
+  id: string
+  artistId: string
+  title: string
+  description?: string
+  venue?: string
+  city?: string
+  country?: string
+  eventDate: string
+  ticketUrl?: string
+  imageUrl?: string
+  isOnline: boolean
+}
+
+export interface Artist {
+  id: string
+  userId: string
+  stageName: string
+  bio?: string
+  city?: string
+  country?: string
+  branches: ArtistBranch[]
+  instagram?: string
+  soundcloud?: string
+  spotify?: string
+  youtube?: string
+  website?: string
+  avatarUrl?: string
+  coverUrl?: string
+  isVerified: boolean
+  tracks: ArtistTrack[]
+  events: ArtistEvent[]
+}
+
+// ==================== FREESTYLE TRAINER ====================
+export type BeatStyle = 'boom-bap' | 'trap' | 'lo-fi' | 'cloud-rap' | 'drill' | 'jazz-rap' | 'conscious'
+
+export interface Producer {
+  id: string
+  name: string
+  city?: string
+  country?: string
+  instagram?: string
+  email?: string
+  website?: string
+  soundcloud?: string
+  avatarUrl?: string
+  bio?: string
+}
+
+export interface Beat {
+  id: string
+  producerId: string
+  producer: Producer
+  title: string
+  bpm: number
+  key?: string
+  style: BeatStyle
+  duration: number
+  audioUrl: string
+  coverUrl?: string
+  price?: number
+  isExclusive: boolean
+}
+
+export interface FreestyleWord {
+  word: string
+  category: string // rama del curriculum de origen
+  difficulty: 'easy' | 'medium' | 'hard'
+}
+
+// ==================== ANALIZADOR DE BARRAS ====================
+export type RhymeScheme = 'AABB' | 'ABAB' | 'ABBA' | 'AAAA' | 'mixed' | 'free'
+
+export interface SyllableVerse {
+  text: string
+  syllables: number
+  words: number
+  stressPattern?: string // 'da-DUM-da-DUM' etc.
+  rhymeEnd?: string      // últimas sílabas para detectar rima
+}
+
+export interface BarAnalysisResult {
+  verses: SyllableVerse[]
+  totalBars: number
+  avgSyllables: number
+  minSyllables: number
+  maxSyllables: number
+  rhymeScheme: RhymeScheme
+  rhymeGroups: Record<string, number[]> // ending → line indices
+}
+
+// ==================== TUTORIALES DE MÁQUINAS ====================
+export type MachineType = 'mpc' | 'sp404' | 'roland404' | 'akai-force' | 'maschine' | 'push'
+export type HipHopStyle = 'boom-bap' | 'trap' | 'lo-fi' | 'cloud-rap' | 'drill' | 'jazz-rap' | 'conscious' | 'crunk' | 'gangsta'
+
+export interface MachineTutorial {
+  id: string
+  machine: MachineType
+  title: string
+  description: string
+  videoId: string
+  level: RankLevel
+  style?: HipHopStyle
+  duration?: string
 }
 
 // ==================== HELPERS ====================

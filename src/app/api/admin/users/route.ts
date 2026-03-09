@@ -52,8 +52,8 @@ export async function GET(req: Request) {
           progress: {
             select: { totalPoints: true, currentStreak: true }
           },
-          subscription: {
-            select: { plan: true, status: true }
+          premiumAccess: {
+            select: { source: true, grantedAt: true }
           },
           _count: {
             select: {

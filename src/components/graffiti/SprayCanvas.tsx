@@ -5,6 +5,10 @@ import { type CapDefinition } from '@/data/spray-caps';
 import {
   generateSprayParticles,
   renderSprayToCanvas,
+  renderEraserToCanvas,
+  floodFill,
+  applyOutlineToCanvas,
+  applyDropShadow,
   interpolatePoints,
   calculateVelocity,
   getInterpolationSpacing,
@@ -14,6 +18,8 @@ import {
   MAX_HISTORY_SIZE,
   type Point,
 } from '@/lib/spray-engine';
+
+export type ToolType = 'spray' | 'fill' | 'eraser';
 
 // ════════════════════════════════════════════════════════════════
 // TYPES
@@ -28,6 +34,9 @@ export interface SprayCanvasProps {
   showGrid?: boolean;
   zoom?: number;
   className?: string;
+  backgroundImageUrl?: string;
+  activeTool?: ToolType;
+  blendMode?: GlobalCompositeOperation;
 }
 
 export interface SprayCanvasRef {
@@ -40,6 +49,48 @@ export interface SprayCanvasRef {
   canRedo: () => boolean;
   getImageData: () => string | null;
   isEmpty: () => boolean;
+  applyOutline: (color?: string, thickness?: number) => void;
+  applyDropShadow: (color?: string, blur?: number, offsetX?: number, offsetY?: number) => void;
+}
+
+// ════════════════════════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════════════════════════
+
+/** Load an image and return it — resolves even on error (returns null). */
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload  = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+/** Composite background + paint layer into a new canvas and return it. */
+function buildExportCanvas(
+  bgImage: HTMLImageElement | null,
+  paintCanvas: HTMLCanvasElement,
+  width: number,
+  height: number,
+): HTMLCanvasElement {
+  const out = document.createElement('canvas');
+  out.width  = width;
+  out.height = height;
+  const ctx = out.getContext('2d')!;
+
+  // 1. Background
+  if (bgImage) {
+    ctx.drawImage(bgImage, 0, 0, width, height);
+  } else {
+    ctx.fillStyle = '#1a1a1a';
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  // 2. Paint strokes on top
+  ctx.drawImage(paintCanvas, 0, 0);
+  return out;
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -56,401 +107,301 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     showGrid = false,
     zoom = 1,
     className = '',
+    backgroundImageUrl,
+    activeTool = 'spray',
+    blendMode = 'source-over',
   },
   ref
 ) {
-  // Canvas refs
+  // Loaded bg image — kept only for export compositing
+  const bgImageRef = useRef<HTMLImageElement | null>(null);
+
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef    = useRef<HTMLCanvasElement>(null);
+  // Offscreen canvas contains ONLY paint strokes (transparent base)
   const offscreenCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Drawing state
-  const isDrawingRef = useRef(false);
-  const lastPointRef = useRef<Point | null>(null);
-  const lastTimeRef = useRef<number>(0);
+  const isDrawingRef  = useRef(false);
+  const lastPointRef  = useRef<Point | null>(null);
+  const lastTimeRef   = useRef<number>(0);
 
-  // History for undo/redo
   const [historyStack, setHistoryStack] = useState<ImageData[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
 
   // ══════════════════════════════════════════════════════════════
-  // INITIALIZATION
+  // INITIALIZATION  — transparent offscreen + load bg for export
   // ══════════════════════════════════════════════════════════════
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Set up main canvas
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
 
-    // Create offscreen canvas for double buffering
     const offscreen = document.createElement('canvas');
-    offscreen.width = width;
+    offscreen.width  = width;
     offscreen.height = height;
     offscreenCanvasRef.current = offscreen;
 
-    // Fill with dark background
-    const offCtx = offscreen.getContext('2d');
-    if (offCtx) {
-      offCtx.fillStyle = '#1a1a1a';
-      offCtx.fillRect(0, 0, width, height);
-    }
+    const offCtx = offscreen.getContext('2d')!;
 
-    // Initial render
-    ctx.drawImage(offscreen, 0, 0);
+    // Paint layer starts fully transparent
+    offCtx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
 
-    // Save initial state to history
-    const initialState = createCanvasSnapshot(ctx, width, height);
+    const initialState = createCanvasSnapshot(offCtx, width, height);
     setHistoryStack([initialState]);
     setHistoryIndex(0);
-  }, [width, height]);
+
+    // Load bg image async — only needed at export time
+    if (backgroundImageUrl) {
+      loadImage(backgroundImageUrl).then((img) => {
+        bgImageRef.current = img;
+      });
+    } else {
+      bgImageRef.current = null;
+    }
+  }, [width, height, backgroundImageUrl]);
 
   // ══════════════════════════════════════════════════════════════
-  // CURSOR UPDATE
+  // CURSOR
   // ══════════════════════════════════════════════════════════════
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    canvas.style.cursor = generateSprayCursor(cap, distance, color);
-  }, [cap, distance, color]);
-
-  // ══════════════════════════════════════════════════════════════
-  // GRID DRAWING
-  // ══════════════════════════════════════════════════════════════
-
-  const drawGrid = useCallback((ctx: CanvasRenderingContext2D) => {
-    if (!showGrid) return;
-
-    const gridSize = 50;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-    ctx.lineWidth = 0.5;
-
-    // Vertical lines
-    for (let x = gridSize; x < width; x += gridSize) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-      ctx.stroke();
+    if (activeTool === 'fill') {
+      canvas.style.cursor = 'crosshair';
+    } else if (activeTool === 'eraser') {
+      canvas.style.cursor = generateSprayCursor(cap, distance * 1.5, '#ffffff');
+    } else {
+      canvas.style.cursor = generateSprayCursor(cap, distance, color);
     }
-
-    // Horizontal lines
-    for (let y = gridSize; y < height; y += gridSize) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-      ctx.stroke();
-    }
-
-    // Center lines (stronger)
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-    ctx.lineWidth = 1;
-
-    // Vertical center
-    ctx.beginPath();
-    ctx.moveTo(width / 2, 0);
-    ctx.lineTo(width / 2, height);
-    ctx.stroke();
-
-    // Horizontal center
-    ctx.beginPath();
-    ctx.moveTo(0, height / 2);
-    ctx.lineTo(width, height / 2);
-    ctx.stroke();
-
-    ctx.restore();
-  }, [showGrid, width, height]);
+  }, [cap, distance, color, activeTool]);
 
   // ══════════════════════════════════════════════════════════════
-  // COMPOSITE TO VISIBLE CANVAS
+  // COMPOSITE: offscreen paint → visible canvas
   // ══════════════════════════════════════════════════════════════
 
   const compositeToVisible = useCallback(() => {
-    const canvas = canvasRef.current;
+    const canvas    = canvasRef.current;
     const offscreen = offscreenCanvasRef.current;
     if (!canvas || !offscreen) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Clear and draw offscreen content
+    const ctx = canvas.getContext('2d')!;
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(offscreen, 0, 0);
 
-    // Draw grid overlay
-    drawGrid(ctx);
-  }, [width, height, drawGrid]);
+    // Grid overlay
+    if (showGrid) {
+      const gridSize = 50;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 0.5;
+      for (let x = gridSize; x < width; x += gridSize) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+      }
+      for (let y = gridSize; y < height; y += gridSize) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(width / 2, 0); ctx.lineTo(width / 2, height); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, height / 2); ctx.lineTo(width, height / 2); ctx.stroke();
+      ctx.restore();
+    }
+  }, [width, height, showGrid]);
 
-  // Update visible canvas when grid changes
   useEffect(() => {
     compositeToVisible();
   }, [showGrid, compositeToVisible]);
 
   // ══════════════════════════════════════════════════════════════
-  // SPRAY DRAWING
+  // SPRAY
   // ══════════════════════════════════════════════════════════════
 
   const spray = useCallback((x: number, y: number, velocity: number) => {
     const offscreen = offscreenCanvasRef.current;
     if (!offscreen) return;
 
-    const ctx = offscreen.getContext('2d');
-    if (!ctx) return;
+    const ctx = offscreen.getContext('2d')!;
+    const result = generateSprayParticles(x, y, { cap, distance, velocity, color });
 
-    const result = generateSprayParticles(x, y, {
-      cap,
-      distance,
-      velocity,
-      color,
-    });
+    if (activeTool === 'eraser') {
+      renderEraserToCanvas(ctx, result);
+    } else {
+      renderSprayToCanvas(ctx, result, blendMode);
+    }
 
-    renderSprayToCanvas(ctx, result);
     compositeToVisible();
-  }, [cap, distance, color, compositeToVisible]);
+  }, [cap, distance, color, activeTool, blendMode, compositeToVisible]);
 
   // ══════════════════════════════════════════════════════════════
-  // MOUSE EVENT HANDLERS
+  // POINTER EVENTS
   // ══════════════════════════════════════════════════════════════
 
   const getCanvasPoint = useCallback((clientX: number, clientY: number): Point | null => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
-
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = width / rect.width;
+    const rect   = canvas.getBoundingClientRect();
+    const scaleX = width  / rect.width;
     const scaleY = height / rect.height;
-
-    return {
-      x: (clientX - rect.left) * scaleX,
-      y: (clientY - rect.top) * scaleY,
-    };
+    return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
   }, [width, height]);
+
+  const saveSnapshot = useCallback((offCtx: CanvasRenderingContext2D) => {
+    const snapshot = createCanvasSnapshot(offCtx, width, height);
+    setHistoryStack(prev => {
+      const next = prev.slice(0, historyIndex + 1);
+      next.push(snapshot);
+      while (next.length > MAX_HISTORY_SIZE) next.shift();
+      return next;
+    });
+    setHistoryIndex(prev => Math.min(prev + 1, MAX_HISTORY_SIZE - 1));
+  }, [historyIndex, width, height]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
     e.preventDefault();
     const point = getCanvasPoint(e.clientX, e.clientY);
     if (!point) return;
 
+    if (activeTool === 'fill') {
+      const offscreen = offscreenCanvasRef.current;
+      if (!offscreen) return;
+      const ctx = offscreen.getContext('2d')!;
+      floodFill(ctx, point.x, point.y, color, width, height);
+      compositeToVisible();
+      saveSnapshot(ctx);
+      return;
+    }
+
     isDrawingRef.current = true;
     lastPointRef.current = point;
-    lastTimeRef.current = performance.now();
-
-    // Initial spray at click point
+    lastTimeRef.current  = performance.now();
     spray(point.x, point.y, 0.1);
-
-    // Capture pointer for smooth drawing outside canvas
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
-  }, [getCanvasPoint, spray]);
+  }, [getCanvasPoint, spray, activeTool, color, width, height, compositeToVisible, saveSnapshot]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
     if (!isDrawingRef.current) return;
-
     const point = getCanvasPoint(e.clientX, e.clientY);
     if (!point || !lastPointRef.current) return;
 
-    const now = performance.now();
+    const now       = performance.now();
     const deltaTime = now - lastTimeRef.current;
-    const velocity = calculateVelocity(lastPointRef.current, point, deltaTime);
+    const velocity  = calculateVelocity(lastPointRef.current, point, deltaTime);
+    const spacing   = getInterpolationSpacing(cap);
+    const points    = interpolatePoints(lastPointRef.current, point, spacing);
 
-    // Interpolate points for smooth strokes
-    const spacing = getInterpolationSpacing(cap);
-    const points = interpolatePoints(lastPointRef.current, point, spacing);
-
-    // Spray at each interpolated point
-    for (const p of points) {
-      spray(p.x, p.y, velocity);
-    }
+    for (const p of points) spray(p.x, p.y, velocity);
 
     lastPointRef.current = point;
-    lastTimeRef.current = now;
+    lastTimeRef.current  = now;
   }, [getCanvasPoint, spray, cap]);
 
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
     if (!isDrawingRef.current) return;
-
     isDrawingRef.current = false;
     lastPointRef.current = null;
 
-    // Save state to history after stroke completes
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Get current state from offscreen canvas
     const offscreen = offscreenCanvasRef.current;
     if (!offscreen) return;
-
-    const offCtx = offscreen.getContext('2d');
-    if (!offCtx) return;
-
-    const snapshot = createCanvasSnapshot(offCtx, width, height);
-
-    setHistoryStack(prev => {
-      // Remove any future states if we're not at the end
-      const newStack = prev.slice(0, historyIndex + 1);
-      newStack.push(snapshot);
-
-      // Limit history size
-      while (newStack.length > MAX_HISTORY_SIZE) {
-        newStack.shift();
-      }
-
-      return newStack;
-    });
-
-    setHistoryIndex(prev => Math.min(prev + 1, MAX_HISTORY_SIZE - 1));
-
-    // Release pointer capture
+    const offCtx = offscreen.getContext('2d')!;
+    saveSnapshot(offCtx);
     (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-  }, [historyIndex, width, height]);
+  }, [saveSnapshot]);
 
   // ══════════════════════════════════════════════════════════════
-  // TOUCH HANDLERS (for mobile)
+  // TOUCH EVENTS
   // ══════════════════════════════════════════════════════════════
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     e.preventDefault();
     if (e.touches.length !== 1) return;
-
     const touch = e.touches[0];
     const point = getCanvasPoint(touch.clientX, touch.clientY);
     if (!point) return;
-
     isDrawingRef.current = true;
     lastPointRef.current = point;
-    lastTimeRef.current = performance.now();
-
+    lastTimeRef.current  = performance.now();
     spray(point.x, point.y, 0.1);
   }, [getCanvasPoint, spray]);
 
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     if (!isDrawingRef.current || e.touches.length !== 1) return;
-
     const touch = e.touches[0];
     const point = getCanvasPoint(touch.clientX, touch.clientY);
     if (!point || !lastPointRef.current) return;
 
-    const now = performance.now();
+    const now       = performance.now();
     const deltaTime = now - lastTimeRef.current;
-    const velocity = calculateVelocity(lastPointRef.current, point, deltaTime);
+    const velocity  = calculateVelocity(lastPointRef.current, point, deltaTime);
+    const spacing   = getInterpolationSpacing(cap);
+    const points    = interpolatePoints(lastPointRef.current, point, spacing);
 
-    const spacing = getInterpolationSpacing(cap);
-    const points = interpolatePoints(lastPointRef.current, point, spacing);
-
-    for (const p of points) {
-      spray(p.x, p.y, velocity);
-    }
-
+    for (const p of points) spray(p.x, p.y, velocity);
     lastPointRef.current = point;
-    lastTimeRef.current = now;
+    lastTimeRef.current  = now;
   }, [getCanvasPoint, spray, cap]);
 
   const handleTouchEnd = useCallback(() => {
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     lastPointRef.current = null;
-
-    // Save to history
     const offscreen = offscreenCanvasRef.current;
     if (!offscreen) return;
-
-    const offCtx = offscreen.getContext('2d');
-    if (!offCtx) return;
-
-    const snapshot = createCanvasSnapshot(offCtx, width, height);
-
-    setHistoryStack(prev => {
-      const newStack = prev.slice(0, historyIndex + 1);
-      newStack.push(snapshot);
-      while (newStack.length > MAX_HISTORY_SIZE) {
-        newStack.shift();
-      }
-      return newStack;
-    });
-
-    setHistoryIndex(prev => Math.min(prev + 1, MAX_HISTORY_SIZE - 1));
-  }, [historyIndex, width, height]);
+    saveSnapshot(offscreen.getContext('2d')!);
+  }, [saveSnapshot]);
 
   // ══════════════════════════════════════════════════════════════
-  // IMPERATIVE METHODS (exposed via ref)
+  // IMPERATIVE API
   // ══════════════════════════════════════════════════════════════
 
   useImperativeHandle(ref, () => ({
     undo: () => {
       if (historyIndex <= 0) return false;
-
       const newIndex = historyIndex - 1;
       const snapshot = historyStack[newIndex];
-
       const offscreen = offscreenCanvasRef.current;
       if (!offscreen || !snapshot) return false;
-
-      const ctx = offscreen.getContext('2d');
-      if (!ctx) return false;
-
+      const ctx = offscreen.getContext('2d')!;
       restoreCanvasSnapshot(ctx, snapshot);
       compositeToVisible();
       setHistoryIndex(newIndex);
-
       return true;
     },
 
     redo: () => {
       if (historyIndex >= historyStack.length - 1) return false;
-
       const newIndex = historyIndex + 1;
       const snapshot = historyStack[newIndex];
-
       const offscreen = offscreenCanvasRef.current;
       if (!offscreen || !snapshot) return false;
-
-      const ctx = offscreen.getContext('2d');
-      if (!ctx) return false;
-
+      const ctx = offscreen.getContext('2d')!;
       restoreCanvasSnapshot(ctx, snapshot);
       compositeToVisible();
       setHistoryIndex(newIndex);
-
       return true;
     },
 
     clear: () => {
       const offscreen = offscreenCanvasRef.current;
       if (!offscreen) return;
-
-      const ctx = offscreen.getContext('2d');
-      if (!ctx) return;
-
-      ctx.fillStyle = '#1a1a1a';
-      ctx.fillRect(0, 0, width, height);
+      const ctx = offscreen.getContext('2d')!;
+      ctx.clearRect(0, 0, width, height);
       compositeToVisible();
-
-      // Save cleared state to history
-      const snapshot = createCanvasSnapshot(ctx, width, height);
-      setHistoryStack(prev => {
-        const newStack = prev.slice(0, historyIndex + 1);
-        newStack.push(snapshot);
-        while (newStack.length > MAX_HISTORY_SIZE) {
-          newStack.shift();
-        }
-        return newStack;
-      });
-      setHistoryIndex(prev => Math.min(prev + 1, MAX_HISTORY_SIZE - 1));
+      saveSnapshot(ctx);
     },
 
     save: () => {
       const offscreen = offscreenCanvasRef.current;
       if (!offscreen) return;
-
+      const out  = buildExportCanvas(bgImageRef.current, offscreen, width, height);
       const link = document.createElement('a');
       link.download = `graffiti-${Date.now()}.png`;
-      link.href = offscreen.toDataURL('image/png');
+      link.href = out.toDataURL('image/png');
       link.click();
     },
 
@@ -463,14 +414,29 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     getImageData: () => {
       const offscreen = offscreenCanvasRef.current;
       if (!offscreen) return null;
-      return offscreen.toDataURL('image/png');
+      return buildExportCanvas(bgImageRef.current, offscreen, width, height).toDataURL('image/png');
     },
 
-    isEmpty: () => {
-      // Check if canvas only has the initial background
-      return historyIndex <= 0;
+    isEmpty: () => historyIndex <= 0,
+
+    applyOutline: (outlineColor = '#000000', thickness = 6) => {
+      const offscreen = offscreenCanvasRef.current;
+      if (!offscreen) return;
+      const ctx = offscreen.getContext('2d')!;
+      applyOutlineToCanvas(ctx, width, height, outlineColor, thickness);
+      compositeToVisible();
+      saveSnapshot(ctx);
     },
-  }), [historyIndex, historyStack, compositeToVisible, width, height]);
+
+    applyDropShadow: (shadowColor = '#000000', blur = 20, offsetX = 10, offsetY = 10) => {
+      const offscreen = offscreenCanvasRef.current;
+      if (!offscreen) return;
+      const ctx = offscreen.getContext('2d')!;
+      applyDropShadow(ctx, width, height, shadowColor, blur, offsetX, offsetY);
+      compositeToVisible();
+      saveSnapshot(ctx);
+    },
+  }), [historyIndex, historyStack, compositeToVisible, width, height, saveSnapshot]);
 
   // ══════════════════════════════════════════════════════════════
   // RENDER
@@ -479,23 +445,35 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden ${className}`}
+      className={`relative overflow-hidden rounded-lg shadow-2xl ${className}`}
       style={{
         transform: `scale(${zoom})`,
         transformOrigin: 'center center',
+        // Aspect ratio matches canvas dimensions
+        aspectRatio: `${width} / ${height}`,
+        width: '100%',
       }}
     >
+      {/* ── Layer 1: Location background (CSS — always visible) ── */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundColor: '#111111',
+          backgroundImage:    backgroundImageUrl ? `url(${backgroundImageUrl})` : undefined,
+          backgroundSize:     'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+
+      {/* ── Layer 2: Paint strokes (transparent canvas) ── */}
       <canvas
         ref={canvasRef}
         width={width}
         height={height}
-        className="block bg-zinc-900 rounded-lg shadow-2xl"
-        style={{
-          width: '100%',
-          height: 'auto',
-          aspectRatio: `${width} / ${height}`,
-          touchAction: 'none',
-        }}
+        role="img"
+        aria-label="Canvas de graffiti — dibuja con el ratón o táctil"
+        className="absolute inset-0 w-full h-full"
+        style={{ touchAction: 'none' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

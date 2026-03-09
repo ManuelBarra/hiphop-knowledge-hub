@@ -246,20 +246,267 @@ export function calculateVelocity(
 // ════════════════════════════════════════════════════════════════
 
 /**
- * Render spray particles to a canvas context
+ * Render spray particles using radial gradients for realistic spray texture.
+ * Each particle is a soft gradient circle, blended with globalAlpha.
+ * Supports blend modes for multiply (shadows) and screen (highlights).
  */
 export function renderSprayToCanvas(
   ctx: CanvasRenderingContext2D,
-  result: SprayResult
+  result: SprayResult,
+  blendMode: GlobalCompositeOperation = 'source-over'
 ): void {
   const { particles, rgb } = result;
 
+  ctx.save();
+  ctx.globalCompositeOperation = blendMode;
+
   for (const particle of particles) {
-    ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${particle.opacity})`;
+    const r = particle.size * 2.5;
+    const grad = ctx.createRadialGradient(
+      particle.x, particle.y, 0,
+      particle.x, particle.y, r
+    );
+    const a = particle.opacity;
+    grad.addColorStop(0,   `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${Math.min(a * 1.2, 1)})`);
+    grad.addColorStop(0.4, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a})`);
+    grad.addColorStop(0.8, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a * 0.3})`);
+    grad.addColorStop(1,   `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+
+    ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+    ctx.arc(particle.x, particle.y, r, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  ctx.restore();
+}
+
+/**
+ * Render eraser stroke using destination-out composite operation.
+ * Erases paint revealing the background image or fill color.
+ */
+export function renderEraserToCanvas(
+  ctx: CanvasRenderingContext2D,
+  result: SprayResult
+): void {
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+
+  for (const particle of result.particles) {
+    const r = particle.size * 4;
+    const grad = ctx.createRadialGradient(
+      particle.x, particle.y, 0,
+      particle.x, particle.y, r
+    );
+    grad.addColorStop(0,   `rgba(0,0,0,${particle.opacity})`);
+    grad.addColorStop(0.6, `rgba(0,0,0,${particle.opacity * 0.5})`);
+    grad.addColorStop(1,   'rgba(0,0,0,0)');
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Scanline flood fill at pixel coordinates.
+ * Fills an area of similar color with the target color.
+ * @param tolerance 0-255 — color difference threshold
+ */
+export function floodFill(
+  ctx: CanvasRenderingContext2D,
+  startX: number,
+  startY: number,
+  fillColor: string,
+  width: number,
+  height: number,
+  tolerance = 32
+): void {
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+
+  const sx = Math.round(startX);
+  const sy = Math.round(startY);
+  if (sx < 0 || sx >= width || sy < 0 || sy >= height) return;
+
+  // Parse fill color
+  const tmp = document.createElement('canvas').getContext('2d')!;
+  tmp.fillStyle = fillColor;
+  tmp.fillRect(0, 0, 1, 1);
+  const [fr, fg, fb, fa] = Array.from(tmp.getImageData(0, 0, 1, 1).data);
+
+  const idx = (y: number, x: number) => (y * width + x) * 4;
+  const target = idx(sy, sx);
+  const tr = data[target], tg = data[target + 1], tb = data[target + 2], ta = data[target + 3];
+
+  // Don't fill if already same color
+  if (tr === fr && tg === fg && tb === fb && ta === fa) return;
+
+  const withinTolerance = (i: number) => {
+    return (
+      Math.abs(data[i]     - tr) <= tolerance &&
+      Math.abs(data[i + 1] - tg) <= tolerance &&
+      Math.abs(data[i + 2] - tb) <= tolerance &&
+      Math.abs(data[i + 3] - ta) <= tolerance
+    );
+  };
+
+  const visited = new Uint8Array(width * height);
+  const stack: number[] = [sy * width + sx];
+  visited[sy * width + sx] = 1;
+
+  while (stack.length > 0) {
+    const pos = stack.pop()!;
+    const x = pos % width;
+    const y = Math.floor(pos / width);
+    const i = pos * 4;
+
+    data[i]     = fr;
+    data[i + 1] = fg;
+    data[i + 2] = fb;
+    data[i + 3] = fa;
+
+    const neighbors = [
+      pos - width, // up
+      pos + width, // down
+      pos - 1,     // left
+      pos + 1,     // right
+    ];
+
+    for (const n of neighbors) {
+      if (n < 0 || n >= width * height) continue;
+      const nx = n % width;
+      const ny = Math.floor(n / width);
+      // Prevent wrapping across left/right edges
+      if (Math.abs(nx - x) > 1) continue;
+      if (nx < 0 || nx >= width || ny < 0 || ny >= height) continue;
+      if (!visited[n] && withinTolerance(n * 4)) {
+        visited[n] = 1;
+        stack.push(n);
+      }
+    }
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+}
+
+/**
+ * Apply auto-outline around all non-background areas.
+ * Detects alpha edges and draws a stroke around painted regions.
+ */
+export function applyOutlineToCanvas(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  outlineColor = '#000000',
+  thickness = 4,
+  bgColor = '#1a1a1a'
+): void {
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const data = imageData.data;
+
+  // Parse background color to detect unpainted pixels
+  const bgRgb = hexToRgbValues(bgColor);
+
+  const isPainted = (i: number): boolean => {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    return !(
+      Math.abs(r - bgRgb.r) < 20 &&
+      Math.abs(g - bgRgb.g) < 20 &&
+      Math.abs(b - bgRgb.b) < 20
+    );
+  };
+
+  // Find edge pixels
+  const edgeMap = new Uint8Array(width * height);
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const i = (y * width + x) * 4;
+      if (!isPainted(i)) continue;
+      // Check if any neighbor is unpainted
+      const neighbors = [
+        ((y - 1) * width + x) * 4,
+        ((y + 1) * width + x) * 4,
+        (y * width + x - 1) * 4,
+        (y * width + x + 1) * 4,
+      ];
+      if (neighbors.some(n => !isPainted(n))) {
+        edgeMap[y * width + x] = 1;
+      }
+    }
+  }
+
+  // Draw outline using canvas stroke
+  const tmp = document.createElement('canvas');
+  tmp.width = width;
+  tmp.height = height;
+  const tmpCtx = tmp.getContext('2d')!;
+
+  // Put edge map as mask
+  const maskData = tmpCtx.createImageData(width, height);
+  for (let i = 0; i < edgeMap.length; i++) {
+    if (edgeMap[i]) {
+      maskData.data[i * 4]     = 0;
+      maskData.data[i * 4 + 1] = 0;
+      maskData.data[i * 4 + 2] = 0;
+      maskData.data[i * 4 + 3] = 255;
+    }
+  }
+  tmpCtx.putImageData(maskData, 0, 0);
+
+  // Draw outline by stroking expanded area
+  ctx.save();
+  ctx.strokeStyle = outlineColor;
+  ctx.lineWidth = thickness;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.drawImage(tmp, 0, 0);
+  ctx.restore();
+}
+
+/**
+ * Apply drop shadow to all painted areas.
+ */
+export function applyDropShadow(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  shadowColor = '#000000',
+  blur = 20,
+  offsetX = 8,
+  offsetY = 8
+): void {
+  // Snapshot current content
+  const snapshot = ctx.getImageData(0, 0, width, height);
+
+  // Draw shadow layer below
+  const tmp = document.createElement('canvas');
+  tmp.width = width;
+  tmp.height = height;
+  const tmpCtx = tmp.getContext('2d')!;
+  tmpCtx.putImageData(snapshot, 0, 0);
+
+  ctx.save();
+  ctx.shadowColor = shadowColor;
+  ctx.shadowBlur = blur;
+  ctx.shadowOffsetX = offsetX;
+  ctx.shadowOffsetY = offsetY;
+  ctx.drawImage(tmp, 0, 0);
+  ctx.restore();
+
+  // Redraw original on top (no shadow)
+  ctx.putImageData(snapshot, 0, 0);
+}
+
+// Internal helper
+function hexToRgbValues(hex: string): { r: number; g: number; b: number } {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) }
+    : { r: 0, g: 0, b: 0 };
 }
 
 /**

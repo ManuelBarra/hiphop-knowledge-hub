@@ -82,8 +82,8 @@ export default function RootLayout({
               {/* Navigation */}
               <Navbar />
 
-              {/* Main Content */}
-              <main className="relative min-h-screen">
+              {/* Main Content — padding-top matches fixed navbar height */}
+              <main className="relative min-h-screen pt-16 sm:pt-[72px] lg:pt-20">
                 {children}
               </main>
 

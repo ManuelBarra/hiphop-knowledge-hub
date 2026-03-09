@@ -12,7 +12,10 @@ import {
   Gift,
   ChartLineUp,
   Hexagon,
-  Scroll
+  Scroll,
+  BookOpen,
+  Wrench,
+  Users,
 } from '@phosphor-icons/react';
 import {
   textRevealStagger,
@@ -113,7 +116,7 @@ function HeroSection() {
   const y = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
 
   return (
-    <section ref={ref} className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-20 sm:pt-24 lg:pt-28 pb-8 sm:pb-12">
+    <section ref={ref} className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12">
       <motion.div style={{ opacity, y }} className="max-w-[90rem] mx-auto w-full">
         {/* Fragmented large typography - Responsive sizes */}
         <motion.div
@@ -149,8 +152,8 @@ function HeroSection() {
           transition={{ delay: 0.8, duration: 0.8, ease: jomorEase }}
           className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light tracking-wide max-w-2xl leading-relaxed mt-8 sm:mt-10"
         >
-          La guía definitiva de los 6 elementos del Hip Hop.
-          <span className="block mt-1">Aprende a tu ritmo. Sube de nivel. Certifícate.</span>
+          119 lecciones. 6 ramas. Herramientas creativas, juegos y comunidad.
+          <span className="block mt-1">Todo lo que necesitas para vivir la cultura Hip Hop.</span>
         </motion.p>
 
         {/* Badges */}
@@ -216,6 +219,96 @@ function HeroSection() {
           </span>
         </motion.div>
       </motion.div>
+    </section>
+  );
+}
+
+// ════════════════════════════════════════════════════════════════
+// EXPLAINER SECTION
+// ════════════════════════════════════════════════════════════════
+
+const explainerCards = [
+  {
+    icon: BookOpen,
+    title: 'Curriculum estructurado',
+    description: '119 lecciones en 6 ramas. Progresión clara de Toy a Legend con contenido verificado y recursos reales.',
+    color: 'var(--element-knowledge)',
+  },
+  {
+    icon: Wrench,
+    title: 'Herramientas creativas',
+    description: 'Canvas de graffiti digital, analizador de barras para MCs, freestyle trainer con beats de productores reales.',
+    color: 'var(--element-mcing)',
+  },
+  {
+    icon: Users,
+    title: 'Comunidad activa',
+    description: 'Leaderboard, perfiles de Hip Hop Heads y Graffiti Wall pública donde toda la escena puede dejar su firma.',
+    color: 'var(--element-djing)',
+  },
+  {
+    icon: Certificate,
+    title: 'Certificaciones reales',
+    description: 'Al completar cada rama obtenés un certificado verificable con código único. Algo concreto que mostrar.',
+    color: 'var(--element-graffiti)',
+  },
+];
+
+function ExplainerSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-10%' });
+
+  return (
+    <section ref={ref} className="py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div className="max-w-[90rem] mx-auto">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: jomorEase }}
+          className="mb-12 sm:mb-16 lg:mb-20"
+        >
+          <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
+            Qué es Hip Hop for Life
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight max-w-3xl">
+            Una academia digital de Hip Hop.{' '}
+            <span className="text-[var(--accent)] italic">Con las herramientas que necesitás.</span>
+          </h2>
+          <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-2xl leading-relaxed">
+            No es un blog ni un canal de YouTube. Es una plataforma construida para que puedas aprender, practicar y demostrar lo que sabés. Desde el primer tag hasta el certificado.
+          </p>
+        </motion.div>
+
+        {/* Cards grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {explainerCards.map((card, index) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 40 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, ease: jomorEase, delay: 0.15 + index * 0.1 }}
+              className="group relative p-6 sm:p-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-base)]/40 backdrop-blur-sm hover:border-[var(--border-strong)] transition-colors duration-500"
+            >
+              {/* Icon */}
+              <div
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-5 sm:mb-6 transition-transform duration-500 group-hover:scale-110"
+                style={{ backgroundColor: `${card.color}15`, border: `1px solid ${card.color}25` }}
+              >
+                <card.icon size={22} style={{ color: card.color }} weight="duotone" />
+              </div>
+
+              {/* Content */}
+              <h3 className="text-base sm:text-lg text-white font-light tracking-tight mb-2 sm:mb-3">
+                {card.title}
+              </h3>
+              <p className="text-[var(--content-secondary)] text-xs sm:text-sm font-light leading-relaxed">
+                {card.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -430,6 +523,119 @@ function FeaturedSection() {
             />
           ))}
           {/* Bottom border for last card */}
+          <div className="border-t border-[var(--border-subtle)]" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ════════════════════════════════════════════════════════════════
+// PLATFORM FEATURES SECTION
+// ════════════════════════════════════════════════════════════════
+
+const platformFeatures = [
+  {
+    number: '01',
+    name: 'Do It For Love',
+    description: 'Curriculum de 6 ramas con niveles Toy → Legend',
+    href: '/doforlove',
+  },
+  {
+    number: '02',
+    name: 'Graffiti Challenge',
+    description: 'Canvas de spray digital con fondos de spots reales',
+    href: '/graffiti',
+  },
+  {
+    number: '03',
+    name: 'Hip Hop Heads',
+    description: 'Perfiles verificados de artistas y figuras de la escena',
+    href: '/hiphop-heads',
+  },
+  {
+    number: '04',
+    name: 'Analizador de Barras',
+    description: 'Cuenta sílabas y analiza esquemas de rima en tiempo real',
+    href: '/tools/bar-counter',
+  },
+  {
+    number: '05',
+    name: 'Ranking',
+    description: 'Los MCs, writers y b-boys con más XP de la plataforma',
+    href: '/leaderboard',
+  },
+  {
+    number: '06',
+    name: 'For Fun',
+    description: 'Freestyle Trainer, Pasapalabra, Drinking Game y más',
+    href: '/games',
+  },
+];
+
+function PlatformFeaturesSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-5%' });
+
+  return (
+    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-t border-[var(--border-subtle)]">
+      <div className="max-w-[90rem] mx-auto">
+        {/* Section header */}
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: jomorEase }}
+          className="mb-10 sm:mb-14 lg:mb-20"
+        >
+          <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
+            La plataforma
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white font-extralight mt-3 sm:mt-4 tracking-tight">
+            Más que lecciones
+          </h2>
+        </motion.div>
+
+        {/* Feature list */}
+        <div>
+          {platformFeatures.map((feature, index) => (
+            <motion.div
+              key={feature.name}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, ease: jomorEase, delay: 0.1 + index * 0.08 }}
+            >
+              <Link
+                href={feature.href}
+                className="group flex items-center justify-between py-5 sm:py-6 lg:py-8 border-t border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors duration-700"
+              >
+                {/* Left: number + name + description */}
+                <div className="flex items-center gap-4 sm:gap-6 lg:gap-10 min-w-0">
+                  <span className="shrink-0 text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] font-light tracking-[0.12em] sm:tracking-[0.15em] uppercase">
+                    {feature.number}
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-lg sm:text-xl md:text-2xl lg:text-3xl text-white font-extralight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-500">
+                      {feature.name}
+                    </span>
+                    <span className="block text-xs sm:text-sm text-[var(--content-muted)] font-light mt-0.5 sm:mt-1">
+                      {feature.description}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right: arrow */}
+                <motion.div
+                  className="shrink-0 ml-4 opacity-0 group-hover:opacity-100 transition-all duration-500"
+                  whileHover={{ x: 4 }}
+                >
+                  <ArrowUpRight size={16} className="sm:hidden text-[var(--accent)]" />
+                  <ArrowUpRight size={20} className="hidden sm:block text-[var(--accent)]" />
+                </motion.div>
+              </Link>
+            </motion.div>
+          ))}
+          {/* Bottom border */}
           <div className="border-t border-[var(--border-subtle)]" />
         </div>
       </div>
@@ -721,9 +927,11 @@ export default function HomePage() {
   return (
     <div className="relative">
       <HeroSection />
+      <ExplainerSection />
       <MethodologySection />
       <TaglineSection />
       <FeaturedSection />
+      <PlatformFeaturesSection />
       <AboutSection />
       <MindsetSection />
       <DoForLoveSection />

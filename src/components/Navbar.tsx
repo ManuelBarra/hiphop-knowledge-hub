@@ -10,12 +10,12 @@ import { jomorEase } from '@/lib/motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const navLinks = [
-  { href: '/doforlove', label: 'El Camino' },
-  { href: '/graffiti', label: 'Graffiti Challenge' },
-  { href: '/games', label: 'Juegos' },
-  { href: '/leaderboard', label: 'Ranking' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/resources', label: 'Recursos' },
+  { href: '/doforlove',    label: 'Do It For Love' },
+  { href: '/graffiti',     label: 'Graffiti Challenge' },
+  { href: '/hiphop-heads', label: 'Hip Hop Heads' },
+  { href: '/blog',         label: 'Blog' },
+  { href: '/tools',        label: 'Set Skills' },
+  { href: '/games',        label: 'For Fun' },
 ];
 
 export default function Navbar() {
@@ -44,9 +44,9 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[var(--surface-base)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]'
+          ? 'bg-[var(--surface-base)]/95 backdrop-blur-lg border-b border-[var(--border-subtle)]/60 shadow-[0_1px_0_0_rgba(255,255,255,0.03)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -60,16 +60,16 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Navigation - Hidden below lg (1024px) */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative text-[var(--content-secondary)] hover:text-[var(--content-primary)] text-[10px] xl:text-[11px] font-light uppercase tracking-[0.08em] xl:tracking-[0.1em] transition-colors duration-500 group"
+                className="relative text-[var(--content-secondary)] hover:text-[var(--content-primary)] text-[10px] xl:text-[11px] font-light uppercase tracking-[0.06em] xl:tracking-[0.08em] transition-colors duration-500 group whitespace-nowrap"
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-[var(--content-primary)] group-hover:w-full transition-all duration-500" />
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-[var(--accent)] group-hover:w-full transition-all duration-500" />
               </Link>
             ))}
           </div>
