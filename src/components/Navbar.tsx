@@ -12,10 +12,11 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 const navLinks = [
   { href: '/doforlove',         label: 'Do It For Love' },
   { href: '/graffiti',          label: 'Graffiti Challenge' },
+  { href: '/games',             label: 'Freestyle Trainer & Games' },
+  { href: '/tools/bar-counter', label: 'Cereal bars' },
   { href: '/hiphop-heads',      label: 'Hip Hop Heads' },
-  { href: '/tools/bar-counter', label: 'Barras' },
+  { href: '/blog',              label: 'blog & News' },
   { href: '/leaderboard',       label: 'Ranking' },
-  { href: '/games',             label: 'For Fun' },
 ];
 
 export default function Navbar() {
