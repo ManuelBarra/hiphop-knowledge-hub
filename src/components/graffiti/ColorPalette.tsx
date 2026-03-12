@@ -78,19 +78,19 @@ export default function ColorPalette({
 
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
-      <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+      <h3 className="text-xs font-bold text-[var(--content-secondary)] uppercase tracking-wider">
         Colores
       </h3>
 
       {/* Current Color Display */}
-      <div className="flex items-center gap-3 p-2 bg-zinc-900/50 rounded-lg border border-zinc-800">
+      <div className="flex items-center gap-3 p-2 bg-[var(--surface-raised)] rounded-lg border border-[var(--border-default)]">
         <div
-          className="w-10 h-10 rounded-lg border-2 border-zinc-600"
+          className="w-10 h-10 rounded-lg border-2 border-[var(--border-strong)]"
           style={{ backgroundColor: selectedColor }}
         />
         <div className="flex-1">
-          <div className="text-sm font-medium text-white">Color Actual</div>
-          <div className="text-xs text-zinc-500 font-mono uppercase">
+          <div className="text-sm font-medium text-[var(--content-primary)]">Color Actual</div>
+          <div className="text-xs text-[var(--content-secondary)] font-mono uppercase">
             {selectedColor}
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function ColorPalette({
       {/* Recent Colors */}
       {recentColors.length > 0 && (
         <div className="space-y-1.5">
-          <span className="text-xs text-zinc-500">Recientes</span>
+          <span className="text-xs text-[var(--content-secondary)]">Recientes</span>
           <div className="flex flex-wrap gap-1.5">
             {recentColors.map((color, index) => (
               <ColorButton
@@ -115,7 +115,7 @@ export default function ColorPalette({
       )}
 
       {/* Color Categories */}
-      <div className="space-y-1 max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-700">
+      <div className="space-y-1 max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-[var(--surface-elevated)]">
         {COLOR_CATEGORIES.map(category => (
           <CategorySection
             key={category.id}
@@ -131,12 +131,12 @@ export default function ColorPalette({
       </div>
 
       {/* Custom Color Picker */}
-      <div className="pt-2 border-t border-zinc-800">
+      <div className="pt-2 border-t border-[var(--border-default)]">
         <button
           onClick={() => setShowCustomPicker(!showCustomPicker)}
           className="flex items-center gap-2 w-full px-3 py-2 rounded-lg
-                     bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700
-                     text-sm text-zinc-400 hover:text-white transition-colors"
+                     bg-[var(--surface-raised)] border border-[var(--border-default)] hover:border-[var(--border-strong)]
+                     text-sm text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
         >
           <Eyedropper size={16} />
           <span>Color Personalizado</span>
@@ -159,8 +159,8 @@ export default function ColorPalette({
                 />
                 <button
                   onClick={handleCustomColorApply}
-                  className="w-full px-3 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600
-                             text-sm font-medium text-white transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)]
+                             text-sm font-medium text-[var(--content-primary)] transition-colors"
                 >
                   Aplicar Color
                 </button>
@@ -201,13 +201,13 @@ function CategorySection({
         aria-expanded={isExpanded}
         aria-label={`${isExpanded ? 'Contraer' : 'Expandir'} categoría ${category.nameEs}`}
         className="flex items-center justify-between w-full px-3 py-2
-                   bg-zinc-800/50 hover:bg-zinc-800 transition-colors text-left"
+                   bg-[var(--surface-overlay)] hover:bg-[var(--surface-overlay)] transition-colors text-left"
       >
-        <span className="text-sm text-zinc-300">{category.nameEs}</span>
+        <span className="text-sm text-[var(--content-primary)]">{category.nameEs}</span>
         {isExpanded ? (
-          <CaretUp size={16} className="text-zinc-500" aria-hidden="true" />
+          <CaretUp size={16} className="text-[var(--content-secondary)]" aria-hidden="true" />
         ) : (
-          <CaretDown size={16} className="text-zinc-500" aria-hidden="true" />
+          <CaretDown size={16} className="text-[var(--content-secondary)]" aria-hidden="true" />
         )}
       </button>
 
@@ -219,7 +219,7 @@ function CategorySection({
             exit={{ height: 0 }}
             className="overflow-hidden"
           >
-            <div className="p-2 bg-zinc-900/30 flex flex-wrap gap-1.5">
+            <div className="p-2 bg-[var(--surface-raised)] flex flex-wrap gap-1.5">
               {colors.map(color => (
                 <ColorButton
                   key={color.id}
@@ -271,10 +271,10 @@ function ColorButton({
       className={`
         ${sizeClasses} rounded-md transition-all duration-150
         ${isSelected
-          ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-900'
-          : 'hover:ring-1 hover:ring-zinc-500'
+          ? 'ring-2 ring-[var(--content-primary)] ring-offset-2 ring-offset-[var(--surface-raised)]'
+          : 'hover:ring-1 hover:ring-[var(--border-strong)]'
         }
-        ${isLight ? 'border border-zinc-600' : ''}
+        ${isLight ? 'border border-[var(--border-strong)]' : ''}
       `}
       style={{ backgroundColor: color }}
       title={name || color}

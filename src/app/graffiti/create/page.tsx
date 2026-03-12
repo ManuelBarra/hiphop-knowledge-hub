@@ -315,12 +315,12 @@ function GraffitiCreateContent() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col">
+    <div className="min-h-screen bg-[var(--surface-base)] flex flex-col">
       {/* Top Navigation */}
-      <header className="flex items-center justify-between px-4 py-3 bg-zinc-900/80 backdrop-blur-md border-b border-zinc-800">
+      <header className="flex items-center justify-between px-4 py-3 bg-[var(--surface-raised)] backdrop-blur-md border-b border-[var(--border-default)]">
         <Link
           href="/graffiti"
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
         >
           <ArrowLeft className="w-5 h-5" />
           <span className="hidden sm:inline">Volver a Galeria</span>
@@ -333,11 +333,11 @@ function GraffitiCreateContent() {
             </span>
           )}
           {selectedBackground && (
-            <span className="text-xs px-2 py-1 bg-zinc-800 text-zinc-300 rounded-full hidden sm:inline">
+            <span className="text-xs px-2 py-1 bg-[var(--surface-overlay)] text-[var(--content-primary)] rounded-full hidden sm:inline">
               📍 {selectedBackground.city}
             </span>
           )}
-          <h1 className="text-lg font-bold text-white">
+          <h1 className="text-lg font-bold text-[var(--content-primary)]">
             Crear Pieza
           </h1>
         </div>
@@ -345,14 +345,14 @@ function GraffitiCreateContent() {
         <div className="flex items-center gap-2">
           <button
             onClick={handleOpenSaveModal}
-            className="flex items-center gap-2 px-3 py-1.5 bg-amber-500 text-black rounded-lg hover:bg-amber-400 transition-colors font-medium text-sm"
+            className="flex items-center gap-2 px-3 py-1.5 bg-amber-500 text-[var(--content-inverse)] rounded-lg hover:bg-amber-400 transition-colors font-medium text-sm"
           >
             <Save className="w-4 h-4" />
             <span className="hidden sm:inline">Publicar</span>
           </button>
           <button
             onClick={() => setShowShortcuts(true)}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors p-2"
+            className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors p-2"
           >
             <HelpCircle className="w-5 h-5" />
           </button>
@@ -389,7 +389,7 @@ function GraffitiCreateContent() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-red-500 text-white rounded-lg shadow-lg"
+            className="absolute top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-red-500 text-[var(--content-primary)] rounded-lg shadow-lg"
           >
             {saveError}
           </motion.div>
@@ -399,7 +399,7 @@ function GraffitiCreateContent() {
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Panel - Caps (Desktop) */}
-        <aside className="hidden lg:block w-64 p-4 bg-zinc-900/50 border-r border-zinc-800 overflow-y-auto">
+        <aside className="hidden lg:block w-64 p-4 bg-[var(--surface-raised)] border-r border-[var(--border-default)] overflow-y-auto">
           <CapSelector
             selectedCap={selectedCap}
             onSelectCap={setSelectedCap}
@@ -436,7 +436,7 @@ function GraffitiCreateContent() {
             />
           </div>
 
-          <div className="px-4 py-3 bg-zinc-900/80 border-t border-zinc-800">
+          <div className="px-4 py-3 bg-[var(--surface-raised)] border-t border-[var(--border-default)]">
             <DistanceIndicator
               distance={distance}
               onDistanceChange={setDistance}
@@ -445,7 +445,7 @@ function GraffitiCreateContent() {
         </main>
 
         {/* Right Panel - Colors (Desktop) */}
-        <aside className="hidden lg:block w-72 p-4 bg-zinc-900/50 border-l border-zinc-800 overflow-y-auto">
+        <aside className="hidden lg:block w-72 p-4 bg-[var(--surface-raised)] border-l border-[var(--border-default)] overflow-y-auto">
           <ColorPalette
             selectedColor={selectedColor}
             onSelectColor={setSelectedColor}
@@ -454,18 +454,18 @@ function GraffitiCreateContent() {
       </div>
 
       {/* Mobile Bottom Tabs */}
-      <div className="lg:hidden flex border-t border-zinc-800">
+      <div className="lg:hidden flex border-t border-[var(--border-default)]">
         <button
           onClick={() => setShowMobilePanel(showMobilePanel === 'caps' ? null : 'caps')}
           className={`flex-1 py-3 text-center text-sm font-medium transition-colors
-            ${showMobilePanel === 'caps' ? 'bg-zinc-800 text-white' : 'bg-zinc-900 text-zinc-400'}`}
+            ${showMobilePanel === 'caps' ? 'bg-[var(--surface-overlay)] text-[var(--content-primary)]' : 'bg-[var(--surface-raised)] text-[var(--content-secondary)]'}`}
         >
           Capsulas
         </button>
         <button
           onClick={() => setShowMobilePanel(showMobilePanel === 'colors' ? null : 'colors')}
           className={`flex-1 py-3 text-center text-sm font-medium transition-colors
-            ${showMobilePanel === 'colors' ? 'bg-zinc-800 text-white' : 'bg-zinc-900 text-zinc-400'}`}
+            ${showMobilePanel === 'colors' ? 'bg-[var(--surface-overlay)] text-[var(--content-primary)]' : 'bg-[var(--surface-raised)] text-[var(--content-secondary)]'}`}
         >
           Colores
         </button>
@@ -479,7 +479,7 @@ function GraffitiCreateContent() {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="lg:hidden fixed bottom-12 left-0 right-0 max-h-[50vh] bg-zinc-900 border-t border-zinc-700 overflow-y-auto z-40"
+            className="lg:hidden fixed bottom-12 left-0 right-0 max-h-[50vh] bg-[var(--surface-raised)] border-t border-[var(--border-strong)] overflow-y-auto z-40"
           >
             <div className="p-4">
               {showMobilePanel === 'caps' && (
@@ -527,7 +527,7 @@ function GraffitiCreateContent() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={e => e.stopPropagation()}
-              className="bg-zinc-900 rounded-2xl p-6 w-full max-w-md border border-zinc-700"
+              className="bg-[var(--surface-raised)] rounded-2xl p-6 w-full max-w-md border border-[var(--border-strong)]"
             >
               {saveSuccess ? (
                 <div className="text-center py-8">
@@ -537,19 +537,19 @@ function GraffitiCreateContent() {
                     transition={{ type: 'spring', damping: 10 }}
                     className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
                   >
-                    <Check className="w-8 h-8 text-white" />
+                    <Check className="w-8 h-8 text-[var(--content-primary)]" />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-white mb-2">Pieza Publicada</h3>
-                  <p className="text-zinc-400">+50 XP en Graffiti</p>
+                  <h3 className="text-xl font-bold text-[var(--content-primary)] mb-2">Pieza Publicada</h3>
+                  <p className="text-[var(--content-secondary)]">+50 XP en Graffiti</p>
                 </div>
               ) : (
                 <>
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-xl font-bold text-white">Publicar Pieza</h3>
+                    <h3 className="text-xl font-bold text-[var(--content-primary)]">Publicar Pieza</h3>
                     <button
                       onClick={() => setShowSaveModal(false)}
                       disabled={isSaving}
-                      className="text-zinc-400 hover:text-white disabled:opacity-50"
+                      className="text-[var(--content-secondary)] hover:text-[var(--content-primary)] disabled:opacity-50"
                     >
                       <X className="w-5 h-5" />
                     </button>
@@ -557,7 +557,7 @@ function GraffitiCreateContent() {
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-zinc-300 mb-2">
+                      <label className="block text-sm font-medium text-[var(--content-primary)] mb-2">
                         Titulo de la pieza
                       </label>
                       <input
@@ -566,13 +566,13 @@ function GraffitiCreateContent() {
                         onChange={e => setPieceTitle(e.target.value)}
                         placeholder="Mi pieza increible"
                         disabled={isSaving}
-                        className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 disabled:opacity-50"
+                        className="w-full px-4 py-3 bg-[var(--surface-overlay)] border border-[var(--border-strong)] rounded-lg text-[var(--content-primary)] placeholder-zinc-500 focus:outline-none focus:border-amber-500 disabled:opacity-50"
                         maxLength={50}
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-zinc-300 mb-2">
+                      <label className="block text-sm font-medium text-[var(--content-primary)] mb-2">
                         Estilo
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -583,8 +583,8 @@ function GraffitiCreateContent() {
                             disabled={isSaving}
                             className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 ${
                               pieceStyle === option.value
-                                ? 'bg-amber-500 text-black'
-                                : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                                ? 'bg-amber-500 text-[var(--content-inverse)]'
+                                : 'bg-[var(--surface-overlay)] text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]'
                             }`}
                           >
                             {option.label}
@@ -610,7 +610,7 @@ function GraffitiCreateContent() {
                     <button
                       onClick={handleSaveToGallery}
                       disabled={isSaving || !pieceTitle.trim()}
-                      className="w-full py-3 bg-amber-500 text-black font-bold rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-amber-500 text-[var(--content-inverse)] font-bold rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isSaving ? (
                         <>
@@ -625,7 +625,7 @@ function GraffitiCreateContent() {
                       )}
                     </button>
 
-                    <p className="text-xs text-zinc-500 text-center">
+                    <p className="text-xs text-[var(--content-secondary)] text-center">
                       Ganaras 50 XP al publicar tu pieza
                     </p>
                   </div>
@@ -642,7 +642,7 @@ function GraffitiCreateContent() {
 export default function GraffitiCreatePage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--surface-base)] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
       </div>
     }>

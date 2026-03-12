@@ -315,7 +315,7 @@ export const dropdownVariants: Variants = {
 
 export const carouselSlide: Variants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 100 : -100,
+    x: direction > 0 ? '15%' : '-15%',
     opacity: 0,
   }),
   center: {
@@ -324,7 +324,7 @@ export const carouselSlide: Variants = {
     transition: { duration: 0.6, ease: jomorEase },
   },
   exit: (direction: number) => ({
-    x: direction < 0 ? 100 : -100,
+    x: direction < 0 ? '15%' : '-15%',
     opacity: 0,
     transition: { duration: 0.4, ease: jomorEase },
   }),

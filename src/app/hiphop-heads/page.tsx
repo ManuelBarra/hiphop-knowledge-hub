@@ -75,7 +75,7 @@ function ArtistCard({ artist, index, onClick }: {
       exit={{ opacity: 0, y: 12, scale: 0.97 }}
       transition={{ duration: 0.4, ease: jomorEase, delay: (index % 6) * 0.05 }}
       onClick={onClick}
-      className="group relative flex flex-col bg-zinc-900/60 border border-zinc-800 rounded-2xl overflow-hidden text-left hover:border-zinc-600 transition-all duration-500 hover:-translate-y-1"
+      className="group relative flex flex-col bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl overflow-hidden text-left hover:border-[var(--border-strong)] transition-all duration-500 hover:-translate-y-1"
     >
       {/* Avatar area */}
       <div className="relative h-40 overflow-hidden">
@@ -87,12 +87,12 @@ function ArtistCard({ artist, index, onClick }: {
           />
         ) : (
           <div className={`absolute inset-0 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
-            <span className="text-5xl font-extralight text-white/80 select-none">{initial}</span>
+            <span className="text-5xl font-extralight text-[var(--content-primary)]/80 select-none">{initial}</span>
           </div>
         )}
 
         {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-raised)] via-transparent to-transparent opacity-80" />
 
         {/* Verified badge */}
         {artist.isVerified && (
@@ -118,35 +118,35 @@ function ArtistCard({ artist, index, onClick }: {
       {/* Info */}
       <div className="p-4 flex-1 flex flex-col">
         <div className="flex items-start justify-between mb-1">
-          <h3 className="text-base font-light text-white leading-tight">{artist.stageName}</h3>
+          <h3 className="text-base font-light text-[var(--content-primary)] leading-tight">{artist.stageName}</h3>
           <CaretRight
             size={14}
-            className="text-zinc-600 group-hover:text-white group-hover:translate-x-1 transition-all duration-300 mt-0.5 flex-shrink-0"
+            className="text-[var(--content-tertiary)] group-hover:text-[var(--content-primary)] group-hover:translate-x-1 transition-all duration-300 mt-0.5 flex-shrink-0"
           />
         </div>
 
         {artist.city && (
-          <p className="text-[11px] text-zinc-500 flex items-center gap-1 mb-3">
+          <p className="text-[11px] text-[var(--content-secondary)] flex items-center gap-1 mb-3">
             <MapPin size={10} weight="fill" />
             {artist.city}, {artist.country}
           </p>
         )}
 
         {artist.bio && (
-          <p className="text-xs text-zinc-400 font-light leading-relaxed line-clamp-2 flex-1">
+          <p className="text-xs text-[var(--content-secondary)] font-light leading-relaxed line-clamp-2 flex-1">
             {artist.bio}
           </p>
         )}
 
         {/* Social quick links */}
-        <div className="flex items-center gap-3 mt-4 pt-3 border-t border-zinc-800">
+        <div className="flex items-center gap-3 mt-4 pt-3 border-t border-[var(--border-default)]">
           {artist.instagram && (
             <a
               href={`https://instagram.com/${artist.instagram}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-zinc-600 hover:text-pink-400 transition-colors"
+              className="text-[var(--content-tertiary)] hover:text-pink-400 transition-colors"
             >
               <InstagramLogo size={16} />
             </a>
@@ -157,7 +157,7 @@ function ArtistCard({ artist, index, onClick }: {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-zinc-600 hover:text-red-400 transition-colors"
+              className="text-[var(--content-tertiary)] hover:text-red-400 transition-colors"
             >
               <YoutubeLogo size={16} />
             </a>
@@ -168,7 +168,7 @@ function ArtistCard({ artist, index, onClick }: {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-zinc-600 hover:text-orange-400 transition-colors"
+              className="text-[var(--content-tertiary)] hover:text-orange-400 transition-colors"
             >
               <SoundcloudLogo size={16} />
             </a>
@@ -179,7 +179,7 @@ function ArtistCard({ artist, index, onClick }: {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-zinc-600 hover:text-green-400 transition-colors"
+              className="text-[var(--content-tertiary)] hover:text-green-400 transition-colors"
             >
               <SpotifyLogo size={16} />
             </a>
@@ -187,7 +187,7 @@ function ArtistCard({ artist, index, onClick }: {
 
           {/* Tracks count */}
           {artist.tracks.length > 0 && (
-            <span className="ml-auto text-[10px] text-zinc-600 font-light">
+            <span className="ml-auto text-[10px] text-[var(--content-tertiary)] font-light">
               {artist.tracks.length} {artist.tracks.length === 1 ? 'track' : 'tracks'}
             </span>
           )}
@@ -218,7 +218,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0 }}
         transition={{ duration: 0.4, ease: jomorEase }}
-        className="bg-zinc-950 border border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-[var(--surface-base)] border border-[var(--border-default)] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hero */}
@@ -228,11 +228,11 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
           ) : (
             <div className={`w-full h-full bg-gradient-to-br ${gradient}`} />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-base)] via-[var(--surface-base)]/40 to-transparent" />
 
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
           >
             <X size={16} />
           </button>
@@ -240,7 +240,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
           {/* Avatar initials if no image */}
           {!artist.avatarUrl && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-7xl font-extralight text-white/60">{initial}</span>
+              <span className="text-7xl font-extralight text-[var(--content-primary)]/60">{initial}</span>
             </div>
           )}
         </div>
@@ -248,7 +248,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
         <div className="p-6 -mt-6 relative">
           {/* Name + verified */}
           <div className="flex items-start justify-between mb-1">
-            <h2 className="text-3xl font-extralight text-white">{artist.stageName}</h2>
+            <h2 className="text-3xl font-extralight text-[var(--content-primary)]">{artist.stageName}</h2>
             {artist.isVerified && (
               <div className="flex items-center gap-1.5 mt-2">
                 <Seal size={18} className="text-amber-400" weight="fill" />
@@ -258,7 +258,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
           </div>
 
           {artist.city && (
-            <p className="text-sm text-zinc-500 flex items-center gap-1.5 mb-4">
+            <p className="text-sm text-[var(--content-secondary)] flex items-center gap-1.5 mb-4">
               <MapPin size={12} weight="fill" />
               {artist.city}, {artist.country}
             </p>
@@ -278,17 +278,17 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
 
           {/* Bio */}
           {artist.bio && (
-            <p className="text-sm text-zinc-300 font-light leading-relaxed mb-6">{artist.bio}</p>
+            <p className="text-sm text-[var(--content-primary)] font-light leading-relaxed mb-6">{artist.bio}</p>
           )}
 
           {/* Social links */}
-          <div className="flex items-center gap-4 mb-6 pb-6 border-b border-zinc-800">
+          <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[var(--border-default)]">
             {artist.instagram && (
               <a
                 href={`https://instagram.com/${artist.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-zinc-400 hover:text-pink-400 transition-colors"
+                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-pink-400 transition-colors"
               >
                 <InstagramLogo size={18} />
                 <span className="text-xs">@{artist.instagram}</span>
@@ -299,7 +299,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                 href={`https://youtube.com/@${artist.youtube}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-zinc-400 hover:text-red-400 transition-colors"
+                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-red-400 transition-colors"
               >
                 <YoutubeLogo size={18} />
               </a>
@@ -309,7 +309,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                 href={`https://soundcloud.com/${artist.soundcloud}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-zinc-400 hover:text-orange-400 transition-colors"
+                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-orange-400 transition-colors"
               >
                 <SoundcloudLogo size={18} />
               </a>
@@ -319,7 +319,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                 href={`https://open.spotify.com/artist/${artist.spotify}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-zinc-400 hover:text-green-400 transition-colors"
+                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-green-400 transition-colors"
               >
                 <SpotifyLogo size={18} />
               </a>
@@ -329,7 +329,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                 href={artist.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
               >
                 <Globe size={18} />
               </a>
@@ -339,7 +339,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
           {/* Tracks */}
           {artist.tracks.length > 0 && (
             <div className="mb-6">
-              <h3 className="text-xs uppercase tracking-widest text-zinc-500 mb-3">Tracks</h3>
+              <h3 className="text-xs uppercase tracking-widest text-[var(--content-secondary)] mb-3">Tracks</h3>
               <div className="space-y-2">
                 {artist.tracks.map((track) => (
                   <a
@@ -347,15 +347,15 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                     href={track.youtubeUrl || track.soundcloudUrl || track.spotifyUrl || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 bg-zinc-900 rounded-xl hover:bg-zinc-800 transition-colors group"
+                    className="flex items-center justify-between p-3 bg-[var(--surface-raised)] rounded-xl hover:bg-[var(--surface-overlay)] transition-colors group"
                   >
                     <div>
-                      <p className="text-sm text-white font-light">{track.title}</p>
-                      <p className="text-xs text-zinc-500">
+                      <p className="text-sm text-[var(--content-primary)] font-light">{track.title}</p>
+                      <p className="text-xs text-[var(--content-secondary)]">
                         {track.genre} {track.releaseYear && `· ${track.releaseYear}`}
                       </p>
                     </div>
-                    <YoutubeLogo size={16} className="text-zinc-600 group-hover:text-red-400 transition-colors" />
+                    <YoutubeLogo size={16} className="text-[var(--content-tertiary)] group-hover:text-red-400 transition-colors" />
                   </a>
                 ))}
               </div>
@@ -365,22 +365,22 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
           {/* Events */}
           {artist.events.length > 0 && (
             <div>
-              <h3 className="text-xs uppercase tracking-widest text-zinc-500 mb-3">Eventos</h3>
+              <h3 className="text-xs uppercase tracking-widest text-[var(--content-secondary)] mb-3">Eventos</h3>
               <div className="space-y-2">
                 {artist.events.map((event) => (
-                  <div key={event.id} className="p-3 bg-zinc-900 rounded-xl">
+                  <div key={event.id} className="p-3 bg-[var(--surface-raised)] rounded-xl">
                     <div className="flex items-start justify-between">
                       <div>
-                        <p className="text-sm text-white font-light">{event.title}</p>
+                        <p className="text-sm text-[var(--content-primary)] font-light">{event.title}</p>
                         {event.venue && (
-                          <p className="text-xs text-zinc-500">{event.venue}</p>
+                          <p className="text-xs text-[var(--content-secondary)]">{event.venue}</p>
                         )}
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-[var(--content-secondary)]">
                           <MapPin size={10} className="inline mr-1" weight="fill" />
                           {event.city}, {event.country}
                         </p>
                       </div>
-                      <span className="text-xs text-zinc-600 font-mono tabular-nums">
+                      <span className="text-xs text-[var(--content-tertiary)] font-mono tabular-nums">
                         {new Date(event.eventDate).toLocaleDateString('es-AR', {
                           day: '2-digit',
                           month: 'short',
@@ -432,7 +432,7 @@ export default function HipHopHeadsPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Comunidad
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               Hip Hop{' '}
               <span className="italic text-[var(--accent)]">Heads</span>
             </h1>
@@ -460,8 +460,8 @@ export default function HipHopHeadsPage() {
                 onClick={() => setActiveFilter(f.value)}
                 className={`flex items-center gap-2 text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-300 ${
                   activeFilter === f.value
-                    ? 'bg-[var(--accent)] text-black'
-                    : 'border border-[var(--border-default)] text-[var(--content-muted)] hover:border-zinc-500 hover:text-white'
+                    ? 'bg-[var(--accent)] text-[var(--content-inverse)]'
+                    : 'border border-[var(--border-default)] text-[var(--content-muted)] hover:border-[var(--border-strong)] hover:text-[var(--content-primary)]'
                 }`}
               >
                 <f.icon size={12} />
@@ -504,14 +504,14 @@ export default function HipHopHeadsPage() {
           <div className="border border-[var(--border-subtle)] rounded-3xl p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
               <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-widest mb-3">¿Eres parte de la escena?</p>
-              <h2 className="text-2xl font-extralight text-white mb-2">Agrega tu perfil</h2>
+              <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-2">Agrega tu perfil</h2>
               <p className="text-sm text-[var(--content-muted)] font-light max-w-md">
                 Si eres artista, productor, b-boy o graffer y quieres un perfil verificado en Hip Hop Heads, escríbenos.
               </p>
             </div>
             <a
               href="mailto:hola@hiphopknowledgehub.com"
-              className="flex-shrink-0 inline-flex items-center gap-3 text-sm font-light text-black bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity"
+              className="flex-shrink-0 inline-flex items-center gap-3 text-sm font-light text-[var(--content-inverse)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity"
             >
               <MicrophoneStage size={16} />
               Quiero mi perfil

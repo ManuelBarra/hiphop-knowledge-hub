@@ -137,7 +137,7 @@ export default function LessonsPage() {
     switch (content.type) {
       case 'heading':
         return (
-          <h3 className="text-xl font-light text-white mb-3 mt-6 first:mt-0 tracking-tight">
+          <h3 className="text-xl font-light text-[var(--content-primary)] mb-3 mt-6 first:mt-0 tracking-tight">
             {content.content}
           </h3>
         )
@@ -272,7 +272,7 @@ export default function LessonsPage() {
                         {row.map((cell, ci) => (
                           <td
                             key={ci}
-                            className={`px-4 py-3 font-light ${ci === 0 ? 'text-white' : 'text-[var(--content-secondary)]'}`}
+                            className={`px-4 py-3 font-light ${ci === 0 ? 'text-[var(--content-primary)]' : 'text-[var(--content-secondary)]'}`}
                           >
                             {cell}
                           </td>
@@ -332,7 +332,7 @@ export default function LessonsPage() {
                   className="py-3 px-4 border border-[var(--border-subtle)] rounded-lg hover:border-[var(--border-default)] transition-colors"
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="text-white font-medium text-sm shrink-0">{term.term}</span>
+                    <span className="text-[var(--content-primary)] font-medium text-sm shrink-0">{term.term}</span>
                     <span className="text-[var(--border-default)] text-xs">—</span>
                     <span className="text-[var(--content-secondary)] text-sm font-light">
                       {term.definition}
@@ -367,7 +367,7 @@ export default function LessonsPage() {
                     </span>
                   </div>
                   <div className="col-span-7">
-                    <p className="text-white text-sm font-light">{item.step}</p>
+                    <p className="text-[var(--content-primary)] text-sm font-light">{item.step}</p>
                     {item.notes && (
                       <p className="text-[var(--content-muted)] text-xs mt-0.5 font-light">
                         {item.notes}
@@ -442,7 +442,7 @@ export default function LessonsPage() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href={`/doforlove/${branchId}`}
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver a {branch.title}</span>
@@ -459,7 +459,7 @@ export default function LessonsPage() {
                 <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-2">
                   Lecciones
                 </span>
-                <h1 className="text-[clamp(1.75rem,3vw,3rem)] font-extralight text-white leading-[1.1] tracking-tight">
+                <h1 className="text-[clamp(1.75rem,3vw,3rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
                   {branch.title}
                 </h1>
               </div>
@@ -486,7 +486,7 @@ export default function LessonsPage() {
                   <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--content-muted)]">
                     Nivel
                   </span>
-                  <span className="text-sm font-light text-white px-3 py-1 border border-[var(--border-default)] rounded-full">
+                  <span className="text-sm font-light text-[var(--content-primary)] px-3 py-1 border border-[var(--border-default)] rounded-full">
                     {level}
                   </span>
                   <div className="flex-1 h-px bg-[var(--border-subtle)]" />
@@ -523,7 +523,7 @@ export default function LessonsPage() {
                         {/* Title & Meta */}
                         <div className="col-span-7 md:col-span-8">
                           <div className="flex items-center gap-3 mb-1 flex-wrap">
-                            <h3 className="text-lg font-light text-white tracking-tight">
+                            <h3 className="text-lg font-light text-[var(--content-primary)] tracking-tight">
                               {lesson.title}
                             </h3>
                             <span className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light">
@@ -590,7 +590,7 @@ export default function LessonsPage() {
           <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
             Evaluación
           </span>
-          <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-extralight text-white tracking-tight mb-3">
+          <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-extralight text-[var(--content-primary)] tracking-tight mb-3">
             ¿Listo para el quiz?
           </h2>
           <p className="text-[var(--content-muted)] font-light mb-8">
@@ -598,7 +598,7 @@ export default function LessonsPage() {
           </p>
           <Link
             href={`/doforlove/${branchId}/quiz`}
-            className="inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500"
+            className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500"
           >
             Hacer Quiz
             <ArrowUpRight className="w-4 h-4" />
@@ -626,13 +626,13 @@ export default function LessonsPage() {
             >
               <button
                 onClick={() => setShowUpgradeModal(false)}
-                className="absolute top-5 right-5 p-2 text-[var(--content-muted)] hover:text-white transition-colors"
+                className="absolute top-5 right-5 p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <Crown className="w-8 h-8 text-[var(--accent)] mb-4" />
-              <h3 className="text-xl font-light text-white mb-2">Contenido Premium</h3>
+              <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Contenido Premium</h3>
               <p className="text-sm text-[var(--content-muted)] font-light mb-8">
                 Los niveles King y Legend requieren Premium. Activa tu acceso de por vida por €10 único o introduce un código.
               </p>
@@ -665,13 +665,13 @@ export default function LessonsPage() {
                     setUpgradePromoError('')
                   }}
                   placeholder="HHKH-XXXX-XXXX"
-                  className="flex-1 bg-[var(--surface-raised)] border border-[var(--border-subtle)] rounded-full px-4 py-2.5 text-sm font-light text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono tracking-wider"
+                  className="flex-1 bg-[var(--surface-raised)] border border-[var(--border-subtle)] rounded-full px-4 py-2.5 text-sm font-light text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono tracking-wider"
                   onKeyDown={(e) => e.key === 'Enter' && handleRedeemPromoInModal()}
                 />
                 <button
                   onClick={handleRedeemPromoInModal}
                   disabled={isRedeemingPromo || !upgradePromoCode.trim()}
-                  className="text-sm font-light text-white border border-[var(--border-default)] rounded-full px-4 py-2.5 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all disabled:opacity-40"
+                  className="text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-4 py-2.5 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all disabled:opacity-40"
                 >
                   {isRedeemingPromo ? '…' : 'OK'}
                 </button>
@@ -706,7 +706,7 @@ export default function LessonsPage() {
               {/* Modal Header */}
               <div className="flex items-start justify-between px-6 py-5 border-b border-[var(--border-subtle)] shrink-0">
                 <div className="pr-4">
-                  <h2 className="font-light text-white text-lg leading-tight">
+                  <h2 className="font-light text-[var(--content-primary)] text-lg leading-tight">
                     {selectedLesson.title}
                   </h2>
                   <div className="flex items-center gap-3 mt-1.5">
@@ -726,7 +726,7 @@ export default function LessonsPage() {
                 </div>
                 <button
                   onClick={handleCloseLesson}
-                  className="p-2 text-[var(--content-muted)] hover:text-white transition-colors shrink-0"
+                  className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -785,7 +785,7 @@ export default function LessonsPage() {
                         </div>
                       ) : (
                         <div
-                          className="relative aspect-video rounded-xl overflow-hidden cursor-pointer group bg-zinc-900"
+                          className="relative aspect-video rounded-xl overflow-hidden cursor-pointer group bg-[var(--surface-raised)]"
                           onClick={() => videoId ? setPlayingVideoUrl(mainVideo.url) : window.open(mainVideo.url, '_blank')}
                         >
                           {videoId && (
@@ -800,11 +800,11 @@ export default function LessonsPage() {
                           )}
                           <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 group-hover:bg-black/40 transition-colors">
                             <div className="w-14 h-14 flex items-center justify-center bg-red-600 rounded-full group-hover:scale-110 transition-transform mb-3">
-                              <Play className="w-6 h-6 text-white ml-0.5" />
+                              <Play className="w-6 h-6 text-[var(--content-primary)] ml-0.5" />
                             </div>
-                            <p className="text-white text-sm font-light text-center px-6 line-clamp-2">{mainVideo.title}</p>
+                            <p className="text-[var(--content-primary)] text-sm font-light text-center px-6 line-clamp-2">{mainVideo.title}</p>
                             {mainVideo.description && (
-                              <p className="text-white/60 text-xs mt-1 text-center px-8 line-clamp-1">{mainVideo.description}</p>
+                              <p className="text-[var(--content-primary)]/60 text-xs mt-1 text-center px-8 line-clamp-1">{mainVideo.description}</p>
                             )}
                           </div>
                         </div>
@@ -861,7 +861,7 @@ export default function LessonsPage() {
                 <button
                   onClick={handlePrevStep}
                   disabled={currentStep === 0}
-                  className="flex items-center gap-2 text-sm font-light text-[var(--content-muted)] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="flex items-center gap-2 text-sm font-light text-[var(--content-muted)] hover:text-[var(--content-primary)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   Anterior

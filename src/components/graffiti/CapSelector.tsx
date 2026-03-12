@@ -48,7 +48,7 @@ export default function CapSelector({
 
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
+      <h3 className="text-xs font-bold text-[var(--content-secondary)] uppercase tracking-wider mb-2">
         Capsulas
       </h3>
 
@@ -90,8 +90,8 @@ function CapButton({ cap, isSelected, onClick }: CapButtonProps) {
         relative flex items-center gap-3 px-3 py-2.5 rounded-xl
         transition-all duration-200 text-left group
         ${isSelected
-          ? 'bg-zinc-800 border-2'
-          : 'bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700'
+          ? 'bg-[var(--surface-overlay)] border-2'
+          : 'bg-[var(--surface-raised)] border border-[var(--border-default)] hover:border-[var(--border-strong)]'
         }
       `}
       style={{
@@ -105,7 +105,7 @@ function CapButton({ cap, isSelected, onClick }: CapButtonProps) {
         className={`
           flex items-center justify-center w-8 h-8 rounded-lg
           transition-colors duration-200
-          ${isSelected ? 'bg-zinc-700' : 'bg-zinc-800 group-hover:bg-zinc-700'}
+          ${isSelected ? 'bg-[var(--surface-elevated)]' : 'bg-[var(--surface-overlay)] group-hover:bg-[var(--surface-elevated)]'}
         `}
         style={{ color: isSelected ? cap.color : undefined }}
       >
@@ -117,16 +117,16 @@ function CapButton({ cap, isSelected, onClick }: CapButtonProps) {
         <div className="flex items-center gap-2">
           <span
             className={`text-sm font-medium truncate ${
-              isSelected ? 'text-white' : 'text-zinc-300'
+              isSelected ? 'text-[var(--content-primary)]' : 'text-[var(--content-primary)]'
             }`}
           >
             {cap.nameEs}
           </span>
-          <span className="text-xs text-zinc-600 font-mono">
+          <span className="text-xs text-[var(--content-tertiary)] font-mono">
             {cap.shortcut}
           </span>
         </div>
-        <p className="text-xs text-zinc-500 truncate">
+        <p className="text-xs text-[var(--content-secondary)] truncate">
           {cap.type === 'skinny' && '0.4-1.5cm'}
           {cap.type === 'thin' && '1-2cm'}
           {cap.type === 'soft' && '2-3cm suave'}

@@ -33,7 +33,7 @@ export default function DoForLovePage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               El Mapa Completo
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               Do For{' '}
               <span className="italic text-[var(--accent)]">Love</span>
             </h1>
@@ -67,13 +67,13 @@ export default function DoForLovePage() {
               className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 py-8 border-b border-[var(--border-subtle)]"
             >
               <div>
-                <p className="text-white font-light text-lg">Tu progreso, tu legado</p>
+                <p className="text-[var(--content-primary)] font-light text-lg">Tu progreso, tu legado</p>
                 <p className="text-[var(--content-muted)] text-sm font-light mt-1">
                   Inicia sesion para guardar tu avance y competir en el ranking
                 </p>
               </div>
               <Link href="/auth/login">
-                <span className="inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500">
+                <span className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500">
                   Entrar ahora
                   <ArrowRight size={16} />
                 </span>
@@ -100,7 +100,7 @@ export default function DoForLovePage() {
               {isLoading ? (
                 <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
               ) : (
-                <p className="text-2xl font-light text-white">
+                <p className="text-2xl font-light text-[var(--content-primary)]">
                   {currentRank.badge} {currentRank.name}
                 </p>
               )}
@@ -114,7 +114,7 @@ export default function DoForLovePage() {
               {isLoading ? (
                 <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
               ) : (
-                <p className="text-2xl font-light text-white">{totalPoints} XP</p>
+                <p className="text-2xl font-light text-[var(--content-primary)]">{totalPoints} XP</p>
               )}
             </div>
 
@@ -126,7 +126,7 @@ export default function DoForLovePage() {
               {isLoading ? (
                 <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
               ) : (
-                <p className="text-2xl font-light text-white">
+                <p className="text-2xl font-light text-[var(--content-primary)]">
                   {currentStreak} {currentStreak === 1 ? 'dia' : 'dias'}
                 </p>
               )}
@@ -172,7 +172,7 @@ export default function DoForLovePage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
               Los Seis Caminos
             </span>
-            <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-white tracking-tight">
+            <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-[var(--content-primary)] tracking-tight">
               Elige tu elemento,{' '}
               <span className="italic text-[var(--accent)]">construye tu legado</span>
             </h2>
@@ -207,7 +207,7 @@ export default function DoForLovePage() {
 
                       {/* Title & Description */}
                       <div className="col-span-8 md:col-span-5">
-                        <h3 className="text-xl md:text-2xl font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
+                        <h3 className="text-xl md:text-2xl font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
                           {branch.title}
                         </h3>
                         <p className="text-sm text-[var(--content-muted)] font-light mt-1 line-clamp-1 hidden md:block">

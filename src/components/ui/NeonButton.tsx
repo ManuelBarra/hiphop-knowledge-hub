@@ -21,24 +21,24 @@ interface NeonButtonProps {
 
 const variantStyles: Record<ButtonVariant, { base: string; glow: string; hover: string }> = {
   gold: {
-    base: 'bg-gradient-to-r from-yellow-500 to-amber-500 text-zinc-900 border-yellow-400',
+    base: 'bg-gradient-to-r from-yellow-500 to-amber-500 text-[var(--content-inverse)] border-yellow-400',
     glow: 'shadow-[0_0_15px_rgba(251,191,36,0.5),0_0_30px_rgba(251,191,36,0.3)]',
     hover: 'hover:shadow-[0_0_20px_rgba(251,191,36,0.7),0_0_40px_rgba(251,191,36,0.4)]',
   },
   red: {
-    base: 'bg-gradient-to-r from-red-600 to-rose-600 text-white border-red-500',
+    base: 'bg-gradient-to-r from-red-600 to-rose-600 text-[var(--content-primary)] border-red-500',
     glow: 'shadow-[0_0_15px_rgba(225,29,72,0.5),0_0_30px_rgba(225,29,72,0.3)]',
     hover: 'hover:shadow-[0_0_20px_rgba(225,29,72,0.7),0_0_40px_rgba(225,29,72,0.4)]',
   },
   accent: {
-    base: 'bg-gradient-to-r from-violet-600 to-purple-600 text-white border-violet-500',
+    base: 'bg-gradient-to-r from-violet-600 to-purple-600 text-[var(--content-primary)] border-violet-500',
     glow: 'shadow-[0_0_15px_rgba(139,92,246,0.5),0_0_30px_rgba(139,92,246,0.3)]',
     hover: 'hover:shadow-[0_0_20px_rgba(139,92,246,0.7),0_0_40px_rgba(139,92,246,0.4)]',
   },
   ghost: {
-    base: 'bg-transparent text-zinc-300 border-zinc-700 hover:border-zinc-500 hover:text-white',
+    base: 'bg-transparent text-[var(--content-primary)] border-[var(--border-strong)] hover:border-[var(--border-strong)] hover:text-[var(--content-primary)]',
     glow: '',
-    hover: 'hover:bg-zinc-800/50',
+    hover: 'hover:bg-[var(--surface-overlay)]',
   },
 };
 
@@ -84,7 +84,7 @@ export default function NeonButton({
     >
       {/* Shine effect overlay */}
       <span className="absolute inset-0 rounded-xl overflow-hidden">
-        <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+        <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--border-default)] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
       </span>
 
       {/* Content */}
@@ -125,9 +125,9 @@ export function NeonButtonOutline({
       hoverBg: 'hover:bg-violet-500/10',
     },
     ghost: {
-      border: 'border-zinc-700 hover:border-zinc-500',
-      text: 'text-zinc-400 hover:text-zinc-200',
-      hoverBg: 'hover:bg-zinc-800/50',
+      border: 'border-[var(--border-strong)] hover:border-[var(--border-strong)]',
+      text: 'text-[var(--content-secondary)] hover:text-[var(--content-primary)]',
+      hoverBg: 'hover:bg-[var(--surface-overlay)]',
     },
   };
 

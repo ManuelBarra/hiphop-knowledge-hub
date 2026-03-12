@@ -47,18 +47,18 @@ function VerifyContent() {
   }, [token, verifyEmail])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-b from-[var(--surface-base)] via-[var(--surface-raised)] to-[var(--surface-base)] flex items-center justify-center px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="max-w-md w-full"
       >
-        <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-8 text-center">
+        <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl p-8 text-center">
           {status === 'verifying' && (
             <>
               <SpinnerGap size={64} className="text-purple-500 animate-spin mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-white mb-2">Verificando...</h1>
-              <p className="text-zinc-400">Por favor espera mientras verificamos tu email.</p>
+              <h1 className="text-2xl font-bold text-[var(--content-primary)] mb-2">Verificando...</h1>
+              <p className="text-[var(--content-secondary)]">Por favor espera mientras verificamos tu email.</p>
             </>
           )}
 
@@ -71,13 +71,13 @@ function VerifyContent() {
               >
                 <CheckCircle size={64} weight="fill" className="text-green-500 mx-auto mb-4" />
               </motion.div>
-              <h1 className="text-2xl font-bold text-white mb-2">Email Verificado!</h1>
-              <p className="text-zinc-400 mb-6">
+              <h1 className="text-2xl font-bold text-[var(--content-primary)] mb-2">Email Verificado!</h1>
+              <p className="text-[var(--content-secondary)] mb-6">
                 Tu cuenta ha sido verificada exitosamente. Serás redirigido al login en unos segundos.
               </p>
               <Link
                 href="/auth/login"
-                className="inline-block bg-purple-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-purple-600 transition-colors"
+                className="inline-block bg-purple-500 text-[var(--content-primary)] px-6 py-3 rounded-xl font-medium hover:bg-purple-600 transition-colors"
               >
                 Ir al Login
               </Link>
@@ -87,12 +87,12 @@ function VerifyContent() {
           {status === 'error' && (
             <>
               <XCircle size={64} weight="fill" className="text-red-500 mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-white mb-2">Error de Verificación</h1>
-              <p className="text-zinc-400 mb-6">{error}</p>
+              <h1 className="text-2xl font-bold text-[var(--content-primary)] mb-2">Error de Verificación</h1>
+              <p className="text-[var(--content-secondary)] mb-6">{error}</p>
               <div className="space-y-3">
                 <Link
                   href="/auth/login"
-                  className="block bg-zinc-700 text-white px-6 py-3 rounded-xl font-medium hover:bg-zinc-600 transition-colors"
+                  className="block bg-[var(--surface-elevated)] text-[var(--content-primary)] px-6 py-3 rounded-xl font-medium hover:bg-[var(--surface-elevated)] transition-colors"
                 >
                   Volver al Login
                 </Link>
@@ -102,14 +102,14 @@ function VerifyContent() {
 
           {status === 'no-token' && (
             <>
-              <Envelope size={64} className="text-zinc-500 mx-auto mb-4" />
-              <h1 className="text-2xl font-bold text-white mb-2">Verificación de Email</h1>
-              <p className="text-zinc-400 mb-6">
+              <Envelope size={64} className="text-[var(--content-secondary)] mx-auto mb-4" />
+              <h1 className="text-2xl font-bold text-[var(--content-primary)] mb-2">Verificación de Email</h1>
+              <p className="text-[var(--content-secondary)] mb-6">
                 Revisa tu bandeja de entrada para el enlace de verificación.
               </p>
               <Link
                 href="/auth/login"
-                className="inline-block bg-purple-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-purple-600 transition-colors"
+                className="inline-block bg-purple-500 text-[var(--content-primary)] px-6 py-3 rounded-xl font-medium hover:bg-purple-600 transition-colors"
               >
                 Ir al Login
               </Link>
@@ -124,7 +124,7 @@ function VerifyContent() {
 export default function VerifyPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-b from-zinc-950 to-zinc-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-b from-[var(--surface-base)] to-[var(--surface-raised)] flex items-center justify-center">
         <SpinnerGap size={32} className="text-purple-500 animate-spin" />
       </div>
     }>

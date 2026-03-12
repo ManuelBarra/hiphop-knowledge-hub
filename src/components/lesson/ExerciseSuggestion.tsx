@@ -125,7 +125,7 @@ export default function ExerciseSuggestion({
                   {/* Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h4 className={`text-sm font-medium ${isCompleted ? 'text-green-400' : 'text-white'}`}>
+                      <h4 className={`text-sm font-medium ${isCompleted ? 'text-green-400' : 'text-[var(--content-primary)]'}`}>
                         {exercise.title}
                       </h4>
                       {exercise.xpReward && (

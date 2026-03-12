@@ -93,7 +93,7 @@ function PricingContent() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/doforlove"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
           >
             <span className="text-[11px] uppercase tracking-[0.1em]">← Do for Love</span>
           </Link>
@@ -106,7 +106,7 @@ function PricingContent() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
               Acceso Premium
             </span>
-            <h1 className="text-[clamp(2rem,5vw,5rem)] font-extralight text-white leading-[1.1] tracking-tight mb-6">
+            <h1 className="text-[clamp(2rem,5vw,5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight mb-6">
               Premium para siempre.<br />
               <span className="text-[var(--accent)]">€10 único pago.</span>
             </h1>
@@ -191,7 +191,7 @@ function PricingContent() {
                 /* Already premium */
                 <div className="border border-[var(--feedback-success)]/30 bg-[var(--feedback-success)]/5 rounded-xl p-8 text-center">
                   <Crown className="w-10 h-10 text-[var(--feedback-success)] mx-auto mb-4" />
-                  <h3 className="text-xl font-light text-white mb-2">Ya eres Premium</h3>
+                  <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Ya eres Premium</h3>
                   <p className="text-sm text-[var(--content-muted)] font-light mb-6">
                     Tienes acceso completo a todo el contenido King y Legend.
                   </p>
@@ -208,7 +208,7 @@ function PricingContent() {
                   {/* Payment card */}
                   <div className="border border-[var(--border-default)] rounded-xl p-8">
                     <div className="flex items-baseline gap-2 mb-2">
-                      <span className="text-[clamp(2.5rem,5vw,4rem)] font-extralight text-white leading-none">€10</span>
+                      <span className="text-[clamp(2.5rem,5vw,4rem)] font-extralight text-[var(--content-primary)] leading-none">€10</span>
                       <span className="text-[var(--content-muted)] font-light">de por vida</span>
                     </div>
                     <p className="text-sm text-[var(--content-muted)] font-light mb-8">
@@ -262,13 +262,13 @@ function PricingContent() {
                           setPromoError('')
                         }}
                         placeholder="HHKH-XXXX-XXXX"
-                        className="flex-1 bg-[var(--surface-raised)] border border-[var(--border-subtle)] rounded-full px-5 py-3 text-sm font-light text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono tracking-wider"
+                        className="flex-1 bg-[var(--surface-raised)] border border-[var(--border-subtle)] rounded-full px-5 py-3 text-sm font-light text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono tracking-wider"
                         onKeyDown={(e) => e.key === 'Enter' && handleRedeemCode()}
                       />
                       <button
                         onClick={handleRedeemCode}
                         disabled={isRedeeming || !promoCode.trim()}
-                        className="flex items-center gap-2 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-5 py-3 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-5 py-3 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         {isRedeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Canjear'}
                       </button>

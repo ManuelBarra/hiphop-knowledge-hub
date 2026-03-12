@@ -49,7 +49,7 @@ export default function ResourcesPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               La Biblioteca
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               Recursos{' '}
               <span className="italic text-[var(--accent)]">Esenciales</span>
             </h1>
@@ -79,8 +79,8 @@ export default function ResourcesPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-6 py-5 border-b-[1px] transition-all duration-500 whitespace-nowrap text-[11px] uppercase tracking-[0.1em] font-light ${
                   activeTab === tab.id
-                    ? 'border-white text-white'
-                    : 'border-transparent text-[var(--content-muted)] hover:text-white'
+                    ? 'border-white text-[var(--content-primary)]'
+                    : 'border-transparent text-[var(--content-muted)] hover:text-[var(--content-primary)]'
                 }`}
               >
                 <tab.icon size={14} />
@@ -141,8 +141,8 @@ function ToolsSection({ selectedBranch, onBranchChange }: { selectedBranch: stri
               onClick={() => onBranchChange(option.id)}
               className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
                 selectedBranch === option.id
-                  ? 'bg-white text-black'
-                  : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-white hover:border-[var(--border-default)]'
+                  ? 'bg-white text-[var(--content-inverse)]'
+                  : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
               }`}
             >
               {option.label}
@@ -164,7 +164,7 @@ function ToolsSection({ selectedBranch, onBranchChange }: { selectedBranch: stri
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-sm text-[var(--content-muted)] font-light">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="text-lg font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500">
+                <h3 className="text-lg font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500">
                   {tool.name}
                 </h3>
               </div>
@@ -212,8 +212,8 @@ function DocumentariesSection({ selectedBranch, onBranchChange }: { selectedBran
               onClick={() => onBranchChange(option.id)}
               className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
                 selectedBranch === option.id
-                  ? 'bg-white text-black'
-                  : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-white hover:border-[var(--border-default)]'
+                  ? 'bg-white text-[var(--content-inverse)]'
+                  : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
               }`}
             >
               {option.label}
@@ -230,7 +230,7 @@ function DocumentariesSection({ selectedBranch, onBranchChange }: { selectedBran
               <span className="text-sm text-[var(--content-muted)] font-light">{String(index + 1).padStart(2, '0')}</span>
             </div>
             <div className="col-span-12 md:col-span-7">
-              <h3 className="text-xl font-light text-white mb-1">{doc.title}</h3>
+              <h3 className="text-xl font-light text-[var(--content-primary)] mb-1">{doc.title}</h3>
               <p className="text-xs text-[var(--content-muted)] font-light mb-3">{doc.year} · {doc.duration}</p>
               <p className="text-sm text-[var(--content-secondary)] font-light mb-4 leading-relaxed">{doc.description}</p>
               <div className="flex flex-wrap gap-2">
@@ -249,7 +249,7 @@ function DocumentariesSection({ selectedBranch, onBranchChange }: { selectedBran
                 href={doc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-5 py-2 hover:bg-white hover:text-black transition-all duration-500"
+                className="group inline-flex items-center gap-2 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-5 py-2 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500"
               >
                 <Play size={14} weight="fill" />
                 Ver
@@ -282,7 +282,7 @@ function GlossarySection({ searchQuery, onSearchChange, expandedCategory, onCate
             placeholder="Buscar termino..."
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
-            className="w-full pl-11 pr-4 py-3.5 bg-transparent border border-[var(--border-subtle)] rounded-full text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+            className="w-full pl-11 pr-4 py-3.5 bg-transparent border border-[var(--border-subtle)] rounded-full text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
           />
         </div>
       </div>
@@ -296,7 +296,7 @@ function GlossarySection({ searchQuery, onSearchChange, expandedCategory, onCate
               <div key={term.term} className="py-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-white font-light text-lg">{term.term}</h3>
+                    <h3 className="text-[var(--content-primary)] font-light text-lg">{term.term}</h3>
                     <p className="text-sm text-[var(--content-secondary)] font-light mt-1 leading-relaxed">{term.definition}</p>
                     {term.relatedTerms && term.relatedTerms.length > 0 && (
                       <p className="text-[10px] text-[var(--content-muted)] mt-3 uppercase tracking-wider">
@@ -325,7 +325,7 @@ function GlossarySection({ searchQuery, onSearchChange, expandedCategory, onCate
                   className="w-full flex items-center justify-between py-6 group"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-lg font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500">
+                    <span className="text-lg font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500">
                       {categoryLabels[category] || category}
                     </span>
                     <span className="text-xs text-[var(--content-muted)] font-light">{terms.length}</span>
@@ -348,7 +348,7 @@ function GlossarySection({ searchQuery, onSearchChange, expandedCategory, onCate
                       <div className="pb-8 pl-6 space-y-4">
                         {terms.map(term => (
                           <div key={term.term} className="border-l border-[var(--border-subtle)] pl-6 py-2">
-                            <h4 className="text-white font-light">{term.term}</h4>
+                            <h4 className="text-[var(--content-primary)] font-light">{term.term}</h4>
                             <p className="text-sm text-[var(--content-muted)] font-light mt-0.5">{term.definition}</p>
                           </div>
                         ))}
@@ -382,7 +382,7 @@ function BibliographySection() {
           <div className="flex items-start gap-6 flex-1 min-w-0">
             <span className="text-sm text-[var(--content-muted)] font-light mt-0.5">{String(index + 1).padStart(2, '0')}</span>
             <div className="min-w-0">
-              <h3 className="text-lg font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500 truncate">
+              <h3 className="text-lg font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500 truncate">
                 {entry.title}
               </h3>
               {entry.author && (

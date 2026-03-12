@@ -356,7 +356,18 @@
   color: var(--gray-950);
 }
 
-/* Light mode text color override for .text-white elements */
-[data-theme="light"] .text-white {
-  color: var(--gray-950);
+/* ── GLASSMORPHISM THEME-AWARE ────────────────────────────────── */
+
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* ── THEME TRANSITION ─────────────────────────────────────────── */
+
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

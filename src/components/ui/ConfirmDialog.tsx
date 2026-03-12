@@ -85,7 +85,7 @@ export function ConfirmDialog({
             <button
               onClick={onClose}
               disabled={isLoading}
-              className="absolute top-4 right-4 text-[var(--content-muted)] hover:text-white transition-colors disabled:opacity-50"
+              className="absolute top-4 right-4 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors disabled:opacity-50"
             >
               <X className="w-5 h-5" />
             </button>
@@ -98,7 +98,7 @@ export function ConfirmDialog({
               </div>
 
               {/* Title */}
-              <h3 className="text-xl font-light text-white mb-2">{title}</h3>
+              <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">{title}</h3>
 
               {/* Message */}
               <p className="text-[var(--content-muted)] font-light text-sm mb-8 max-w-sm">

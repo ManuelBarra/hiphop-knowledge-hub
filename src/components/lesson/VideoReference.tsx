@@ -74,7 +74,7 @@ export default function VideoReference({ videos, className = '' }: VideoReferenc
                 className="w-full flex items-center gap-4 p-4 text-left hover:bg-[var(--surface-overlay)]/50 transition-colors"
               >
                 {/* Thumbnail */}
-                <div className="relative w-24 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-zinc-800">
+                <div className="relative w-24 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-[var(--surface-overlay)]">
                   {videoId && (
                     <img
                       src={getYouTubeThumbnail(video.url)}
@@ -83,13 +83,13 @@ export default function VideoReference({ videos, className = '' }: VideoReferenc
                     />
                   )}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                    <Play size={20} className="text-white" weight="fill" />
+                    <Play size={20} className="text-[var(--content-primary)]" weight="fill" />
                   </div>
                 </div>
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-medium text-white line-clamp-1">
+                  <h4 className="text-sm font-medium text-[var(--content-primary)] line-clamp-1">
                     {video.title}
                   </h4>
                   <div className="flex items-center gap-3 mt-1 text-xs text-[var(--content-muted)]">
@@ -142,7 +142,7 @@ export default function VideoReference({ videos, className = '' }: VideoReferenc
                         <div className="flex items-center gap-3">
                           <button
                             onClick={() => setPlayingIndex(index)}
-                            className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg text-sm font-medium hover:bg-red-600 transition-colors"
+                            className="flex items-center gap-2 px-4 py-2 bg-red-500 text-[var(--content-primary)] rounded-lg text-sm font-medium hover:bg-red-600 transition-colors"
                           >
                             <Play size={16} weight="fill" />
                             Ver aquí
@@ -151,7 +151,7 @@ export default function VideoReference({ videos, className = '' }: VideoReferenc
                             href={video.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 px-4 py-2 border border-[var(--border-default)] text-[var(--content-secondary)] rounded-lg text-sm hover:border-[var(--border-strong)] hover:text-white transition-colors"
+                            className="flex items-center gap-2 px-4 py-2 border border-[var(--border-default)] text-[var(--content-secondary)] rounded-lg text-sm hover:border-[var(--border-strong)] hover:text-[var(--content-primary)] transition-colors"
                           >
                             <ArrowUpRight size={16} />
                             Abrir en YouTube

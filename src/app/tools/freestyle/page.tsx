@@ -159,12 +159,12 @@ function WordFlash({ words, onShuffle }: {
             transition={{ duration: 0.3, ease: jomorEase }}
             className="text-center"
           >
-            <p className="text-[clamp(2.5rem,6vw,5rem)] font-extralight text-white leading-none tracking-tight">
+            <p className="text-[clamp(2.5rem,6vw,5rem)] font-extralight text-[var(--content-primary)] leading-none tracking-tight">
               {current.word}
             </p>
           </motion.div>
         </AnimatePresence>
-        <p className="text-xs text-zinc-600 mt-2 group-hover:text-zinc-400 transition-colors">
+        <p className="text-xs text-[var(--content-tertiary)] mt-2 group-hover:text-[var(--content-secondary)] transition-colors">
           Click para siguiente palabra
         </p>
       </motion.button>
@@ -174,7 +174,7 @@ function WordFlash({ words, onShuffle }: {
         <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-light ${DIFFICULTY_COLORS[current.difficulty]}`}>
           {current.difficulty}
         </span>
-        <span className="text-[10px] text-zinc-600 uppercase tracking-wider">
+        <span className="text-[10px] text-[var(--content-tertiary)] uppercase tracking-wider">
           {current.category}
         </span>
       </div>
@@ -186,7 +186,7 @@ function WordFlash({ words, onShuffle }: {
             key={i}
             onClick={() => setActiveIdx(i)}
             className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-              i === activeIdx ? 'bg-[var(--accent)] w-4' : 'bg-zinc-700'
+              i === activeIdx ? 'bg-[var(--accent)] w-4' : 'bg-[var(--surface-elevated)]'
             }`}
           />
         ))}
@@ -200,8 +200,8 @@ function WordFlash({ words, onShuffle }: {
             onClick={() => setActiveIdx(i)}
             className={`text-xs px-3 py-1 rounded-full transition-all duration-300 ${
               i === activeIdx
-                ? 'bg-[var(--accent)] text-black'
-                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                ? 'bg-[var(--accent)] text-[var(--content-inverse)]'
+                : 'bg-[var(--surface-overlay)] text-[var(--content-secondary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
             {w.word}
@@ -212,7 +212,7 @@ function WordFlash({ words, onShuffle }: {
       {/* Shuffle button */}
       <button
         onClick={onShuffle}
-        className="flex items-center gap-2 text-xs text-zinc-500 hover:text-white transition-colors uppercase tracking-widest"
+        className="flex items-center gap-2 text-xs text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors uppercase tracking-widest"
       >
         <Shuffle size={14} />
         Nuevas palabras
@@ -236,21 +236,21 @@ function BeatListItem({ beat, isActive, onClick }: {
       className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-300 ${
         isActive
           ? 'bg-[var(--accent)]/10 border border-[var(--accent)]/30'
-          : 'hover:bg-zinc-800 border border-transparent'
+          : 'hover:bg-[var(--surface-overlay)] border border-transparent'
       }`}
     >
       {/* Mini cover */}
       <div className={`w-10 h-10 rounded-lg flex-shrink-0 flex items-center justify-center ${
-        isActive ? 'bg-[var(--accent)]/20' : 'bg-zinc-800'
+        isActive ? 'bg-[var(--accent)]/20' : 'bg-[var(--surface-overlay)]'
       }`}>
-        <MusicNote size={16} className={isActive ? 'text-[var(--accent)]' : 'text-zinc-500'} />
+        <MusicNote size={16} className={isActive ? 'text-[var(--accent)]' : 'text-[var(--content-secondary)]'} />
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className={`text-sm font-light truncate ${isActive ? 'text-[var(--accent)]' : 'text-white'}`}>
+        <p className={`text-sm font-light truncate ${isActive ? 'text-[var(--accent)]' : 'text-[var(--content-primary)]'}`}>
           {beat.title}
         </p>
-        <p className="text-[10px] text-zinc-500 truncate">
+        <p className="text-[10px] text-[var(--content-secondary)] truncate">
           {beat.producer.name} · {beat.bpm} BPM
         </p>
       </div>
@@ -292,14 +292,14 @@ function ProgressBar({ currentTime, duration, onSeek }: {
       <div
         ref={barRef}
         onClick={handleClick}
-        className="h-1.5 bg-zinc-800 rounded-full cursor-pointer group relative overflow-hidden"
+        className="h-1.5 bg-[var(--surface-overlay)] rounded-full cursor-pointer group relative overflow-hidden"
       >
         <div
           className="h-full bg-[var(--accent)] rounded-full transition-none"
           style={{ width: `${pct}%` }}
         />
       </div>
-      <div className="flex justify-between text-[10px] text-zinc-600 mt-1.5 font-mono">
+      <div className="flex justify-between text-[10px] text-[var(--content-tertiary)] mt-1.5 font-mono">
         <span>{fmt(currentTime)}</span>
         <span>{duration > 0 ? fmt(duration) : '—'}</span>
       </div>
@@ -340,7 +340,7 @@ function RoundTimer({ duration, onEnd }: { duration: number; onEnd: () => void }
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className={`text-xl font-mono font-light ${left <= 10 ? 'text-red-400' : 'text-white'}`}>
+          <span className={`text-xl font-mono font-light ${left <= 10 ? 'text-red-400' : 'text-[var(--content-primary)]'}`}>
             {left}
           </span>
         </div>
@@ -349,12 +349,12 @@ function RoundTimer({ duration, onEnd }: { duration: number; onEnd: () => void }
       <div className="flex gap-2">
         <button
           onClick={() => setRunning((p) => !p)}
-          className="text-xs text-zinc-400 hover:text-white transition-colors uppercase tracking-wider"
+          className="text-xs text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors uppercase tracking-wider"
         >
           {running ? 'Pausar' : left === duration ? 'Iniciar' : 'Reanudar'}
         </button>
         {left !== duration && (
-          <button onClick={reset} className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">
+          <button onClick={reset} className="text-xs text-[var(--content-tertiary)] hover:text-[var(--content-secondary)] transition-colors">
             Reset
           </button>
         )}
@@ -381,7 +381,7 @@ export default function FreestyleTrainerPage() {
   // Load session count on mount
   useEffect(() => {
     if (!session) return
-    fetch('/api/games/freestyle')
+    fetch('/api/tools/freestyle')
       .then(r => r.json())
       .then(data => setSessionCount(data.count ?? 0))
       .catch(() => {})
@@ -390,7 +390,7 @@ export default function FreestyleTrainerPage() {
   const handleTimerEnd = useCallback(async () => {
     if (!session) return
     try {
-      await fetch('/api/games/freestyle', {
+      await fetch('/api/tools/freestyle', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -422,19 +422,19 @@ export default function FreestyleTrainerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col">
+    <div className="min-h-screen bg-[var(--surface-base)] flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-zinc-900">
+      <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-subtle)]">
         <Link
-          href="/games"
-          className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors text-sm"
+          href="/tools"
+          className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors text-sm"
         >
           <ArrowLeft size={16} />
-          Juegos
+          Set Skills
         </Link>
         <div className="text-center">
-          <p className="text-[10px] text-zinc-600 uppercase tracking-widest">Entrenamiento</p>
-          <h1 className="text-base font-light text-white">
+          <p className="text-[10px] text-[var(--content-tertiary)] uppercase tracking-widest">Entrenamiento</p>
+          <h1 className="text-base font-light text-[var(--content-primary)]">
             Freestyle <span className="italic text-[var(--accent)]">Trainer</span>
           </h1>
         </div>
@@ -446,7 +446,7 @@ export default function FreestyleTrainerPage() {
             </span>
           )}
           {session && sessionCount !== null && (
-            <span className="text-[10px] text-zinc-600 uppercase tracking-widest">
+            <span className="text-[10px] text-[var(--content-tertiary)] uppercase tracking-widest">
               {sessionCount} sesiones
             </span>
           )}
@@ -457,9 +457,9 @@ export default function FreestyleTrainerPage() {
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
         {/* ── Left: Beat list ── */}
-        <aside className="lg:w-64 xl:w-72 border-b lg:border-b-0 lg:border-r border-zinc-900 overflow-y-auto">
+        <aside className="lg:w-64 xl:w-72 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] overflow-y-auto">
           <div className="p-4">
-            <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <p className="text-[10px] text-[var(--content-tertiary)] uppercase tracking-widest mb-3 flex items-center gap-2">
               <MusicNote size={12} />
               Beats ({FREESTYLE_BEATS.length})
             </p>
@@ -487,8 +487,8 @@ export default function FreestyleTrainerPage() {
           <div className="w-full max-w-md space-y-4">
             {/* Beat info */}
             <div className="text-center">
-              <p className="text-white font-light text-lg">{activeBeat.title}</p>
-              <p className="text-zinc-500 text-sm">
+              <p className="text-[var(--content-primary)] font-light text-lg">{activeBeat.title}</p>
+              <p className="text-[var(--content-secondary)] text-sm">
                 {activeBeat.producer.name}
                 {activeBeat.key && ` · ${activeBeat.key}`}
                 {' · '}{activeBeat.bpm} BPM
@@ -497,7 +497,7 @@ export default function FreestyleTrainerPage() {
 
             {/* Error state */}
             {error && (
-              <div className="text-center text-xs text-zinc-600 py-2 px-4 bg-zinc-900 rounded-lg">
+              <div className="text-center text-xs text-[var(--content-tertiary)] py-2 px-4 bg-[var(--surface-raised)] rounded-lg">
                 Audio no disponible — el beat existe pero el archivo no está cargado todavía.
               </div>
             )}
@@ -509,7 +509,7 @@ export default function FreestyleTrainerPage() {
             <div className="flex items-center justify-center gap-6">
               <button
                 onClick={handleShuffleWords}
-                className="p-2 text-zinc-500 hover:text-white transition-colors"
+                className="p-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
                 title="Nuevas palabras"
               >
                 <Shuffle size={20} />
@@ -517,14 +517,14 @@ export default function FreestyleTrainerPage() {
 
               <button
                 onClick={toggle}
-                className="w-14 h-14 rounded-full bg-[var(--accent)] text-black flex items-center justify-center hover:opacity-90 transition-opacity shadow-lg shadow-[var(--accent)]/20"
+                className="w-14 h-14 rounded-full bg-[var(--accent)] text-[var(--content-inverse)] flex items-center justify-center hover:opacity-90 transition-opacity shadow-lg shadow-[var(--accent)]/20"
               >
                 {isPlaying ? <Pause size={24} weight="fill" /> : <Play size={24} weight="fill" />}
               </button>
 
               <button
                 onClick={handleNextBeat}
-                className="p-2 text-zinc-500 hover:text-white transition-colors"
+                className="p-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
                 title="Siguiente beat"
               >
                 <SkipForward size={20} weight="fill" />
@@ -534,10 +534,10 @@ export default function FreestyleTrainerPage() {
             {/* Beat price / exclusive */}
             {activeBeat.price && (
               <div className="flex items-center justify-center gap-2">
-                <span className="text-xs text-zinc-600">
+                <span className="text-xs text-[var(--content-tertiary)]">
                   {activeBeat.isExclusive ? '🔒 Exclusivo' : 'Lease'}
                 </span>
-                <span className="text-xs font-mono text-zinc-400">
+                <span className="text-xs font-mono text-[var(--content-secondary)]">
                   USD ${activeBeat.price}
                 </span>
                 <button
@@ -552,10 +552,10 @@ export default function FreestyleTrainerPage() {
         </main>
 
         {/* ── Right: Timer + Producer ── */}
-        <aside className="lg:w-64 xl:w-72 border-t lg:border-t-0 lg:border-l border-zinc-900 p-6 flex flex-col gap-8">
+        <aside className="lg:w-64 xl:w-72 border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] p-6 flex flex-col gap-8">
           {/* Timer */}
           <div>
-            <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <p className="text-[10px] text-[var(--content-tertiary)] uppercase tracking-widest mb-4 flex items-center gap-2">
               <Timer size={12} />
               Ronda
             </p>
@@ -572,8 +572,8 @@ export default function FreestyleTrainerPage() {
                   onClick={() => setTimerDuration(d)}
                   className={`text-xs px-3 py-1 rounded-full transition-all duration-200 ${
                     timerDuration === d
-                      ? 'bg-[var(--accent)] text-black'
-                      : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                      ? 'bg-[var(--accent)] text-[var(--content-inverse)]'
+                      : 'bg-[var(--surface-overlay)] text-[var(--content-secondary)] hover:bg-[var(--surface-elevated)]'
                   }`}
                 >
                   {d}s
@@ -584,19 +584,19 @@ export default function FreestyleTrainerPage() {
 
           {/* Producer info */}
           <div>
-            <p className="text-[10px] text-zinc-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <p className="text-[10px] text-[var(--content-tertiary)] uppercase tracking-widest mb-4 flex items-center gap-2">
               <Microphone size={12} />
               Productor
             </p>
-            <div className="bg-zinc-900 rounded-2xl p-4">
-              <p className="text-sm font-light text-white mb-0.5">{activeBeat.producer.name}</p>
+            <div className="bg-[var(--surface-raised)] rounded-2xl p-4">
+              <p className="text-sm font-light text-[var(--content-primary)] mb-0.5">{activeBeat.producer.name}</p>
               {activeBeat.producer.city && (
-                <p className="text-xs text-zinc-500 mb-3">
+                <p className="text-xs text-[var(--content-secondary)] mb-3">
                   {activeBeat.producer.city}, {activeBeat.producer.country}
                 </p>
               )}
               {activeBeat.producer.bio && (
-                <p className="text-xs text-zinc-400 font-light leading-relaxed mb-4">
+                <p className="text-xs text-[var(--content-secondary)] font-light leading-relaxed mb-4">
                   {activeBeat.producer.bio}
                 </p>
               )}
@@ -606,7 +606,7 @@ export default function FreestyleTrainerPage() {
                     href={`https://instagram.com/${activeBeat.producer.instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-600 hover:text-pink-400 transition-colors"
+                    className="text-[var(--content-tertiary)] hover:text-pink-400 transition-colors"
                   >
                     <InstagramLogo size={16} />
                   </a>
@@ -616,7 +616,7 @@ export default function FreestyleTrainerPage() {
                     href={`https://soundcloud.com/${activeBeat.producer.soundcloud}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-600 hover:text-orange-400 transition-colors"
+                    className="text-[var(--content-tertiary)] hover:text-orange-400 transition-colors"
                   >
                     <SoundcloudLogo size={16} />
                   </a>
@@ -624,7 +624,7 @@ export default function FreestyleTrainerPage() {
                 {activeBeat.producer.email && (
                   <a
                     href={`mailto:${activeBeat.producer.email}`}
-                    className="text-zinc-600 hover:text-white transition-colors"
+                    className="text-[var(--content-tertiary)] hover:text-[var(--content-primary)] transition-colors"
                   >
                     <Envelope size={16} />
                   </a>
@@ -635,11 +635,11 @@ export default function FreestyleTrainerPage() {
 
           {/* How to use */}
           <div className="mt-auto">
-            <p className="text-[10px] text-zinc-700 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <p className="text-[10px] text-[var(--content-muted)] uppercase tracking-widest mb-3 flex items-center gap-2">
               <Lightning size={12} />
               Cómo usar
             </p>
-            <ul className="space-y-2 text-xs text-zinc-600 font-light">
+            <ul className="space-y-2 text-xs text-[var(--content-tertiary)] font-light">
               <li>1. Elegí un beat de la lista</li>
               <li>2. Presioná play y arrancá</li>
               <li>3. Usá las palabras como inspiración</li>

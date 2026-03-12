@@ -60,7 +60,7 @@ function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: nu
 
       {/* Track Info */}
       <div className="col-span-5 md:col-span-4 min-w-0">
-        <h4 className={`font-light truncate ${isPlaying ? 'text-[var(--accent)]' : 'text-white'}`}>
+        <h4 className={`font-light truncate ${isPlaying ? 'text-[var(--accent)]' : 'text-[var(--content-primary)]'}`}>
           {track.title}
         </h4>
         <p className="text-xs text-[var(--content-muted)] font-light truncate">{track.artist}</p>
@@ -81,12 +81,12 @@ function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: nu
         <button
           onClick={() => setLiked(!liked)}
           className={`p-2 transition-colors duration-300 ${
-            liked ? 'text-[var(--feedback-error)]' : 'text-[var(--content-muted)] hover:text-white'
+            liked ? 'text-[var(--feedback-error)]' : 'text-[var(--content-muted)] hover:text-[var(--content-primary)]'
           }`}
         >
           <Heart size={16} weight={liked ? 'fill' : 'regular'} />
         </button>
-        <button className="p-2 text-[var(--content-muted)] hover:text-white transition-colors duration-300">
+        <button className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300">
           <ShareNetwork size={16} />
         </button>
       </div>
@@ -129,7 +129,7 @@ export default function SelloPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Comunidad
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               Sello{' '}
               <span className="italic text-[var(--accent)]">Underground</span>
             </h1>
@@ -171,7 +171,7 @@ export default function SelloPage() {
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h2 className="text-2xl font-light text-white truncate">
+                  <h2 className="text-2xl font-light text-[var(--content-primary)] truncate">
                     {current?.title || 'Selecciona un track'}
                   </h2>
                   <p className="text-[var(--content-muted)] font-light text-sm">{current?.artist || '—'}</p>
@@ -189,7 +189,7 @@ export default function SelloPage() {
 
                   {/* Controls */}
                   <div className="flex items-center gap-4 mt-4">
-                    <button className="p-2 text-[var(--content-muted)] hover:text-white transition-colors duration-300">
+                    <button className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300">
                       <SkipBack size={16} />
                     </button>
                     <button
@@ -198,7 +198,7 @@ export default function SelloPage() {
                     >
                       {isPlaying ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" className="ml-0.5" />}
                     </button>
-                    <button className="p-2 text-[var(--content-muted)] hover:text-white transition-colors duration-300">
+                    <button className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300">
                       <SkipForward size={16} />
                     </button>
                     <div className="flex items-center gap-2 ml-4">
@@ -229,7 +229,7 @@ export default function SelloPage() {
                   <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-2">
                     {stat.label}
                   </span>
-                  <p className="text-xl font-light text-white">{stat.value}</p>
+                  <p className="text-xl font-light text-[var(--content-primary)]">{stat.value}</p>
                 </div>
               ))}
             </motion.div>
@@ -277,7 +277,7 @@ export default function SelloPage() {
               <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
                 Participa
               </span>
-              <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-white tracking-tight mb-4">
+              <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-[var(--content-primary)] tracking-tight mb-4">
                 Tienes musica que{' '}
                 <span className="italic text-[var(--accent)]">compartir?</span>
               </h2>

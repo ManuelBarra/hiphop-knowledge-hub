@@ -2,6 +2,29 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 
+export async function DELETE(request: NextRequest) {
+  try {
+    const session = await auth()
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
+    }
+
+    const { id } = await request.json()
+    if (!id) return NextResponse.json({ error: 'ID requerido' }, { status: 400 })
+
+    const analysis = await prisma.barAnalysis.findUnique({ where: { id }, select: { userId: true } })
+    if (!analysis || analysis.userId !== session.user.id) {
+      return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
+    }
+
+    await prisma.barAnalysis.delete({ where: { id } })
+    return NextResponse.json({ ok: true })
+  } catch (error) {
+    console.error('Error deleting bar analysis:', error)
+    return NextResponse.json({ error: 'Error del servidor' }, { status: 500 })
+  }
+}
+
 export async function GET() {
   try {
     const session = await auth()
@@ -21,6 +44,7 @@ export async function GET() {
         totalBars: true,
         avgSyllables: true,
         createdAt: true,
+        updatedAt: true,
       },
     })
 
@@ -59,6 +83,42 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(analysis, { status: 201 })
   } catch (error) {
     console.error('Error saving bar analysis:', error)
+    return NextResponse.json({ error: 'Error del servidor' }, { status: 500 })
+  }
+}
+
+export async function PUT(request: NextRequest) {
+  try {
+    const session = await auth()
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
+    }
+
+    const { id, rawText, syllableData, rhymeScheme, totalBars, avgSyllables, title } = await request.json()
+
+    if (!id) return NextResponse.json({ error: 'ID requerido' }, { status: 400 })
+    if (!rawText?.trim()) return NextResponse.json({ error: 'Texto requerido' }, { status: 400 })
+
+    const existing = await prisma.barAnalysis.findUnique({ where: { id }, select: { userId: true } })
+    if (!existing || existing.userId !== session.user.id) {
+      return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
+    }
+
+    const analysis = await prisma.barAnalysis.update({
+      where: { id },
+      data: {
+        title: title?.trim() || null,
+        rawText: rawText.trim(),
+        syllableData: JSON.stringify(syllableData ?? {}),
+        rhymeScheme: rhymeScheme ?? null,
+        totalBars: totalBars ?? 0,
+        avgSyllables: avgSyllables ?? 0,
+      },
+    })
+
+    return NextResponse.json(analysis)
+  } catch (error) {
+    console.error('Error updating bar analysis:', error)
     return NextResponse.json({ error: 'Error del servidor' }, { status: 500 })
   }
 }

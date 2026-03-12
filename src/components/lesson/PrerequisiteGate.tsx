@@ -35,7 +35,7 @@ export function PrerequisiteGate({
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-10 flex items-center justify-center rounded-lg">
         <div className="text-center p-4">
           <Lock size={32} className="mx-auto mb-2 text-yellow-500" />
-          <p className="text-sm font-medium text-white mb-3">Leccion bloqueada</p>
+          <p className="text-sm font-medium text-[var(--content-primary)] mb-3">Leccion bloqueada</p>
 
           {/* Prerequisitos faltantes */}
           <div className="space-y-2 text-left max-w-xs">

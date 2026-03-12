@@ -71,13 +71,13 @@ export default function ImageExplanation({ images, className = '' }: ImageExplan
             {/* Hover overlay */}
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
               <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                <ArrowsOut size={24} className="text-white" />
+                <ArrowsOut size={24} className="text-[var(--content-primary)]" />
               </div>
             </div>
 
             {/* Caption preview */}
             <div className="absolute bottom-0 inset-x-0 p-2 bg-gradient-to-t from-black/80 to-transparent">
-              <p className="text-xs text-white/80 line-clamp-1">{image.caption}</p>
+              <p className="text-xs text-[var(--content-primary)]/80 line-clamp-1">{image.caption}</p>
             </div>
           </motion.button>
         ))}
@@ -96,7 +96,7 @@ export default function ImageExplanation({ images, className = '' }: ImageExplan
             {/* Close button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-4 right-4 p-2 text-white/70 hover:text-white transition-colors z-10"
+              className="absolute top-4 right-4 p-2 text-[var(--content-primary)]/70 hover:text-[var(--content-primary)] transition-colors z-10"
             >
               <X size={24} />
             </button>
@@ -105,7 +105,7 @@ export default function ImageExplanation({ images, className = '' }: ImageExplan
             {images.length > 1 && (
               <button
                 onClick={(e) => { e.stopPropagation(); goToPrev() }}
-                className="absolute left-4 p-3 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+                className="absolute left-4 p-3 text-[var(--content-primary)]/70 hover:text-[var(--content-primary)] bg-[var(--border-default)] hover:bg-[var(--border-strong)] rounded-full transition-colors z-10"
               >
                 <CaretLeft size={24} />
               </button>
@@ -126,8 +126,8 @@ export default function ImageExplanation({ images, className = '' }: ImageExplan
                 className="max-w-full max-h-[75vh] object-contain rounded-lg"
               />
               <div className="mt-4 text-center">
-                <p className="text-white text-sm">{images[selectedIndex].caption}</p>
-                <p className="text-white/50 text-xs mt-1">
+                <p className="text-[var(--content-primary)] text-sm">{images[selectedIndex].caption}</p>
+                <p className="text-[var(--content-primary)]/50 text-xs mt-1">
                   {selectedIndex + 1} / {images.length}
                 </p>
               </div>
@@ -137,7 +137,7 @@ export default function ImageExplanation({ images, className = '' }: ImageExplan
             {images.length > 1 && (
               <button
                 onClick={(e) => { e.stopPropagation(); goToNext() }}
-                className="absolute right-4 p-3 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+                className="absolute right-4 p-3 text-[var(--content-primary)]/70 hover:text-[var(--content-primary)] bg-[var(--border-default)] hover:bg-[var(--border-strong)] rounded-full transition-colors z-10"
               >
                 <CaretRight size={24} />
               </button>
@@ -151,7 +151,7 @@ export default function ImageExplanation({ images, className = '' }: ImageExplan
                     key={index}
                     onClick={(e) => { e.stopPropagation(); setSelectedIndex(index) }}
                     className={`w-2 h-2 rounded-full transition-colors ${
-                      index === selectedIndex ? 'bg-white' : 'bg-white/30 hover:bg-white/50'
+                      index === selectedIndex ? 'bg-white' : 'bg-white/30 hover:bg-[var(--border-subtle)]0'
                     }`}
                   />
                 ))}

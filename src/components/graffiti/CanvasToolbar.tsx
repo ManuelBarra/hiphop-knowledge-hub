@@ -85,7 +85,7 @@ export default function CanvasToolbar({
     <div
       className={`
         flex flex-wrap items-center justify-between gap-2 px-4 py-2
-        bg-zinc-900/90 backdrop-blur-md border-b border-zinc-800
+        bg-[var(--surface-raised)] backdrop-blur-md border-b border-[var(--border-default)]
         ${className}
       `}
     >
@@ -110,13 +110,13 @@ export default function CanvasToolbar({
           tooltip="Borrador (E)"
         />
 
-        <div className="w-px h-6 bg-zinc-700 mx-1" aria-hidden="true" />
+        <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
 
         {/* Blend mode */}
         <select
           value={blendMode}
           onChange={e => onBlendModeChange(e.target.value as GlobalCompositeOperation)}
-          className="text-xs bg-zinc-800 text-zinc-300 border border-zinc-700 rounded px-2 py-1.5 hover:border-zinc-500 transition-colors cursor-pointer"
+          className="text-xs bg-[var(--surface-overlay)] text-[var(--content-primary)] border border-[var(--border-strong)] rounded px-2 py-1.5 hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           aria-label="Modo de mezcla"
         >
           {BLEND_MODES.map(m => (
@@ -130,12 +130,12 @@ export default function CanvasToolbar({
         <ToolButton icon={ArrowUUpLeft} onClick={onUndo} disabled={!canUndo} tooltip="Deshacer (Ctrl+Z)" />
         <ToolButton icon={ArrowUUpRight} onClick={onRedo} disabled={!canRedo} tooltip="Rehacer (Ctrl+Y)" />
 
-        <div className="w-px h-6 bg-zinc-700 mx-1" aria-hidden="true" />
+        <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
 
         <ToolButton icon={FrameCorners} onClick={onApplyOutline} tooltip="Auto-outline" />
         <ToolButton icon={Drop} onClick={onApplyDropShadow} tooltip="Drop shadow" />
 
-        <div className="w-px h-6 bg-zinc-700 mx-1" aria-hidden="true" />
+        <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
 
         <ToolButton icon={Trash} onClick={onClear} tooltip="Limpiar (Del)" variant="danger" />
       </div>
@@ -145,19 +145,19 @@ export default function CanvasToolbar({
         <ToolButton icon={MagnifyingGlassMinus} onClick={onZoomOut} disabled={zoom <= 0.25} tooltip="Alejar" />
         <button
           onClick={onZoomReset}
-          className="px-2 py-1 text-xs font-mono text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded transition-colors min-w-[52px]"
+          className="px-2 py-1 text-xs font-mono text-[var(--content-secondary)] hover:text-[var(--content-primary)] bg-[var(--surface-overlay)] hover:bg-[var(--surface-elevated)] rounded transition-colors min-w-[52px]"
           aria-label={`Zoom actual ${Math.round(zoom * 100)}%, click para resetear`}
         >
           {Math.round(zoom * 100)}%
         </button>
         <ToolButton icon={MagnifyingGlassPlus} onClick={onZoomIn} disabled={zoom >= 2} tooltip="Acercar" />
 
-        <div className="w-px h-6 bg-zinc-700 mx-1" aria-hidden="true" />
+        <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
 
         <ToolButton icon={GridFour} onClick={onToggleGrid} active={showGrid} tooltip="Cuadricula (G)" />
         <ToolButton icon={Keyboard} onClick={onShowShortcuts} tooltip="Atajos" />
 
-        <div className="w-px h-6 bg-zinc-700 mx-1" aria-hidden="true" />
+        <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
 
         <ToolButton icon={Download} onClick={onSave} tooltip="Guardar PNG" variant="primary" />
       </div>
@@ -188,10 +188,10 @@ function ToolButton({
 }: ToolButtonProps) {
   const variantStyles = {
     default: active
-      ? 'bg-zinc-700 text-white'
-      : 'bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700',
-    primary: 'bg-[var(--interactive-primary)] text-zinc-900 hover:bg-[var(--interactive-primary-hover)]',
-    danger: 'bg-zinc-800 text-zinc-400 hover:text-red-400 hover:bg-red-500/10',
+      ? 'bg-[var(--surface-elevated)] text-[var(--content-primary)]'
+      : 'bg-[var(--surface-overlay)] text-[var(--content-secondary)] hover:text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]',
+    primary: 'bg-[var(--interactive-primary)] text-[var(--content-inverse)] hover:bg-[var(--interactive-primary-hover)]',
+    danger: 'bg-[var(--surface-overlay)] text-[var(--content-secondary)] hover:text-red-400 hover:bg-red-500/10',
   };
 
   return (
@@ -218,8 +218,8 @@ function ToolButton({
         className="
           absolute top-full left-1/2 -translate-x-1/2 mt-1.5
           px-2 py-0.5 rounded
-          bg-zinc-900 border border-zinc-700
-          text-[9px] text-zinc-300 whitespace-nowrap
+          bg-[var(--surface-raised)] border border-[var(--border-strong)]
+          text-[9px] text-[var(--content-primary)] whitespace-nowrap
           pointer-events-none z-50
           opacity-0 group-hover:opacity-100
           translate-y-0.5 group-hover:translate-y-0
@@ -274,10 +274,10 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Atajos de teclado"
-        className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl"
+        className="bg-[var(--surface-raised)] border border-[var(--border-strong)] rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-[var(--content-primary)] mb-4 flex items-center gap-2">
           <Keyboard className="w-5 h-5" />
           Atajos de Teclado
         </h2>
@@ -285,8 +285,8 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
         <div className="space-y-2">
           {shortcuts.map(({ key, action }) => (
             <div key={key} className="flex items-center justify-between">
-              <span className="text-zinc-400">{action}</span>
-              <kbd className="px-2 py-1 bg-zinc-800 rounded text-sm font-mono text-zinc-300">
+              <span className="text-[var(--content-secondary)]">{action}</span>
+              <kbd className="px-2 py-1 bg-[var(--surface-overlay)] rounded text-sm font-mono text-[var(--content-primary)]">
                 {key}
               </kbd>
             </div>
@@ -296,8 +296,8 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
         <button
           onClick={onClose}
           aria-label="Cerrar diálogo de atajos"
-          className="mt-6 w-full py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg
-                     text-sm font-medium text-white transition-colors"
+          className="mt-6 w-full py-2 bg-[var(--surface-overlay)] hover:bg-[var(--surface-elevated)] rounded-lg
+                     text-sm font-medium text-[var(--content-primary)] transition-colors"
         >
           Cerrar
         </button>

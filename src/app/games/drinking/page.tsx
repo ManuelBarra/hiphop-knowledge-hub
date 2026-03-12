@@ -151,7 +151,7 @@ export default function DrinkingGamePage() {
         <div className="flex items-center justify-between mb-8">
           <Link
             href="/games"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
             Volver a Juegos
@@ -161,7 +161,7 @@ export default function DrinkingGamePage() {
             {!gameStarted && (
               <button
                 onClick={() => setShowSettings(!showSettings)}
-                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
               >
                 <Settings className="w-5 h-5" />
               </button>
@@ -169,7 +169,7 @@ export default function DrinkingGamePage() {
             {gameStarted && (
               <button
                 onClick={resetGame}
-                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
               >
                 <RotateCcw className="w-5 h-5" />
                 Reiniciar
@@ -188,7 +188,7 @@ export default function DrinkingGamePage() {
           <h1 className="text-4xl font-bold gradient-text-gold mb-2">
             Drinking Game Hip Hop
           </h1>
-          <p className="text-zinc-400">Preguntas, retos y reglas para tu crew</p>
+          <p className="text-[var(--content-secondary)]">Preguntas, retos y reglas para tu crew</p>
         </motion.div>
 
         {/* Warning */}
@@ -203,7 +203,7 @@ export default function DrinkingGamePage() {
             <p className="text-amber-500 font-semibold text-sm">
               Bebe con responsabilidad
             </p>
-            <p className="text-zinc-400 text-sm">
+            <p className="text-[var(--content-secondary)] text-sm">
               Este juego es solo para mayores de edad. Conoce tus limites.
             </p>
           </div>
@@ -226,7 +226,7 @@ export default function DrinkingGamePage() {
                   </h3>
                   <button
                     onClick={() => setShowSettings(false)}
-                    className="text-zinc-400 hover:text-white"
+                    className="text-[var(--content-secondary)] hover:text-[var(--content-primary)]"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -234,7 +234,7 @@ export default function DrinkingGamePage() {
 
                 {/* Card Types */}
                 <div className="mb-6">
-                  <p className="text-sm text-zinc-400 mb-3">Tipos de carta</p>
+                  <p className="text-sm text-[var(--content-secondary)] mb-3">Tipos de carta</p>
                   <div className="grid grid-cols-2 gap-2">
                     {(Object.keys(cardTypeStyles) as CardType[]).map((type) => (
                       <button
@@ -242,8 +242,8 @@ export default function DrinkingGamePage() {
                         onClick={() => toggleCardType(type)}
                         className={`p-3 rounded-lg text-left transition-all ${
                           enabledTypes[type]
-                            ? 'bg-zinc-700 border-2 border-amber-500'
-                            : 'bg-zinc-800/50 border-2 border-transparent opacity-50'
+                            ? 'bg-[var(--surface-elevated)] border-2 border-amber-500'
+                            : 'bg-[var(--surface-overlay)] border-2 border-transparent opacity-50'
                         }`}
                       >
                         <span className="text-xl">{cardTypeStyles[type].icon}</span>
@@ -255,7 +255,7 @@ export default function DrinkingGamePage() {
 
                 {/* Intensity */}
                 <div>
-                  <p className="text-sm text-zinc-400 mb-3">Intensidad</p>
+                  <p className="text-sm text-[var(--content-secondary)] mb-3">Intensidad</p>
                   <div className="flex gap-2">
                     {(Object.keys(intensityConfig) as Intensity[]).map((level) => (
                       <button
@@ -263,12 +263,12 @@ export default function DrinkingGamePage() {
                         onClick={() => setIntensity(level)}
                         className={`flex-1 p-3 rounded-lg text-center transition-all ${
                           intensity === level
-                            ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black'
-                            : 'bg-zinc-800/50 hover:bg-zinc-700'
+                            ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-[var(--content-inverse)]'
+                            : 'bg-[var(--surface-overlay)] hover:bg-[var(--surface-elevated)]'
                         }`}
                       >
                         <p className="font-semibold text-sm">{intensityConfig[level].label}</p>
-                        <p className={`text-xs mt-1 ${intensity === level ? 'text-black/70' : 'text-zinc-500'}`}>
+                        <p className={`text-xs mt-1 ${intensity === level ? 'text-[var(--content-inverse)]/70' : 'text-[var(--content-secondary)]'}`}>
                           {intensityConfig[level].description}
                         </p>
                       </button>
@@ -276,8 +276,8 @@ export default function DrinkingGamePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-zinc-700">
-                  <p className="text-xs text-zinc-500 text-center">
+                <div className="mt-4 pt-4 border-t border-[var(--border-strong)]">
+                  <p className="text-xs text-[var(--content-secondary)] text-center">
                     {filteredCards.length} cartas disponibles
                   </p>
                 </div>
@@ -293,11 +293,11 @@ export default function DrinkingGamePage() {
             animate={{ opacity: 1, scale: 1 }}
             className="glass rounded-2xl p-8 text-center"
           >
-            <Users className="w-12 h-12 text-zinc-400 mx-auto mb-4" />
+            <Users className="w-12 h-12 text-[var(--content-secondary)] mx-auto mb-4" />
             <h2 className="text-xl font-semibold mb-2">
               Reune a tu crew
             </h2>
-            <p className="text-zinc-400 mb-6">
+            <p className="text-[var(--content-secondary)] mb-6">
               Sentaos en circulo y preparad las bebidas. Cada turno, un jugador
               saca una carta y todos siguen las instrucciones.
             </p>
@@ -306,11 +306,11 @@ export default function DrinkingGamePage() {
               {(Object.entries(cardTypeStyles) as [CardType, typeof cardTypeStyles[CardType]][]).map(([type, style]) => (
                 <div
                   key={type}
-                  className={`p-3 bg-zinc-800/50 rounded-lg text-left ${!enabledTypes[type] ? 'opacity-30' : ''}`}
+                  className={`p-3 bg-[var(--surface-overlay)] rounded-lg text-left ${!enabledTypes[type] ? 'opacity-30' : ''}`}
                 >
                   <span className="text-2xl">{style.icon}</span>
                   <p className="font-semibold mt-1">{style.label}</p>
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-[var(--content-secondary)]">
                     {type === 'question' && 'Responde o bebe'}
                     {type === 'challenge' && 'Completa el reto o bebe'}
                     {type === 'rule' && 'Nueva regla del juego'}
@@ -321,17 +321,17 @@ export default function DrinkingGamePage() {
             </div>
 
             {/* Intensity indicator */}
-            <div className="mb-6 p-3 bg-zinc-800/30 rounded-lg flex items-center justify-center gap-2">
+            <div className="mb-6 p-3 bg-[var(--surface-overlay)] rounded-lg flex items-center justify-center gap-2">
               <Flame className={`w-4 h-4 ${intensity === 'heavy' ? 'text-red-500' : intensity === 'normal' ? 'text-amber-500' : 'text-green-500'}`} />
-              <span className="text-sm text-zinc-400">
-                Intensidad: <span className="text-white font-medium">{intensityConfig[intensity].label}</span>
+              <span className="text-sm text-[var(--content-secondary)]">
+                Intensidad: <span className="text-[var(--content-primary)] font-medium">{intensityConfig[intensity].label}</span>
               </span>
             </div>
 
             <button
               onClick={startGame}
               disabled={filteredCards.length === 0}
-              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-[var(--content-inverse)] font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Empezar Juego ({filteredCards.length} cartas)
             </button>
@@ -347,17 +347,17 @@ export default function DrinkingGamePage() {
               <div className="glass rounded-xl p-3 text-center">
                 <Sparkles className="w-4 h-4 text-amber-500 mx-auto mb-1" />
                 <p className="text-lg font-bold">{stats.cardsPlayed}</p>
-                <p className="text-xs text-zinc-500">Cartas</p>
+                <p className="text-xs text-[var(--content-secondary)]">Cartas</p>
               </div>
               <div className="glass rounded-xl p-3 text-center">
                 <Beer className="w-4 h-4 text-amber-500 mx-auto mb-1" />
                 <p className="text-lg font-bold">{stats.totalDrinks}</p>
-                <p className="text-xs text-zinc-500">Tragos</p>
+                <p className="text-xs text-[var(--content-secondary)]">Tragos</p>
               </div>
               <div className="glass rounded-xl p-3 text-center">
                 <Trophy className="w-4 h-4 text-amber-500 mx-auto mb-1" />
                 <p className="text-lg font-bold">{filteredCards.length - usedCards.length}</p>
-                <p className="text-xs text-zinc-500">Restantes</p>
+                <p className="text-xs text-[var(--content-secondary)]">Restantes</p>
               </div>
             </motion.div>
 
@@ -390,7 +390,7 @@ export default function DrinkingGamePage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="px-4 py-1.5 bg-white/20 backdrop-blur rounded-full text-sm font-medium mb-4"
+                    className="px-4 py-1.5 bg-[var(--border-strong)] backdrop-blur rounded-full text-sm font-medium mb-4"
                   >
                     {cardStyle.label}
                   </motion.span>
@@ -426,11 +426,11 @@ export default function DrinkingGamePage() {
 
             {/* Progress */}
             <div className="space-y-2">
-              <div className="flex justify-between text-sm text-zinc-400">
+              <div className="flex justify-between text-sm text-[var(--content-secondary)]">
                 <span>Progreso</span>
                 <span>{usedCards.length} / {filteredCards.length}</span>
               </div>
-              <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+              <div className="h-2 bg-[var(--surface-overlay)] rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${(usedCards.length / filteredCards.length) * 100}%` }}
@@ -442,13 +442,13 @@ export default function DrinkingGamePage() {
             {/* Next Card Button */}
             <button
               onClick={getRandomCard}
-              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity active:scale-[0.98] transform"
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-[var(--content-inverse)] font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity active:scale-[0.98] transform"
             >
               {usedCards.length >= filteredCards.length ? 'Reiniciar Mazo' : 'Siguiente Carta'}
             </button>
 
             {/* Type breakdown */}
-            <div className="flex justify-center gap-4 text-xs text-zinc-500">
+            <div className="flex justify-center gap-4 text-xs text-[var(--content-secondary)]">
               {(Object.entries(stats.byType) as [CardType, number][]).map(([type, count]) => (
                 count > 0 && (
                   <span key={type} className="flex items-center gap-1">

@@ -32,21 +32,21 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
         // Headers
         if (line.startsWith('# ')) {
           return (
-            <h1 key={i} className="text-[clamp(1.75rem,3vw,2.5rem)] font-extralight text-white mt-16 mb-6 tracking-tight leading-tight">
+            <h1 key={i} className="text-[clamp(1.75rem,3vw,2.5rem)] font-extralight text-[var(--content-primary)] mt-16 mb-6 tracking-tight leading-tight">
               {line.slice(2)}
             </h1>
           )
         }
         if (line.startsWith('## ')) {
           return (
-            <h2 key={i} className="text-[clamp(1.5rem,2.5vw,2rem)] font-light text-white mt-14 mb-5 tracking-tight leading-tight">
+            <h2 key={i} className="text-[clamp(1.5rem,2.5vw,2rem)] font-light text-[var(--content-primary)] mt-14 mb-5 tracking-tight leading-tight">
               {line.slice(3)}
             </h2>
           )
         }
         if (line.startsWith('### ')) {
           return (
-            <h3 key={i} className="text-xl font-light text-white mt-10 mb-4 tracking-tight">
+            <h3 key={i} className="text-xl font-light text-[var(--content-primary)] mt-10 mb-4 tracking-tight">
               {line.slice(4)}
             </h3>
           )
@@ -98,7 +98,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
         const boldRegex = /\*\*(.*?)\*\*/g
         const italicRegex = /\*(.*?)\*/g
         const processedLine = line
-          .replace(boldRegex, '<strong class="text-white font-medium">$1</strong>')
+          .replace(boldRegex, '<strong class="text-[var(--content-primary)] font-medium">$1</strong>')
           .replace(italicRegex, '<em class="text-[var(--accent)]">$1</em>')
 
         // Regular paragraphs - optimized for desktop reading
@@ -125,7 +125,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-12 text-sm font-light"
+              className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-12 text-sm font-light"
             >
               <ArrowLeft size={16} />
               Volver al blog
@@ -143,7 +143,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
             </span>
 
             {/* Title */}
-            <h1 className="text-[clamp(2rem,4vw,4rem)] font-extralight text-white leading-[1.15] tracking-tight max-w-4xl">
+            <h1 className="text-[clamp(2rem,4vw,4rem)] font-extralight text-[var(--content-primary)] leading-[1.15] tracking-tight max-w-4xl">
               {post.title}
             </h1>
 
@@ -234,7 +234,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
                 <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
                   Compartir
                 </span>
-                <button className="flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 text-sm font-light">
+                <button className="flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 text-sm font-light">
                   <ShareNetwork size={16} />
                   Compartir articulo
                 </button>
@@ -268,7 +268,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
                 <Link
                   key={tag}
                   href={`/blog?tag=${tag}`}
-                  className="text-xs border border-[var(--border-subtle)] text-[var(--content-muted)] px-3 py-1.5 rounded-full font-light flex items-center gap-1.5 hover:border-[var(--border-default)] hover:text-white transition-all duration-500"
+                  className="text-xs border border-[var(--border-subtle)] text-[var(--content-muted)] px-3 py-1.5 rounded-full font-light flex items-center gap-1.5 hover:border-[var(--border-default)] hover:text-[var(--content-primary)] transition-all duration-500"
                 >
                   <Tag size={12} />
                   {tag}
@@ -290,12 +290,12 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
             className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 py-10 border-y border-[var(--border-subtle)]"
           >
             <div>
-              <p className="text-white font-light text-xl">Te gusto este articulo?</p>
+              <p className="text-[var(--content-primary)] font-light text-xl">Te gusto este articulo?</p>
               <p className="text-[var(--content-muted)] text-sm font-light mt-2">
                 Compartelo con tu crew y ayuda a difundir la cultura
               </p>
             </div>
-            <button className="inline-flex items-center gap-3 text-sm font-light text-black bg-white rounded-full px-6 py-3 hover:bg-[var(--accent)] transition-all duration-500">
+            <button className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-inverse)] bg-white rounded-full px-6 py-3 hover:bg-[var(--accent)] transition-all duration-500">
               <ShareNetwork size={16} />
               Compartir
             </button>
@@ -317,7 +317,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
               <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
                 Sigue leyendo
               </span>
-              <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-extralight text-white tracking-tight">
+              <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-extralight text-[var(--content-primary)] tracking-tight">
                 Articulos <span className="italic text-[var(--accent)]">relacionados</span>
               </h2>
             </motion.div>
@@ -340,7 +340,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
                       <span className="text-[10px] font-light text-[var(--accent)] uppercase tracking-[0.15em]">
                         {relatedCategory?.name}
                       </span>
-                      <h3 className="text-lg font-light text-white mt-3 mb-3 group-hover:text-[var(--accent)] transition-colors duration-500 leading-snug line-clamp-2">
+                      <h3 className="text-lg font-light text-[var(--content-primary)] mt-3 mb-3 group-hover:text-[var(--accent)] transition-colors duration-500 leading-snug line-clamp-2">
                         {relatedPost.title}
                       </h3>
                       <p className="text-sm text-[var(--content-muted)] font-light leading-relaxed line-clamp-2">

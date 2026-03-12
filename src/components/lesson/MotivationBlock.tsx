@@ -151,7 +151,7 @@ export default function MotivationBlock({
         >
           <blockquote className="relative">
             <p className={`
-              text-white font-light leading-relaxed italic
+              text-[var(--content-primary)] font-light leading-relaxed italic
               ${variant === 'compact' ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}
               ${variant === 'featured' ? 'text-lg sm:text-xl lg:text-2xl' : ''}
             `}>

@@ -49,7 +49,7 @@ export default function GraffitiPage() {
           <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
             Graffiti Wall
           </span>
-          <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+          <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
             Deja tu{' '}
             <span className="italic text-[var(--accent)]">Marca</span>
           </h1>
@@ -73,7 +73,7 @@ export default function GraffitiPage() {
                 <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-2">
                   {stat.label}
                 </span>
-                <p className="text-2xl font-light text-white">{stat.value}</p>
+                <p className="text-2xl font-light text-[var(--content-primary)]">{stat.value}</p>
               </div>
             ))}
             <div className="py-6 px-6 flex items-center justify-center">
@@ -100,8 +100,8 @@ export default function GraffitiPage() {
                 aria-pressed={activeFilter === filter.value}
                 className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
                   activeFilter === filter.value
-                    ? 'bg-white text-black'
-                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-white hover:border-[var(--border-default)]'
+                    ? 'bg-white text-[var(--content-inverse)]'
+                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
                 }`}
               >
                 {filter.label}
@@ -126,7 +126,7 @@ export default function GraffitiPage() {
               <span className="text-[10px] px-3 py-1 border border-[var(--accent)]/30 text-[var(--accent)] rounded-full uppercase tracking-wider font-light">
                 Reto Semanal
               </span>
-              <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-white tracking-tight mt-6">
+              <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-[var(--content-primary)] tracking-tight mt-6">
                 Tema: &ldquo;Underground&rdquo;
               </h2>
               <p className="text-[var(--content-secondary)] font-light mt-4 leading-relaxed max-w-lg">
@@ -163,7 +163,7 @@ export default function GraffitiPage() {
                   <span className="text-sm text-[var(--content-muted)] font-light">{tip.num}</span>
                 </div>
                 <div className="col-span-10 md:col-span-11">
-                  <h3 className="text-xl font-light text-white tracking-tight mb-2">{tip.title}</h3>
+                  <h3 className="text-xl font-light text-[var(--content-primary)] tracking-tight mb-2">{tip.title}</h3>
                   <p className="text-sm text-[var(--content-muted)] font-light leading-relaxed max-w-lg">{tip.desc}</p>
                 </div>
               </div>

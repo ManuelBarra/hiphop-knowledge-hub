@@ -30,7 +30,7 @@ export function EmptyState({
         <Icon className="w-8 h-8 text-[var(--content-muted)]" />
       </div>
 
-      <h3 className="text-lg font-light text-white mb-2">{title}</h3>
+      <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">{title}</h3>
 
       {description && (
         <p className="text-[var(--content-muted)] font-light text-sm max-w-md mb-6">

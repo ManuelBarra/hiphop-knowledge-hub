@@ -113,7 +113,7 @@ function ResetPasswordContent() {
         <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--feedback-success)]/10 flex items-center justify-center">
           <CheckCircle size={32} className="text-[var(--feedback-success)]" />
         </div>
-        <h2 className="text-2xl font-extralight text-white mb-3">Email enviado</h2>
+        <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-3">Email enviado</h2>
         <p className="text-[var(--content-muted)] font-light mb-8">
           Si tu email esta registrado, recibiras un enlace para restablecer tu contrasena.
           Revisa tu bandeja de entrada.
@@ -140,7 +140,7 @@ function ResetPasswordContent() {
         <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--feedback-success)]/10 flex items-center justify-center">
           <CheckCircle size={32} className="text-[var(--feedback-success)]" />
         </div>
-        <h2 className="text-2xl font-extralight text-white mb-3">Contrasena actualizada</h2>
+        <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-3">Contrasena actualizada</h2>
         <p className="text-[var(--content-muted)] font-light mb-8">
           Tu contrasena ha sido restablecida exitosamente.
           Redirigiendo al login...
@@ -161,7 +161,7 @@ function ResetPasswordContent() {
         <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--feedback-error)]/10 flex items-center justify-center">
           <XCircle size={32} className="text-[var(--feedback-error)]" />
         </div>
-        <h2 className="text-2xl font-extralight text-white mb-3">Enlace invalido</h2>
+        <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-3">Enlace invalido</h2>
         <p className="text-[var(--content-muted)] font-light mb-8">
           {error || 'Este enlace de restablecimiento es invalido o ha expirado.'}
         </p>
@@ -192,7 +192,7 @@ function ResetPasswordContent() {
         <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
           Hip Hop for Life
         </span>
-        <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-white tracking-tight">
+        <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-[var(--content-primary)] tracking-tight">
           {token ? 'Nueva contrasena' : 'Recuperar cuenta'}
         </h1>
         <p className="text-[var(--content-muted)] font-light mt-3">
@@ -219,7 +219,7 @@ function ResetPasswordContent() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@email.com"
                   required
-                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                 />
               </div>
             </div>
@@ -239,7 +239,7 @@ function ResetPasswordContent() {
                     placeholder="••••••••"
                     required
                     minLength={8}
-                    className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+                    className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                   />
                 </div>
                 <p className="text-[10px] text-[var(--content-muted)] mt-2 ml-4">
@@ -259,7 +259,7 @@ function ResetPasswordContent() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
                     required
-                    className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+                    className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                   />
                 </div>
               </div>
@@ -329,7 +329,7 @@ export default function ResetPasswordPage() {
         <div className="text-center mt-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500"
           >
             <ArrowLeft size={14} />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver al inicio</span>

@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import {
   Circle,
   BeerBottle,
-  Microphone,
   Users,
   ArrowUpRight,
   Clock,
@@ -23,16 +22,6 @@ const games = [
     players: '1 jugador',
     duration: '10-15 min',
     difficulty: 'Media',
-    available: true,
-  },
-  {
-    id: 'freestyle',
-    title: 'Freestyle Trainer',
-    description: '10 beats de productores reales. Palabras aleatorias del universo Hip Hop para entrenar tu freestyle.',
-    Icon: Microphone,
-    players: '1 jugador',
-    duration: 'Libre',
-    difficulty: 'Variable',
     available: true,
   },
   {
@@ -61,7 +50,7 @@ export default function GamesPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Having Fun
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               For{' '}
               <span className="italic text-[var(--accent)]">Fun</span>
             </h1>
@@ -103,7 +92,7 @@ export default function GamesPage() {
                   {/* Title & Description */}
                   <div className="col-span-8 md:col-span-5">
                     <div className="flex items-center gap-3">
-                      <h3 className="text-xl md:text-2xl font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
+                      <h3 className="text-xl md:text-2xl font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
                         {game.title}
                       </h3>
                       {!game.available && (
@@ -176,7 +165,7 @@ export default function GamesPage() {
                 <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
                   Competencia
                 </span>
-                <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-white tracking-tight mb-4">
+                <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-[var(--content-primary)] tracking-tight mb-4">
                   Ranking{' '}
                   <span className="italic text-[var(--accent)]">Global</span>
                 </h2>
@@ -187,7 +176,7 @@ export default function GamesPage() {
               <div className="flex justify-start md:justify-end">
                 <Link
                   href="/leaderboard"
-                  className="group inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500"
+                  className="group inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500"
                 >
                   Ver ranking completo
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-500" />

@@ -63,7 +63,7 @@ function getRank(xp: number): { name: string; icon: string; color: string } {
   if (xp >= 5000) return { name: 'Legend', icon: '🔥', color: 'text-orange-500' }
   if (xp >= 2000) return { name: 'King', icon: '👑', color: 'text-amber-500' }
   if (xp >= 500) return { name: 'Writer', icon: '✍️', color: 'text-purple-500' }
-  return { name: 'Toy', icon: '🧸', color: 'text-zinc-400' }
+  return { name: 'Toy', icon: '🧸', color: 'text-[var(--content-secondary)]' }
 }
 
 function getNextRank(xp: number): { name: string; required: number } | null {
@@ -139,7 +139,7 @@ export default function ProfilePage() {
 
   if (status === 'loading' || loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-zinc-950 to-zinc-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-b from-[var(--surface-base)] to-[var(--surface-raised)] flex items-center justify-center">
         <SpinnerGap size={32} className="text-purple-500 animate-spin" />
       </div>
     )
@@ -154,17 +154,17 @@ export default function ProfilePage() {
     : 100
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
+    <div className="min-h-screen bg-gradient-to-b from-[var(--surface-base)] via-[var(--surface-raised)] to-[var(--surface-base)]">
       {/* Header */}
-      <header className="border-b border-white/10 bg-black/50 backdrop-blur-sm">
+      <header className="border-b border-[var(--border-default)] bg-black/50 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/doforlove" className="flex items-center gap-2 text-zinc-400 hover:text-white">
+          <Link href="/doforlove" className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)]">
             <ArrowLeft size={20} />
             <span>Hub</span>
           </Link>
           <div className="flex items-center gap-3">
             <User size={20} className="text-purple-500" />
-            <span className="font-bold text-white">Perfil</span>
+            <span className="font-bold text-[var(--content-primary)]">Perfil</span>
             <button
               onClick={() => {
                 setEditName(session?.user?.name ?? '')
@@ -172,7 +172,7 @@ export default function ProfilePage() {
                 setShowEditModal(true)
               }}
               aria-label="Editar perfil"
-              className="p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="p-1.5 rounded-lg text-[var(--content-secondary)] hover:text-[var(--content-primary)] hover:bg-[var(--surface-overlay)] transition-colors"
             >
               <PencilSimple size={16} />
             </button>
@@ -185,14 +185,14 @@ export default function ProfilePage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6 mb-6"
+          className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl p-6 mb-6"
         >
           <div className="flex items-center gap-4 mb-6">
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-4xl">
               {rank.icon}
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white">{session.user.name || 'Usuario'}</h1>
+              <h1 className="text-2xl font-bold text-[var(--content-primary)]">{session.user.name || 'Usuario'}</h1>
               <p className={`font-medium ${rank.color}`}>{rank.name}</p>
             </div>
           </div>
@@ -200,10 +200,10 @@ export default function ProfilePage() {
           {/* XP Progress */}
           <div className="mb-4">
             <div className="flex justify-between text-sm mb-1">
-              <span className="text-zinc-400">XP Total</span>
-              <span className="text-white font-bold">{stats?.totalPoints || 0} XP</span>
+              <span className="text-[var(--content-secondary)]">XP Total</span>
+              <span className="text-[var(--content-primary)] font-bold">{stats?.totalPoints || 0} XP</span>
             </div>
-            <div className="h-3 bg-zinc-800 rounded-full overflow-hidden">
+            <div className="h-3 bg-[var(--surface-overlay)] rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min(progress, 100)}%` }}
@@ -212,7 +212,7 @@ export default function ProfilePage() {
               />
             </div>
             {nextRank && (
-              <p className="text-xs text-zinc-500 mt-1">
+              <p className="text-xs text-[var(--content-secondary)] mt-1">
                 {nextRank.required - (stats?.totalPoints || 0)} XP para {nextRank.name}
               </p>
             )}
@@ -220,20 +220,20 @@ export default function ProfilePage() {
 
           {/* Quick Stats */}
           <div className="grid grid-cols-3 gap-4">
-            <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
+            <div className="text-center p-3 bg-[var(--surface-overlay)] rounded-xl">
               <Flame size={20} className="text-orange-500 mx-auto mb-1" />
-              <p className="text-2xl font-bold text-white">{stats?.currentStreak || 0}</p>
-              <p className="text-xs text-zinc-400">Racha</p>
+              <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.currentStreak || 0}</p>
+              <p className="text-xs text-[var(--content-secondary)]">Racha</p>
             </div>
-            <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
+            <div className="text-center p-3 bg-[var(--surface-overlay)] rounded-xl">
               <BookOpen size={20} className="text-blue-500 mx-auto mb-1" />
-              <p className="text-2xl font-bold text-white">{stats?.lessonsCompleted || 0}</p>
-              <p className="text-xs text-zinc-400">Lecciones</p>
+              <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.lessonsCompleted || 0}</p>
+              <p className="text-xs text-[var(--content-secondary)]">Lecciones</p>
             </div>
-            <div className="text-center p-3 bg-zinc-800/50 rounded-xl">
+            <div className="text-center p-3 bg-[var(--surface-overlay)] rounded-xl">
               <Trophy size={20} className="text-amber-500 mx-auto mb-1" />
-              <p className="text-2xl font-bold text-white">{achievementStats.unlocked}</p>
-              <p className="text-xs text-zinc-400">Logros</p>
+              <p className="text-2xl font-bold text-[var(--content-primary)]">{achievementStats.unlocked}</p>
+              <p className="text-xs text-[var(--content-secondary)]">Logros</p>
             </div>
           </div>
         </motion.div>
@@ -244,8 +244,8 @@ export default function ProfilePage() {
             onClick={() => setActiveTab('stats')}
             className={`flex-1 py-3 px-4 rounded-xl font-medium transition-all ${
               activeTab === 'stats'
-                ? 'bg-purple-500 text-white'
-                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                ? 'bg-purple-500 text-[var(--content-primary)]'
+                : 'bg-[var(--surface-overlay)] text-[var(--content-secondary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
             <Target size={16} className="inline mr-2" />
@@ -255,8 +255,8 @@ export default function ProfilePage() {
             onClick={() => setActiveTab('achievements')}
             className={`flex-1 py-3 px-4 rounded-xl font-medium transition-all ${
               activeTab === 'achievements'
-                ? 'bg-purple-500 text-white'
-                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                ? 'bg-purple-500 text-[var(--content-primary)]'
+                : 'bg-[var(--surface-overlay)] text-[var(--content-secondary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
             <Medal size={16} className="inline mr-2" />
@@ -272,8 +272,8 @@ export default function ProfilePage() {
             className="space-y-4"
           >
             {/* Branch Progress */}
-            <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
-              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl p-6">
+              <h2 className="text-lg font-bold text-[var(--content-primary)] mb-4 flex items-center gap-2">
                 <Crown size={20} className="text-amber-500" />
                 Progreso por Rama
               </h2>
@@ -289,13 +289,13 @@ export default function ProfilePage() {
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                           <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${branchColors[branchId]} flex items-center justify-center`}>
-                            <Icon size={16} className="text-white" />
+                            <Icon size={16} className="text-[var(--content-primary)]" />
                           </div>
-                          <span className="text-white font-medium">{branchNames[branchId]}</span>
+                          <span className="text-[var(--content-primary)] font-medium">{branchNames[branchId]}</span>
                         </div>
-                        <span className="text-sm text-zinc-400">{points} XP · {branchRank.name}</span>
+                        <span className="text-sm text-[var(--content-secondary)]">{points} XP · {branchRank.name}</span>
                       </div>
-                      <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                      <div className="h-2 bg-[var(--surface-overlay)] rounded-full overflow-hidden">
                         <div
                           className={`h-full bg-gradient-to-r ${branchColors[branchId]}`}
                           style={{ width: `${Math.min((points / 5000) * 100, 100)}%` }}
@@ -309,21 +309,21 @@ export default function ProfilePage() {
 
             {/* Additional Stats */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <p className="text-zinc-400 text-sm">Quizzes Aprobados</p>
-                <p className="text-2xl font-bold text-white">{stats?.quizzesPassed || 0}</p>
+              <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
+                <p className="text-[var(--content-secondary)] text-sm">Quizzes Aprobados</p>
+                <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.quizzesPassed || 0}</p>
               </div>
-              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <p className="text-zinc-400 text-sm">Certificados</p>
-                <p className="text-2xl font-bold text-white">{stats?.certificatesEarned || 0}</p>
+              <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
+                <p className="text-[var(--content-secondary)] text-sm">Certificados</p>
+                <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.certificatesEarned || 0}</p>
               </div>
-              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <p className="text-zinc-400 text-sm">Piezas de Graffiti</p>
-                <p className="text-2xl font-bold text-white">{stats?.graffitiPieces || 0}</p>
+              <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
+                <p className="text-[var(--content-secondary)] text-sm">Piezas de Graffiti</p>
+                <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.graffitiPieces || 0}</p>
               </div>
-              <div className="bg-zinc-900/50 border border-white/10 rounded-xl p-4">
-                <p className="text-zinc-400 text-sm">Racha Máxima</p>
-                <p className="text-2xl font-bold text-white">{stats?.currentStreak || 0} días</p>
+              <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
+                <p className="text-[var(--content-secondary)] text-sm">Racha Máxima</p>
+                <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.currentStreak || 0} días</p>
               </div>
             </div>
           </motion.div>
@@ -341,8 +341,8 @@ export default function ProfilePage() {
               if (categoryAchievements.length === 0) return null
 
               return (
-                <div key={category} className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
-                  <h2 className="text-lg font-bold text-white mb-4 capitalize">
+                <div key={category} className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl p-6">
+                  <h2 className="text-lg font-bold text-[var(--content-primary)] mb-4 capitalize">
                     {category === 'progress' && 'Progreso'}
                     {category === 'mastery' && 'Maestría'}
                     {category === 'social' && 'Social'}
@@ -356,23 +356,23 @@ export default function ProfilePage() {
                         className={`p-4 rounded-xl border-2 transition-all ${
                           achievement.unlocked
                             ? `bg-gradient-to-br ${getRarityGradient(achievement.rarity)} border-transparent`
-                            : 'bg-zinc-800/50 border-zinc-700 opacity-60'
+                            : 'bg-[var(--surface-overlay)] border-[var(--border-strong)] opacity-60'
                         }`}
                       >
                         <div className="flex items-start gap-3">
                           <span className="text-3xl">{achievement.icon}</span>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1">
-                              <h3 className="font-bold text-white text-sm truncate">
+                              <h3 className="font-bold text-[var(--content-primary)] text-sm truncate">
                                 {achievement.name}
                               </h3>
                               {achievement.unlocked ? (
                                 <CheckCircle size={16} className="text-green-400 shrink-0" weight="fill" />
                               ) : (
-                                <Lock size={12} className="text-zinc-500 shrink-0" />
+                                <Lock size={12} className="text-[var(--content-secondary)] shrink-0" />
                               )}
                             </div>
-                            <p className="text-xs text-zinc-300 line-clamp-2">
+                            <p className="text-xs text-[var(--content-primary)] line-clamp-2">
                               {achievement.description}
                             </p>
                             <p className={`text-xs mt-1 ${getRarityColor(achievement.rarity)}`}>
@@ -408,11 +408,11 @@ export default function ProfilePage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={e => e.stopPropagation()}
-              className="bg-zinc-900 rounded-2xl border border-white/10 p-6 w-full max-w-md"
+              className="bg-[var(--surface-raised)] rounded-2xl border border-[var(--border-default)] p-6 w-full max-w-md"
             >
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-lg font-bold text-white">Editar perfil</h2>
-                <button onClick={() => setShowEditModal(false)} aria-label="Cerrar" className="text-zinc-400 hover:text-white">
+                <h2 className="text-lg font-bold text-[var(--content-primary)]">Editar perfil</h2>
+                <button onClick={() => setShowEditModal(false)} aria-label="Cerrar" className="text-[var(--content-secondary)] hover:text-[var(--content-primary)]">
                   <X size={20} />
                 </button>
               </div>
@@ -438,7 +438,7 @@ export default function ProfilePage() {
                 className="space-y-4"
               >
                 <div>
-                  <label htmlFor="edit-name" className="block text-xs text-zinc-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="edit-name" className="block text-xs text-[var(--content-secondary)] uppercase tracking-wider mb-1.5">
                     Nombre
                   </label>
                   <input
@@ -447,11 +447,11 @@ export default function ProfilePage() {
                     value={editName}
                     onChange={e => setEditName(e.target.value)}
                     maxLength={50}
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:border-purple-500 focus:outline-none"
+                    className="w-full bg-[var(--surface-overlay)] border border-[var(--border-strong)] rounded-lg px-3 py-2 text-sm text-[var(--content-primary)] focus:border-purple-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="edit-image" className="block text-xs text-zinc-400 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="edit-image" className="block text-xs text-[var(--content-secondary)] uppercase tracking-wider mb-1.5">
                     URL de avatar
                   </label>
                   <input
@@ -460,13 +460,13 @@ export default function ProfilePage() {
                     value={editImage}
                     onChange={e => setEditImage(e.target.value)}
                     placeholder="https://..."
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:border-purple-500 focus:outline-none placeholder:text-zinc-600"
+                    className="w-full bg-[var(--surface-overlay)] border border-[var(--border-strong)] rounded-lg px-3 py-2 text-sm text-[var(--content-primary)] focus:border-purple-500 focus:outline-none placeholder:text-[var(--content-tertiary)]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={editSaving || !editName.trim()}
-                  className="w-full py-2.5 bg-purple-500 text-white rounded-lg text-sm font-medium hover:bg-purple-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-purple-500 text-[var(--content-primary)] rounded-lg text-sm font-medium hover:bg-purple-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {editSaving ? <SpinnerGap size={16} className="animate-spin" /> : null}
                   {editSaving ? 'Guardando...' : 'Guardar cambios'}

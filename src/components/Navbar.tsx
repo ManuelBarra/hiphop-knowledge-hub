@@ -10,13 +10,15 @@ import { jomorEase } from '@/lib/motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const navLinks = [
-  { href: '/doforlove',         label: 'Do It For Love' },
-  { href: '/graffiti',          label: 'Graffiti Challenge' },
-  { href: '/games',             label: 'Freestyle Trainer & Games' },
-  { href: '/tools/bar-counter', label: 'Cereal bars' },
-  { href: '/hiphop-heads',      label: 'Hip Hop Heads' },
-  { href: '/blog',              label: 'blog & News' },
-  { href: '/leaderboard',       label: 'Ranking' },
+  { href: '/doforlove',        label: 'Do It For Love' },
+  { href: '/tools/bar-counter', label: 'Barras' },
+  { href: '/tools/freestyle',  label: 'Freestyle' },
+  { href: '/tools/machines',   label: 'Máquinas' },
+  { href: '/games',            label: 'Juegos' },
+  { href: '/graffiti',         label: 'Graffiti Challenge' },
+  { href: '/hiphop-heads',     label: 'Hip Hop Heads' },
+  { href: '/blog',             label: 'Blog' },
+  { href: '/leaderboard',     label: 'Ranking' },
 ];
 
 export default function Navbar() {
@@ -83,12 +85,12 @@ export default function Navbar() {
             ) : session ? (
               <div className="flex items-center gap-3 xl:gap-4">
                 <Link href="/doforlove">
-                  <span className="text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-white transition-colors duration-500 font-light tracking-wide uppercase">
+                  <span className="text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light tracking-wide uppercase">
                     {progressLoading ? '...' : `${currentRank.badge} ${totalPoints} XP`}
                   </span>
                 </Link>
                 <span className="text-[var(--border-default)]">|</span>
-                <Link href="/profile" className="flex items-center gap-1.5 text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-white transition-colors duration-500 font-light tracking-wide">
+                <Link href="/profile" className="flex items-center gap-1.5 text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light tracking-wide">
                   <User size={12} />
                   <span className="max-w-[100px] truncate">
                     {session.user?.name || session.user?.email?.split('@')[0]}
@@ -96,7 +98,7 @@ export default function Navbar() {
                 </Link>
                 <button
                   onClick={() => signOut({ callbackUrl: '/' })}
-                  className="text-[10px] xl:text-[11px] text-[var(--content-muted)] hover:text-white transition-colors duration-500 font-light tracking-wide uppercase"
+                  className="text-[10px] xl:text-[11px] text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light tracking-wide uppercase"
                 >
                   Salir
                 </button>
@@ -104,7 +106,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth/login"
-                className="flex items-center gap-2 text-[10px] xl:text-[11px] text-white font-light tracking-[0.08em] xl:tracking-[0.1em] uppercase hover:opacity-60 transition-opacity duration-500"
+                className="flex items-center gap-2 text-[10px] xl:text-[11px] text-[var(--content-primary)] font-light tracking-[0.08em] xl:tracking-[0.1em] uppercase hover:opacity-60 transition-opacity duration-500"
               >
                 Iniciar Sesion
                 <ArrowRight size={12} className="xl:hidden" /><ArrowRight size={14} className="hidden xl:block" />
@@ -151,7 +153,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="block py-3 sm:py-4 text-2xl sm:text-3xl md:text-4xl text-white font-extralight tracking-tight hover:text-[var(--accent)] transition-colors duration-500"
+                      className="block py-3 sm:py-4 text-2xl sm:text-3xl md:text-4xl text-[var(--content-primary)] font-extralight tracking-tight hover:text-[var(--accent)] transition-colors duration-500"
                     >
                       {link.label}
                     </Link>
@@ -173,7 +175,7 @@ export default function Navbar() {
                       onClick={() => setIsOpen(false)}
                       className="block"
                     >
-                      <span className="text-white font-light text-base sm:text-lg flex items-center gap-2">
+                      <span className="text-[var(--content-primary)] font-light text-base sm:text-lg flex items-center gap-2">
                         <User size={16} />
                         {session.user?.name || session.user?.email?.split('@')[0]}
                       </span>
@@ -184,7 +186,7 @@ export default function Navbar() {
                     <Link
                       href="/pricing"
                       onClick={() => setIsOpen(false)}
-                      className="block text-xs sm:text-sm text-[var(--accent)] hover:text-white transition-colors duration-500 font-light"
+                      className="block text-xs sm:text-sm text-[var(--accent)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light"
                     >
                       Planes Premium
                     </Link>
@@ -193,7 +195,7 @@ export default function Navbar() {
                         setIsOpen(false);
                         signOut({ callbackUrl: '/' });
                       }}
-                      className="text-xs sm:text-sm text-[var(--content-muted)] hover:text-white transition-colors duration-500 font-light"
+                      className="text-xs sm:text-sm text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light"
                     >
                       Cerrar sesion
                     </button>
@@ -202,7 +204,7 @@ export default function Navbar() {
                   <Link
                     href="/auth/login"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 text-white font-light text-base sm:text-lg"
+                    className="flex items-center gap-2 text-[var(--content-primary)] font-light text-base sm:text-lg"
                   >
                     Iniciar Sesion
                     <ArrowRight size={16} />

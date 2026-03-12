@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { TextAa, SpeakerHigh, Trophy, ArrowRight } from '@phosphor-icons/react'
+import { TextAa, SpeakerHigh, Microphone, Trophy, ArrowRight } from '@phosphor-icons/react'
 import { jomorEase } from '@/lib/motion'
 
 const TOOLS = [
@@ -23,6 +23,15 @@ const TOOLS = [
       'MPC, SP-404, Roland, Maschine y más. Estilos de Hip Hop con referentes, productores y características.',
     tag: 'Producción',
     tagColor: 'text-orange-400',
+  },
+  {
+    href: '/tools/freestyle',
+    icon: Microphone,
+    label: 'Freestyle Trainer',
+    description:
+      '10 beats de productores reales. Palabras aleatorias del universo Hip Hop para entrenar tu freestyle.',
+    tag: 'MCing',
+    tagColor: 'text-red-400',
   },
   {
     href: '/leaderboard',
@@ -48,12 +57,12 @@ export default function SetSkillsPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Set Skills
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
-              Herramientas para{' '}
-              <span className="italic text-[var(--accent)]">crecer</span>
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
+              Set{' '}
+              <span className="italic text-[var(--accent)]">Skills</span>
             </h1>
             <p className="mt-6 text-[var(--content-secondary)] font-light leading-relaxed text-lg max-w-xl">
-              Recursos para que MCs, productores y toda la comunidad lleven su técnica al siguiente nivel.
+              El lab del MC y el productor. Analiza barras, entrena freestyle y domina las máquinas.
             </p>
           </motion.div>
 
@@ -78,10 +87,10 @@ export default function SetSkillsPage() {
               >
                 <Link
                   href={tool.href}
-                  className="group flex flex-col h-full p-8 lg:p-10 bg-zinc-900/40 border border-zinc-800 rounded-3xl hover:border-zinc-600 hover:-translate-y-1 transition-all duration-500"
+                  className="group flex flex-col h-full p-8 lg:p-10 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-3xl hover:border-[var(--border-strong)] hover:-translate-y-1 transition-all duration-500"
                 >
                   <div className="flex items-start justify-between mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-zinc-800 group-hover:bg-zinc-700 flex items-center justify-center transition-colors duration-300">
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--surface-overlay)] group-hover:bg-[var(--surface-elevated)] flex items-center justify-center transition-colors duration-300">
                       <tool.icon size={22} className="text-[var(--accent)]" />
                     </div>
                     <span className={`text-[10px] uppercase tracking-widest font-light ${tool.tagColor}`}>
@@ -89,12 +98,12 @@ export default function SetSkillsPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-xl font-extralight text-white mb-3">{tool.label}</h2>
+                  <h2 className="text-xl font-extralight text-[var(--content-primary)] mb-3">{tool.label}</h2>
                   <p className="text-sm text-[var(--content-muted)] font-light leading-relaxed flex-1">
                     {tool.description}
                   </p>
 
-                  <div className="flex items-center gap-2 mt-8 text-xs text-zinc-500 group-hover:text-white transition-colors duration-300">
+                  <div className="flex items-center gap-2 mt-8 text-xs text-[var(--content-secondary)] group-hover:text-[var(--content-primary)] transition-colors duration-300">
                     <span>Abrir</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </div>

@@ -64,7 +64,7 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
     Legend: 'text-purple-400',
     King: 'text-amber-400',
     Writer: 'text-blue-400',
-    Toy: 'text-zinc-400',
+    Toy: 'text-[var(--content-secondary)]',
   };
 
   return (
@@ -74,9 +74,9 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
       onClick={onClick}
-      className="group bg-zinc-900 rounded-xl border border-zinc-800 overflow-hidden hover:border-zinc-700 transition-all cursor-pointer"
+      className="group bg-[var(--surface-raised)] rounded-xl border border-[var(--border-default)] overflow-hidden hover:border-[var(--border-strong)] transition-all cursor-pointer"
     >
-      <div className="relative aspect-square bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden">
+      <div className="relative aspect-square bg-gradient-to-br from-[var(--surface-overlay)] to-[var(--surface-raised)] overflow-hidden">
         {piece.thumbnail ? (
           <img
             src={piece.thumbnail}
@@ -91,32 +91,32 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
 
         {piece.isHot && (
           <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-red-600 rounded-full">
-            <Flame size={12} className="text-white" />
-            <span className="text-xs font-bold text-white">HOT</span>
+            <Flame size={12} className="text-[var(--content-primary)]" />
+            <span className="text-xs font-bold text-[var(--content-primary)]">HOT</span>
           </div>
         )}
 
         <div className="absolute bottom-3 left-3 px-2 py-1 bg-black/60 backdrop-blur rounded-full">
-          <span className="text-xs text-white capitalize">{piece.style}</span>
+          <span className="text-xs text-[var(--content-primary)] capitalize">{piece.style}</span>
         </div>
       </div>
 
       <div className="p-4">
-        <h4 className="font-bold text-zinc-100 truncate mb-1">{piece.title}</h4>
+        <h4 className="font-bold text-[var(--content-primary)] truncate mb-1">{piece.title}</h4>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-zinc-300">{piece.artist.name}</span>
-          <span className={`text-xs ${rankColors[piece.artist.rank] || 'text-zinc-400'}`}>
+          <span className="text-sm text-[var(--content-primary)]">{piece.artist.name}</span>
+          <span className={`text-xs ${rankColors[piece.artist.rank] || 'text-[var(--content-secondary)]'}`}>
             {piece.artist.rank}
           </span>
         </div>
 
-        <div className="flex items-center gap-4 pt-3 mt-3 border-t border-zinc-800">
+        <div className="flex items-center gap-4 pt-3 mt-3 border-t border-[var(--border-default)]">
           <button
             onClick={handleLike}
             disabled={isLiking}
             aria-label={liked ? 'Quitar like' : 'Dar like'}
             className={`flex items-center gap-1 transition-colors ${
-              liked ? 'text-red-500' : 'text-zinc-500 hover:text-red-500'
+              liked ? 'text-red-500' : 'text-[var(--content-secondary)] hover:text-red-500'
             }`}
           >
             <Heart size={16} weight={liked ? 'fill' : 'regular'} />
@@ -124,7 +124,7 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
           </button>
           <button
             aria-label="Ver comentarios"
-            className="flex items-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="flex items-center gap-1 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
           >
             <ChatCircle size={16} />
             <span className="text-sm">{piece.commentsCount}</span>
@@ -135,7 +135,7 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
               navigator.clipboard.writeText(`${window.location.origin}/graffiti/${piece.id}`);
             }}
             aria-label="Copiar enlace"
-            className="flex items-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors ml-auto"
+            className="flex items-center gap-1 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors ml-auto"
           >
             <ShareNetwork size={16} />
           </button>
@@ -233,7 +233,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
     Legend: 'text-purple-400',
     King: 'text-amber-400',
     Writer: 'text-blue-400',
-    Toy: 'text-zinc-400',
+    Toy: 'text-[var(--content-secondary)]',
   };
 
   return (
@@ -252,7 +252,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={e => e.stopPropagation()}
-        className="bg-zinc-900 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden border border-zinc-700"
+        className="bg-[var(--surface-raised)] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden border border-[var(--border-strong)]"
       >
         {loading ? (
           <div className="flex items-center justify-center h-96">
@@ -261,7 +261,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
         ) : piece ? (
           <div className="flex flex-col md:flex-row h-full max-h-[90vh]">
             {/* Image */}
-            <div className="flex-1 bg-zinc-950 flex items-center justify-center min-h-[40vh]">
+            <div className="flex-1 bg-[var(--surface-base)] flex items-center justify-center min-h-[40vh]">
               <img
                 src={piece.imageData}
                 alt={`Graffiti: ${piece.title}`}
@@ -272,12 +272,12 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
             {/* Info + Comments */}
             <div className="w-full md:w-80 flex flex-col overflow-hidden">
               {/* Header */}
-              <div className="p-6 border-b border-zinc-800">
+              <div className="p-6 border-b border-[var(--border-default)]">
                 <div className="flex items-start justify-between mb-1">
                   <div>
-                    <h2 className="text-xl font-bold text-white">{piece.title}</h2>
+                    <h2 className="text-xl font-bold text-[var(--content-primary)]">{piece.title}</h2>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-zinc-300">{piece.artist.name}</span>
+                      <span className="text-[var(--content-primary)]">{piece.artist.name}</span>
                       <span className={`text-sm ${rankColors[piece.artist.rank]}`}>
                         {piece.artist.rank}
                       </span>
@@ -286,43 +286,43 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
                   <button
                     onClick={onClose}
                     aria-label="Cerrar"
-                    className="text-zinc-400 hover:text-white"
+                    className="text-[var(--content-secondary)] hover:text-[var(--content-primary)]"
                   >
                     <X size={20} />
                   </button>
                 </div>
 
-                <div className="flex items-center gap-4 pt-3 mt-3 border-t border-zinc-800">
-                  <div className="flex items-center gap-1 text-zinc-400">
+                <div className="flex items-center gap-4 pt-3 mt-3 border-t border-[var(--border-default)]">
+                  <div className="flex items-center gap-1 text-[var(--content-secondary)]">
                     <Heart size={16} weight={piece.liked ? 'fill' : 'regular'} className={piece.liked ? 'text-red-500' : ''} />
                     <span className="text-sm">{piece.likesCount}</span>
                   </div>
-                  <div className="flex items-center gap-1 text-zinc-400">
+                  <div className="flex items-center gap-1 text-[var(--content-secondary)]">
                     <ChatCircle size={16} />
                     <span className="text-sm">{piece.commentsCount}</span>
                   </div>
-                  <span className="text-xs text-zinc-500 ml-auto capitalize">{piece.style}</span>
+                  <span className="text-xs text-[var(--content-secondary)] ml-auto capitalize">{piece.style}</span>
                 </div>
               </div>
 
               {/* Comments list */}
               <div className="flex-1 overflow-y-auto p-6">
-                <h4 className="text-sm font-medium text-zinc-400 mb-3">
+                <h4 className="text-sm font-medium text-[var(--content-secondary)] mb-3">
                   Comentarios {piece.commentsCount > 0 && `(${piece.commentsCount})`}
                 </h4>
                 {piece.comments.length === 0 ? (
-                  <p className="text-sm text-zinc-500">Sin comentarios aun. ¡Sé el primero!</p>
+                  <p className="text-sm text-[var(--content-secondary)]">Sin comentarios aun. ¡Sé el primero!</p>
                 ) : (
                   <div className="space-y-3">
                     {piece.comments.map(comment => (
-                      <div key={comment.id} className="bg-zinc-800/50 rounded-lg p-3">
+                      <div key={comment.id} className="bg-[var(--surface-overlay)] rounded-lg p-3">
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm font-medium text-white">{comment.userName}</span>
-                          <span className="text-xs text-zinc-500">
+                          <span className="text-sm font-medium text-[var(--content-primary)]">{comment.userName}</span>
+                          <span className="text-xs text-[var(--content-secondary)]">
                             {new Date(comment.createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}
                           </span>
                         </div>
-                        <p className="text-sm text-zinc-300">{comment.text}</p>
+                        <p className="text-sm text-[var(--content-primary)]">{comment.text}</p>
                       </div>
                     ))}
                   </div>
@@ -330,7 +330,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
               </div>
 
               {/* Comment input */}
-              <div className="p-4 border-t border-zinc-800">
+              <div className="p-4 border-t border-[var(--border-default)]">
                 {session ? (
                   <form onSubmit={handleComment} className="flex gap-2">
                     <input
@@ -340,13 +340,13 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
                       placeholder="Escribe un comentario..."
                       maxLength={500}
                       aria-label="Escribe un comentario"
-                      className="flex-1 bg-zinc-800 text-zinc-100 text-sm rounded-lg px-3 py-2 border border-zinc-700 focus:border-zinc-500 focus:outline-none placeholder:text-zinc-500"
+                      className="flex-1 bg-[var(--surface-overlay)] text-[var(--content-primary)] text-sm rounded-lg px-3 py-2 border border-[var(--border-strong)] focus:border-[var(--border-strong)] focus:outline-none placeholder:text-[var(--content-secondary)]"
                     />
                     <button
                       type="submit"
                       disabled={!commentText.trim() || submitting}
                       aria-label="Enviar comentario"
-                      className="p-2 bg-amber-500 text-black rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="p-2 bg-amber-500 text-[var(--content-inverse)] rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {submitting
                         ? <SpinnerGap size={18} className="animate-spin" />
@@ -355,7 +355,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
                     </button>
                   </form>
                 ) : (
-                  <p className="text-xs text-zinc-500 text-center">
+                  <p className="text-xs text-[var(--content-secondary)] text-center">
                     <a href="/auth/login" className="text-amber-500 hover:underline">Inicia sesión</a> para comentar
                   </p>
                 )}
@@ -364,7 +364,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
           </div>
         ) : (
           <div className="flex items-center justify-center h-96">
-            <p className="text-zinc-400">No se pudo cargar la pieza</p>
+            <p className="text-[var(--content-secondary)]">No se pudo cargar la pieza</p>
           </div>
         )}
       </motion.div>
@@ -422,8 +422,8 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-zinc-100">Hall of Fame</h2>
-          <p className="text-zinc-400">Las mejores piezas de la comunidad</p>
+          <h2 className="text-2xl font-bold text-[var(--content-primary)]">Hall of Fame</h2>
+          <p className="text-[var(--content-secondary)]">Las mejores piezas de la comunidad</p>
         </div>
         <div className="flex gap-2">
           <button
@@ -431,8 +431,8 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
             aria-pressed={sort === 'recent'}
             className={`px-4 py-2 rounded-lg text-sm transition-colors ${
               sort === 'recent'
-                ? 'bg-amber-500 text-black font-bold'
-                : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                ? 'bg-amber-500 text-[var(--content-inverse)] font-bold'
+                : 'bg-[var(--surface-overlay)] text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
             Mas recientes
@@ -442,8 +442,8 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
             aria-pressed={sort === 'popular'}
             className={`px-4 py-2 rounded-lg text-sm transition-colors ${
               sort === 'popular'
-                ? 'bg-amber-500 text-black font-bold'
-                : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                ? 'bg-amber-500 text-[var(--content-inverse)] font-bold'
+                : 'bg-[var(--surface-overlay)] text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
             Mas votadas
@@ -475,8 +475,8 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
       {!loading && pieces.length === 0 && (
         <div className="text-center py-16">
           <span className="text-6xl">🎨</span>
-          <h3 className="text-xl font-bold text-zinc-300 mt-4">La pared esta vacia</h3>
-          <p className="text-zinc-500 mt-2">Se el primero en dejar tu marca</p>
+          <h3 className="text-xl font-bold text-[var(--content-primary)] mt-4">La pared esta vacia</h3>
+          <p className="text-[var(--content-secondary)] mt-2">Se el primero en dejar tu marca</p>
         </div>
       )}
 
@@ -484,7 +484,7 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
         <div className="text-center pt-8">
           <button
             onClick={() => loadPieces(sort, style)}
-            className="px-6 py-3 bg-zinc-800 text-zinc-300 rounded-lg hover:bg-zinc-700 transition-colors"
+            className="px-6 py-3 bg-[var(--surface-overlay)] text-[var(--content-primary)] rounded-lg hover:bg-[var(--surface-elevated)] transition-colors"
           >
             Cargar mas
           </button>

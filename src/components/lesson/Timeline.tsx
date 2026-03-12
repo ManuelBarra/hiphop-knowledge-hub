@@ -38,7 +38,7 @@ export function Timeline({ title, events }: TimelineProps) {
 
               {/* Evento */}
               <div className="flex-1 pb-4">
-                <p className="text-sm text-gray-300 group-hover:text-white transition-colors">
+                <p className="text-sm text-gray-300 group-hover:text-[var(--content-primary)] transition-colors">
                   {event.event}
                 </p>
               </div>

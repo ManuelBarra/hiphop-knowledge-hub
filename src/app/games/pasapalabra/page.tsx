@@ -221,7 +221,7 @@ export default function PasapalabraPage() {
             letter.status !== 'correct' && letter.status !== 'incorrect'
 
           const colors = {
-            pending: 'fill-zinc-700 stroke-zinc-600',
+            pending: 'fill-[var(--content-muted)] stroke-[var(--content-tertiary)]',
             current: 'fill-hiphop-gold stroke-yellow-400',
             correct: 'fill-green-600 stroke-green-400',
             incorrect: 'fill-red-600 stroke-red-400',
@@ -249,7 +249,7 @@ export default function PasapalabraPage() {
                 textAnchor="middle"
                 dominantBaseline="central"
                 className={`text-xs font-bold ${
-                  isCurrent ? 'fill-black' : 'fill-white'
+                  isCurrent ? 'fill-[var(--content-inverse)]' : 'fill-[var(--content-primary)]'
                 }`}
               >
                 {letter.letter}
@@ -259,7 +259,7 @@ export default function PasapalabraPage() {
         })}
 
         {/* Centro */}
-        <circle cx={centerX} cy={centerY} r={60} className="fill-zinc-900/80" />
+        <circle cx={centerX} cy={centerY} r={60} className="fill-[var(--surface-raised)]" />
         <text
           x={centerX}
           y={centerY - 15}
@@ -272,7 +272,7 @@ export default function PasapalabraPage() {
           x={centerX}
           y={centerY + 15}
           textAnchor="middle"
-          className="fill-zinc-400 text-xs"
+          className="fill-[var(--content-secondary)] text-xs"
         >
           {score.correct}/{letters.length}
         </text>
@@ -287,7 +287,7 @@ export default function PasapalabraPage() {
         <div className="flex items-center justify-between mb-8">
           <Link
             href="/games"
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
           >
             <ArrowLeft size={20} />
             Volver a Juegos
@@ -295,7 +295,7 @@ export default function PasapalabraPage() {
 
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
-            className="p-2 text-zinc-400 hover:text-white transition-colors"
+            className="p-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
           >
             {soundEnabled ? (
               <SpeakerHigh size={20} />
@@ -313,7 +313,7 @@ export default function PasapalabraPage() {
         >
           Pasapalabra Hip Hop
         </motion.h1>
-        <p className="text-zinc-400 text-center mb-8">
+        <p className="text-[var(--content-secondary)] text-center mb-8">
           Demuestra tu conocimiento de la cultura
         </p>
 
@@ -326,7 +326,7 @@ export default function PasapalabraPage() {
           >
             <div className="glass rounded-2xl p-8 max-w-md mx-auto mb-8">
               <h2 className="text-xl font-semibold mb-4">Reglas del juego</h2>
-              <ul className="text-left text-zinc-400 space-y-2 mb-6">
+              <ul className="text-left text-[var(--content-secondary)] space-y-2 mb-6">
                 <li className="flex items-start gap-2">
                   <CheckCircle size={20} className="text-green-500 shrink-0 mt-0.5" weight="fill" />
                   Responde preguntas de la A a la Z sobre Hip Hop
@@ -347,7 +347,7 @@ export default function PasapalabraPage() {
 
               <button
                 onClick={startGame}
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-hiphop-gold to-yellow-600 text-black font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity"
+                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-hiphop-gold to-yellow-600 text-[var(--content-inverse)] font-bold py-4 px-6 rounded-xl hover:opacity-90 transition-opacity"
               >
                 <Play size={20} weight="fill" />
                 Empezar Juego
@@ -375,7 +375,7 @@ export default function PasapalabraPage() {
                 <span className="text-3xl font-bold text-hiphop-gold">
                   {letters[currentIndex]?.letter}
                 </span>
-                <div className="flex items-center gap-4 text-sm text-zinc-400">
+                <div className="flex items-center gap-4 text-sm text-[var(--content-secondary)]">
                   <span className="flex items-center gap-1">
                     <CheckCircle size={16} className="text-green-500" weight="fill" />
                     {score.correct}
@@ -410,11 +410,11 @@ export default function PasapalabraPage() {
                     onChange={(e) => setAnswer(e.target.value)}
                     placeholder="Tu respuesta..."
                     autoComplete="off"
-                    className="flex-1 bg-zinc-900/50 border border-zinc-700 rounded-xl py-3 px-4 text-white placeholder-zinc-500 focus:outline-none focus:border-hiphop-gold transition-colors"
+                    className="flex-1 bg-[var(--surface-raised)] border border-[var(--border-strong)] rounded-xl py-3 px-4 text-[var(--content-primary)] placeholder-zinc-500 focus:outline-none focus:border-hiphop-gold transition-colors"
                   />
                   <button
                     type="submit"
-                    className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+                    className="bg-green-600 hover:bg-green-700 text-[var(--content-primary)] font-semibold py-3 px-6 rounded-xl transition-colors"
                   >
                     OK
                   </button>
@@ -424,7 +424,7 @@ export default function PasapalabraPage() {
                   <button
                     type="button"
                     onClick={handleSkip}
-                    className="flex-1 flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-[var(--content-primary)] font-semibold py-3 px-4 rounded-xl transition-colors"
                   >
                     <SkipForward size={16} />
                     Pasapalabra
@@ -433,7 +433,7 @@ export default function PasapalabraPage() {
                     <button
                       type="button"
                       onClick={() => setShowHint(true)}
-                      className="flex items-center justify-center gap-2 bg-zinc-700 hover:bg-zinc-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                      className="flex items-center justify-center gap-2 bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] text-[var(--content-primary)] font-semibold py-3 px-4 rounded-xl transition-colors"
                     >
                       Pista
                     </button>
@@ -464,19 +464,19 @@ export default function PasapalabraPage() {
                   <p className="text-3xl font-bold text-green-500">
                     {score.correct}
                   </p>
-                  <p className="text-xs text-zinc-400">Correctas</p>
+                  <p className="text-xs text-[var(--content-secondary)]">Correctas</p>
                 </div>
                 <div className="bg-red-600/20 rounded-xl p-4">
                   <p className="text-3xl font-bold text-red-500">
                     {score.incorrect}
                   </p>
-                  <p className="text-xs text-zinc-400">Incorrectas</p>
+                  <p className="text-xs text-[var(--content-secondary)]">Incorrectas</p>
                 </div>
                 <div className="bg-orange-600/20 rounded-xl p-4">
                   <p className="text-3xl font-bold text-orange-500">
                     {26 - score.correct - score.incorrect}
                   </p>
-                  <p className="text-xs text-zinc-400">Sin responder</p>
+                  <p className="text-xs text-[var(--content-secondary)]">Sin responder</p>
                 </div>
               </div>
 
@@ -490,14 +490,14 @@ export default function PasapalabraPage() {
                   <p className="text-hiphop-gold font-bold text-xl">
                     +{xpEarned} XP ganados
                   </p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-[var(--content-secondary)]">
                     Añadidos a tu rama de Conocimiento
                   </p>
                 </motion.div>
               )}
 
               {!session && (
-                <p className="text-zinc-500 text-sm mb-6">
+                <p className="text-[var(--content-secondary)] text-sm mb-6">
                   <Link href="/auth/login" className="text-hiphop-gold hover:underline">
                     Inicia sesión
                   </Link>{' '}
@@ -508,14 +508,14 @@ export default function PasapalabraPage() {
               <div className="flex gap-3">
                 <button
                   onClick={startGame}
-                  className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-hiphop-gold to-yellow-600 text-black font-bold py-3 px-4 rounded-xl hover:opacity-90 transition-opacity"
+                  className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-hiphop-gold to-yellow-600 text-[var(--content-inverse)] font-bold py-3 px-4 rounded-xl hover:opacity-90 transition-opacity"
                 >
                   <ArrowCounterClockwise size={16} />
                   Jugar de nuevo
                 </button>
                 <Link
                   href="/games"
-                  className="flex items-center justify-center gap-2 bg-zinc-700 hover:bg-zinc-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                  className="flex items-center justify-center gap-2 bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] text-[var(--content-primary)] font-semibold py-3 px-4 rounded-xl transition-colors"
                 >
                   Volver
                 </Link>

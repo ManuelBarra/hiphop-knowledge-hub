@@ -122,7 +122,7 @@ export default function QuizPage() {
         <div className="max-w-3xl mx-auto">
           <Link
             href={`/doforlove/${branchId}`}
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver a {branch.title}</span>
@@ -138,7 +138,7 @@ export default function QuizPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
               Evaluacion
             </span>
-            <h1 className="text-[clamp(1.75rem,3vw,3rem)] font-extralight text-white tracking-tight mb-3">
+            <h1 className="text-[clamp(1.75rem,3vw,3rem)] font-extralight text-[var(--content-primary)] tracking-tight mb-3">
               Quiz de {branch.title}
             </h1>
             <p className="text-[var(--content-muted)] font-light text-sm">
@@ -162,7 +162,7 @@ export default function QuizPage() {
               className="py-16 text-center"
             >
               <HelpCircle className="w-12 h-12 text-[var(--accent)] mx-auto mb-6" />
-              <h2 className="text-xl font-light text-white mb-8">Listo para el desafio?</h2>
+              <h2 className="text-xl font-light text-[var(--content-primary)] mb-8">Listo para el desafio?</h2>
               <div className="text-left max-w-sm mx-auto space-y-4 mb-10">
                 <p className="flex items-center gap-3 text-sm text-[var(--content-muted)] font-light">
                   <CheckCircle className="w-4 h-4 text-[var(--feedback-success)] flex-shrink-0" />
@@ -214,7 +214,7 @@ export default function QuizPage() {
                   exit={{ opacity: 0, x: -50 }}
                   transition={{ duration: 0.3, ease: jomorEase }}
                 >
-                  <h2 className="text-xl font-light text-white mb-8">{currentQuestion.question}</h2>
+                  <h2 className="text-xl font-light text-[var(--content-primary)] mb-8">{currentQuestion.question}</h2>
 
                   <div className="space-y-3">
                     {currentQuestion.options.map((option, index) => {
@@ -234,7 +234,7 @@ export default function QuizPage() {
                               : showIncorrect
                               ? 'border-[var(--feedback-error)] text-[var(--feedback-error)]'
                               : isSelected
-                              ? 'border-[var(--accent)] text-white'
+                              ? 'border-[var(--accent)] text-[var(--content-primary)]'
                               : 'border-[var(--border-subtle)] text-[var(--content-secondary)] hover:border-[var(--border-default)]'
                           }`}
                         >
@@ -303,7 +303,7 @@ export default function QuizPage() {
               className="py-16 text-center"
             >
               <Trophy className="w-12 h-12 text-[var(--accent)] mx-auto mb-6" />
-              <h2 className="text-2xl font-light text-white mb-2">Quiz completado!</h2>
+              <h2 className="text-2xl font-light text-[var(--content-primary)] mb-2">Quiz completado!</h2>
               <p className="text-[var(--content-muted)] font-light mb-10">{getScoreMessage()}</p>
 
               {/* Score Grid */}
@@ -351,7 +351,7 @@ export default function QuizPage() {
               <div className="flex justify-center gap-4">
                 <button
                   onClick={startQuiz}
-                  className="inline-flex items-center gap-2 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500"
+                  className="inline-flex items-center gap-2 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Intentar de nuevo

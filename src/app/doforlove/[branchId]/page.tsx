@@ -65,7 +65,7 @@ export default function BranchRoadmapPage() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/doforlove"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="text-[11px] uppercase tracking-[0.1em]">Do for Love</span>
@@ -79,7 +79,7 @@ export default function BranchRoadmapPage() {
             <div className="flex items-start gap-6 mb-8">
               <span className="text-6xl">{branch.emoji}</span>
               <div>
-                <h1 className="text-[clamp(2rem,4vw,4.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+                <h1 className="text-[clamp(2rem,4vw,4.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
                   {branch.title}
                 </h1>
                 <p className="text-[var(--content-secondary)] font-light mt-3 max-w-xl leading-relaxed">
@@ -174,7 +174,7 @@ export default function BranchRoadmapPage() {
                   <div className="flex items-center gap-5">
                     <action.icon className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-colors duration-500" />
                     <div>
-                      <p className="text-white font-light group-hover:text-[var(--accent)] transition-colors duration-500">
+                      <p className="text-[var(--content-primary)] font-light group-hover:text-[var(--accent)] transition-colors duration-500">
                         {action.label}
                       </p>
                       <p className="text-[11px] text-[var(--content-muted)] font-light mt-0.5">
@@ -197,7 +197,7 @@ export default function BranchRoadmapPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
               Roadmap
             </span>
-            <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-white tracking-tight">
+            <h2 className="text-[clamp(1.5rem,3vw,2.75rem)] font-extralight text-[var(--content-primary)] tracking-tight">
               Tu camino
             </h2>
           </div>
@@ -233,7 +233,7 @@ export default function BranchRoadmapPage() {
                       }`}
                     >
                       {isCompleted ? (
-                        <CheckCircle2 className="w-3 h-3 text-white" />
+                        <CheckCircle2 className="w-3 h-3 text-[var(--content-primary)]" />
                       ) : isCurrent ? (
                         <Star className="w-3 h-3 text-[var(--gray-950)]" />
                       ) : (
@@ -345,7 +345,7 @@ export default function BranchRoadmapPage() {
               </p>
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-3 text-sm font-light text-white border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-black transition-all duration-500"
+                className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500"
               >
                 Entrar ahora
                 <ArrowUpRight className="w-4 h-4" />

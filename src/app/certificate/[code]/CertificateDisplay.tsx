@@ -40,11 +40,11 @@ export default function CertificateDisplay({ certificate }: CertificateDisplayPr
   })
 
   return (
-    <div className="min-h-screen bg-[var(--surface-base)] text-white">
+    <div className="min-h-screen bg-[var(--surface-base)] text-[var(--content-primary)]">
       <div className="max-w-4xl mx-auto px-6 lg:px-8 py-16">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors mb-8"
         >
           <ArrowLeft size={16} />
           Volver al inicio
@@ -67,7 +67,7 @@ export default function CertificateDisplay({ certificate }: CertificateDisplayPr
               <p className="text-xs text-[var(--content-muted)] uppercase tracking-widest mb-3">
                 Escuela Superior de Cultura Hip Hop
               </p>
-              <h1 className="text-3xl md:text-4xl font-semibold text-white tracking-tight">
+              <h1 className="text-3xl md:text-4xl font-semibold text-[var(--content-primary)] tracking-tight">
                 Certificado
               </h1>
             </div>
@@ -78,7 +78,7 @@ export default function CertificateDisplay({ certificate }: CertificateDisplayPr
                 <p className="text-[var(--content-muted)] text-xs uppercase tracking-widest mb-2">
                   Se certifica que
                 </p>
-                <p className="text-3xl md:text-4xl font-semibold text-white">
+                <p className="text-3xl md:text-4xl font-semibold text-[var(--content-primary)]">
                   {certificate.userName}
                 </p>
               </div>
@@ -99,7 +99,7 @@ export default function CertificateDisplay({ certificate }: CertificateDisplayPr
                 <p className="text-[var(--content-muted)] text-xs uppercase tracking-widest mb-2">
                   En la rama de
                 </p>
-                <p className="text-xl md:text-2xl font-medium text-white">
+                <p className="text-xl md:text-2xl font-medium text-[var(--content-primary)]">
                   {certificate.branchTitle}
                 </p>
               </div>

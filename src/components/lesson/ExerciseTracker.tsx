@@ -77,7 +77,7 @@ export function ExerciseTracker({
 
       {/* Content */}
       <div className="p-4">
-        <h4 className="font-semibold text-white mb-2">{exercise.title}</h4>
+        <h4 className="font-semibold text-[var(--content-primary)] mb-2">{exercise.title}</h4>
         <p className="text-sm text-gray-400 mb-4">{exercise.instructions}</p>
 
         {/* Meta info */}
@@ -96,7 +96,7 @@ export function ExerciseTracker({
 
         {/* Completion criteria */}
         {exercise.completionCriteria && (
-          <p className="text-xs text-gray-500 mb-4 p-2 bg-white/5 rounded">
+          <p className="text-xs text-gray-500 mb-4 p-2 bg-[var(--border-subtle)] rounded">
             Criterio: {exercise.completionCriteria}
           </p>
         )}
@@ -110,7 +110,7 @@ export function ExerciseTracker({
               ? 'bg-green-500/20 text-green-400 cursor-default'
               : disabled
               ? 'bg-gray-500/20 text-gray-500 cursor-not-allowed'
-              : 'bg-orange-500 hover:bg-orange-600 text-white'
+              : 'bg-orange-500 hover:bg-orange-600 text-[var(--content-primary)]'
           }`}
         >
           {completedToday ? (

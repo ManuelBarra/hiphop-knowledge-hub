@@ -35,7 +35,7 @@ export function DocumentaryCard({
     <div className={`rounded-lg border overflow-hidden transition-colors ${
       watched
         ? 'bg-green-900/20 border-green-500/30'
-        : 'bg-white/5 border-white/10 hover:border-purple-500/50'
+        : 'bg-[var(--border-subtle)] border-[var(--border-default)] hover:border-purple-500/50'
     }`}>
       <div className="p-4">
         {/* Header */}
@@ -77,7 +77,7 @@ export function DocumentaryCard({
           {documentary.requiredForBranches.map(branch => (
             <span
               key={branch}
-              className="text-xs px-2 py-0.5 rounded bg-white/10 text-gray-400"
+              className="text-xs px-2 py-0.5 rounded bg-[var(--border-default)] text-gray-400"
             >
               {branch}
             </span>
@@ -94,7 +94,7 @@ export function DocumentaryCard({
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="Escribe tus observaciones sobre el documental..."
-              className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 resize-none"
+              className="w-full px-3 py-2 bg-black/30 border border-[var(--border-default)] rounded-lg text-sm text-[var(--content-primary)] placeholder-gray-600 focus:outline-none focus:border-purple-500 resize-none"
               rows={3}
             />
           </div>
@@ -126,7 +126,7 @@ export function DocumentaryCard({
               ) : (
                 <button
                   onClick={() => setShowNotes(true)}
-                  className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-[var(--border-default)] hover:bg-[var(--border-strong)] rounded-lg text-sm font-medium transition-colors"
                 >
                   <CheckCircle size={16} weight="fill" />
                   Marcar visto

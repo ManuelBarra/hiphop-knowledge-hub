@@ -100,7 +100,7 @@ export default function RegisterPage() {
           <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
             Hip Hop for Life
           </span>
-          <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-white tracking-tight">
+          <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-[var(--content-primary)] tracking-tight">
             Unete al movimiento
           </h1>
           <p className="text-[var(--content-muted)] font-light mt-3">
@@ -113,7 +113,7 @@ export default function RegisterPage() {
           {/* Google Register */}
           <button
             onClick={handleGoogleRegister}
-            className="w-full flex items-center justify-center gap-3 bg-white text-black font-light text-sm py-3.5 px-4 rounded-full hover:bg-gray-100 transition-colors duration-400"
+            className="w-full flex items-center justify-center gap-3 bg-white text-[var(--content-inverse)] font-light text-sm py-3.5 px-4 rounded-full hover:bg-gray-100 transition-colors duration-400"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -144,7 +144,7 @@ export default function RegisterPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Tu nombre o tag"
-                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                 />
               </div>
             </div>
@@ -159,7 +159,7 @@ export default function RegisterPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@email.com"
                   required
-                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                 />
               </div>
             </div>
@@ -176,12 +176,12 @@ export default function RegisterPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-12 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
+                  className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-12 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)] hover:text-white transition-colors text-xs"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors text-xs"
                 >
                   {showPassword ? 'Ocultar' : 'Ver'}
                 </button>
@@ -228,7 +228,7 @@ export default function RegisterPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className={`w-full bg-transparent border rounded-full py-3.5 pl-11 pr-4 text-white text-sm font-light placeholder-[var(--content-muted)] focus:outline-none transition-colors duration-400 ${
+                  className={`w-full bg-transparent border rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none transition-colors duration-400 ${
                     confirmPassword.length > 0
                       ? passwordsMatch
                         ? 'border-green-500'
@@ -281,7 +281,7 @@ export default function RegisterPage() {
         <div className="text-center mt-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500"
           >
             <ArrowLeft size={14} />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver al inicio</span>

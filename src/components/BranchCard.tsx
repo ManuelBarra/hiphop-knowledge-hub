@@ -26,7 +26,7 @@ export default function BranchCard({ branch, userPoints = 0 }: BranchCardProps) 
         </div>
 
         {/* Title & Description */}
-        <h3 className="text-xl font-light text-white mb-2 group-hover:text-[var(--accent)] transition-colors duration-400 tracking-tight">
+        <h3 className="text-xl font-light text-[var(--content-primary)] mb-2 group-hover:text-[var(--accent)] transition-colors duration-400 tracking-tight">
           {branch.title}
         </h3>
         <p className="text-sm text-[var(--content-muted)] font-light mb-6 line-clamp-2">

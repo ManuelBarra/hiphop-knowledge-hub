@@ -114,19 +114,19 @@ export default function NewBlogPostPage() {
           <div>
             <Link
               href="/admin/blog"
-              className="inline-flex items-center gap-2 text-sm text-[var(--content-muted)] hover:text-white mb-2"
+              className="inline-flex items-center gap-2 text-sm text-[var(--content-muted)] hover:text-[var(--content-primary)] mb-2"
             >
               <ArrowLeft size={16} />
               Volver a posts
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-light text-white">
+            <h1 className="text-2xl sm:text-3xl font-light text-[var(--content-primary)]">
               Nuevo Post
             </h1>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={() => setShowPreview(!showPreview)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-default)] text-[var(--content-secondary)] rounded-lg hover:border-[var(--border-strong)] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-default)] text-[var(--content-secondary)] rounded-lg hover:border-[var(--border-strong)] hover:text-[var(--content-primary)] transition-colors"
             >
               <Eye size={18} />
               {showPreview ? 'Editar' : 'Preview'}
@@ -134,7 +134,7 @@ export default function NewBlogPostPage() {
             <button
               onClick={() => handleSubmit(false)}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-default)] text-[var(--content-secondary)] rounded-lg hover:border-[var(--border-strong)] hover:text-white transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-default)] text-[var(--content-secondary)] rounded-lg hover:border-[var(--border-strong)] hover:text-[var(--content-primary)] transition-colors disabled:opacity-50"
             >
               {loading ? <SpinnerGap size={18} className="animate-spin" /> : <FloppyDisk size={18} />}
               Guardar borrador
@@ -163,7 +163,7 @@ export default function NewBlogPostPage() {
               <span className="text-sm text-[var(--accent)] font-medium mb-4 block">
                 {CATEGORIES.find(c => c.id === formData.category)?.name}
               </span>
-              <h1 className="text-3xl font-bold text-white mb-4">{formData.title || 'Título del post'}</h1>
+              <h1 className="text-3xl font-bold text-[var(--content-primary)] mb-4">{formData.title || 'Título del post'}</h1>
               <p className="text-lg text-[var(--content-muted)] mb-8">{formData.excerpt || 'Extracto del post...'}</p>
               <div className="prose prose-invert max-w-none">
                 {formData.content.split('\n').map((line, i) => (
@@ -173,7 +173,7 @@ export default function NewBlogPostPage() {
               {formData.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-[var(--border-subtle)]">
                   {formData.tags.map(tag => (
-                    <span key={tag} className="px-3 py-1 bg-zinc-800 text-zinc-400 rounded-full text-sm">
+                    <span key={tag} className="px-3 py-1 bg-[var(--surface-overlay)] text-[var(--content-secondary)] rounded-full text-sm">
                       {tag}
                     </span>
                   ))}
@@ -196,7 +196,7 @@ export default function NewBlogPostPage() {
                   value={formData.title}
                   onChange={(e) => handleTitleChange(e.target.value)}
                   placeholder="Escribe el título del post..."
-                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -210,7 +210,7 @@ export default function NewBlogPostPage() {
                   value={formData.slug}
                   onChange={(e) => setFormData(prev => ({ ...prev, slug: e.target.value }))}
                   placeholder="url-del-post"
-                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] font-mono text-sm"
+                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] font-mono text-sm"
                 />
                 <p className="text-xs text-[var(--content-muted)] mt-1">
                   URL: /blog/{formData.slug || 'slug-del-post'}
@@ -227,7 +227,7 @@ export default function NewBlogPostPage() {
                   onChange={(e) => setFormData(prev => ({ ...prev, excerpt: e.target.value }))}
                   placeholder="Breve descripción del post..."
                   rows={3}
-                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] resize-none"
+                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] resize-none"
                 />
               </div>
 
@@ -241,7 +241,7 @@ export default function NewBlogPostPage() {
                   onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
                   placeholder="Escribe el contenido del post en Markdown..."
                   rows={20}
-                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] resize-none font-mono text-sm"
+                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] resize-none font-mono text-sm"
                 />
               </div>
             </div>
@@ -256,7 +256,7 @@ export default function NewBlogPostPage() {
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
-                  className="w-full px-3 py-2.5 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-white focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2.5 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   {CATEGORIES.map(cat => (
                     <option key={cat.id} value={cat.id}>{cat.name}</option>
@@ -276,12 +276,12 @@ export default function NewBlogPostPage() {
                     onChange={(e) => setNewTag(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
                     placeholder="Añadir tag..."
-                    className="flex-1 px-3 py-2 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-white text-sm placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
+                    className="flex-1 px-3 py-2 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] text-sm placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
                   />
                   <button
                     type="button"
                     onClick={addTag}
-                    className="p-2 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-[var(--content-muted)] hover:text-white hover:border-[var(--border-strong)] transition-colors"
+                    className="p-2 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-strong)] transition-colors"
                   >
                     <Plus size={18} />
                   </button>
@@ -317,7 +317,7 @@ export default function NewBlogPostPage() {
                   value={formData.coverImage}
                   onChange={(e) => setFormData(prev => ({ ...prev, coverImage: e.target.value }))}
                   placeholder="https://..."
-                  className="w-full px-3 py-2.5 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-white text-sm placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2.5 bg-[var(--surface-overlay)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] text-sm placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 

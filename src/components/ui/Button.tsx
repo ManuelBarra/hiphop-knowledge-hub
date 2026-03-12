@@ -19,7 +19,7 @@ const buttonVariants = cva(
     'group relative inline-flex items-center justify-center gap-2',
     'font-light tracking-wide rounded-full',
     'transition-all duration-[400ms]',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-base)]',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--content-primary)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-base)]',
     'disabled:pointer-events-none disabled:opacity-50',
     'select-none cursor-pointer',
   ],
@@ -32,14 +32,14 @@ const buttonVariants = cva(
           'border border-transparent',
         ],
         secondary: [
-          'bg-transparent text-white',
+          'bg-transparent text-[var(--content-primary)]',
           'border border-[var(--border-default)]',
-          'hover:border-white hover:bg-white/5',
+          'hover:border-[var(--border-interactive)] hover:bg-[var(--border-subtle)]',
         ],
         ghost: [
           'bg-transparent text-[var(--content-secondary)]',
           'border border-transparent',
-          'hover:text-white',
+          'hover:text-[var(--content-primary)]',
         ],
         accent: [
           'bg-[var(--accent)] text-[var(--gray-950)]',
@@ -48,12 +48,12 @@ const buttonVariants = cva(
         ],
         // Element-specific variants (minimal versions)
         mcing: [
-          'bg-[var(--element-mcing)] text-white',
+          'bg-[var(--element-mcing)] text-[var(--content-primary)]',
           'hover:bg-[var(--element-mcing)]/90',
           'border border-transparent',
         ],
         djing: [
-          'bg-[var(--element-djing)] text-white',
+          'bg-[var(--element-djing)] text-[var(--content-primary)]',
           'hover:bg-[var(--element-djing)]/90',
           'border border-transparent',
         ],
@@ -63,7 +63,7 @@ const buttonVariants = cva(
           'border border-transparent',
         ],
         graffiti: [
-          'bg-[var(--element-graffiti)] text-white',
+          'bg-[var(--element-graffiti)] text-[var(--content-primary)]',
           'hover:bg-[var(--element-graffiti)]/90',
           'border border-transparent',
         ],
@@ -73,13 +73,13 @@ const buttonVariants = cva(
           'border border-transparent',
         ],
         production: [
-          'bg-[var(--gray-600)] text-white',
+          'bg-[var(--gray-600)] text-[var(--content-primary)]',
           'hover:bg-[var(--gray-500)]',
           'border border-transparent',
         ],
         // Legacy support
         red: [
-          'bg-[var(--element-mcing)] text-white',
+          'bg-[var(--element-mcing)] text-[var(--content-primary)]',
           'hover:bg-[var(--element-mcing)]/90',
           'border border-transparent',
         ],
@@ -89,12 +89,12 @@ const buttonVariants = cva(
           'border border-transparent',
         ],
         outline: [
-          'bg-transparent text-white',
+          'bg-transparent text-[var(--content-primary)]',
           'border border-[var(--border-default)]',
-          'hover:border-white hover:bg-white/5',
+          'hover:border-[var(--border-interactive)] hover:bg-[var(--border-subtle)]',
         ],
         destructive: [
-          'bg-[var(--feedback-error)] text-white',
+          'bg-[var(--feedback-error)] text-[var(--content-primary)]',
           'hover:bg-[var(--feedback-error)]/90',
           'border border-transparent',
         ],

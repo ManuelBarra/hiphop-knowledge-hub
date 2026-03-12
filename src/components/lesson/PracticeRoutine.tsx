@@ -72,8 +72,8 @@ export function PracticeRoutine({ title, items, onComplete }: PracticeRoutinePro
                 isCompleted
                   ? 'bg-green-500/10'
                   : isActive
-                  ? 'bg-white/10'
-                  : 'hover:bg-white/5'
+                  ? 'bg-[var(--border-default)]'
+                  : 'hover:bg-[var(--border-subtle)]'
               }`}
               onClick={() => toggleStep(index)}
             >
@@ -89,7 +89,7 @@ export function PracticeRoutine({ title, items, onComplete }: PracticeRoutinePro
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <p className={`font-medium ${isCompleted ? 'text-green-400 line-through' : 'text-white'}`}>
+                  <p className={`font-medium ${isCompleted ? 'text-green-400 line-through' : 'text-[var(--content-primary)]'}`}>
                     {item.step}
                   </p>
                   <span className="text-xs text-gray-500 flex-shrink-0">

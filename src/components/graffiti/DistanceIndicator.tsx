@@ -46,26 +46,26 @@ export default function DistanceIndicator({
         whileTap={{ scale: 0.95 }}
         disabled={distance <= MIN_DISTANCE}
         className="flex items-center justify-center w-8 h-8 rounded-lg
-                   bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30
-                   disabled:hover:bg-zinc-800 transition-colors"
+                   bg-[var(--surface-overlay)] hover:bg-[var(--surface-elevated)] disabled:opacity-30
+                   disabled:hover:bg-[var(--surface-overlay)] transition-colors"
         title="Acercar spray (-)"
       >
-        <ArrowsIn size={16} className="text-zinc-300" />
+        <ArrowsIn size={16} className="text-[var(--content-primary)]" />
       </motion.button>
 
       {/* Slider container */}
       <div className="flex-1 flex flex-col gap-1">
         {/* Labels */}
-        <div className="flex justify-between text-xs text-zinc-500">
+        <div className="flex justify-between text-xs text-[var(--content-secondary)]">
           <span>Cerca</span>
-          <span className="font-mono font-bold text-zinc-300">{distance}cm</span>
+          <span className="font-mono font-bold text-[var(--content-primary)]">{distance}cm</span>
           <span>Lejos</span>
         </div>
 
         {/* Slider track */}
         <div className="relative h-6 flex items-center">
           {/* Background track */}
-          <div className="absolute inset-x-0 h-2 bg-zinc-800 rounded-full overflow-hidden">
+          <div className="absolute inset-x-0 h-2 bg-[var(--surface-overlay)] rounded-full overflow-hidden">
             {/* Filled portion */}
             <motion.div
               className="h-full bg-gradient-to-r from-[var(--element-mcing)] to-[var(--element-knowledge)]"
@@ -88,8 +88,8 @@ export default function DistanceIndicator({
 
           {/* Thumb indicator */}
           <motion.div
-            className="absolute w-5 h-5 bg-white rounded-full shadow-lg
-                       border-2 border-zinc-300 pointer-events-none"
+            className="absolute w-5 h-5 bg-[var(--content-primary)] rounded-full shadow-lg
+                       border-2 border-[var(--border-strong)] pointer-events-none"
             initial={false}
             animate={{ left: `calc(${percentage}% - 10px)` }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -99,7 +99,7 @@ export default function DistanceIndicator({
         {/* Spray preview indicator */}
         <div className="flex justify-center mt-1">
           <motion.div
-            className="rounded-full bg-white/20 border border-white/30"
+            className="rounded-full bg-[var(--border-strong)] border border-[var(--border-strong)]"
             initial={false}
             animate={{
               width: 10 + (distance / MAX_DISTANCE) * 30,
@@ -118,11 +118,11 @@ export default function DistanceIndicator({
         whileTap={{ scale: 0.95 }}
         disabled={distance >= MAX_DISTANCE}
         className="flex items-center justify-center w-8 h-8 rounded-lg
-                   bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30
-                   disabled:hover:bg-zinc-800 transition-colors"
+                   bg-[var(--surface-overlay)] hover:bg-[var(--surface-elevated)] disabled:opacity-30
+                   disabled:hover:bg-[var(--surface-overlay)] transition-colors"
         title="Alejar spray (+)"
       >
-        <ArrowsOut size={16} className="text-zinc-300" />
+        <ArrowsOut size={16} className="text-[var(--content-primary)]" />
       </motion.button>
     </div>
   );

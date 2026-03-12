@@ -44,7 +44,7 @@ export default function BlogPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Archivo Cultural
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               El <span className="italic text-[var(--accent)]">Blog</span>
             </h1>
             <div className="mt-8 max-w-xl">
@@ -81,7 +81,7 @@ export default function BlogPage() {
                 placeholder="Buscar articulos..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent border border-[var(--border-default)] rounded-full pl-12 pr-5 py-3 text-white placeholder-[var(--content-muted)] focus:outline-none focus:border-white transition-colors duration-500 text-sm font-light"
+                className="w-full bg-transparent border border-[var(--border-default)] rounded-full pl-12 pr-5 py-3 text-[var(--content-primary)] placeholder-[var(--content-muted)] focus:outline-none focus:border-white transition-colors duration-500 text-sm font-light"
               />
             </div>
 
@@ -91,8 +91,8 @@ export default function BlogPage() {
                 onClick={() => setSelectedCategory(null)}
                 className={`px-4 py-2 rounded-full text-xs font-light uppercase tracking-wider transition-all duration-500 ${
                   !selectedCategory
-                    ? 'bg-white text-black'
-                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-white'
+                    ? 'bg-white text-[var(--content-inverse)]'
+                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-[var(--content-primary)]'
                 }`}
               >
                 Todos
@@ -103,8 +103,8 @@ export default function BlogPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2 rounded-full text-xs font-light uppercase tracking-wider transition-all duration-500 ${
                     selectedCategory === cat.id
-                      ? 'bg-[var(--accent)] text-black'
-                      : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-white'
+                      ? 'bg-[var(--accent)] text-[var(--content-inverse)]'
+                      : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-[var(--content-primary)]'
                   }`}
                 >
                   {cat.name}
@@ -215,7 +215,7 @@ function FeaturedCard({ post, index, formatDate }: { post: BlogPost; index: numb
               {category?.name}
             </span>
 
-            <h3 className="text-xl font-light text-white mt-3 mb-3 group-hover:text-[var(--accent)] transition-colors duration-500 leading-snug line-clamp-2">
+            <h3 className="text-xl font-light text-[var(--content-primary)] mt-3 mb-3 group-hover:text-[var(--accent)] transition-colors duration-500 leading-snug line-clamp-2">
               {post.title}
             </h3>
 
@@ -278,7 +278,7 @@ function PostCard({ post, index, formatDate }: { post: BlogPost; index: number; 
                 {category?.name}
               </span>
             </div>
-            <h3 className="text-lg md:text-xl font-light text-white group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight leading-snug">
+            <h3 className="text-lg md:text-xl font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight leading-snug">
               {post.title}
             </h3>
             <p className="text-sm text-[var(--content-muted)] font-light mt-2 line-clamp-1 hidden md:block leading-relaxed">

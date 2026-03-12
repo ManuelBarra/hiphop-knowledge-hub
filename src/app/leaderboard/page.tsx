@@ -58,7 +58,7 @@ export default function LeaderboardPage() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-white transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
           >
             <ArrowLeft size={16} />
             <span className="text-[11px] uppercase tracking-[0.1em]">Inicio</span>
@@ -72,7 +72,7 @@ export default function LeaderboardPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Competencia
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-white leading-[1.1] tracking-tight">
+            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               Leaderboard
             </h1>
             <div className="mt-6">
@@ -96,8 +96,8 @@ export default function LeaderboardPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light whitespace-nowrap transition-all duration-400 ${
                   activeTab === tab.id
-                    ? 'bg-white text-black'
-                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-white hover:border-[var(--border-default)]'
+                    ? 'bg-white text-[var(--content-inverse)]'
+                    : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
                 }`}
               >
                 {tab.label}
@@ -126,7 +126,7 @@ export default function LeaderboardPage() {
           ) : leaderboard.length === 0 ? (
             <div className="py-24 text-center border-y border-[var(--border-subtle)]">
               <User size={48} className="text-[var(--content-muted)] mx-auto mb-6" />
-              <h3 className="text-xl font-light text-white mb-2">No hay datos todavia</h3>
+              <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">No hay datos todavia</h3>
               <p className="text-[var(--content-muted)] font-light mb-8">
                 Se el primero en aparecer en el leaderboard
               </p>
@@ -154,7 +154,7 @@ export default function LeaderboardPage() {
                     <div className="col-span-1">
                       <span className={`text-sm font-light ${
                         entry.rank === 1 ? 'text-[var(--accent)]'
-                        : entry.rank <= 3 ? 'text-white'
+                        : entry.rank <= 3 ? 'text-[var(--content-primary)]'
                         : 'text-[var(--content-muted)]'
                       }`}>
                         {String(entry.rank).padStart(2, '0')}
@@ -163,7 +163,7 @@ export default function LeaderboardPage() {
 
                     {/* Avatar */}
                     <div className="col-span-1">
-                      <div className="w-10 h-10 rounded-full bg-[var(--surface-overlay)] border border-[var(--border-subtle)] flex items-center justify-center text-sm font-light text-white overflow-hidden">
+                      <div className="w-10 h-10 rounded-full bg-[var(--surface-overlay)] border border-[var(--border-subtle)] flex items-center justify-center text-sm font-light text-[var(--content-primary)] overflow-hidden">
                         {entry.image ? (
                           <img src={entry.image} alt={entry.name} className="w-full h-full object-cover" />
                         ) : (
@@ -174,7 +174,7 @@ export default function LeaderboardPage() {
 
                     {/* Name */}
                     <div className="col-span-5 md:col-span-6">
-                      <p className="font-light text-white truncate">{entry.name}</p>
+                      <p className="font-light text-[var(--content-primary)] truncate">{entry.name}</p>
                       <p className="text-xs text-[var(--content-muted)] font-light flex items-center gap-2 mt-0.5">
                         <span>{userRank.badge} {userRank.name}</span>
                         {entry.currentStreak > 0 && (

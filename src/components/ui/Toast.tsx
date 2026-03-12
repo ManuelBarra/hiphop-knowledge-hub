@@ -119,10 +119,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg border backdrop-blur-md shadow-lg min-w-[280px] max-w-[400px] ${config.bg}`}
               >
                 <Icon className={`w-5 h-5 flex-shrink-0 ${config.color}`} />
-                <p className="flex-1 text-sm text-white font-light">{t.message}</p>
+                <p className="flex-1 text-sm text-[var(--content-primary)] font-light">{t.message}</p>
                 <button
                   onClick={() => removeToast(t.id)}
-                  className="text-white/50 hover:text-white transition-colors"
+                  className="text-[var(--content-primary)]/50 hover:text-[var(--content-primary)] transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>

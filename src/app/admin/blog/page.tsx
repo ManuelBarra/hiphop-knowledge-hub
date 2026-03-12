@@ -133,7 +133,7 @@ export default function AdminBlogPage() {
   )
 
   const getCategoryStyle = (categoryId: string) => {
-    return CATEGORIES.find(c => c.id === categoryId)?.color || 'bg-zinc-700 text-zinc-300'
+    return CATEGORIES.find(c => c.id === categoryId)?.color || 'bg-[var(--surface-elevated)] text-[var(--content-primary)]'
   }
 
   const formatDate = (dateString: string) => {
@@ -152,12 +152,12 @@ export default function AdminBlogPage() {
           <div>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-2 text-sm text-[var(--content-muted)] hover:text-white mb-2"
+              className="inline-flex items-center gap-2 text-sm text-[var(--content-muted)] hover:text-[var(--content-primary)] mb-2"
             >
               <ArrowLeft size={16} />
               Volver al panel
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-light text-white">
+            <h1 className="text-2xl sm:text-3xl font-light text-[var(--content-primary)]">
               Gestión de Blog
             </h1>
           </div>
@@ -180,7 +180,7 @@ export default function AdminBlogPage() {
               placeholder="Buscar posts..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
+              className="w-full pl-10 pr-4 py-2.5 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)]"
             />
           </div>
 
@@ -190,7 +190,7 @@ export default function AdminBlogPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | 'published' | 'draft')}
-              className="px-3 py-2.5 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white focus:outline-none focus:border-[var(--accent)]"
+              className="px-3 py-2.5 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] focus:outline-none focus:border-[var(--accent)]"
             >
               <option value="all">Todos</option>
               <option value="published">Publicados</option>
@@ -202,7 +202,7 @@ export default function AdminBlogPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2.5 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-white focus:outline-none focus:border-[var(--accent)]"
+            className="px-3 py-2.5 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] focus:outline-none focus:border-[var(--accent)]"
           >
             <option value="">Todas las categorías</option>
             {CATEGORIES.map(cat => (
@@ -248,7 +248,7 @@ export default function AdminBlogPage() {
                             <Star size={16} className="text-[var(--accent)]" weight="fill" />
                           )}
                           <div>
-                            <p className="font-medium text-white line-clamp-1">{post.title}</p>
+                            <p className="font-medium text-[var(--content-primary)] line-clamp-1">{post.title}</p>
                             <p className="text-sm text-[var(--content-muted)] line-clamp-1">{post.excerpt}</p>
                           </div>
                         </div>
@@ -264,7 +264,7 @@ export default function AdminBlogPage() {
                           className={`flex items-center gap-1.5 px-2 py-1 text-xs rounded-full transition-colors ${
                             post.published
                               ? 'bg-green-500/20 text-green-400 hover:bg-green-500/30'
-                              : 'bg-zinc-700 text-zinc-400 hover:bg-zinc-600'
+                              : 'bg-[var(--surface-elevated)] text-[var(--content-secondary)] hover:bg-[var(--surface-elevated)]'
                           }`}
                         >
                           {post.published ? <Check size={12} /> : <X size={12} />}
@@ -296,14 +296,14 @@ export default function AdminBlogPage() {
                           <Link
                             href={`/blog/${post.slug}`}
                             target="_blank"
-                            className="p-2 text-[var(--content-muted)] hover:text-white hover:bg-[var(--surface-overlay)] rounded-lg transition-colors"
+                            className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:bg-[var(--surface-overlay)] rounded-lg transition-colors"
                             title="Ver"
                           >
                             <Eye size={16} />
                           </Link>
                           <Link
                             href={`/admin/blog/${post.id}`}
-                            className="p-2 text-[var(--content-muted)] hover:text-white hover:bg-[var(--surface-overlay)] rounded-lg transition-colors"
+                            className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:bg-[var(--surface-overlay)] rounded-lg transition-colors"
                             title="Editar"
                           >
                             <PencilSimple size={16} />
@@ -352,7 +352,7 @@ export default function AdminBlogPage() {
                   <button
                     onClick={() => fetchPosts(pagination.page - 1)}
                     disabled={pagination.page === 1}
-                    className="p-2 text-[var(--content-muted)] hover:text-white hover:bg-[var(--surface-overlay)] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:bg-[var(--surface-overlay)] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <CaretLeft size={16} />
                   </button>
@@ -362,7 +362,7 @@ export default function AdminBlogPage() {
                   <button
                     onClick={() => fetchPosts(pagination.page + 1)}
                     disabled={pagination.page === pagination.totalPages}
-                    className="p-2 text-[var(--content-muted)] hover:text-white hover:bg-[var(--surface-overlay)] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:bg-[var(--surface-overlay)] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <CaretRight size={16} />
                   </button>

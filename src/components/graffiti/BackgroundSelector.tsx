@@ -40,20 +40,20 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col">
+    <div className="min-h-screen bg-[var(--surface-base)] flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-5 border-b border-zinc-800">
+      <header className="flex items-center justify-between px-6 py-5 border-b border-[var(--border-default)]">
         <div>
-          <p className="text-[10px] text-zinc-500 uppercase tracking-[0.15em] mb-1">
+          <p className="text-[10px] text-[var(--content-secondary)] uppercase tracking-[0.15em] mb-1">
             Graffiti Challenge
           </p>
-          <h1 className="text-xl font-light text-white tracking-tight">
+          <h1 className="text-xl font-light text-[var(--content-primary)] tracking-tight">
             Elige tu <span className="text-amber-400 italic">spot</span>
           </h1>
         </div>
         <button
           onClick={onSkip}
-          className="flex items-center gap-2 text-xs text-zinc-500 hover:text-white transition-colors duration-300 uppercase tracking-wider"
+          className="flex items-center gap-2 text-xs text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-300 uppercase tracking-wider"
         >
           <X size={14} />
           Fondo negro
@@ -62,7 +62,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
 
       {/* Subtitle */}
       <div className="px-6 pt-5 pb-4">
-        <p className="text-sm text-zinc-400 font-light max-w-lg">
+        <p className="text-sm text-[var(--content-secondary)] font-light max-w-lg">
           Spots de graffiti mundiales y trenes de distintas ciudades. Pinta sobre la historia de la cultura.
         </p>
       </div>
@@ -76,8 +76,8 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
               onClick={() => setActiveFilter(f.value)}
               className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-300 ${
                 activeFilter === f.value
-                  ? 'bg-amber-400 text-black'
-                  : 'border border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white'
+                  ? 'bg-amber-400 text-[var(--content-inverse)]'
+                  : 'border border-[var(--border-strong)] text-[var(--content-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--content-primary)]'
               }`}
             >
               {f.label}
@@ -107,7 +107,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 className={`relative aspect-video rounded-xl overflow-hidden border transition-all duration-300 text-left ${
                   selectedId === bg.id
                     ? 'border-amber-400 ring-2 ring-amber-400/50'
-                    : 'border-zinc-800 hover:border-zinc-600'
+                    : 'border-[var(--border-default)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 {/* Background image */}
@@ -120,7 +120,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 />
 
                 {/* Fallback gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 -z-10" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--surface-overlay)] to-[var(--surface-base)] -z-10" />
 
                 {/* Atmospheric overlay — darkens top & bottom */}
                 <div
@@ -133,7 +133,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 />
 
                 {/* Type badge */}
-                <span className="absolute top-2 left-2 text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/60 text-zinc-300 font-light">
+                <span className="absolute top-2 left-2 text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/60 text-[var(--content-primary)] font-light">
                   {BACKGROUND_TYPES[bg.type]}
                 </span>
 
@@ -145,7 +145,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                       animate={{ scale: 1 }}
                       className="absolute top-2 right-2 w-5 h-5 rounded-full bg-amber-400 flex items-center justify-center"
                     >
-                      <ArrowRight size={10} className="text-black" weight="bold" />
+                      <ArrowRight size={10} className="text-[var(--content-inverse)]" weight="bold" />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -153,7 +153,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 {/* Graffiti-style city tag */}
                 <div className="absolute bottom-0 left-0 right-0 px-3 pb-2.5 pt-6">
                   <p
-                    className={`${graffitiFont.className} text-white leading-none`}
+                    className={`${graffitiFont.className} text-[var(--content-primary)] leading-none`}
                     style={{
                       fontSize: 'clamp(1rem, 3.5vw, 1.4rem)',
                       textShadow: [
@@ -167,7 +167,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                   >
                     {bg.city}
                   </p>
-                  <p className="text-zinc-400 text-[9px] flex items-center gap-1 mt-0.5 font-light">
+                  <p className="text-[var(--content-secondary)] text-[9px] flex items-center gap-1 mt-0.5 font-light">
                     <MapPin size={8} weight="fill" />
                     {bg.name}
                   </p>
@@ -179,10 +179,10 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
       </div>
 
       {/* Bottom CTA */}
-      <div className="px-6 py-4 border-t border-zinc-800 bg-zinc-950/80 backdrop-blur-sm">
+      <div className="px-6 py-4 border-t border-[var(--border-default)] bg-[var(--surface-base)] backdrop-blur-sm">
         <button
           onClick={onSkip}
-          className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors duration-300 font-light"
+          className="text-xs text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-300 font-light"
         >
           Continuar sin fondo →
         </button>

@@ -66,12 +66,12 @@ export function VideoEmbed({ videoId, url, title }: VideoEmbedProps) {
         />
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition-colors">
           <div className="w-16 h-16 flex items-center justify-center bg-red-600 rounded-full group-hover:scale-110 transition-transform">
-            <Play size={32} className="text-white ml-1" weight="fill" />
+            <Play size={32} className="text-[var(--content-primary)] ml-1" weight="fill" />
           </div>
         </div>
         {title && (
           <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-            <p className="text-sm font-medium text-white">{title}</p>
+            <p className="text-sm font-medium text-[var(--content-primary)]">{title}</p>
           </div>
         )}
       </div>

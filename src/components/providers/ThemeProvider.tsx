@@ -14,12 +14,16 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
   const [mounted, setMounted] = useState(false);
 
-  // Load theme from localStorage on mount
+  // Load theme from localStorage or system preference on mount
   useEffect(() => {
     setMounted(true);
     const stored = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
     if (stored && (stored === 'dark' || stored === 'light')) {
       setThemeState(stored);
+    } else {
+      // Detect system preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setThemeState(prefersDark ? 'dark' : 'light');
     }
   }, []);
 

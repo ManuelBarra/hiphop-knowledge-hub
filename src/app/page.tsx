@@ -1,17 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
+  CaretLeft,
+  CaretRight,
   Eye,
   Lightning,
-  Certificate,
-  Gift,
-  ChartLineUp,
-  Hexagon,
   Scroll,
   BookOpen,
   Wrench,
@@ -20,6 +18,7 @@ import {
 import {
   textRevealStagger,
   letterReveal,
+  carouselSlide,
   jomorEase,
 } from '@/lib/motion';
 
@@ -92,18 +91,81 @@ const stats = [
 ];
 
 // ════════════════════════════════════════════════════════════════
-// HERO BADGES DATA
+// HERO SLIDES DATA
 // ════════════════════════════════════════════════════════════════
 
-const heroBadges = [
-  { icon: Gift, label: 'Gratis para empezar', color: 'var(--element-mcing)' },
-  { icon: ChartLineUp, label: 'Sistema de progresión XP', color: 'var(--element-djing)' },
-  { icon: Hexagon, label: '6 elementos', color: 'var(--element-graffiti)' },
-  { icon: Certificate, label: 'Certificaciones', color: 'var(--element-knowledge)' },
+const heroSlides = [
+  {
+    id: 'bar-counter',
+    title: 'Analizador de Barras',
+    subtitle: 'Cuenta sílabas, detecta esquemas de rima y analiza la métrica de tus barras en tiempo real.',
+    accentColor: 'var(--element-mcing)',
+    href: '/tools/bar-counter',
+    cta: 'Analiza tus barras',
+  },
+  {
+    id: 'machines',
+    title: 'Máquinas',
+    subtitle: 'Tutoriales de MPC, SP-404, Roland y más. Aprende a usar las herramientas que definieron el sonido.',
+    accentColor: 'var(--element-production)',
+    href: '/tools/machines',
+    cta: 'Explora las máquinas',
+  },
+  {
+    id: 'freestyle',
+    title: 'Freestyle Trainer',
+    subtitle: 'Beats de productores reales, palabras aleatorias y un cronómetro. Entrena tu flow.',
+    accentColor: 'var(--element-breaking)',
+    href: '/tools/freestyle',
+    cta: 'Empieza a rapear',
+  },
+  {
+    id: 'doforlove',
+    title: 'Do It For Love',
+    subtitle: '119 lecciones en 6 ramas. De Toy a Legend. El currículo más completo de cultura Hip Hop.',
+    accentColor: 'var(--accent)',
+    href: '/doforlove',
+    cta: 'Explora el mapa',
+  },
+  {
+    id: 'graffiti',
+    title: 'Graffiti Challenge',
+    subtitle: 'Canvas de spray digital con fondos de spots reales de todo el mundo. Deja tu firma.',
+    accentColor: 'var(--element-graffiti)',
+    href: '/graffiti',
+    cta: 'Entra al muro',
+  },
+  {
+    id: 'hiphop-heads',
+    title: 'Hip Hop Heads',
+    subtitle: 'Perfiles de artistas y figuras de la escena. La comunidad que mantiene viva la cultura.',
+    accentColor: 'var(--element-djing)',
+    href: '/hiphop-heads',
+    cta: 'Conoce la escena',
+  },
+  {
+    id: 'games',
+    title: 'Juegos',
+    subtitle: 'Pasapalabra Hip Hop, Drinking Game y más. Aprende jugando con la cultura.',
+    accentColor: 'var(--element-breaking)',
+    href: '/games',
+    cta: 'Juega ahora',
+  },
+  {
+    id: 'ranking',
+    title: 'Ranking',
+    subtitle: 'Los MCs, writers y b-boys con más XP de la plataforma. Demuestra lo que sabes.',
+    accentColor: 'var(--accent)',
+    href: '/leaderboard',
+    cta: 'Ver ranking',
+  },
 ];
 
+const AUTOPLAY_INTERVAL = 6000;
+const RESUME_DELAY = 10000;
+
 // ════════════════════════════════════════════════════════════════
-// HERO SECTION
+// HERO SECTION — Carousel
 // ════════════════════════════════════════════════════════════════
 
 function HeroSection() {
@@ -115,97 +177,270 @@ function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [[, direction], setPage] = useState([0, 0]);
+  const [isPaused, setIsPaused] = useState(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const totalSlides = heroSlides.length;
+  const slide = heroSlides[currentIndex];
+
+  const paginate = useCallback(
+    (newDirection: number) => {
+      const nextIndex = (currentIndex + newDirection + totalSlides) % totalSlides;
+      setPage([nextIndex, newDirection]);
+      setCurrentIndex(nextIndex);
+    },
+    [currentIndex, totalSlides],
+  );
+
+  const goToSlide = useCallback(
+    (index: number) => {
+      const dir = index > currentIndex ? 1 : -1;
+      setPage([index, dir]);
+      setCurrentIndex(index);
+    },
+    [currentIndex],
+  );
+
+  const pauseAndResume = useCallback(() => {
+    setIsPaused(true);
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => setIsPaused(false), RESUME_DELAY);
+  }, []);
+
+  // Auto-play
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => paginate(1), AUTOPLAY_INTERVAL);
+    return () => clearInterval(timer);
+  }, [isPaused, paginate]);
+
+  // Cleanup resume timer
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  // Keyboard navigation
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        paginate(-1);
+        pauseAndResume();
+      } else if (e.key === 'ArrowRight') {
+        paginate(1);
+        pauseAndResume();
+      }
+    },
+    [paginate, pauseAndResume],
+  );
+
+  // Swipe via drag
+  const handleDragEnd = useCallback(
+    (_: unknown, info: { offset: { x: number }; velocity: { x: number } }) => {
+      const swipeThreshold = 50;
+      const velocityThreshold = 500;
+      if (info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold) {
+        paginate(1);
+        pauseAndResume();
+      } else if (info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold) {
+        paginate(-1);
+        pauseAndResume();
+      }
+    },
+    [paginate, pauseAndResume],
+  );
+
   return (
-    <section ref={ref} className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12">
+    <section
+      ref={ref}
+      className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12"
+      aria-roledescription="carousel"
+      aria-label="Secciones destacadas de la plataforma"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <motion.div style={{ opacity, y }} className="max-w-[90rem] mx-auto w-full">
-        {/* Fragmented large typography - Responsive sizes */}
+        {/* Counter */}
         <motion.div
-          variants={textRevealStagger}
-          initial="hidden"
-          animate="visible"
-          className="space-y-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.8, ease: jomorEase }}
+          className="mb-8 sm:mb-10"
         >
-          <motion.div variants={letterReveal} className="overflow-hidden">
-            <span className="block text-[clamp(2.5rem,8vw,6rem)] text-white font-extralight leading-[0.9] tracking-[-0.03em]">
-              Tu Camino
-            </span>
-          </motion.div>
-          <motion.div variants={letterReveal} className="overflow-hidden">
-            <span className="block text-[clamp(2.5rem,8vw,6rem)] text-white font-extralight leading-[0.9] tracking-[-0.03em]">
-              hacia la
-            </span>
-          </motion.div>
-          <motion.div variants={letterReveal} className="overflow-hidden flex flex-wrap items-baseline gap-2 sm:gap-4 lg:gap-6">
-            <span className="block text-[clamp(2.5rem,8vw,6rem)] text-white font-extralight leading-[0.9] tracking-[-0.03em]">
-              Cultura
-            </span>
-            <span className="block text-[clamp(2.5rem,8vw,6rem)] text-[var(--accent)] font-extralight leading-[0.9] tracking-[-0.03em] italic">
-              Hip Hop
-            </span>
-          </motion.div>
+          <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-[0.2em] uppercase">
+            {String(currentIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+          </span>
         </motion.div>
 
-        {/* Explanatory subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8, ease: jomorEase }}
-          className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light tracking-wide max-w-2xl leading-relaxed mt-8 sm:mt-10"
-        >
-          119 lecciones. 6 ramas. Herramientas creativas, juegos y comunidad.
-          <span className="block mt-1">Todo lo que necesitas para vivir la cultura Hip Hop.</span>
-        </motion.p>
-
-        {/* Badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8, ease: jomorEase }}
-          className="flex flex-wrap gap-3 sm:gap-4 mt-8 sm:mt-10"
-        >
-          {heroBadges.map((badge, index) => (
+        {/* Slide content */}
+        <div className="relative min-h-[280px] sm:min-h-[320px] lg:min-h-[360px]">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
-              key={badge.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.1 + index * 0.1, duration: 0.5, ease: jomorEase }}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-[var(--border-default)] bg-[var(--surface-raised)]/50 backdrop-blur-sm"
+              key={slide.id}
+              custom={direction}
+              variants={carouselSlide}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${currentIndex + 1} de ${totalSlides}: ${slide.title}`}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.12}
+              onDragEnd={handleDragEnd}
+              className="cursor-grab active:cursor-grabbing"
             >
-              <badge.icon size={16} style={{ color: badge.color }} weight="duotone" />
-              <span className="text-xs sm:text-sm text-[var(--content-secondary)] font-light">
-                {badge.label}
-              </span>
-            </motion.div>
-          ))}
-        </motion.div>
+              {/* Decorative line */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 0.15, duration: 0.6, ease: jomorEase }}
+                className="h-[1px] w-16 sm:w-24 origin-left mb-6 sm:mb-8"
+                style={{ backgroundColor: slide.accentColor }}
+              />
 
-        {/* CTAs */}
+              {/* Title */}
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, duration: 0.6, ease: jomorEase }}
+                className="text-[clamp(2rem,7vw,5rem)] text-[var(--content-primary)] font-extralight leading-[0.95] tracking-[-0.03em]"
+              >
+                {slide.title}
+              </motion.h2>
+
+              {/* Subtitle */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.6, ease: jomorEase }}
+                className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light tracking-wide max-w-2xl leading-relaxed mt-5 sm:mt-6"
+              >
+                {slide.subtitle}
+              </motion.p>
+
+              {/* CTA */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45, duration: 0.6, ease: jomorEase }}
+                className="mt-8 sm:mt-10"
+              >
+                <Link
+                  href={slide.href}
+                  className="inline-flex items-center gap-2.5 sm:gap-3 text-sm font-light tracking-wide border rounded-full px-6 sm:px-8 py-3 sm:py-4 transition-all duration-500 hover:bg-white hover:text-[var(--gray-950)]"
+                  style={{
+                    borderColor: slide.accentColor,
+                    color: slide.accentColor,
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = slide.accentColor;
+                    e.currentTarget.style.color = 'var(--gray-950)';
+                    e.currentTarget.style.borderColor = slide.accentColor;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = slide.accentColor;
+                    e.currentTarget.style.borderColor = slide.accentColor;
+                  }}
+                >
+                  {slide.cta}
+                  <ArrowRight size={16} weight="bold" />
+                </Link>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Navigation: arrows + dots */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.8, ease: jomorEase }}
-          className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10 sm:mt-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6, duration: 0.8, ease: jomorEase }}
+          className="flex items-center gap-4 sm:gap-6 mt-12 sm:mt-16"
         >
-          <Link
-            href="/doforlove"
-            className="inline-flex items-center gap-2.5 sm:gap-3 text-sm text-[var(--gray-950)] font-medium tracking-wide bg-[var(--accent)] rounded-full px-6 sm:px-8 py-3 sm:py-4 hover:opacity-90 transition-all duration-300 shadow-lg shadow-[var(--accent)]/20"
+          {/* Left arrow — hidden on mobile */}
+          <button
+            onClick={() => {
+              paginate(-1);
+              pauseAndResume();
+            }}
+            className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-default)] text-[var(--content-muted)] hover:border-[var(--border-strong)] hover:text-[var(--content-primary)] transition-all duration-300"
+            aria-label="Slide anterior"
           >
-            Empieza Gratis
-            <ArrowRight size={18} weight="bold" />
-          </Link>
-          <Link
-            href="/pricing"
-            className="inline-flex items-center gap-2.5 text-sm text-[var(--content-secondary)] font-light tracking-wide border border-[var(--border-default)] rounded-full px-6 sm:px-8 py-3 sm:py-4 hover:border-[var(--border-strong)] hover:text-white transition-all duration-300"
+            <CaretLeft size={16} />
+          </button>
+
+          {/* Dots with progress */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {heroSlides.map((s, i) => (
+              <button
+                key={s.id}
+                onClick={() => {
+                  goToSlide(i);
+                  pauseAndResume();
+                }}
+                className="relative h-[2px] rounded-full overflow-hidden transition-all duration-500"
+                style={{
+                  width: i === currentIndex ? '2rem' : '0.75rem',
+                  backgroundColor:
+                    i === currentIndex
+                      ? 'transparent'
+                      : 'var(--content-muted)',
+                  opacity: i === currentIndex ? 1 : 0.4,
+                }}
+                aria-label={`Ir a ${s.title}`}
+                aria-current={i === currentIndex ? 'true' : undefined}
+              >
+                {i === currentIndex && (
+                  <>
+                    {/* Track */}
+                    <span
+                      className="absolute inset-0 rounded-full"
+                      style={{ backgroundColor: `color-mix(in oklch, ${slide.accentColor} 30%, transparent)` }}
+                    />
+                    {/* Progress fill */}
+                    <motion.span
+                      className="absolute inset-0 rounded-full origin-left"
+                      style={{ backgroundColor: slide.accentColor }}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{
+                        duration: isPaused ? 99999 : AUTOPLAY_INTERVAL / 1000,
+                        ease: 'linear',
+                      }}
+                      key={`progress-${currentIndex}-${isPaused}`}
+                    />
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Right arrow — hidden on mobile */}
+          <button
+            onClick={() => {
+              paginate(1);
+              pauseAndResume();
+            }}
+            className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-default)] text-[var(--content-muted)] hover:border-[var(--border-strong)] hover:text-[var(--content-primary)] transition-all duration-300"
+            aria-label="Slide siguiente"
           >
-            Ver planes
-          </Link>
+            <CaretRight size={16} />
+          </button>
         </motion.div>
 
         {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.8, duration: 1, ease: jomorEase }}
+          transition={{ delay: 1.2, duration: 1, ease: jomorEase }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
         >
           <motion.div
@@ -246,12 +481,6 @@ const explainerCards = [
     description: 'Leaderboard, perfiles de Hip Hop Heads y Graffiti Wall pública donde toda la escena puede dejar su firma.',
     color: 'var(--element-djing)',
   },
-  {
-    icon: Certificate,
-    title: 'Certificaciones reales',
-    description: 'Al completar cada rama obtienes un certificado verificable con código único. Algo concreto que compartir.',
-    color: 'var(--element-graffiti)',
-  },
 ];
 
 function ExplainerSection() {
@@ -271,7 +500,7 @@ function ExplainerSection() {
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
             Qué es Hip Hop for Life
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[var(--content-primary)] font-extralight mt-4 sm:mt-6 tracking-tight max-w-3xl">
             Una academia digital de Hip Hop.{' '}
             <span className="text-[var(--accent)] italic">Con las herramientas que necesitas.</span>
           </h2>
@@ -299,7 +528,7 @@ function ExplainerSection() {
               </div>
 
               {/* Content */}
-              <h3 className="text-base sm:text-lg text-white font-light tracking-tight mb-2 sm:mb-3">
+              <h3 className="text-base sm:text-lg text-[var(--content-primary)] font-light tracking-tight mb-2 sm:mb-3">
                 {card.title}
               </h3>
               <p className="text-[var(--content-secondary)] text-xs sm:text-sm font-light leading-relaxed">
@@ -355,7 +584,7 @@ function MethodologySection() {
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
             El Método
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[var(--content-primary)] font-extralight mt-4 sm:mt-6 tracking-tight">
             Aprende como se aprende{' '}
             <span className="text-[var(--accent)] italic">en la calle</span>
           </h2>
@@ -388,7 +617,7 @@ function MethodologySection() {
                   <pillar.icon size={24} style={{ color: pillar.color }} weight="duotone" />
                 </div>
 
-                <h3 className="text-xl sm:text-2xl text-white font-light tracking-tight mb-3 sm:mb-4">
+                <h3 className="text-xl sm:text-2xl text-[var(--content-primary)] font-light tracking-tight mb-3 sm:mb-4">
                   {pillar.title}
                 </h3>
 
@@ -419,7 +648,7 @@ function TaglineSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, ease: jomorEase }}
-          className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-white font-extralight leading-[1.4] sm:leading-[1.35] lg:leading-[1.3] tracking-tight text-balance"
+          className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-[var(--content-primary)] font-extralight leading-[1.4] sm:leading-[1.35] lg:leading-[1.3] tracking-tight text-balance"
         >
           El Hip Hop no es un genero. Es una filosofia con seis formas de expresion.
           Cada camino tiene su historia, su tecnica y su codigo.{' '}
@@ -463,7 +692,7 @@ function FeaturedElementCard({
               <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] font-light tracking-[0.12em] sm:tracking-[0.15em] uppercase">
                 {element.number}/{element.total}
               </span>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-extralight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-700">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-[var(--content-primary)] font-extralight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-700">
                 {element.name}
               </h3>
             </div>
@@ -508,7 +737,7 @@ function FeaturedSection() {
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
             Los Caminos
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white font-extralight mt-3 sm:mt-4 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[var(--content-primary)] font-extralight mt-3 sm:mt-4 tracking-tight">
             Seis Elementos del Conocimiento
           </h2>
         </motion.div>
@@ -591,7 +820,7 @@ function PlatformFeaturesSection() {
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
             La plataforma
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white font-extralight mt-3 sm:mt-4 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[var(--content-primary)] font-extralight mt-3 sm:mt-4 tracking-tight">
             Más que lecciones
           </h2>
         </motion.div>
@@ -615,7 +844,7 @@ function PlatformFeaturesSection() {
                     {feature.number}
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-lg sm:text-xl md:text-2xl lg:text-3xl text-white font-extralight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-500">
+                    <span className="block text-lg sm:text-xl md:text-2xl lg:text-3xl text-[var(--content-primary)] font-extralight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-500">
                       {feature.name}
                     </span>
                     <span className="block text-xs sm:text-sm text-[var(--content-muted)] font-light mt-0.5 sm:mt-1">
@@ -664,7 +893,7 @@ function AboutSection() {
             <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
               La Filosofia
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-extralight mt-4 sm:mt-6 tracking-tight leading-[1.15] sm:leading-[1.1]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-[var(--content-primary)] font-extralight mt-4 sm:mt-6 tracking-tight leading-[1.15] sm:leading-[1.1]">
               Peace, Love,
               <br />
               Unity &{' '}
@@ -695,7 +924,7 @@ function AboutSection() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, ease: jomorEase, delay: 0.4 + i * 0.1 }}
                 >
-                  <span className="block text-2xl sm:text-3xl md:text-4xl text-white font-extralight tracking-tight">
+                  <span className="block text-2xl sm:text-3xl md:text-4xl text-[var(--content-primary)] font-extralight tracking-tight">
                     {stat.value}
                   </span>
                   <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.12em] sm:tracking-[0.15em] font-light mt-1 sm:mt-2 block">
@@ -731,7 +960,7 @@ function DoForLoveSection() {
             <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
               El Mapa Completo
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-extralight mt-4 sm:mt-6 tracking-tight leading-[1.15] sm:leading-[1.1]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-[var(--content-primary)] font-extralight mt-4 sm:mt-6 tracking-tight leading-[1.15] sm:leading-[1.1]">
               Do for{' '}
               <span className="text-[var(--accent)] italic">Love</span>
             </h2>
@@ -751,7 +980,7 @@ function DoForLoveSection() {
           >
             <Link
               href="/doforlove"
-              className="group inline-flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-white font-light tracking-[0.08em] sm:tracking-[0.1em] uppercase border border-[var(--border-default)] rounded-full px-6 sm:px-10 py-3 sm:py-4 hover:border-white hover:bg-white hover:text-[var(--gray-950)] transition-all duration-700"
+              className="group inline-flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-[var(--content-primary)] font-light tracking-[0.08em] sm:tracking-[0.1em] uppercase border border-[var(--border-default)] rounded-full px-6 sm:px-10 py-3 sm:py-4 hover:border-[var(--border-interactive)] hover:bg-white hover:text-[var(--gray-950)] transition-all duration-700"
             >
               Explora el Mapa
               <ArrowRight size={14} className="sm:hidden group-hover:translate-x-1 transition-transform duration-500" /><ArrowRight size={16} className="hidden sm:block group-hover:translate-x-1 transition-transform duration-500" />
@@ -805,7 +1034,7 @@ function MindsetSection() {
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
             Mentalidad
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-extralight mt-4 sm:mt-6 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[var(--content-primary)] font-extralight mt-4 sm:mt-6 tracking-tight">
             El juego es{' '}
             <span className="text-[var(--accent)] italic">mental</span>
           </h2>
@@ -834,7 +1063,7 @@ function MindsetSection() {
 
                 {/* Content */}
                 <div className="lg:col-span-6">
-                  <h3 className="text-xl sm:text-2xl text-white font-light tracking-tight mb-3 sm:mb-4">
+                  <h3 className="text-xl sm:text-2xl text-[var(--content-primary)] font-light tracking-tight mb-3 sm:mb-4">
                     {principle.title}
                   </h3>
                   <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light leading-relaxed">
@@ -884,7 +1113,7 @@ function CTASection() {
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light block mb-6 sm:mb-8">
             El conocimiento es libre. El respeto se gana.
           </span>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white font-extralight tracking-tight leading-[0.95]">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-[var(--content-primary)] font-extralight tracking-tight leading-[0.95]">
             Empieza el
             <br />
             <span className="text-[var(--accent)] italic">Viaje</span>
