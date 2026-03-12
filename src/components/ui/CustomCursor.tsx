@@ -69,8 +69,8 @@ export default function CustomCursor() {
       style={{ x: cursorXSpring, y: cursorYSpring }}
     >
       <motion.div
-        className="rounded-full"
-        style={{ mixBlendMode: 'exclusion', backgroundColor: 'white' }}
+        className="rounded-full bg-[var(--content-primary)]"
+        style={{ mixBlendMode: 'difference' }}
         animate={{
           width:   size,
           height:  size,
