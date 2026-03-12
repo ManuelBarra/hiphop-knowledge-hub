@@ -204,7 +204,7 @@ export default function BarCounterPage() {
       {/* ── Mobile tab bar ── */}
       <MobileTabBar
         hasSession={!!session}
-        hasNewResult={hasNewResult.current}
+        hasNewResult={false}
       />
     </div>
   )

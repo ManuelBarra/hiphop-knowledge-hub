@@ -16,15 +16,16 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
 
   // Load theme from localStorage or system preference on mount
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
-    if (stored && (stored === 'dark' || stored === 'light')) {
-      setThemeState(stored);
-    } else {
-      // Detect system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setThemeState(prefersDark ? 'dark' : 'light');
-    }
+    queueMicrotask(() => {
+      setMounted(true);
+      const stored = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+      if (stored && (stored === 'dark' || stored === 'light')) {
+        setThemeState(stored);
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setThemeState(prefersDark ? 'dark' : 'light');
+      }
+    });
   }, []);
 
   // Apply theme to document

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Quotes, ArrowsClockwise } from '@phosphor-icons/react'
 
@@ -89,6 +89,13 @@ export default function MotivationBlock({
 
   const currentQuote = motivationQuotes[currentIndex]
 
+  const nextQuote = useCallback(() => {
+    if (isAnimating) return
+    setIsAnimating(true)
+    setCurrentIndex((prev) => (prev + 1) % motivationQuotes.length)
+    setTimeout(() => setIsAnimating(false), 500)
+  }, [isAnimating, motivationQuotes.length])
+
   // Auto-rotate quotes
   useEffect(() => {
     if (!autoRotate) return
@@ -98,14 +105,7 @@ export default function MotivationBlock({
     }, rotateInterval)
 
     return () => clearInterval(interval)
-  }, [autoRotate, rotateInterval])
-
-  const nextQuote = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    setCurrentIndex((prev) => (prev + 1) % motivationQuotes.length)
-    setTimeout(() => setIsAnimating(false), 500)
-  }
+  }, [autoRotate, rotateInterval, nextQuote])
 
   // Variant styles
   const variantStyles = {
@@ -155,7 +155,7 @@ export default function MotivationBlock({
               ${variant === 'compact' ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}
               ${variant === 'featured' ? 'text-lg sm:text-xl lg:text-2xl' : ''}
             `}>
-              "{currentQuote.quote}"
+              &ldquo;{currentQuote.quote}&rdquo;
             </p>
 
             <footer className="mt-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">

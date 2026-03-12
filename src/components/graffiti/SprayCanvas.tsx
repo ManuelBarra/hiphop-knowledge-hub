@@ -151,8 +151,11 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     ctx.clearRect(0, 0, width, height);
 
     const initialState = createCanvasSnapshot(offCtx, width, height);
-    setHistoryStack([initialState]);
-    setHistoryIndex(0);
+    // Use microtask to avoid synchronous setState in effect
+    queueMicrotask(() => {
+      setHistoryStack([initialState]);
+      setHistoryIndex(0);
+    });
 
     // Load bg image async — only needed at export time
     if (backgroundImageUrl) {

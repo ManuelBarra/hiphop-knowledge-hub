@@ -317,7 +317,12 @@ function RoundTimer({ duration, onEnd }: { duration: number; onEnd: () => void }
 
   useEffect(() => {
     if (!running) return
-    if (left <= 0) { onEnd(); setRunning(false); return }
+    if (left <= 0) {
+      onEnd()
+      // Use microtask to avoid synchronous setState in effect
+      queueMicrotask(() => setRunning(false))
+      return
+    }
     const id = setTimeout(() => setLeft((p) => p - 1), 1000)
     return () => clearTimeout(id)
   }, [running, left, onEnd])

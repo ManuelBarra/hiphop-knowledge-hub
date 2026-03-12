@@ -1082,7 +1082,7 @@ function MindsetSection() {
                 {/* Quote */}
                 <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
                   <blockquote className="relative">
-                    <span className="absolute -top-2 -left-2 text-4xl text-[var(--accent)]/20 font-serif">"</span>
+                    <span className="absolute -top-2 -left-2 text-4xl text-[var(--accent)]/20 font-serif">&ldquo;</span>
                     <p className="text-[var(--content-secondary)] text-sm italic leading-relaxed pl-4">
                       {principle.quote}
                     </p>
