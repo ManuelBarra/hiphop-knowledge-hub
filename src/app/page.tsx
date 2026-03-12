@@ -256,7 +256,7 @@ function HeroSection() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12"
+      className="relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12 overflow-hidden"
       aria-roledescription="carousel"
       aria-label="Secciones destacadas de la plataforma"
       tabIndex={0}
@@ -264,7 +264,15 @@ function HeroSection() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <motion.div style={{ opacity, y }} className="max-w-[90rem] mx-auto w-full">
+      {/* Background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/images/hero-hiphop.jpg')" }}
+      />
+      {/* Overlay for text legibility */}
+      <div className="absolute inset-0 bg-[var(--surface-base)]/80" />
+
+      <motion.div style={{ opacity, y }} className="relative max-w-[90rem] mx-auto w-full">
         {/* Counter */}
         <motion.div
           initial={{ opacity: 0 }}
