@@ -96,6 +96,14 @@ const stats = [
 
 const heroSlides = [
   {
+    id: 'doforlove',
+    title: 'Do It For Love',
+    subtitle: '119 lecciones en 6 ramas. De Toy a Legend. El currículo más completo de cultura Hip Hop.',
+    accentColor: 'var(--accent)',
+    href: '/doforlove',
+    cta: 'Explora el mapa',
+  },
+  {
     id: 'bar-counter',
     title: 'Analizador de Barras',
     subtitle: 'Cuenta sílabas, detecta esquemas de rima y analiza la métrica de tus barras en tiempo real.',
@@ -120,14 +128,6 @@ const heroSlides = [
     cta: 'Empieza a rapear',
   },
   {
-    id: 'doforlove',
-    title: 'Do It For Love',
-    subtitle: '119 lecciones en 6 ramas. De Toy a Legend. El currículo más completo de cultura Hip Hop.',
-    accentColor: 'var(--accent)',
-    href: '/doforlove',
-    cta: 'Explora el mapa',
-  },
-  {
     id: 'graffiti',
     title: 'Graffiti Challenge',
     subtitle: 'Canvas de spray digital con fondos de spots reales de todo el mundo. Deja tu firma.',
@@ -144,20 +144,20 @@ const heroSlides = [
     cta: 'Conoce la escena',
   },
   {
-    id: 'games',
-    title: 'Juegos',
-    subtitle: 'Pasapalabra Hip Hop, Drinking Game y más. Aprende jugando con la cultura.',
-    accentColor: 'var(--element-breaking)',
-    href: '/games',
-    cta: 'Juega ahora',
-  },
-  {
     id: 'ranking',
     title: 'Ranking',
     subtitle: 'Los MCs, writers y b-boys con más XP de la plataforma. Demuestra lo que sabes.',
     accentColor: 'var(--accent)',
     href: '/leaderboard',
     cta: 'Ver ranking',
+  },
+  {
+    id: 'games',
+    title: 'Juegos',
+    subtitle: 'Pasapalabra Hip Hop, Drinking Game y más. Aprende jugando con la cultura.',
+    accentColor: 'var(--element-breaking)',
+    href: '/games',
+    cta: 'Juega ahora',
   },
 ];
 
