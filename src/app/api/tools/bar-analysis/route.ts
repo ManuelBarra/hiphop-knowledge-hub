@@ -80,7 +80,28 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    return NextResponse.json(analysis, { status: 201 })
+    // Award XP for saving a new analysis (mcing branch)
+    const XP_FOR_ANALYSIS = 10
+    const userProgress = await prisma.userProgress.findUnique({
+      where: { userId: session.user.id },
+      select: { id: true }
+    })
+    if (userProgress) {
+      await prisma.userProgress.update({
+        where: { id: userProgress.id },
+        data: {
+          totalPoints: { increment: XP_FOR_ANALYSIS },
+          lastActivity: new Date()
+        }
+      })
+      await prisma.branchProgress.upsert({
+        where: { userProgressId_branchId: { userProgressId: userProgress.id, branchId: 'mcing' } },
+        update: { points: { increment: XP_FOR_ANALYSIS } },
+        create: { userProgressId: userProgress.id, branchId: 'mcing', points: XP_FOR_ANALYSIS }
+      })
+    }
+
+    return NextResponse.json({ ...analysis, xpEarned: XP_FOR_ANALYSIS }, { status: 201 })
   } catch (error) {
     console.error('Error saving bar analysis:', error)
     return NextResponse.json({ error: 'Error del servidor' }, { status: 500 })

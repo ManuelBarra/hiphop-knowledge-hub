@@ -5,7 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
-  Users, TrendUp, Medal, BookOpen, CurrencyDollar,
+  Users, TrendUp, BookOpen, CurrencyDollar,
   SpinnerGap, Shield, MagnifyingGlass, CaretLeft, CaretRight,
   DotsThreeVertical, CheckCircle, Trash, UserGear, ArrowCounterClockwise,
   PaintBrush, FileText, Flame
@@ -28,7 +28,6 @@ type Stats = {
   engagement: {
     lessonsCompleted: number
     quizAttempts: number
-    certificates: number
     graffitiPieces: number
   }
   recentUsers: Array<{
@@ -59,7 +58,7 @@ type User = {
   createdAt: string
   progress: { totalPoints: number; currentStreak: number } | null
   subscription: { plan: string; status: string } | null
-  _count: { certificates: number; graffitiPieces: number }
+  _count: { graffitiPieces: number }
 }
 
 const branchNames: Record<string, string> = {
@@ -264,11 +263,6 @@ export default function AdminDashboard() {
                 <FileText size={20} className="text-green-500 mb-2" />
                 <p className="text-2xl font-bold text-[var(--content-primary)]">{stats.engagement.quizAttempts}</p>
                 <p className="text-xs text-[var(--content-secondary)]">Quizzes realizados</p>
-              </div>
-              <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
-                <Medal size={20} className="text-amber-500 mb-2" />
-                <p className="text-2xl font-bold text-[var(--content-primary)]">{stats.engagement.certificates}</p>
-                <p className="text-xs text-[var(--content-secondary)]">Certificados</p>
               </div>
               <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
                 <PaintBrush size={20} className="text-pink-500 mb-2" />

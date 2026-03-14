@@ -35,7 +35,6 @@ export async function GET() {
       verifiedUsers,
       totalLessonsCompleted,
       totalQuizAttempts,
-      totalCertificates,
       totalGraffitiPieces,
       activePremiumUsers,
       usersByRole,
@@ -50,7 +49,6 @@ export async function GET() {
       prisma.user.count({ where: { emailVerified: { not: null } } }),
       prisma.lessonProgress.count(),
       prisma.quizAttempt.count(),
-      prisma.certificate.count(),
       prisma.graffitiPiece.count(),
       prisma.user.count({ where: { isPremium: true } }),
       prisma.user.groupBy({ by: ['role'], _count: true }),
@@ -90,7 +88,6 @@ export async function GET() {
       engagement: {
         lessonsCompleted: totalLessonsCompleted,
         quizAttempts: totalQuizAttempts,
-        certificates: totalCertificates,
         graffitiPieces: totalGraffitiPieces
       },
       usersByRole: usersByRole.map((r) => ({ role: r.role, count: r._count })),

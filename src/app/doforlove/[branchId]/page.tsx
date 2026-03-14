@@ -65,7 +65,7 @@ export default function BranchRoadmapPage() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/doforlove"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="text-[11px] uppercase tracking-[0.1em]">Do for Love</span>

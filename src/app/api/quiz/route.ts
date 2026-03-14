@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getQuizByBranch, calculateQuizScore, passedQuiz } from '@/data/quizzes'
 import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
+import { calcNewStreak } from '@/lib/xp'
 
 // GET - Obtener preguntas del quiz
 export async function GET(request: NextRequest) {
@@ -120,10 +121,12 @@ export async function POST(request: NextRequest) {
 
         // Dar XP si aprobo
         if (passed) {
+          const newStreak = calcNewStreak(userProgress.currentStreak, userProgress.lastActivity)
           await prisma.userProgress.update({
             where: { id: userProgress.id },
             data: {
               totalPoints: { increment: result.xp },
+              currentStreak: newStreak,
               lastActivity: new Date()
             }
           })

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getLessonById } from '@/data/curriculum'
+import { calcNewStreak } from '@/lib/xp'
 
 export async function POST(
   request: NextRequest,
@@ -85,11 +86,13 @@ export async function POST(
     // Determinar branchId de la leccion
     const branchId = lessonId.split('-')[0]
 
-    // Actualizar puntos del usuario
+    // Actualizar puntos del usuario + streak
+    const newStreak = calcNewStreak(userProgress.currentStreak, userProgress.lastActivity)
     await prisma.userProgress.update({
       where: { id: userProgress.id },
       data: {
         totalPoints: { increment: lesson.xpReward },
+        currentStreak: newStreak,
         lastActivity: new Date()
       }
     })

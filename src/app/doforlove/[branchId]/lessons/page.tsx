@@ -2,7 +2,7 @@
 
 import { useParams, notFound } from 'next/navigation'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession } from 'next-auth/react'
 import {
@@ -37,7 +37,7 @@ export default function LessonsPage() {
   const params = useParams()
   const branchId = params.branchId as string
   const { data: session } = useSession()
-  const { addXP, isPremium } = useUserProgress()
+  const { isPremium, refetch } = useUserProgress()
 
   const branch = BRANCHES.find((b) => b.id === branchId)
   const lessons = getLessonsByBranch(branchId)
@@ -52,6 +52,19 @@ export default function LessonsPage() {
   const [upgradePromoError, setUpgradePromoError] = useState('')
   const [isRedeemingPromo, setIsRedeemingPromo] = useState(false)
   const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null)
+
+  // Load completed lessons from DB on mount
+  useEffect(() => {
+    if (!session) return
+    fetch(`/api/progress?branchId=${branchId}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.completedLessons)) {
+          setCompletedLessons(data.completedLessons)
+        }
+      })
+      .catch(() => {})
+  }, [session, branchId])
 
   if (!branch || !lessons.length) {
     notFound()
@@ -115,12 +128,20 @@ export default function LessonsPage() {
   const handleCompleteLesson = async () => {
     if (!selectedLesson) return
     if (!completedLessons.includes(selectedLesson.id)) {
-      setCompletedLessons([...completedLessons, selectedLesson.id])
+      setCompletedLessons((prev) => [...prev, selectedLesson.id])
       if (session) {
-        await addXP(branchId, selectedLesson.xpReward)
-        setEarnedXP(selectedLesson.xpReward)
-        setShowXPPopup(true)
-        setTimeout(() => setShowXPPopup(false), 3000)
+        const res = await fetch(`/api/lessons/${selectedLesson.id}/complete`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ timeSpent: 0 }),
+        })
+        if (res.ok) {
+          const data = await res.json()
+          setEarnedXP(data.xpEarned ?? selectedLesson.xpReward)
+          setShowXPPopup(true)
+          setTimeout(() => setShowXPPopup(false), 3000)
+          refetch()
+        }
       }
     }
     setSelectedLesson(null)
@@ -442,7 +463,7 @@ export default function LessonsPage() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href={`/doforlove/${branchId}`}
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-16"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver a {branch.title}</span>

@@ -25,7 +25,6 @@ model User {
   accounts         Account[]
   sessions         Session[]
   progress         UserProgress?
-  certificates     Certificate[]
   graffitiPieces   GraffitiPiece[]
   achievements     UserAchievement[]
   premiumAccess    PremiumAccess?
@@ -222,18 +221,6 @@ model QuizAttempt {
   attemptedAt     DateTime     @default(now())
 }
 
-model Certificate {
-  id                String   @id @default(cuid())
-  userId            String
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  branchId          String
-  branchTitle       String
-  level             String   // 'Apprentice', 'Writer', 'Old School', 'King'
-  issuedAt          DateTime @default(now())
-  verificationCode  String   @unique @default(cuid())
-  userName          String
-}
-
 // ==================== GRAFFITI PIECES ====================
 
 model GraffitiPiece {
@@ -282,10 +269,8 @@ model GraffitiComment {
 model GraffitiBackground {
   id          String   @id @default(cuid())
   name        String
-  city        String
-  country     String
   imageUrl    String
-  type        String   // 'wall' | 'train' | 'tunnel' | 'outdoor'
+  type        String   // 'brick' | 'concrete' | 'metal' | 'wood'
   description String?
   isActive    Boolean  @default(true)
   sortOrder   Int      @default(0)
@@ -402,13 +387,15 @@ model Beat {
 }
 
 model FreestyleSession {
-  id         String   @id @default(cuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  beatId     String
-  durationSec Int     @default(0)
-  wordsUsed  String   @default("[]") // JSON array of words shown
-  createdAt  DateTime @default(now())
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  beatId      String   @default("")
+  durationSec Int      @default(0)
+  wordsUsed   String   @default("[]") // JSON array of words shown
+  mode        String   @default("solo") // solo | versus
+  roundTypes  String   @default("[]") // JSON array of round types used
+  createdAt   DateTime @default(now())
 
   @@index([userId])
 }

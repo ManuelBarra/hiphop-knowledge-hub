@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSession, signOut } from 'next-auth/react';
 import { List, X, ArrowRight, User } from '@phosphor-icons/react';
@@ -10,21 +11,21 @@ import { jomorEase } from '@/lib/motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const navLinks = [
-  { href: '/doforlove',        label: 'Do It For Love' },
-  { href: '/tools/bar-counter', label: 'Barras' },
-  { href: '/tools/freestyle',  label: 'Freestyle' },
-  { href: '/tools/machines',   label: 'Máquinas' },
-  { href: '/games',            label: 'Juegos' },
-  { href: '/graffiti',         label: 'Graffiti Challenge' },
-  { href: '/hiphop-heads',     label: 'Hip Hop Heads' },
-  { href: '/blog',             label: 'Blog' },
-  { href: '/leaderboard',     label: 'Ranking' },
+  { href: '/doforlove',         label: 'Do It For Love' },
+  { href: '/tools/bar-counter', label: 'Cereal Bars' },
+  { href: '/tools/freestyle',   label: 'Freestyle Training' },
+  { href: '/graffiti',          label: 'Graffiti Challenge' },
+  { href: '/hiphop-heads',      label: 'Hip Hop Heads' },
+  { href: '/blog',              label: 'Blog' },
+  { href: '/leaderboard',       label: 'Ranking' },
+  { href: '/games',             label: 'Juegos' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { data: session, status } = useSession();
+  const pathname = usePathname();
   const { totalPoints, currentRank, isLoading: progressLoading } = useUserProgress();
 
   useEffect(() => {
@@ -65,16 +66,23 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-5 xl:gap-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="relative text-[var(--content-secondary)] hover:text-[var(--content-primary)] text-[10px] xl:text-[11px] font-light uppercase tracking-[0.06em] xl:tracking-[0.08em] transition-colors duration-500 group whitespace-nowrap"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-[var(--accent)] group-hover:w-full transition-all duration-500" />
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href || pathname.startsWith(link.href + '/')
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative text-[10px] xl:text-[11px] font-light uppercase tracking-[0.06em] xl:tracking-[0.08em] transition-colors duration-500 group whitespace-nowrap ${
+                    isActive
+                      ? 'text-[var(--content-primary)]'
+                      : 'text-[var(--content-secondary)] hover:text-[var(--content-primary)]'
+                  }`}
+                >
+                  {link.label}
+                  <span className={`absolute -bottom-1 left-0 h-px bg-[var(--accent)] transition-all duration-500 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                </Link>
+              )
+            })}
           </div>
 
           {/* User Section (Desktop) - Hidden below lg */}

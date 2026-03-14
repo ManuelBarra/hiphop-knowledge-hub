@@ -19,7 +19,6 @@ type UserStats = {
   currentStreak: number
   lessonsCompleted: number
   quizzesPassed: number
-  certificatesEarned: number
   graffitiPieces: number
   branches: {
     branchId: string
@@ -102,7 +101,6 @@ export default function ProfilePage() {
           currentStreak: progressData.progress.currentStreak || 0,
           lessonsCompleted: progressData.progress.lessonProgress?.length || 0,
           quizzesPassed: progressData.progress.quizAttempts?.filter((q: { passed: boolean }) => q.passed).length || 0,
-          certificatesEarned: progressData.certificates?.length || 0,
           graffitiPieces: progressData.graffitiCount || 0,
           branches: progressData.progress.branches || []
         })
@@ -312,10 +310,6 @@ export default function ProfilePage() {
               <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
                 <p className="text-[var(--content-secondary)] text-sm">Quizzes Aprobados</p>
                 <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.quizzesPassed || 0}</p>
-              </div>
-              <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
-                <p className="text-[var(--content-secondary)] text-sm">Certificados</p>
-                <p className="text-2xl font-bold text-[var(--content-primary)]">{stats?.certificatesEarned || 0}</p>
               </div>
               <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
                 <p className="text-[var(--content-secondary)] text-sm">Piezas de Graffiti</p>

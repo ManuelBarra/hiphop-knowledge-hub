@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
-import type { RankLevel, Certificate } from '@/types'
+import type { RankLevel } from '@/types'
 import { getLessonById, getLessonsByBranch } from '@/data/curriculum'
 import { getRequiredDocumentaries } from '@/data/resources'
 
@@ -19,7 +19,6 @@ interface ProgressState {
   watchedDocumentaries: string[]
   exerciseStreaks: Record<string, number>
   passedQuizzes: PassedQuiz[]
-  certificates: Certificate[]
   totalPoints: number
   loading: boolean
 }
@@ -32,7 +31,6 @@ export function useCurriculumProgress(branchId: string) {
     watchedDocumentaries: [],
     exerciseStreaks: {},
     passedQuizzes: [],
-    certificates: [],
     totalPoints: 0,
     loading: true
   })
@@ -55,7 +53,6 @@ export function useCurriculumProgress(branchId: string) {
             watchedDocumentaries: data.watchedDocumentaries || [],
             exerciseStreaks: data.exerciseStreaks || {},
             passedQuizzes: data.passedQuizzes || [],
-            certificates: data.certificates || [],
             totalPoints: data.totalPoints || 0,
             loading: false
           })
@@ -270,38 +267,12 @@ export function useCurriculumProgress(branchId: string) {
     }
   }, [branchId, state.completedLessons])
 
-  // Verificar si puede obtener certificado
-  const canEarnCertificate = useCallback(
-    (level: RankLevel) => {
-      if (level === 'Toy') return false
-
-      const lessons = getLessonsByBranch(branchId)
-      const levelOrder: RankLevel[] = ['Toy', 'Writer', 'King', 'Legend']
-      const levelIndex = levelOrder.indexOf(level)
-      const requiredLevels = levelOrder.slice(0, levelIndex + 1)
-
-      const requiredLessons = lessons.filter(l => requiredLevels.includes(l.level))
-      const allLessonsCompleted = requiredLessons.every(l =>
-        state.completedLessons.includes(l.id)
-      )
-
-      // Verificar que el quiz del nivel este aprobado
-      const quizPassed = state.passedQuizzes.some(
-        q => q.branchId === branchId && (q.level === level || q.level === null)
-      )
-
-      return allLessonsCompleted && quizPassed
-    },
-    [branchId, state.completedLessons, state.passedQuizzes]
-  )
-
   return {
     // Estado
     completedLessons: state.completedLessons,
     completedExercises: state.completedExercises,
     watchedDocumentaries: state.watchedDocumentaries,
     passedQuizzes: state.passedQuizzes,
-    certificates: state.certificates,
     totalPoints: state.totalPoints,
     loading: state.loading,
 
@@ -319,9 +290,5 @@ export function useCurriculumProgress(branchId: string) {
     // Progreso calculado
     branchProgress: branchProgress(),
     levelProgress: levelProgress(),
-
-    // Certificados
-    earnedCertificates: state.certificates,
-    canEarnCertificate
   }
 }

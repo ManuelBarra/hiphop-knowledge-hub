@@ -220,18 +220,6 @@ export interface UserProgress {
   lastActivity: string
 }
 
-// ==================== CERTIFICADOS ====================
-export interface Certificate {
-  id: string
-  userId: string
-  userName: string
-  branchId: string
-  branchTitle: string
-  level: RankLevel
-  issuedAt: string
-  verificationCode: string
-}
-
 // ==================== GLOSARIO ====================
 export interface GlossaryEntry {
   term: string
@@ -251,13 +239,11 @@ export interface BibliographyEntry {
 }
 
 // ==================== GRAFFITI BACKGROUNDS ====================
-export type GraffitiBackgroundType = 'wall' | 'train' | 'tunnel' | 'outdoor'
+export type GraffitiBackgroundType = 'brick' | 'concrete' | 'metal' | 'wood'
 
 export interface GraffitiBackground {
   id: string
   name: string
-  city: string
-  country: string
   imageUrl: string
   type: GraffitiBackgroundType
   description?: string
@@ -346,10 +332,55 @@ export interface Beat {
   isExclusive: boolean
 }
 
+export type FreestyleWordCategory = 'sustantivo' | 'verbo' | 'adjetivo' | 'lugar' | 'concepto' | 'hiphop'
+
 export interface FreestyleWord {
   word: string
-  category: string // rama del curriculum de origen
-  difficulty: 'easy' | 'medium' | 'hard'
+  category: FreestyleWordCategory
+  difficulty: 'easy' | 'hard'
+  weight: number // 1-10, used in weighted selection
+}
+
+// Round types for freestyle sessions
+export type RoundType = 'acapella' | 'word-easy' | 'word-hard' | 'theme' | 'character' | 'object' | 'free' | 'deluxe'
+export type FreestyleMode = 'solo' | 'versus'
+export type FreestyleStatus = 'idle' | 'configuring' | 'countdown' | 'playing' | 'paused' | 'between-rounds' | 'finished'
+
+export interface RoundConfig {
+  type: RoundType
+  label: string
+  description: string
+  durationSeconds: number
+  wordIntervalMs?: number // how often the word changes (ms)
+}
+
+export interface CharacterPair {
+  id: string
+  nameA: string
+  nameB: string
+  context: string
+}
+
+export interface FreestyleTheme {
+  id: string
+  name: string
+  description: string
+}
+
+export interface FreestyleObject {
+  id: string
+  name: string
+  emoji: string
+}
+
+export interface FreestyleSessionData {
+  mode: FreestyleMode
+  rounds: RoundConfig[]
+  beatId: string | null
+  totalDuration: number
+  wordsUsed: string[]
+  coinTossWinner?: 'A' | 'B'
+  completedAt: string
 }
 
 // ==================== ANALIZADOR DE BARRAS ====================

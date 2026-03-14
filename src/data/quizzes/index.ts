@@ -88,7 +88,7 @@ export function calculateQuizScore(
     correct,
     total: questions.length,
     percentage: Math.round((correct / questions.length) * 100),
-    xp
+    xp: Math.min(xp, 150) // cap at 150 XP per attempt
   }
 }
 

@@ -248,6 +248,42 @@ export default function DoForLovePage() {
         </div>
       </section>
 
+      {/* Set Skills — Exclusive section */}
+      <section className="px-6 lg:px-12 py-8">
+        <div className="max-w-[90rem] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: jomorEase }}
+          >
+            <Link
+              href="/doforlove/machines"
+              className="group block py-10 border-y border-[var(--border-subtle)] hover:border-[var(--border-default)] transition-all duration-500"
+            >
+              <div className="flex items-center justify-between gap-8">
+                <div>
+                  <span className="text-[10px] text-[var(--accent)] uppercase tracking-[0.14em] block mb-3 font-light">
+                    Set Skills — Exclusivo
+                  </span>
+                  <h3 className="text-[clamp(1.5rem,3vw,2.5rem)] font-extralight text-[var(--content-primary)] tracking-tight group-hover:text-[var(--accent)] transition-colors duration-500">
+                    Tutoriales de <span className="italic">Máquinas</span>
+                  </h3>
+                  <p className="text-sm text-[var(--content-muted)] font-light mt-3 max-w-md leading-relaxed">
+                    Domina el hardware. MPC, SP-404, Roland 404, Akai Force, Maschine.
+                    Tutoriales por nivel y estilos de produccion.
+                  </p>
+                </div>
+                <ArrowUpRight
+                  size={28}
+                  className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0"
+                />
+              </div>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Bottom Divider */}
       <section className="px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">

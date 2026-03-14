@@ -22,22 +22,17 @@ export async function GET() {
       }),
       prisma.user.findUnique({
         where: { id: session.user.id },
-        select: { isPremium: true }
+        select: { isPremium: true, artistProfile: { select: { id: true } } }
       })
     ])
 
-    const isPremium = userPremium?.isPremium ?? false
+    // Pro subscribers OR Hip Hop Heads (artists) get full access
+    const isPremium = (userPremium?.isPremium ?? false) || !!userPremium?.artistProfile
 
-    // Get certificates and graffiti count
-    const [certificates, graffitiCount] = await Promise.all([
-      prisma.certificate.findMany({
-        where: { userId: session.user.id },
-        select: { id: true, branchId: true, level: true }
-      }),
-      prisma.graffitiPiece.count({
-        where: { userId: session.user.id }
-      })
-    ])
+    // Get graffiti count
+    const graffitiCount = await prisma.graffitiPiece.count({
+      where: { userId: session.user.id }
+    })
 
     if (!progress) {
       // Crear progreso inicial si no existe
@@ -63,10 +58,10 @@ export async function GET() {
           quizAttempts: true,
         },
       })
-      return NextResponse.json({ progress: newProgress, certificates: [], graffitiCount: 0, isPremium })
+      return NextResponse.json({ progress: newProgress, graffitiCount: 0, isPremium })
     }
 
-    return NextResponse.json({ progress, certificates, graffitiCount, isPremium })
+    return NextResponse.json({ progress, graffitiCount, isPremium })
   } catch (error) {
     console.error('Error fetching progress:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

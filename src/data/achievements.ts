@@ -7,7 +7,7 @@ export type Achievement = {
   icon: string // emoji
   category: 'progress' | 'mastery' | 'social' | 'special'
   requirement: {
-    type: 'xp' | 'lessons' | 'quizzes' | 'streak' | 'branch' | 'graffiti' | 'certificate'
+    type: 'xp' | 'lessons' | 'quizzes' | 'streak' | 'branch' | 'graffiti'
     value: number
     branchId?: string
   }
@@ -276,28 +276,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     requirement: { type: 'graffiti', value: 50 },
     xpReward: 300,
     rarity: 'epic'
-  },
-
-  // ==================== CERTIFICATES ====================
-  {
-    id: 'first-cert',
-    name: 'Certificado',
-    description: 'Obtén tu primer certificado',
-    icon: '📜',
-    category: 'mastery',
-    requirement: { type: 'certificate', value: 1 },
-    xpReward: 100,
-    rarity: 'rare'
-  },
-  {
-    id: 'cert-all',
-    name: 'Graduado Hip Hop',
-    description: 'Obtén certificados en las 6 ramas',
-    icon: '🎓',
-    category: 'mastery',
-    requirement: { type: 'certificate', value: 6 },
-    xpReward: 500,
-    rarity: 'legendary'
   },
 
   // ==================== SPECIAL ====================

@@ -61,10 +61,6 @@ export async function POST() {
       where: { userId: session.user.id }
     })
 
-    const certificateCount = await prisma.certificate.count({
-      where: { userId: session.user.id }
-    })
-
     // Get already unlocked achievements
     const existingAchievements = await prisma.userAchievement.findMany({
       where: { userId: session.user.id },
@@ -108,10 +104,6 @@ export async function POST() {
 
         case 'graffiti':
           shouldUnlock = graffitiCount >= achievement.requirement.value
-          break
-
-        case 'certificate':
-          shouldUnlock = certificateCount >= achievement.requirement.value
           break
       }
 

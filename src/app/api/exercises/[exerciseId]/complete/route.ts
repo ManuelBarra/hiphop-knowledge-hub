@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { calcNewStreak } from '@/lib/xp'
 
 export async function POST(
   request: NextRequest,
@@ -88,13 +89,16 @@ export async function POST(
       })
     }
 
-    // Bonus XP por streak
+    // Bonus XP por streak del ejercicio
     const streakBonus = Math.min(newStreak * 5, 50) // Max 50 XP bonus
 
+    // Actualizar XP + streak global
+    const globalStreak = calcNewStreak(userProgress.currentStreak, userProgress.lastActivity)
     await prisma.userProgress.update({
       where: { id: userProgress.id },
       data: {
         totalPoints: { increment: 10 + streakBonus },
+        currentStreak: globalStreak,
         lastActivity: now
       }
     })

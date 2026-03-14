@@ -12,7 +12,6 @@ export async function GET(request: NextRequest) {
         completedExercises: [],
         watchedDocumentaries: [],
         exerciseStreaks: {},
-        certificates: [],
         totalPoints: 0
       })
     }
@@ -34,9 +33,6 @@ export async function GET(request: NextRequest) {
             }
           }
         },
-        certificates: branchId
-          ? { where: { branchId } }
-          : true
       }
     })
 
@@ -46,7 +42,6 @@ export async function GET(request: NextRequest) {
         completedExercises: [],
         watchedDocumentaries: [],
         exerciseStreaks: {},
-        certificates: [],
         totalPoints: 0
       })
     }
@@ -78,15 +73,6 @@ export async function GET(request: NextRequest) {
       watchedDocumentaries: user.progress.documentaryWatches.map(dw => dw.documentaryId),
       exerciseStreaks,
       passedQuizzes,
-      certificates: user.certificates.map(c => ({
-        id: c.id,
-        branchId: c.branchId,
-        branchTitle: c.branchTitle,
-        level: c.level,
-        issuedAt: c.issuedAt,
-        verificationCode: c.verificationCode,
-        userName: c.userName
-      })),
       totalPoints: user.progress.totalPoints
     })
   } catch (error) {

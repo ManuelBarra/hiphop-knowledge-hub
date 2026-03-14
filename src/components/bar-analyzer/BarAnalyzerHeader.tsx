@@ -36,15 +36,16 @@ export function BarAnalyzerHeader({
   }, [setTitle])
 
   return (
-    <header className="sticky top-16 sm:top-[72px] lg:top-20 z-40 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--surface-base)] backdrop-blur-sm">
+    <header className="sticky top-16 sm:top-[72px] lg:top-20 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface-base)] backdrop-blur-sm px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 py-2.5">
       {/* Left: breadcrumb + title */}
       <div className="flex items-center gap-2 min-w-0 flex-1">
         <Link
-          href="/doforlove/mcing"
+          href="/"
           className="flex items-center gap-1 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors text-xs flex-shrink-0"
         >
           <ArrowLeft size={14} />
-          <span className="hidden sm:inline">MCing</span>
+          <span className="hidden sm:inline">Inicio</span>
         </Link>
         <span className="text-[var(--content-muted)] text-xs flex-shrink-0">/</span>
         <TextAa size={13} className="text-[var(--content-tertiary)] flex-shrink-0" />
@@ -103,6 +104,7 @@ export function BarAnalyzerHeader({
         >
           <Info size={16} />
         </button>
+      </div>
       </div>
     </header>
   )

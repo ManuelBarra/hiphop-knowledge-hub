@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/ui/CustomCursor";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -84,6 +85,9 @@ export default function RootLayout({
             <ToastProvider>
               {/* Custom Cursor */}
               <CustomCursor />
+
+              {/* Scroll Progress */}
+              <ScrollProgress />
 
               {/* Navigation */}
               <Navbar />
