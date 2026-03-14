@@ -2,12 +2,9 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, ArrowRight, X } from '@phosphor-icons/react';
-import { Permanent_Marker } from 'next/font/google';
+import { ArrowRight, X } from '@phosphor-icons/react';
 import { GRAFFITI_BACKGROUNDS, BACKGROUND_TYPES } from '@/data/graffiti-backgrounds';
 import type { GraffitiBackground, GraffitiBackgroundType } from '@/types';
-
-const graffitiFont = Permanent_Marker({ subsets: ['latin'], weight: '400' });
 
 interface BackgroundSelectorProps {
   onSelect: (bg: GraffitiBackground) => void;
@@ -18,11 +15,11 @@ const ALL_FILTER = 'all' as const;
 type FilterType = typeof ALL_FILTER | GraffitiBackgroundType;
 
 const filters: { value: FilterType; label: string }[] = [
-  { value: 'all',     label: 'Todos' },
-  { value: 'wall',    label: BACKGROUND_TYPES.wall },
-  { value: 'train',   label: BACKGROUND_TYPES.train },
-  { value: 'tunnel',  label: BACKGROUND_TYPES.tunnel },
-  { value: 'outdoor', label: BACKGROUND_TYPES.outdoor },
+  { value: 'all',      label: 'Todos' },
+  { value: 'brick',    label: BACKGROUND_TYPES.brick },
+  { value: 'concrete', label: BACKGROUND_TYPES.concrete },
+  { value: 'metal',    label: BACKGROUND_TYPES.metal },
+  { value: 'wood',     label: BACKGROUND_TYPES.wood },
 ];
 
 export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelectorProps) {
@@ -48,7 +45,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
             Graffiti Challenge
           </p>
           <h1 className="text-xl font-light text-[var(--content-primary)] tracking-tight">
-            Elige tu <span className="text-amber-400 italic">spot</span>
+            Elige tu <span className="text-amber-400 italic">textura</span>
           </h1>
         </div>
         <button
@@ -63,7 +60,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
       {/* Subtitle */}
       <div className="px-6 pt-5 pb-4">
         <p className="text-sm text-[var(--content-secondary)] font-light max-w-lg">
-          Spots de graffiti mundiales y trenes de distintas ciudades. Pinta sobre la historia de la cultura.
+          Superficies reales para pintar. Ladrillo, hormigón, metal y madera — elige tu lienzo.
         </p>
       </div>
 
@@ -90,7 +87,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
       <div className="flex-1 px-6 pb-8 overflow-y-auto">
         <motion.div
           layout
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((bg) => (
@@ -104,7 +101,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 onClick={() => handleSelect(bg)}
                 onMouseEnter={() => setHoveredId(bg.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`relative aspect-video rounded-xl overflow-hidden border transition-all duration-300 text-left ${
+                className={`relative aspect-[4/3] rounded-xl overflow-hidden border transition-all duration-300 text-left ${
                   selectedId === bg.id
                     ? 'border-amber-400 ring-2 ring-amber-400/50'
                     : 'border-[var(--border-default)] hover:border-[var(--border-strong)]'
@@ -122,13 +119,13 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 {/* Fallback gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--surface-overlay)] to-[var(--surface-base)] -z-10" />
 
-                {/* Atmospheric overlay — darkens top & bottom */}
+                {/* Bottom overlay for text readability */}
                 <div
                   className="absolute inset-0 transition-opacity duration-300"
                   style={{
                     background: hoveredId === bg.id
-                      ? 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.2) 100%)'
-                      : 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.35) 100%)',
+                      ? 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.1) 100%)'
+                      : 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.2) 100%)',
                   }}
                 />
 
@@ -150,27 +147,22 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                   )}
                 </AnimatePresence>
 
-                {/* Graffiti-style city tag */}
+                {/* Texture name */}
                 <div className="absolute bottom-0 left-0 right-0 px-3 pb-2.5 pt-6">
                   <p
-                    className={`${graffitiFont.className} text-[var(--content-primary)] leading-none`}
+                    className="text-[var(--content-primary)] font-medium leading-none"
                     style={{
-                      fontSize: 'clamp(1rem, 3.5vw, 1.4rem)',
-                      textShadow: [
-                        '-2px -2px 0 #000',
-                        '2px -2px 0 #000',
-                        '-2px  2px 0 #000',
-                        '2px  2px 0 #000',
-                        '0 3px 8px rgba(0,0,0,0.9)',
-                      ].join(', '),
+                      fontSize: 'clamp(0.75rem, 2.5vw, 0.9rem)',
+                      textShadow: '0 1px 4px rgba(0,0,0,0.8)',
                     }}
                   >
-                    {bg.city}
-                  </p>
-                  <p className="text-[var(--content-secondary)] text-[9px] flex items-center gap-1 mt-0.5 font-light">
-                    <MapPin size={8} weight="fill" />
                     {bg.name}
                   </p>
+                  {bg.description && (
+                    <p className="text-[var(--content-secondary)] text-[8px] mt-0.5 font-light line-clamp-1">
+                      {bg.description}
+                    </p>
+                  )}
                 </div>
               </motion.button>
             ))}

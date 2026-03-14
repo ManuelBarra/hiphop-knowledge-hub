@@ -19,7 +19,7 @@ import {
   type Point,
 } from '@/lib/spray-engine';
 
-export type ToolType = 'spray' | 'fill' | 'eraser';
+export type ToolType = 'spray' | 'fill' | 'eraser' | 'line';
 
 // ════════════════════════════════════════════════════════════════
 // TYPES
@@ -37,6 +37,8 @@ export interface SprayCanvasProps {
   backgroundImageUrl?: string;
   activeTool?: ToolType;
   blendMode?: GlobalCompositeOperation;
+  gradientColor?: string;
+  zoomOrigin?: { x: number; y: number };
 }
 
 export interface SprayCanvasRef {
@@ -97,6 +99,8 @@ function buildExportCanvas(
 // COMPONENT
 // ════════════════════════════════════════════════════════════════
 
+const GRADIENT_FULL_DISTANCE = 600; // px in canvas coords for full color transition
+
 const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayCanvas(
   {
     width = 1920,
@@ -110,6 +114,8 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     backgroundImageUrl,
     activeTool = 'spray',
     blendMode = 'source-over',
+    gradientColor,
+    zoomOrigin,
   },
   ref
 ) {
@@ -121,9 +127,11 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
   // Offscreen canvas contains ONLY paint strokes (transparent base)
   const offscreenCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const isDrawingRef  = useRef(false);
-  const lastPointRef  = useRef<Point | null>(null);
-  const lastTimeRef   = useRef<number>(0);
+  const isDrawingRef      = useRef(false);
+  const lastPointRef      = useRef<Point | null>(null);
+  const lastTimeRef       = useRef<number>(0);
+  const lineStartRef      = useRef<Point | null>(null);
+  const strokeDistanceRef = useRef(0);
 
   const [historyStack, setHistoryStack] = useState<ImageData[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -175,7 +183,7 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    if (activeTool === 'fill') {
+    if (activeTool === 'fill' || activeTool === 'line') {
       canvas.style.cursor = 'crosshair';
     } else if (activeTool === 'eraser') {
       canvas.style.cursor = generateSprayCursor(cap, distance * 1.5, '#ffffff');
@@ -230,7 +238,14 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     if (!offscreen) return;
 
     const ctx = offscreen.getContext('2d')!;
-    const result = generateSprayParticles(x, y, { cap, distance, velocity, color });
+    const gradientT = gradientColor
+      ? Math.min(strokeDistanceRef.current / GRADIENT_FULL_DISTANCE, 1)
+      : undefined;
+    const result = generateSprayParticles(x, y, {
+      cap, distance, velocity, color,
+      gradientColor: gradientColor || undefined,
+      gradientT,
+    });
 
     if (activeTool === 'eraser') {
       renderEraserToCanvas(ctx, result);
@@ -239,7 +254,7 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     }
 
     compositeToVisible();
-  }, [cap, distance, color, activeTool, blendMode, compositeToVisible]);
+  }, [cap, distance, color, gradientColor, activeTool, blendMode, compositeToVisible]);
 
   // ══════════════════════════════════════════════════════════════
   // POINTER EVENTS
@@ -280,6 +295,13 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
       return;
     }
 
+    if (activeTool === 'line') {
+      lineStartRef.current = point;
+      (e.target as HTMLElement).setPointerCapture(e.pointerId);
+      return;
+    }
+
+    strokeDistanceRef.current = 0;
     isDrawingRef.current = true;
     lastPointRef.current = point;
     lastTimeRef.current  = performance.now();
@@ -288,6 +310,34 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
   }, [getCanvasPoint, spray, activeTool, color, width, height, compositeToVisible, saveSnapshot]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
+    // Line tool: draw dashed preview on visible canvas
+    if (activeTool === 'line' && lineStartRef.current) {
+      const point = getCanvasPoint(e.clientX, e.clientY);
+      if (!point) return;
+      compositeToVisible();
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const ctx = canvas.getContext('2d')!;
+        ctx.save();
+        ctx.setLineDash([15, 15]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(lineStartRef.current.x, lineStartRef.current.y);
+        ctx.lineTo(point.x, point.y);
+        ctx.stroke();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(lineStartRef.current.x, lineStartRef.current.y);
+        ctx.lineTo(point.x, point.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      return;
+    }
+
     if (!isDrawingRef.current) return;
     const point = getCanvasPoint(e.clientX, e.clientY);
     if (!point || !lastPointRef.current) return;
@@ -298,13 +348,37 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     const spacing   = getInterpolationSpacing(cap);
     const points    = interpolatePoints(lastPointRef.current, point, spacing);
 
+    // Accumulate stroke distance for gradient
+    const dx = point.x - lastPointRef.current.x;
+    const dy = point.y - lastPointRef.current.y;
+    strokeDistanceRef.current += Math.sqrt(dx * dx + dy * dy);
+
     for (const p of points) spray(p.x, p.y, velocity);
 
     lastPointRef.current = point;
     lastTimeRef.current  = now;
-  }, [getCanvasPoint, spray, cap]);
+  }, [getCanvasPoint, spray, cap, activeTool, compositeToVisible, color]);
 
   const handlePointerUp = useCallback((e: React.PointerEvent) => {
+    // Commit line tool stroke
+    if (activeTool === 'line' && lineStartRef.current) {
+      const point = getCanvasPoint(e.clientX, e.clientY);
+      if (point) {
+        const offscreen = offscreenCanvasRef.current;
+        if (offscreen) {
+          const spacing = getInterpolationSpacing(cap);
+          const points  = interpolatePoints(lineStartRef.current, point, spacing);
+          strokeDistanceRef.current = 0;
+          for (const p of points) spray(p.x, p.y, 0.3);
+          saveSnapshot(offscreen.getContext('2d')!);
+        }
+      }
+      lineStartRef.current = null;
+      compositeToVisible();
+      (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+      return;
+    }
+
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     lastPointRef.current = null;
@@ -314,7 +388,7 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     const offCtx = offscreen.getContext('2d')!;
     saveSnapshot(offCtx);
     (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-  }, [saveSnapshot]);
+  }, [saveSnapshot, activeTool, getCanvasPoint, cap, spray, compositeToVisible]);
 
   // ══════════════════════════════════════════════════════════════
   // TOUCH EVENTS
@@ -326,6 +400,7 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     const touch = e.touches[0];
     const point = getCanvasPoint(touch.clientX, touch.clientY);
     if (!point) return;
+    strokeDistanceRef.current = 0;
     isDrawingRef.current = true;
     lastPointRef.current = point;
     lastTimeRef.current  = performance.now();
@@ -451,8 +526,7 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
       className={`relative overflow-hidden rounded-lg shadow-2xl ${className}`}
       style={{
         transform: `scale(${zoom})`,
-        transformOrigin: 'center center',
-        // Aspect ratio matches canvas dimensions
+        transformOrigin: zoomOrigin ? `${zoomOrigin.x}% ${zoomOrigin.y}%` : 'center center',
         aspectRatio: `${width} / ${height}`,
         width: '100%',
       }}

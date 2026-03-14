@@ -49,7 +49,7 @@ export default function CapSelector({
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       <h3 className="text-xs font-bold text-[var(--content-secondary)] uppercase tracking-wider mb-2">
-        Capsulas
+        Caps
       </h3>
 
       <div className="flex flex-col gap-1.5">

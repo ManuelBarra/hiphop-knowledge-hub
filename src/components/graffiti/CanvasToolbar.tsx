@@ -15,6 +15,7 @@ import {
   Pen,
   FrameCorners,
   Drop,
+  Minus,
 } from '@phosphor-icons/react';
 import type { ToolType } from '@/components/graffiti/SprayCanvas';
 
@@ -108,6 +109,12 @@ export default function CanvasToolbar({
           onClick={() => onToolChange('eraser')}
           active={activeTool === 'eraser'}
           tooltip="Borrador (E)"
+        />
+        <ToolButton
+          icon={Minus}
+          onClick={() => onToolChange('line')}
+          active={activeTool === 'line'}
+          tooltip="Línea Recta (L)"
         />
 
         <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
@@ -245,18 +252,20 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
   if (!isOpen) return null;
 
   const shortcuts = [
-    { key: 'S',      action: 'Herramienta spray' },
-    { key: 'F',      action: 'Relleno (fill)' },
-    { key: 'E',      action: 'Borrador' },
-    { key: 'A',      action: 'Acercar (zoom in)' },
-    { key: 'Z',      action: 'Alejar (zoom out)' },
-    { key: '1-6',    action: 'Seleccionar capsula' },
-    { key: '+/-',    action: 'Ajustar distancia' },
-    { key: 'Ctrl+Z', action: 'Deshacer' },
-    { key: 'Ctrl+Y', action: 'Rehacer' },
-    { key: 'G',      action: 'Toggle cuadricula' },
-    { key: 'Del',    action: 'Limpiar canvas' },
-    { key: 'Scroll', action: 'Ajustar distancia' },
+    { key: 'S',          action: 'Herramienta spray' },
+    { key: 'F',          action: 'Relleno (fill)' },
+    { key: 'E',          action: 'Borrador' },
+    { key: 'L',          action: 'Línea recta' },
+    { key: 'A',          action: 'Acercar (zoom in)' },
+    { key: 'Z',          action: 'Alejar (zoom out)' },
+    { key: 'Ctrl+Scroll', action: 'Zoom al cursor' },
+    { key: '1-6',        action: 'Seleccionar cap' },
+    { key: '+/-',        action: 'Ajustar distancia' },
+    { key: 'Alt+Scroll', action: 'Ajustar distancia' },
+    { key: 'Ctrl+Z',     action: 'Deshacer' },
+    { key: 'Ctrl+Y',     action: 'Rehacer' },
+    { key: 'G',          action: 'Toggle cuadricula' },
+    { key: 'Del',        action: 'Limpiar canvas' },
   ];
 
   return (

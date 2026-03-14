@@ -56,6 +56,11 @@ function GraffitiCreateContent() {
   // View state
   const [showGrid, setShowGrid] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const zoomCursorRef = useRef({ x: 50, y: 50 });
+
+  // Gradient state
+  const [gradientColor, setGradientColor] = useState<string | undefined>(undefined);
 
   // UI state
   const [canUndo, setCanUndo] = useState(false);
@@ -177,6 +182,12 @@ function GraffitiCreateContent() {
         return;
       }
 
+      if (key === 'l' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setActiveTool('line');
+        return;
+      }
+
       if (key === '?' || (e.shiftKey && key === '/')) {
         e.preventDefault();
         setShowShortcuts(true);
@@ -194,10 +205,17 @@ function GraffitiCreateContent() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [updateHistoryState]);
 
-  // Scroll wheel for distance
+  // Scroll wheel: Ctrl = zoom toward cursor, Alt = distance
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
       if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        setZoomOrigin({ ...zoomCursorRef.current });
+        const delta = e.deltaY > 0 ? -0.1 : 0.1;
+        setZoom(prev => Math.max(0.25, Math.min(3, prev + delta)));
+        return;
+      }
+      if (e.altKey) {
         e.preventDefault();
         const delta = e.deltaY > 0 ? -DISTANCE_STEP : DISTANCE_STEP;
         setDistance(prev => Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, prev + delta)));
@@ -296,6 +314,14 @@ function GraffitiCreateContent() {
     }
   };
 
+  const handleCanvasMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    zoomCursorRef.current = {
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    };
+  };
+
   const currentCap = getCap(selectedCap);
 
   // Step 1: background selector
@@ -334,7 +360,7 @@ function GraffitiCreateContent() {
           )}
           {selectedBackground && (
             <span className="text-xs px-2 py-1 bg-[var(--surface-overlay)] text-[var(--content-primary)] rounded-full hidden sm:inline">
-              📍 {selectedBackground.city}
+              {selectedBackground.name}
             </span>
           )}
           <h1 className="text-lg font-bold text-[var(--content-primary)]">
@@ -407,7 +433,7 @@ function GraffitiCreateContent() {
         </aside>
 
         {/* Canvas Area */}
-        <main className="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+        <main className="flex-1 flex flex-col min-w-0 relative overflow-hidden" onMouseMove={handleCanvasMouseMove}>
           {/* Blurred location atmosphere behind the canvas */}
           {selectedBackground && (
             <div
@@ -433,6 +459,8 @@ function GraffitiCreateContent() {
               backgroundImageUrl={selectedBackground?.imageUrl}
               activeTool={activeTool}
               blendMode={blendMode}
+              gradientColor={gradientColor}
+              zoomOrigin={zoomOrigin}
             />
           </div>
 
@@ -449,6 +477,8 @@ function GraffitiCreateContent() {
           <ColorPalette
             selectedColor={selectedColor}
             onSelectColor={setSelectedColor}
+            gradientColor={gradientColor}
+            onSelectGradient={setGradientColor}
           />
         </aside>
       </div>
@@ -460,7 +490,7 @@ function GraffitiCreateContent() {
           className={`flex-1 py-3 text-center text-sm font-medium transition-colors
             ${showMobilePanel === 'caps' ? 'bg-[var(--surface-overlay)] text-[var(--content-primary)]' : 'bg-[var(--surface-raised)] text-[var(--content-secondary)]'}`}
         >
-          Capsulas
+          Caps
         </button>
         <button
           onClick={() => setShowMobilePanel(showMobilePanel === 'colors' ? null : 'colors')}
@@ -495,6 +525,8 @@ function GraffitiCreateContent() {
                 <ColorPalette
                   selectedColor={selectedColor}
                   onSelectColor={setSelectedColor}
+                  gradientColor={gradientColor}
+                  onSelectGradient={setGradientColor}
                 />
               )}
             </div>

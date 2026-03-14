@@ -19,6 +19,8 @@ import {
 interface ColorPaletteProps {
   selectedColor: string;
   onSelectColor: (color: string) => void;
+  gradientColor?: string;
+  onSelectGradient?: (color: string | undefined) => void;
   className?: string;
 }
 
@@ -35,6 +37,8 @@ const RECENT_COLORS_KEY = 'graffiti-recent-colors';
 export default function ColorPalette({
   selectedColor,
   onSelectColor,
+  gradientColor,
+  onSelectGradient,
   className = '',
 }: ColorPaletteProps) {
   const [recentColors, setRecentColors] = useState<string[]>(() => {
@@ -49,6 +53,9 @@ export default function ColorPalette({
   const [expandedCategory, setExpandedCategory] = useState<ColorCategory | null>('essentials');
   const [showCustomPicker, setShowCustomPicker] = useState(false);
   const [customColor, setCustomColor] = useState('#FF0000');
+  const [gradientEnabled, setGradientEnabled] = useState(!!gradientColor);
+  const [localGradientColor, setLocalGradientColor] = useState(gradientColor || '#0000FF');
+  const [showGradientPicker, setShowGradientPicker] = useState(false);
 
   // Save color to recent and localStorage
   const addToRecent = (color: string) => {
@@ -71,9 +78,25 @@ export default function ColorPalette({
     addToRecent(color);
   };
 
+  const handleOpenPicker = () => {
+    setCustomColor(selectedColor);
+    setShowCustomPicker(true);
+  };
+
   const handleCustomColorApply = () => {
     handleColorSelect(customColor);
     setShowCustomPicker(false);
+  };
+
+  const handleGradientToggle = () => {
+    const newEnabled = !gradientEnabled;
+    setGradientEnabled(newEnabled);
+    onSelectGradient?.(newEnabled ? localGradientColor : undefined);
+  };
+
+  const handleGradientColorChange = (newColor: string) => {
+    setLocalGradientColor(newColor);
+    onSelectGradient?.(newColor);
   };
 
   return (
@@ -86,7 +109,11 @@ export default function ColorPalette({
       <div className="flex items-center gap-3 p-2 bg-[var(--surface-raised)] rounded-lg border border-[var(--border-default)]">
         <div
           className="w-10 h-10 rounded-lg border-2 border-[var(--border-strong)]"
-          style={{ backgroundColor: selectedColor }}
+          style={{
+            background: gradientEnabled
+              ? `linear-gradient(to right, ${selectedColor}, ${localGradientColor})`
+              : selectedColor,
+          }}
         />
         <div className="flex-1">
           <div className="text-sm font-medium text-[var(--content-primary)]">Color Actual</div>
@@ -133,7 +160,7 @@ export default function ColorPalette({
       {/* Custom Color Picker */}
       <div className="pt-2 border-t border-[var(--border-default)]">
         <button
-          onClick={() => setShowCustomPicker(!showCustomPicker)}
+          onClick={() => showCustomPicker ? setShowCustomPicker(false) : handleOpenPicker()}
           className="flex items-center gap-2 w-full px-3 py-2 rounded-lg
                      bg-[var(--surface-raised)] border border-[var(--border-default)] hover:border-[var(--border-strong)]
                      text-sm text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
@@ -164,6 +191,76 @@ export default function ColorPalette({
                 >
                   Aplicar Color
                 </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Gradient Section */}
+      <div className="pt-2 border-t border-[var(--border-default)]">
+        <div className="flex items-center justify-between px-1 py-1.5">
+          <span className="text-sm text-[var(--content-secondary)]">Degradado</span>
+          <button
+            role="switch"
+            aria-checked={gradientEnabled}
+            onClick={handleGradientToggle}
+            className={`relative w-10 h-5 rounded-full transition-colors duration-200 ${
+              gradientEnabled ? 'bg-amber-500' : 'bg-[var(--surface-elevated)]'
+            }`}
+          >
+            <span
+              className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform duration-200 ${
+                gradientEnabled ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
+            />
+          </button>
+        </div>
+
+        <AnimatePresence>
+          {gradientEnabled && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2 pb-1">
+                {/* Gradient preview bar */}
+                <div
+                  className="h-7 rounded-lg border border-[var(--border-default)]"
+                  style={{
+                    background: `linear-gradient(to right, ${selectedColor}, ${localGradientColor})`,
+                  }}
+                />
+                {/* Second color picker toggle */}
+                <button
+                  onClick={() => setShowGradientPicker(p => !p)}
+                  className="flex items-center gap-2 w-full px-3 py-2 rounded-lg bg-[var(--surface-raised)] border border-[var(--border-default)] hover:border-[var(--border-strong)] text-sm text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
+                >
+                  <div
+                    className="w-4 h-4 rounded border border-[var(--border-strong)]"
+                    style={{ backgroundColor: localGradientColor }}
+                  />
+                  <span>Color final</span>
+                </button>
+                <AnimatePresence>
+                  {showGradientPicker && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <input
+                        type="color"
+                        value={localGradientColor}
+                        onChange={(e) => handleGradientColorChange(e.target.value)}
+                        className="w-full h-10 rounded-lg cursor-pointer border-0 mt-2"
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.div>
           )}

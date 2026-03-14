@@ -28,9 +28,11 @@ export interface SprayParticle {
 
 export interface SprayConfig {
   cap: CapDefinition;
-  distance: number;      // 5-30 cm (simulated)
-  velocity: number;      // pixels per millisecond
-  color: string;         // hex color
+  distance: number;        // 5-30 cm (simulated)
+  velocity: number;        // pixels per millisecond
+  color: string;           // hex color
+  gradientColor?: string;  // second color for gradient spray
+  gradientT?: number;      // 0 = color1, 1 = color2 (progress along stroke)
 }
 
 export interface SprayResult {
@@ -87,6 +89,19 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
+/**
+ * Interpolate between two hex colors, returns {r, g, b}
+ */
+function lerpColor(hex1: string, hex2: string, t: number): { r: number; g: number; b: number } {
+  const c1 = hexToRgbValues(hex1);
+  const c2 = hexToRgbValues(hex2);
+  return {
+    r: Math.round(c1.r + (c2.r - c1.r) * t),
+    g: Math.round(c1.g + (c2.g - c1.g) * t),
+    b: Math.round(c1.b + (c2.b - c1.b) * t),
+  };
+}
+
 // ════════════════════════════════════════════════════════════════
 // CORE SPRAY GENERATION
 // ════════════════════════════════════════════════════════════════
@@ -106,8 +121,10 @@ export function generateSprayParticles(
 ): SprayResult {
   const { cap, distance, velocity, color } = config;
 
-  // Parse color once
-  const rgb = hexToRgb(color);
+  // Parse color — use gradient interpolation when both gradient fields are present
+  const rgb = (config.gradientColor !== undefined && config.gradientT !== undefined)
+    ? lerpColor(color, config.gradientColor, clamp(config.gradientT, 0, 1))
+    : hexToRgb(color);
 
   // 1. Calculate effective spray radius based on cap and distance
   // Distance affects spread: farther = wider cone
