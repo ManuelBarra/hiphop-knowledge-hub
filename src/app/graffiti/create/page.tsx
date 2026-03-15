@@ -24,6 +24,7 @@ import {
   DISTANCE_STEP,
 } from '@/lib/spray-engine';
 import type { GraffitiBackground } from '@/types';
+import { GraffitiAudio } from '@/lib/graffiti-audio';
 
 type GraffitiStyle = 'tag' | 'throwup' | 'piece' | 'wildstyle' | 'character';
 type Step = 'select-background' | 'draw';
@@ -63,6 +64,16 @@ function GraffitiCreateContent() {
 
   // Gradient state
   const [gradientColor, setGradientColor] = useState<string | undefined>(undefined);
+
+  // Drip + audio state
+  const [dripEnabled, setDripEnabled] = useState(false);
+  const [audioMuted, setAudioMuted] = useState(false);
+  const audioRef = useRef<GraffitiAudio | null>(null);
+
+  const ensureAudio = useCallback((): GraffitiAudio => {
+    if (!audioRef.current) audioRef.current = new GraffitiAudio();
+    return audioRef.current;
+  }, []);
 
   // UI state
   const [canUndo, setCanUndo] = useState(false);
@@ -187,6 +198,28 @@ function GraffitiCreateContent() {
       if (key === 'l' && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         setActiveTool('line');
+        return;
+      }
+
+      if (key === 'i' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setActiveTool('eyedropper');
+        return;
+      }
+
+      if (key === 'd' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setDripEnabled(prev => !prev);
+        return;
+      }
+
+      if (key === 'm' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setAudioMuted(prev => {
+          const next = !prev;
+          audioRef.current?.setMuted(next);
+          return next;
+        });
         return;
       }
 
@@ -356,7 +389,7 @@ function GraffitiCreateContent() {
 
         <div className="flex items-center gap-2">
           {challenge && (
-            <span className="text-xs px-2 py-1 bg-amber-500/20 text-amber-400 rounded-full">
+            <span className="text-xs px-2 py-1 bg-[var(--accent)]/20 text-[var(--accent)] rounded-full">
               Reto: {challenge}
             </span>
           )}
@@ -373,7 +406,7 @@ function GraffitiCreateContent() {
         <div className="flex items-center gap-2">
           <button
             onClick={handleOpenSaveModal}
-            className="flex items-center gap-2 px-3 py-1.5 bg-amber-500 text-[var(--content-inverse)] rounded-lg hover:bg-amber-400 transition-colors font-medium text-sm"
+            className="flex items-center gap-2 px-3 py-1.5 bg-[var(--accent)] text-[var(--content-inverse)] rounded-lg hover:opacity-90 transition-opacity font-medium text-sm"
           >
             <Save className="w-4 h-4" />
             <span className="hidden sm:inline">Publicar</span>
@@ -408,6 +441,14 @@ function GraffitiCreateContent() {
         onToolChange={setActiveTool}
         blendMode={blendMode}
         onBlendModeChange={setBlendMode}
+        dripEnabled={dripEnabled}
+        onToggleDrip={() => setDripEnabled(prev => !prev)}
+        audioMuted={audioMuted}
+        onToggleAudio={() => {
+          const next = !audioMuted;
+          setAudioMuted(next);
+          audioRef.current?.setMuted(next);
+        }}
       />
 
       {/* Error Toast */}
@@ -463,6 +504,17 @@ function GraffitiCreateContent() {
               blendMode={blendMode}
               gradientColor={gradientColor}
               zoomOrigin={zoomOrigin}
+              dripEnabled={dripEnabled}
+              onColorPicked={(hex) => {
+                setSelectedColor(hex);
+                setActiveTool('spray');
+              }}
+              onDrawStart={() => {
+                if (!audioMuted) ensureAudio().startSpray(distance);
+              }}
+              onDrawEnd={() => {
+                audioRef.current?.stopSpray();
+              }}
             />
           </div>
 
@@ -600,7 +652,7 @@ function GraffitiCreateContent() {
                         onChange={e => setPieceTitle(e.target.value)}
                         placeholder="Mi pieza increible"
                         disabled={isSaving}
-                        className="w-full px-4 py-3 bg-[var(--surface-overlay)] border border-[var(--border-strong)] rounded-lg text-[var(--content-primary)] placeholder-zinc-500 focus:outline-none focus:border-amber-500 disabled:opacity-50"
+                        className="w-full px-4 py-3 bg-[var(--surface-overlay)] border border-[var(--border-strong)] rounded-lg text-[var(--content-primary)] placeholder-zinc-500 focus:outline-none focus:border-[var(--accent)] disabled:opacity-50"
                         maxLength={50}
                       />
                     </div>
@@ -617,7 +669,7 @@ function GraffitiCreateContent() {
                             disabled={isSaving}
                             className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 ${
                               pieceStyle === option.value
-                                ? 'bg-amber-500 text-[var(--content-inverse)]'
+                                ? 'bg-[var(--accent)] text-[var(--content-inverse)]'
                                 : 'bg-[var(--surface-overlay)] text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]'
                             }`}
                           >
@@ -628,8 +680,8 @@ function GraffitiCreateContent() {
                     </div>
 
                     {challenge && (
-                      <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
-                        <p className="text-sm text-amber-400">
+                      <div className="p-3 bg-[var(--accent)]/10 border border-[var(--accent)]/30 rounded-lg">
+                        <p className="text-sm text-[var(--accent)]">
                           Esta pieza participara en el reto: <strong>{challenge}</strong>
                         </p>
                       </div>
@@ -644,7 +696,7 @@ function GraffitiCreateContent() {
                     <button
                       onClick={handleSaveToGallery}
                       disabled={isSaving || !pieceTitle.trim()}
-                      className="w-full py-3 bg-amber-500 text-[var(--content-inverse)] font-bold rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-[var(--accent)] text-[var(--content-inverse)] font-bold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isSaving ? (
                         <>
@@ -677,7 +729,7 @@ export default function GraffitiCreatePage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-[var(--surface-base)] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--accent)]" />
       </div>
     }>
       <GraffitiCreateContent />

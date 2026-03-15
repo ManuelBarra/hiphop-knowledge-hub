@@ -39,7 +39,7 @@ export const SPRAY_CAPS: Record<CapType, CapDefinition> = {
   skinny: {
     type: 'skinny',
     name: 'Skinny Cap',
-    nameEs: 'Pico Skinny',
+    nameEs: 'Cap Skinny',
     description: 'Ultra-fine lines for details and outlines. 0.4-1.5cm width.',
     descriptionEs: 'Lineas ultra finas para detalles y outlines. 0.4-1.5cm de ancho.',
     baseRadius: 8,
@@ -57,7 +57,7 @@ export const SPRAY_CAPS: Record<CapType, CapDefinition> = {
   thin: {
     type: 'thin',
     name: 'Thin Cap',
-    nameEs: 'Pico Fino',
+    nameEs: 'Cap Fino',
     description: 'Precise lines for lettering and tags. 1-2cm width.',
     descriptionEs: 'Lineas precisas para lettering y tags. 1-2cm de ancho.',
     baseRadius: 14,
@@ -75,7 +75,7 @@ export const SPRAY_CAPS: Record<CapType, CapDefinition> = {
   soft: {
     type: 'soft',
     name: 'Soft Cap',
-    nameEs: 'Pico Suave',
+    nameEs: 'Cap Suave',
     description: 'Smooth fades and gradients. 2-3cm with soft edges.',
     descriptionEs: 'Degradados y transiciones suaves. 2-3cm con bordes difusos.',
     baseRadius: 22,
@@ -93,7 +93,7 @@ export const SPRAY_CAPS: Record<CapType, CapDefinition> = {
   fat: {
     type: 'fat',
     name: 'Fat Cap',
-    nameEs: 'Pico Gordo',
+    nameEs: 'Cap Gordo',
     description: 'Bold fills and coverage. 3-5cm width.',
     descriptionEs: 'Rellenos y cobertura amplia. 3-5cm de ancho.',
     baseRadius: 35,
@@ -111,7 +111,7 @@ export const SPRAY_CAPS: Record<CapType, CapDefinition> = {
   'super-fat': {
     type: 'super-fat',
     name: 'Super Fat Cap',
-    nameEs: 'Pico Ultra Gordo',
+    nameEs: 'Cap Ultra Gordo',
     description: 'Maximum coverage for backgrounds. 5-8cm width.',
     descriptionEs: 'Cobertura maxima para fondos. 5-8cm de ancho.',
     baseRadius: 55,
@@ -129,7 +129,7 @@ export const SPRAY_CAPS: Record<CapType, CapDefinition> = {
   calligraphy: {
     type: 'calligraphy',
     name: 'Calligraphy Cap',
-    nameEs: 'Pico Caligrafico',
+    nameEs: 'Cap Caligráfico',
     description: 'Oval pattern for varied strokes like a chisel tip.',
     descriptionEs: 'Patron ovalado para trazos variados como punta biselada.',
     baseRadius: 25,

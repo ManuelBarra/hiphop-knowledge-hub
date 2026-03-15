@@ -518,6 +518,104 @@ export function applyDropShadow(
   ctx.putImageData(snapshot, 0, 0);
 }
 
+// ════════════════════════════════════════════════════════════════
+// DRIP SIMULATION
+// ════════════════════════════════════════════════════════════════
+
+export interface DripParticle {
+  x: number;
+  y: number;          // spawn Y (tip of drip)
+  velocityY: number;
+  width: number;      // drip width in px
+  r: number;
+  g: number;
+  b: number;
+  opacity: number;
+  length: number;     // current drip tail length (grows each frame)
+  maxLength: number;
+}
+
+export const DRIP_VELOCITY_THRESHOLD = 0.4;  // px/ms — below this → may spawn drip
+export const DRIP_SPAWN_CHANCE = 0.015;       // per spray call at low velocity
+export const DRIP_VISCOSITY = 0.985;          // velocity multiplier each frame
+export const DRIP_INITIAL_VELOCITY = 1.8;    // px/frame
+
+/**
+ * Maybe spawn a drip at given point given current velocity.
+ * Returns new DripParticle or null.
+ */
+export function maybeSpawnDrip(
+  x: number,
+  y: number,
+  velocity: number,
+  rgb: { r: number; g: number; b: number },
+  cap: CapDefinition
+): DripParticle | null {
+  if (velocity > DRIP_VELOCITY_THRESHOLD) return null;
+  if (Math.random() > DRIP_SPAWN_CHANCE) return null;
+
+  return {
+    x: x + (Math.random() - 0.5) * cap.baseRadius * 0.4,
+    y,
+    velocityY: DRIP_INITIAL_VELOCITY + Math.random() * 1.2,
+    width: cap.particleSize * (0.6 + Math.random() * 0.8),
+    r: rgb.r,
+    g: rgb.g,
+    b: rgb.b,
+    opacity: 0.75 + Math.random() * 0.2,
+    length: 0,
+    maxLength: 40 + Math.random() * 80,
+  };
+}
+
+/**
+ * Advance all drip particles one frame.
+ * Mutates the array in-place (removes finished drips).
+ */
+export function updateDrips(drips: DripParticle[], canvasHeight: number): void {
+  for (let i = drips.length - 1; i >= 0; i--) {
+    const d = drips[i];
+    d.length += d.velocityY;
+    d.velocityY *= DRIP_VISCOSITY;
+    if (
+      d.y + d.length >= canvasHeight ||
+      d.length >= d.maxLength ||
+      d.velocityY < 0.1
+    ) {
+      drips.splice(i, 1);
+    }
+  }
+}
+
+/**
+ * Render all active drips to the given canvas context.
+ */
+export function renderDrips(ctx: CanvasRenderingContext2D, drips: DripParticle[]): void {
+  if (drips.length === 0) return;
+  ctx.save();
+  for (const d of drips) {
+    const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.length);
+    grad.addColorStop(0, `rgba(${d.r},${d.g},${d.b},${d.opacity})`);
+    grad.addColorStop(0.7, `rgba(${d.r},${d.g},${d.b},${d.opacity * 0.6})`);
+    grad.addColorStop(1, `rgba(${d.r},${d.g},${d.b},0)`);
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    // Tapered teardrop: wide at top, pointed at bottom
+    ctx.ellipse(
+      d.x,
+      d.y + d.length * 0.3,
+      d.width / 2,
+      Math.max(d.length * 0.7, 1),
+      0,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 // Internal helper
 function hexToRgbValues(hex: string): { r: number; g: number; b: number } {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);

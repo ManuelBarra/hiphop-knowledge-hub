@@ -16,10 +16,14 @@ import {
   createCanvasSnapshot,
   restoreCanvasSnapshot,
   MAX_HISTORY_SIZE,
+  maybeSpawnDrip,
+  updateDrips,
+  renderDrips,
   type Point,
+  type DripParticle,
 } from '@/lib/spray-engine';
 
-export type ToolType = 'spray' | 'fill' | 'eraser' | 'line';
+export type ToolType = 'spray' | 'fill' | 'eraser' | 'line' | 'eyedropper';
 
 // ════════════════════════════════════════════════════════════════
 // TYPES
@@ -39,6 +43,10 @@ export interface SprayCanvasProps {
   blendMode?: GlobalCompositeOperation;
   gradientColor?: string;
   zoomOrigin?: { x: number; y: number };
+  dripEnabled?: boolean;
+  onColorPicked?: (hex: string) => void;
+  onDrawStart?: () => void;
+  onDrawEnd?: () => void;
 }
 
 export interface SprayCanvasRef {
@@ -116,6 +124,10 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     blendMode = 'source-over',
     gradientColor,
     zoomOrigin,
+    dripEnabled = false,
+    onColorPicked,
+    onDrawStart,
+    onDrawEnd,
   },
   ref
 ) {
@@ -132,6 +144,10 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
   const lastTimeRef       = useRef<number>(0);
   const lineStartRef      = useRef<Point | null>(null);
   const strokeDistanceRef = useRef(0);
+
+  // Drip simulation
+  const dripParticlesRef = useRef<DripParticle[]>([]);
+  const rafRef           = useRef<number>(0);
 
   const [historyStack, setHistoryStack] = useState<ImageData[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -185,6 +201,8 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
 
     if (activeTool === 'fill' || activeTool === 'line') {
       canvas.style.cursor = 'crosshair';
+    } else if (activeTool === 'eyedropper') {
+      canvas.style.cursor = 'cell';
     } else if (activeTool === 'eraser') {
       canvas.style.cursor = generateSprayCursor(cap, distance * 1.5, '#ffffff');
     } else {
@@ -230,6 +248,33 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
   }, [showGrid, compositeToVisible]);
 
   // ══════════════════════════════════════════════════════════════
+  // DRIP RAF LOOP
+  // ══════════════════════════════════════════════════════════════
+
+  useEffect(() => {
+    if (!dripEnabled) {
+      cancelAnimationFrame(rafRef.current);
+      return;
+    }
+
+    const loop = () => {
+      const offscreen = offscreenCanvasRef.current;
+      if (offscreen && dripParticlesRef.current.length > 0) {
+        const ctx = offscreen.getContext('2d')!;
+        updateDrips(dripParticlesRef.current, height);
+        if (dripParticlesRef.current.length > 0) {
+          renderDrips(ctx, dripParticlesRef.current);
+          compositeToVisible();
+        }
+      }
+      rafRef.current = requestAnimationFrame(loop);
+    };
+
+    rafRef.current = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [dripEnabled, height, compositeToVisible]);
+
+  // ══════════════════════════════════════════════════════════════
   // SPRAY
   // ══════════════════════════════════════════════════════════════
 
@@ -251,10 +296,15 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
       renderEraserToCanvas(ctx, result);
     } else {
       renderSprayToCanvas(ctx, result, blendMode);
+      // Maybe spawn a drip when moving slowly
+      if (dripEnabled) {
+        const drip = maybeSpawnDrip(x, y, velocity, result.rgb, cap);
+        if (drip) dripParticlesRef.current.push(drip);
+      }
     }
 
     compositeToVisible();
-  }, [cap, distance, color, gradientColor, activeTool, blendMode, compositeToVisible]);
+  }, [cap, distance, color, gradientColor, activeTool, blendMode, dripEnabled, compositeToVisible]);
 
   // ══════════════════════════════════════════════════════════════
   // POINTER EVENTS
@@ -285,6 +335,27 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     const point = getCanvasPoint(e.clientX, e.clientY);
     if (!point) return;
 
+    if (activeTool === 'eyedropper') {
+      const offscreen = offscreenCanvasRef.current;
+      if (!offscreen) return;
+      const offCtx = offscreen.getContext('2d')!;
+      const px = offCtx.getImageData(Math.round(point.x), Math.round(point.y), 1, 1).data;
+      if (px[3] > 0) {
+        // Has paint — pick from offscreen (paint layer)
+        const hex = `#${px[0].toString(16).padStart(2, '0')}${px[1].toString(16).padStart(2, '0')}${px[2].toString(16).padStart(2, '0')}`;
+        onColorPicked?.(hex);
+      } else {
+        // Transparent — try visible canvas (may have background color)
+        const visCtx = canvasRef.current?.getContext('2d');
+        if (visCtx) {
+          const px2 = visCtx.getImageData(Math.round(point.x), Math.round(point.y), 1, 1).data;
+          const hex = `#${px2[0].toString(16).padStart(2, '0')}${px2[1].toString(16).padStart(2, '0')}${px2[2].toString(16).padStart(2, '0')}`;
+          onColorPicked?.(hex);
+        }
+      }
+      return;
+    }
+
     if (activeTool === 'fill') {
       const offscreen = offscreenCanvasRef.current;
       if (!offscreen) return;
@@ -305,9 +376,10 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     isDrawingRef.current = true;
     lastPointRef.current = point;
     lastTimeRef.current  = performance.now();
+    onDrawStart?.();
     spray(point.x, point.y, 0.1);
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
-  }, [getCanvasPoint, spray, activeTool, color, width, height, compositeToVisible, saveSnapshot]);
+  }, [getCanvasPoint, spray, activeTool, color, width, height, compositeToVisible, saveSnapshot, onColorPicked, onDrawStart]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
     // Line tool: draw dashed preview on visible canvas
@@ -382,13 +454,14 @@ const SprayCanvas = forwardRef<SprayCanvasRef, SprayCanvasProps>(function SprayC
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     lastPointRef.current = null;
+    onDrawEnd?.();
 
     const offscreen = offscreenCanvasRef.current;
     if (!offscreen) return;
     const offCtx = offscreen.getContext('2d')!;
     saveSnapshot(offCtx);
     (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-  }, [saveSnapshot, activeTool, getCanvasPoint, cap, spray, compositeToVisible]);
+  }, [saveSnapshot, activeTool, getCanvasPoint, cap, spray, compositeToVisible, onDrawEnd]);
 
   // ══════════════════════════════════════════════════════════════
   // TOUCH EVENTS
