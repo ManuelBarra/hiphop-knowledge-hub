@@ -58,7 +58,9 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled || isOpen
+        isOpen
+          ? 'bg-[var(--surface-base)] border-b border-[var(--border-subtle)]/60'
+          : scrolled
           ? 'bg-[var(--surface-base)]/95 backdrop-blur-lg border-b border-[var(--border-subtle)]/60 shadow-[0_1px_0_0_rgba(255,255,255,0.03)]'
           : 'bg-transparent border-b border-transparent'
       }`}
