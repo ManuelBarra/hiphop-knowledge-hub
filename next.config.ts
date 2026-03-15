@@ -29,6 +29,14 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '*.supabase.co', // Supabase storage (if used later)
       },
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com', // YouTube thumbnails (artist avatars)
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com', // Graffiti backgrounds
+      },
     ],
   },
 

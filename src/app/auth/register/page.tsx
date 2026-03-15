@@ -134,12 +134,13 @@ export default function RegisterPage() {
           {/* Register Form */}
           <form onSubmit={handleRegister} className="space-y-5">
             <div>
-              <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
+              <label htmlFor="register-name" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
                 Nombre (opcional)
               </label>
               <div className="relative">
                 <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
+                  id="register-name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -150,10 +151,11 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">Email</label>
+              <label htmlFor="register-email" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">Email</label>
               <div className="relative">
                 <Envelope size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
+                  id="register-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -165,12 +167,13 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
+              <label htmlFor="register-password" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
                 Contrasena
               </label>
               <div className="relative">
                 <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
+                  id="register-password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -217,12 +220,13 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
+              <label htmlFor="register-confirm" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
                 Confirmar contrasena
               </label>
               <div className="relative">
                 <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
+                  id="register-confirm"
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}

@@ -28,6 +28,13 @@ interface GraffitiCardProps {
   onClick: () => void;
 }
 
+const RANK_COLORS: Record<string, string> = {
+  Legend: 'text-[var(--element-graffiti)]',
+  King: 'text-[var(--accent)]',
+  Writer: 'text-[var(--element-djing)]',
+  Toy: 'text-[var(--content-secondary)]',
+};
+
 function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
   const [likes, setLikes] = useState(piece.likesCount);
   const [liked, setLiked] = useState(piece.liked);
@@ -60,13 +67,6 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
     }
   };
 
-  const rankColors: Record<string, string> = {
-    Legend: 'text-purple-400',
-    King: 'text-amber-400',
-    Writer: 'text-blue-400',
-    Toy: 'text-[var(--content-secondary)]',
-  };
-
   return (
     <motion.div
       layout
@@ -90,22 +90,22 @@ function GraffitiCard({ piece, onLike, onClick }: GraffitiCardProps) {
         )}
 
         {piece.isHot && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-red-600 rounded-full">
+          <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-[var(--feedback-error)] rounded-full">
             <Flame size={12} className="text-[var(--content-primary)]" />
             <span className="text-xs font-bold text-[var(--content-primary)]">HOT</span>
           </div>
         )}
 
-        <div className="absolute bottom-3 left-3 px-2 py-1 bg-black/60 backdrop-blur rounded-full">
+        <div className="absolute bottom-3 left-3 px-2 py-1 bg-[var(--surface-base)]/60 backdrop-blur rounded-full">
           <span className="text-xs text-[var(--content-primary)] capitalize">{piece.style}</span>
         </div>
       </div>
 
       <div className="p-4">
-        <h4 className="font-bold text-[var(--content-primary)] truncate mb-1">{piece.title}</h4>
+        <h4 className="font-medium text-[var(--content-primary)] truncate mb-1">{piece.title}</h4>
         <div className="flex items-center gap-2">
           <span className="text-sm text-[var(--content-primary)]">{piece.artist.name}</span>
-          <span className={`text-xs ${rankColors[piece.artist.rank] || 'text-[var(--content-secondary)]'}`}>
+          <span className={`text-xs ${RANK_COLORS[piece.artist.rank] || 'text-[var(--content-secondary)]'}`}>
             {piece.artist.rank}
           </span>
         </div>
@@ -229,13 +229,6 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
     }
   };
 
-  const rankColors: Record<string, string> = {
-    Legend: 'text-purple-400',
-    King: 'text-amber-400',
-    Writer: 'text-blue-400',
-    Toy: 'text-[var(--content-secondary)]',
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -256,7 +249,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
       >
         {loading ? (
           <div className="flex items-center justify-center h-96">
-            <SpinnerGap size={32} className="animate-spin text-amber-500" />
+            <SpinnerGap size={32} className="animate-spin text-[var(--accent)]" />
           </div>
         ) : piece ? (
           <div className="flex flex-col md:flex-row h-full max-h-[90vh]">
@@ -275,10 +268,10 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
               <div className="p-6 border-b border-[var(--border-default)]">
                 <div className="flex items-start justify-between mb-1">
                   <div>
-                    <h2 className="text-xl font-bold text-[var(--content-primary)]">{piece.title}</h2>
+                    <h2 className="text-xl font-medium text-[var(--content-primary)]">{piece.title}</h2>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-[var(--content-primary)]">{piece.artist.name}</span>
-                      <span className={`text-sm ${rankColors[piece.artist.rank]}`}>
+                      <span className={`text-sm ${RANK_COLORS[piece.artist.rank] || 'text-[var(--content-secondary)]'}`}>
                         {piece.artist.rank}
                       </span>
                     </div>
@@ -346,7 +339,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
                       type="submit"
                       disabled={!commentText.trim() || submitting}
                       aria-label="Enviar comentario"
-                      className="p-2 bg-amber-500 text-[var(--content-inverse)] rounded-lg hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="p-2 bg-[var(--accent)] text-[var(--content-inverse)] rounded-lg hover:bg-[var(--accent-light)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {submitting
                         ? <SpinnerGap size={18} className="animate-spin" />
@@ -356,7 +349,7 @@ function PieceDetailModal({ pieceId, onClose }: PieceDetailModalProps) {
                   </form>
                 ) : (
                   <p className="text-xs text-[var(--content-secondary)] text-center">
-                    <a href="/auth/login" className="text-amber-500 hover:underline">Inicia sesión</a> para comentar
+                    <a href="/auth/login" className="text-[var(--accent)] hover:underline">Inicia sesión</a> para comentar
                   </p>
                 )}
               </div>
@@ -422,7 +415,7 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-[var(--content-primary)]">Hall of Fame</h2>
+          <h2 className="text-2xl font-medium text-[var(--content-primary)]">Hall of Fame</h2>
           <p className="text-[var(--content-secondary)]">Las mejores piezas de la comunidad</p>
         </div>
         <div className="flex gap-2">
@@ -431,7 +424,7 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
             aria-pressed={sort === 'recent'}
             className={`px-4 py-2 rounded-lg text-sm transition-colors ${
               sort === 'recent'
-                ? 'bg-amber-500 text-[var(--content-inverse)] font-bold'
+                ? 'bg-[var(--accent)] text-[var(--content-inverse)] font-bold'
                 : 'bg-[var(--surface-overlay)] text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
@@ -442,7 +435,7 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
             aria-pressed={sort === 'popular'}
             className={`px-4 py-2 rounded-lg text-sm transition-colors ${
               sort === 'popular'
-                ? 'bg-amber-500 text-[var(--content-inverse)] font-bold'
+                ? 'bg-[var(--accent)] text-[var(--content-inverse)] font-bold'
                 : 'bg-[var(--surface-overlay)] text-[var(--content-primary)] hover:bg-[var(--surface-elevated)]'
             }`}
           >
@@ -453,7 +446,7 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
 
       {loading && (
         <div className="flex items-center justify-center py-16">
-          <SpinnerGap size={32} className="animate-spin text-amber-500" />
+          <SpinnerGap size={32} className="animate-spin text-[var(--accent)]" />
         </div>
       )}
 

@@ -348,6 +348,10 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08);
+
+  /* ── FEEDBACK (Adjusted for AA contrast on white) ─────────────── */
+  --feedback-success: #16a34a;
+  --feedback-warning: #8a6a2c;
 }
 
 /* Light mode body background */

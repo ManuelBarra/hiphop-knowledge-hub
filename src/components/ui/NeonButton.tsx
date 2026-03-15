@@ -111,7 +111,7 @@ export function NeonButtonOutline({
   const colorMap: Record<ButtonVariant, { border: string; text: string; hoverBg: string }> = {
     gold: {
       border: 'border-yellow-500/50 hover:border-yellow-500',
-      text: 'text-yellow-500',
+      text: 'text-[var(--accent)]',
       hoverBg: 'hover:bg-yellow-500/10',
     },
     red: {

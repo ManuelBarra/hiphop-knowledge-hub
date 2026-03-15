@@ -73,7 +73,7 @@ export default function DoForLovePage() {
                 </p>
               </div>
               <Link href="/auth/login">
-                <span className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500">
+                <span className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-[var(--content-primary)] hover:text-[var(--content-inverse)] transition-all duration-500">
                   Entrar ahora
                   <ArrowRight size={16} />
                 </span>

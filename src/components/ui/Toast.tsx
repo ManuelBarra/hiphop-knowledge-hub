@@ -34,23 +34,23 @@ export function useToast() {
 const toastConfig: Record<ToastType, { icon: typeof CheckCircle; color: string; bg: string }> = {
   success: {
     icon: CheckCircle,
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-500/10 border-emerald-500/30',
+    color: 'text-[var(--feedback-success)]',
+    bg: 'bg-[var(--surface-raised)] border-[var(--feedback-success)]/20',
   },
   error: {
     icon: XCircle,
-    color: 'text-red-400',
-    bg: 'bg-red-500/10 border-red-500/30',
+    color: 'text-[var(--feedback-error)]',
+    bg: 'bg-[var(--surface-raised)] border-[var(--feedback-error)]/20',
   },
   warning: {
     icon: AlertCircle,
-    color: 'text-amber-400',
-    bg: 'bg-amber-500/10 border-amber-500/30',
+    color: 'text-[var(--feedback-warning)]',
+    bg: 'bg-[var(--surface-raised)] border-[var(--feedback-warning)]/20',
   },
   info: {
     icon: Info,
-    color: 'text-blue-400',
-    bg: 'bg-blue-500/10 border-blue-500/30',
+    color: 'text-[var(--content-secondary)]',
+    bg: 'bg-[var(--surface-raised)] border-[var(--border-default)]',
   },
 }
 

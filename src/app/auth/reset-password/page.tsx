@@ -208,12 +208,13 @@ function ResetPasswordContent() {
           {!token ? (
             // Request reset form
             <div>
-              <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
+              <label htmlFor="reset-email" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
                 Email
               </label>
               <div className="relative">
                 <Envelope size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                 <input
+                  id="reset-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -227,12 +228,13 @@ function ResetPasswordContent() {
             // Set new password form
             <>
               <div>
-                <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
+                <label htmlFor="reset-new-password" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
                   Nueva contrasena
                 </label>
                 <div className="relative">
                   <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                   <input
+                    id="reset-new-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -248,12 +250,13 @@ function ResetPasswordContent() {
               </div>
 
               <div>
-                <label className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
+                <label htmlFor="reset-confirm-password" className="block text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-2">
                   Confirmar contrasena
                 </label>
                 <div className="relative">
                   <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--content-muted)]" />
                   <input
+                    id="reset-confirm-password"
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}

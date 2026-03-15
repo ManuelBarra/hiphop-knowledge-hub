@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowLeft, Crown, Medal, Flame, User } from '@phosphor-icons/react'
 import { BRANCHES } from '@/data/hiphop-data'
 import { calculateRank } from '@/types/ranks'
@@ -165,7 +166,7 @@ export default function LeaderboardPage() {
                     <div className="col-span-1">
                       <div className="w-10 h-10 rounded-full bg-[var(--surface-overlay)] border border-[var(--border-subtle)] flex items-center justify-center text-sm font-light text-[var(--content-primary)] overflow-hidden">
                         {entry.image ? (
-                          <img src={entry.image} alt={entry.name} className="w-full h-full object-cover" />
+                          <Image src={entry.image} alt={entry.name} fill sizes="40px" className="object-cover" />
                         ) : (
                           entry.name.charAt(0).toUpperCase()
                         )}

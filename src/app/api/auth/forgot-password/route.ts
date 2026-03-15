@@ -1,9 +1,15 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { sendPasswordResetEmail } from '@/lib/email'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 import crypto from 'crypto'
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  // Rate limit: 5 password reset requests per minute per IP
+  const identifier = getClientIdentifier(request)
+  const rl = await rateLimiters.auth.check(`forgot-password:${identifier}`)
+  if (!rl.success) return rateLimitResponse(rl)
+
   try {
     const { email } = await request.json()
 

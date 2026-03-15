@@ -225,7 +225,7 @@ p {
 
 /* Gradient text */
 .text-gradient {
-  background: linear-gradient(135deg, var(--white), var(--gray-400));
+  background: linear-gradient(135deg, var(--content-primary), var(--content-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -276,8 +276,8 @@ p {
    ═══════════════════════════════════════════════════════════════ */
 
 .btn-primary {
-  background-color: var(--white);
-  color: var(--gray-950);
+  background-color: var(--content-primary);
+  color: var(--content-inverse);
   font-weight: 400;
   font-size: var(--text-sm);
   letter-spacing: 0.02em;
@@ -295,7 +295,7 @@ p {
 
 .btn-secondary {
   background: transparent;
-  color: var(--white);
+  color: var(--content-primary);
   font-weight: 400;
   font-size: var(--text-sm);
   letter-spacing: 0.02em;
@@ -307,7 +307,7 @@ p {
 }
 
 .btn-secondary:hover {
-  border-color: var(--white);
+  border-color: var(--border-interactive);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -324,7 +324,7 @@ p {
 }
 
 .btn-ghost:hover {
-  color: var(--white);
+  color: var(--content-primary);
 }
 
 .btn-accent {
@@ -379,7 +379,7 @@ p {
 
 .input:focus {
   outline: none;
-  border-color: var(--white);
+  border-color: var(--border-interactive);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -447,7 +447,7 @@ p {
 }
 
 .link:hover {
-  color: var(--white);
+  color: var(--content-primary);
 }
 
 .link-underline {
@@ -553,4 +553,8 @@ p {
   background: linear-gradient(90deg, var(--accent), var(--accent-light));
   transform-origin: left;
   transition: width 0.1s linear;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
 }

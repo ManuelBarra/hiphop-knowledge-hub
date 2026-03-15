@@ -4,6 +4,7 @@ import Google from 'next-auth/providers/google'
 import Credentials from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
+import { rateLimiters, getClientIdentifier } from './rate-limit'
 import type { Provider } from 'next-auth/providers'
 
 const SALT_ROUNDS = 12
@@ -37,9 +38,16 @@ providers.push(
       email: { label: 'Email', type: 'email' },
       password: { label: 'Password', type: 'password' },
     },
-    async authorize(credentials) {
+    async authorize(credentials, request) {
       if (!credentials?.email || !credentials?.password) {
         return null
+      }
+
+      // Rate limit: 5 login attempts per minute per IP
+      if (request) {
+        const identifier = getClientIdentifier(request as Request)
+        const rl = await rateLimiters.auth.check(`login:${identifier}`)
+        if (!rl.success) return null
       }
 
       const email = credentials.email as string
@@ -72,6 +80,7 @@ providers.push(
         email: user.email,
         name: user.name,
         image: user.image,
+        role: user.role,
       }
     },
   })
@@ -92,13 +101,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        token.id = user.id
+        token.id = user.id ?? ''
+        token.role = (user as { role?: string }).role ?? 'user'
       }
       return token
     },
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string
+        session.user.role = (token.role as string) ?? 'user'
       }
       return session
     },

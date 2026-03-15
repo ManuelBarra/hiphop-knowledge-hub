@@ -27,7 +27,7 @@ const buttonVariants = cva(
     variants: {
       intent: {
         primary: [
-          'bg-white text-[var(--gray-950)]',
+          'bg-[var(--content-primary)] text-[var(--content-inverse)]',
           'hover:bg-[var(--gray-200)]',
           'border border-transparent',
         ],

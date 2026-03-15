@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { hashPassword } from '@/lib/auth'
 import { sendVerificationEmail } from '@/lib/email'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 import crypto from 'crypto'
 
 // Validation helpers
@@ -27,6 +28,11 @@ function isValidPassword(password: string): { valid: boolean; error?: string } {
 }
 
 export async function POST(request: NextRequest) {
+  // Rate limit: 5 registrations per minute per IP
+  const identifier = getClientIdentifier(request)
+  const rl = await rateLimiters.auth.check(`register:${identifier}`)
+  if (!rl.success) return rateLimitResponse(rl)
+
   try {
     const body = await request.json()
     const { email, password, name } = body

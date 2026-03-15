@@ -24,6 +24,14 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
     })
   }
 
+  const escapeHtml = (text: string) =>
+    text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;')
+
   // Enhanced markdown to HTML conversion with better typography
   const renderContent = (content: string) => {
     return content
@@ -94,10 +102,10 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
           return <div key={i} className="h-4" />
         }
 
-        // Bold text
+        // Bold text — escape HTML first to prevent XSS, then apply safe markdown transforms
         const boldRegex = /\*\*(.*?)\*\*/g
         const italicRegex = /\*(.*?)\*/g
-        const processedLine = line
+        const processedLine = escapeHtml(line)
           .replace(boldRegex, '<strong class="text-[var(--content-primary)] font-medium">$1</strong>')
           .replace(italicRegex, '<em class="text-[var(--accent)]">$1</em>')
 

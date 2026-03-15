@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSession, signOut } from 'next-auth/react';
@@ -27,6 +27,7 @@ export default function Navbar() {
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const { totalPoints, currentRank, isLoading: progressLoading } = useUserProgress();
+  const savedScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -34,22 +35,30 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Close menu when route changes (browser back/forward)
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    setIsOpen(false);
+  }, [pathname]);
+
+  // iOS-compatible scroll lock: position:fixed preserves scroll position on iOS Safari
+  useEffect(() => {
+    if (!isOpen) return;
+    savedScrollY.current = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY.current}px`;
+    document.body.style.width = '100%';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, savedScrollY.current);
     };
   }, [isOpen]);
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        scrolled || isOpen
           ? 'bg-[var(--surface-base)]/95 backdrop-blur-lg border-b border-[var(--border-subtle)]/60 shadow-[0_1px_0_0_rgba(255,255,255,0.03)]'
           : 'bg-transparent border-b border-transparent'
       }`}
@@ -174,7 +183,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: navLinks.length * 0.05, duration: 0.4, ease: jomorEase }}
-                className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-[var(--border-subtle)] mt-auto"
+                className="pt-6 sm:pt-8 mt-auto border-t border-[var(--border-subtle)]"
               >
                 {session ? (
                   <div className="space-y-3 sm:space-y-4">

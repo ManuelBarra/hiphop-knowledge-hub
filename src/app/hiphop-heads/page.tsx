@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   InstagramLogo,
@@ -80,10 +81,12 @@ function ArtistCard({ artist, index, onClick }: {
       {/* Avatar area */}
       <div className="relative h-40 overflow-hidden">
         {artist.avatarUrl ? (
-          <img
+          <Image
             src={artist.avatarUrl}
             alt={artist.stageName}
-            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
         ) : (
           <div className={`absolute inset-0 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
@@ -224,7 +227,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
         {/* Hero */}
         <div className="relative h-48 overflow-hidden rounded-t-3xl">
           {artist.avatarUrl ? (
-            <img src={artist.avatarUrl} alt={artist.stageName} className="w-full h-full object-cover" />
+            <Image src={artist.avatarUrl} alt={artist.stageName} fill sizes="672px" className="object-cover" />
           ) : (
             <div className={`w-full h-full bg-gradient-to-br ${gradient}`} />
           )}

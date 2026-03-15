@@ -25,6 +25,7 @@ interface Track {
   liked: boolean
 }
 
+// Coming soon placeholder tracks — will be replaced with real DB data
 const mockTracks: Track[] = [
   { id: '1', title: 'Underground Anthem', artist: 'MC Raices', duration: '3:45', plays: 1234, liked: false },
   { id: '2', title: 'Callejero', artist: 'B-Flow', duration: '4:12', plays: 892, liked: true },
@@ -32,6 +33,8 @@ const mockTracks: Track[] = [
   { id: '4', title: 'Cypher Session', artist: 'La Crew', duration: '5:01', plays: 567, liked: false },
   { id: '5', title: 'Old School Vibes', artist: 'MC Veterano', duration: '4:33', plays: 1876, liked: true },
 ]
+
+const CONTACT_EMAIL = 'sello@hiphopforlife.com'
 
 function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: number; isPlaying: boolean; onPlay: () => void }) {
   const [liked, setLiked] = useState(track.liked)
@@ -129,10 +132,15 @@ export default function SelloPage() {
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
               Comunidad
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              Sello{' '}
-              <span className="italic text-[var(--accent)]">Underground</span>
-            </h1>
+            <div className="flex items-center gap-3 mb-4">
+              <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
+                Sello{' '}
+                <span className="italic text-[var(--accent)]">Underground</span>
+              </h1>
+              <span className="self-start mt-3 text-[10px] px-2.5 py-1 rounded-full border border-amber-500/40 text-amber-400 font-light uppercase tracking-wider">
+                Próximamente
+              </span>
+            </div>
             <div className="mt-8 max-w-xl">
               <p className="text-[var(--content-secondary)] font-light leading-relaxed">
                 Musica exclusiva de artistas de la comunidad.
@@ -287,10 +295,13 @@ export default function SelloPage() {
               </p>
             </div>
             <div className="flex justify-start md:justify-end">
-              <button className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity duration-400">
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=Quiero%20enviar%20mi%20m%C3%BAsica&body=Hola%2C%20soy%20artista%20y%20me%20gustar%C3%ADa%20que%20mi%20m%C3%BAsica%20forme%20parte%20del%20Sello%20Underground.`}
+                className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity duration-400"
+              >
                 Enviar mi musica
                 <ArrowUpRight size={16} />
-              </button>
+              </a>
             </div>
           </div>
         </div>

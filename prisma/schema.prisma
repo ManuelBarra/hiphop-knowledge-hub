@@ -418,6 +418,24 @@ model BarAnalysis {
   @@index([userId])
 }
 
+// ==================== ADMIN AUDIT LOG ====================
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  adminEmail String
+  action     String   // 'DELETE_USER', 'CHANGE_ROLE', 'DELETE_GRAFFITI', 'XP_MANUAL_ADJUST', etc.
+  targetType String   // 'user', 'graffiti', 'promo', 'artist'
+  targetId   String?
+  details    String?  // JSON serializado
+
+  createdAt  DateTime @default(now())
+
+  @@index([adminId])
+  @@index([action])
+  @@index([createdAt])
+}
+
 // ==================== RATE LIMITING ====================
 
 model RateLimit {

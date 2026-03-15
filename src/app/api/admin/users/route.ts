@@ -1,162 +1,134 @@
 // GET/PATCH /api/admin/users - Manage users
 import { NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { logAdminAction, getAdminSession, adminSessionGuard } from '@/lib/admin'
+
+const VALID_ROLES = ['user', 'admin'] as const
 
 export async function GET(req: Request) {
-  try {
-    const session = await auth()
+  const session = await getAdminSession()
+  const guard = adminSessionGuard(session)
+  if (guard) return NextResponse.json({ error: guard.error }, { status: guard.status })
 
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
-    }
+  const { searchParams } = new URL(req.url)
+  const page = Math.max(1, parseInt(searchParams.get('page') || '1'))
+  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '20')))
+  const search = searchParams.get('search') || ''
+  const role = searchParams.get('role') || ''
 
-    const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { role: true }
-    })
-
-    if (user?.role !== 'admin') {
-      return NextResponse.json({ error: 'Acceso denegado' }, { status: 403 })
-    }
-
-    const { searchParams } = new URL(req.url)
-    const page = parseInt(searchParams.get('page') || '1')
-    const limit = parseInt(searchParams.get('limit') || '20')
-    const search = searchParams.get('search') || ''
-    const role = searchParams.get('role') || ''
-
-    const where = {
-      ...(search && {
-        OR: [
-          { name: { contains: search, mode: 'insensitive' as const } },
-          { email: { contains: search, mode: 'insensitive' as const } }
-        ]
-      }),
-      ...(role && { role })
-    }
-
-    const [users, total] = await Promise.all([
-      prisma.user.findMany({
-        where,
-        skip: (page - 1) * limit,
-        take: limit,
-        orderBy: { createdAt: 'desc' },
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          role: true,
-          emailVerified: true,
-          createdAt: true,
-          progress: {
-            select: { totalPoints: true, currentStreak: true }
-          },
-          premiumAccess: {
-            select: { source: true, grantedAt: true }
-          },
-          _count: {
-            select: {
-              graffitiPieces: true
-            }
-          }
-        }
-      }),
-      prisma.user.count({ where })
-    ])
-
-    return NextResponse.json({
-      users,
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit)
-      }
-    })
-  } catch (error) {
-    console.error('Admin users GET error:', error)
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+  if (role && !(VALID_ROLES as readonly string[]).includes(role)) {
+    return NextResponse.json({ error: 'role inválido' }, { status: 400 })
   }
+
+  const where = {
+    ...(search && {
+      OR: [
+        { name: { contains: search, mode: 'insensitive' as const } },
+        { email: { contains: search, mode: 'insensitive' as const } }
+      ]
+    }),
+    ...(role && { role })
+  }
+
+  const [users, total] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      skip: (page - 1) * limit,
+      take: limit,
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        emailVerified: true,
+        createdAt: true,
+        progress: { select: { totalPoints: true, currentStreak: true } },
+        premiumAccess: { select: { source: true, grantedAt: true } },
+        _count: { select: { graffitiPieces: true } }
+      }
+    }),
+    prisma.user.count({ where })
+  ])
+
+  return NextResponse.json({
+    users,
+    pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) }
+  })
 }
 
 export async function PATCH(req: Request) {
-  try {
-    const session = await auth()
+  const session = await getAdminSession()
+  const guard = adminSessionGuard(session)
+  if (guard) return NextResponse.json({ error: guard.error }, { status: guard.status })
 
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
-    }
+  const adminSession = session as Exclude<typeof session, null | 'forbidden'>
+  const adminEmail = adminSession.adminEmail
 
-    const adminUser = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { role: true }
-    })
+  const body = await req.json()
+  const { userId, action, data } = body
 
-    if (adminUser?.role !== 'admin') {
-      return NextResponse.json({ error: 'Acceso denegado' }, { status: 403 })
-    }
-
-    const { userId, action, data } = await req.json()
-
-    if (!userId || !action) {
-      return NextResponse.json({ error: 'userId y action requeridos' }, { status: 400 })
-    }
-
-    // Prevent self-demotion
-    if (userId === session.user.id && action === 'changeRole' && data?.role !== 'admin') {
-      return NextResponse.json({ error: 'No puedes cambiar tu propio rol' }, { status: 400 })
-    }
-
-    switch (action) {
-      case 'changeRole':
-        if (!data?.role || !['user', 'admin'].includes(data.role)) {
-          return NextResponse.json({ error: 'Rol invalido' }, { status: 400 })
-        }
-        await prisma.user.update({
-          where: { id: userId },
-          data: { role: data.role }
-        })
-        break
-
-      case 'verifyEmail':
-        await prisma.user.update({
-          where: { id: userId },
-          data: { emailVerified: new Date() }
-        })
-        break
-
-      case 'resetProgress':
-        const userProgress = await prisma.userProgress.findUnique({
-          where: { userId }
-        })
-        if (userProgress) {
-          await prisma.$transaction([
-            prisma.lessonProgress.deleteMany({ where: { userProgressId: userProgress.id } }),
-            prisma.quizAttempt.deleteMany({ where: { userProgressId: userProgress.id } }),
-            prisma.branchProgress.updateMany({
-              where: { userProgressId: userProgress.id },
-              data: { points: 0 }
-            }),
-            prisma.userProgress.update({
-              where: { id: userProgress.id },
-              data: { totalPoints: 0, currentStreak: 0 }
-            })
-          ])
-        }
-        break
-
-      case 'delete':
-        await prisma.user.delete({ where: { id: userId } })
-        break
-
-      default:
-        return NextResponse.json({ error: 'Accion no valida' }, { status: 400 })
-    }
-
-    return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error('Admin users PATCH error:', error)
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+  if (!userId || !action) {
+    return NextResponse.json({ error: 'userId y action son requeridos' }, { status: 400 })
   }
+
+  // Prevent self-demotion
+  if (userId === adminSession.user.id && action === 'changeRole' && data?.role !== 'admin') {
+    return NextResponse.json({ error: 'No puedes cambiar tu propio rol' }, { status: 400 })
+  }
+
+  // Verify target user exists for actions that need it
+  const targetExists = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } })
+  if (!targetExists) {
+    return NextResponse.json({ error: 'Usuario no encontrado' }, { status: 404 })
+  }
+
+  switch (action) {
+    case 'changeRole':
+      if (!data?.role || !(VALID_ROLES as readonly string[]).includes(data.role)) {
+        return NextResponse.json({ error: 'Rol inválido' }, { status: 400 })
+      }
+      await prisma.user.update({ where: { id: userId }, data: { role: data.role } })
+      await logAdminAction(adminSession.user.id, adminEmail, 'CHANGE_ROLE', 'user', userId, { newRole: data.role })
+      break
+
+    case 'verifyEmail':
+      await prisma.user.update({ where: { id: userId }, data: { emailVerified: new Date() } })
+      await logAdminAction(adminSession.user.id, adminEmail, 'VERIFY_EMAIL', 'user', userId)
+      break
+
+    case 'resetProgress': {
+      const userProgress = await prisma.userProgress.findUnique({ where: { userId } })
+      if (userProgress) {
+        await prisma.$transaction([
+          prisma.lessonProgress.deleteMany({ where: { userProgressId: userProgress.id } }),
+          prisma.quizAttempt.deleteMany({ where: { userProgressId: userProgress.id } }),
+          prisma.branchProgress.updateMany({ where: { userProgressId: userProgress.id }, data: { points: 0 } }),
+          prisma.userProgress.update({ where: { id: userProgress.id }, data: { totalPoints: 0, currentStreak: 0 } })
+        ])
+      }
+      await logAdminAction(adminSession.user.id, adminEmail, 'RESET_PROGRESS', 'user', userId)
+      break
+    }
+
+    case 'delete': {
+      const targetUser = await prisma.user.findUnique({ where: { id: userId }, select: { email: true, name: true } })
+      // Prevent deleting other admins (extra safety)
+      const targetRole = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } })
+      if (targetRole?.role === 'admin') {
+        return NextResponse.json({ error: 'No se puede eliminar a otro admin' }, { status: 400 })
+      }
+      await prisma.user.delete({ where: { id: userId } })
+      await logAdminAction(adminSession.user.id, adminEmail, 'DELETE_USER', 'user', userId, {
+        email: targetUser?.email,
+        name: targetUser?.name,
+      })
+      break
+    }
+
+    default:
+      return NextResponse.json({ error: 'Acción no válida' }, { status: 400 })
+  }
+
+  return NextResponse.json({ success: true })
 }

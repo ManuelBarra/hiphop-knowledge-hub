@@ -3,10 +3,12 @@
 import { useState, useRef, useEffect, useCallback, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, HelpCircle, Save, Loader2, Check, X } from 'lucide-react';
 
-import SprayCanvas, { type SprayCanvasRef, type ToolType } from '@/components/graffiti/SprayCanvas';
+import type { SprayCanvasRef, ToolType } from '@/components/graffiti/SprayCanvas';
+const SprayCanvas = dynamic(() => import('@/components/graffiti/SprayCanvas'), { ssr: false });
 import CapSelector from '@/components/graffiti/CapSelector';
 import ColorPalette from '@/components/graffiti/ColorPalette';
 import DistanceIndicator from '@/components/graffiti/DistanceIndicator';

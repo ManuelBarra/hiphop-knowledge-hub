@@ -1,0 +1,10 @@
+export { HeroSection } from '@/components/home/hero-section';
+export { ExplainerSection } from '@/components/home/explainer-section';
+export { MethodologySection } from '@/components/home/methodology-section';
+export { TaglineSection } from '@/components/home/tagline-section';
+export { FeaturedSection } from '@/components/home/featured-section';
+export { PlatformFeaturesSection } from '@/components/home/platform-features-section';
+export { AboutSection } from '@/components/home/about-section';
+export { MindsetSection } from '@/components/home/mindset-section';
+export { DoForLoveSection } from '@/components/home/do-for-love-section';
+export { CTASection } from '@/components/home/cta-section';
