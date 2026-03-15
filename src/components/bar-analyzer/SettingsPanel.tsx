@@ -16,7 +16,7 @@ function ToggleSwitch({
     >
       <div
         className="w-7 h-4 rounded-full relative transition-colors duration-200"
-        style={{ backgroundColor: checked ? 'var(--accent, #f59e0b)' : '#27272a' }}
+        style={{ backgroundColor: checked ? 'var(--accent)' : 'var(--border-default)' }}
       >
         <div
           className="w-3 h-3 bg-[var(--content-primary)] rounded-full absolute top-0.5 transition-transform duration-200"

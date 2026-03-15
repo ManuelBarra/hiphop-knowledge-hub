@@ -24,7 +24,7 @@ function RDFGauge({ score }: { score: number }) {
         <path
           d={`M 8 48 A ${radius} ${radius} 0 0 1 88 48`}
           fill="none"
-          stroke="#27272a"
+          style={{ stroke: 'var(--surface-overlay)' }}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
         />

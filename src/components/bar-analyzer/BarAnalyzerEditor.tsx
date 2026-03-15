@@ -90,25 +90,25 @@ export const BarAnalyzerEditor = forwardRef<BarAnalyzerEditorHandle>(
     }, [editor, decorations])
 
     return (
-      <div className="relative flex-1 min-h-[260px] sm:min-h-[360px] lg:min-h-[440px] bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl overflow-hidden focus-within:border-[var(--border-strong)] transition-colors">
+      <div className="relative flex-1 min-h-[260px] sm:min-h-[360px] lg:min-h-0 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-2xl overflow-y-auto overflow-x-hidden focus-within:border-[var(--border-strong)] transition-colors">
         <EditorContent
           editor={editor}
-          className="h-full [&_.tiptap]:h-full [&_.tiptap]:min-h-[260px] sm:[&_.tiptap]:min-h-[360px] lg:[&_.tiptap]:min-h-[440px] [&_.tiptap]:outline-none [&_.tiptap]:p-5"
+          className="h-full [&_.tiptap]:h-full [&_.tiptap]:min-h-[260px] sm:[&_.tiptap]:min-h-[360px] lg:[&_.tiptap]:min-h-full [&_.tiptap]:outline-none [&_.tiptap]:p-5"
         />
         <style jsx global>{`
           .bar-analyzer-editor {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
             font-size: 13px;
             line-height: 1.7;
-            color: #a1a1aa;
-            caret-color: #a1a1aa;
+            color: var(--content-secondary);
+            caret-color: var(--content-secondary);
           }
           .bar-analyzer-editor p {
             margin: 0;
           }
           .bar-analyzer-editor p.is-editor-empty:first-child::before {
             content: attr(data-placeholder);
-            color: #3f3f46;
+            color: var(--content-muted);
             float: left;
             height: 0;
             pointer-events: none;

@@ -37,7 +37,7 @@ export function ResultsPanel() {
   }, [result])
 
   return (
-    <div className="h-full overflow-y-auto">
+    <div>
       <AnimatePresence mode="wait">
         {!result ? (
           <motion.div
@@ -110,7 +110,7 @@ export function ResultsPanel() {
                 disabled={isSaving || isSaved}
                 className={`flex items-center gap-2 text-xs px-4 py-2 rounded-full transition-all ${
                   isSaved
-                    ? 'text-emerald-400 border border-emerald-400/30 cursor-default'
+                    ? 'text-[var(--feedback-success)] border border-[var(--feedback-success)]/30 cursor-default'
                     : 'text-[var(--content-secondary)] border border-[var(--border-default)] hover:text-[var(--content-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >

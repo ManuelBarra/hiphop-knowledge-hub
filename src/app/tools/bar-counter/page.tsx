@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useSession } from 'next-auth/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from '@phosphor-icons/react'
@@ -8,7 +8,6 @@ import {
   useBarAnalyzerStore,
   initWorker,
   destroyWorker,
-  requestAnalysis,
 } from '@/stores/bar-analyzer-store'
 import { BarAnalyzerHeader } from '@/components/bar-analyzer/BarAnalyzerHeader'
 import { EditorPanel } from '@/components/bar-analyzer/EditorPanel'
@@ -25,22 +24,17 @@ export default function BarCounterPage() {
   const { data: session } = useSession()
   const [showInfo, setShowInfo] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
-  const hasNewResult = useRef(false)
 
   const activePanel = useBarAnalyzerStore((s) => s.activePanel)
   const result = useBarAnalyzerStore((s) => s.result)
   const isDirty = useBarAnalyzerStore((s) => s.isDirty)
   const save = useBarAnalyzerStore((s) => s.save)
 
-  // Track new results for mobile badge
-  useEffect(() => {
-    if (result && activePanel !== 'results') {
-      hasNewResult.current = true
-    }
-    if (activePanel === 'results') {
-      hasNewResult.current = false
-    }
-  }, [result, activePanel])
+  // Derived: show badge on mobile tab when there is a result but user is not on results panel
+  const hasNewResult = useMemo(
+    () => !!result && activePanel !== 'results',
+    [result, activePanel],
+  )
 
   // Init worker
   useEffect(() => {
@@ -134,32 +128,38 @@ export default function BarCounterPage() {
         {showSettings && <SettingsPanel />}
       </AnimatePresence>
 
-      {/* ── Desktop layout: split panels ── */}
-      <div className="hidden lg:grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto px-6 py-6">
-        <EditorPanel />
-        <AnimatePresence mode="wait">
-          {activePanel === 'history' ? (
-            <motion.div
-              key="history"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.2 }}
-            >
-              <HistoryPanel />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="results"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ResultsPanel />
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* ── Desktop layout: split panels (fixed viewport height) ── */}
+      <div className="hidden lg:grid lg:grid-cols-2 max-w-6xl mx-auto border-t border-[var(--border-subtle)]">
+        {/* Left: Editor — fixed height, editor scrolls internally */}
+        <div className="border-r border-[var(--border-subtle)] p-6 flex flex-col h-[calc(100svh-8rem)] overflow-hidden">
+          <EditorPanel />
+        </div>
+        {/* Right: Results / History — fixed height, panel scrolls */}
+        <div className="p-6 h-[calc(100svh-8rem)] overflow-y-auto">
+          <AnimatePresence mode="wait">
+            {activePanel === 'history' ? (
+              <motion.div
+                key="history"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.2 }}
+              >
+                <HistoryPanel />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="results"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ResultsPanel />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       {/* ── Mobile layout: single panel with tabs ── */}
@@ -204,7 +204,7 @@ export default function BarCounterPage() {
       {/* ── Mobile tab bar ── */}
       <MobileTabBar
         hasSession={!!session}
-        hasNewResult={false}
+        hasNewResult={hasNewResult}
       />
     </div>
   )

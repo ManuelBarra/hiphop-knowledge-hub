@@ -42,7 +42,7 @@ export function RhymeGroups({ result }: RhymeGroupsProps) {
           </p>
           <div className="flex flex-wrap gap-2">
             {rhymingClusters.map(([clusterId, lines]) => {
-              const color = result.clusterColors.get(clusterId) || '#3f3f46'
+              const color = result.clusterColors.get(clusterId) || 'var(--content-muted)'
               // Get the rhyme ending from the first match in this cluster
               const match = result.rhymeMatches.find((m) => m.clusterId === clusterId)
               const ending = match?.endA || ''
@@ -92,7 +92,7 @@ export function RhymeGroups({ result }: RhymeGroupsProps) {
                 key={i}
                 className="flex items-center gap-2 px-3 py-1.5 bg-[var(--surface-raised)] rounded-full border border-[var(--border-default)]"
               >
-                <span className="text-xs font-mono text-amber-400">
+                <span className="text-xs font-mono text-[var(--accent)]">
                   {multi.vowelPattern}
                 </span>
                 <span className="text-[10px] text-[var(--content-tertiary)]">

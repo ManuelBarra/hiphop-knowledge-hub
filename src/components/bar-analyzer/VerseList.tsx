@@ -84,7 +84,7 @@ export function VerseList({ result }: VerseListProps) {
               {/* Color bar */}
               <div
                 className="w-0.5 self-stretch rounded-full flex-shrink-0 transition-colors duration-300"
-                style={{ backgroundColor: color || '#27272a' }}
+                style={{ backgroundColor: color || 'var(--border-subtle)' }}
               />
 
               {/* Content */}
