@@ -22,23 +22,22 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  // Derived state: isOpen is true only when the stored pathname matches current pathname.
+  // This auto-closes the menu on navigation without needing a setState-in-effect.
+  const [openForPathname, setOpenForPathname] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const { totalPoints, currentRank, isLoading: progressLoading } = useUserProgress();
   const savedScrollY = useRef(0);
 
+  const isOpen = openForPathname === pathname;
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Close menu when route changes (browser back/forward)
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   // iOS-compatible scroll lock: position:fixed preserves scroll position on iOS Safari
   useEffect(() => {
@@ -138,7 +137,7 @@ export default function Navbar() {
             <ThemeToggle />
             <motion.button
               whileTap={{ scale: 0.95 }}
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setOpenForPathname(isOpen ? null : pathname)}
               className="p-2 -mr-2 text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-500"
               aria-label={isOpen ? 'Cerrar menu' : 'Abrir menu'}
             >
@@ -171,7 +170,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => setOpenForPathname(null)}
                       className="block py-3 sm:py-4 text-2xl sm:text-3xl md:text-4xl text-[var(--content-primary)] font-extralight tracking-tight hover:text-[var(--accent)] transition-colors duration-500"
                     >
                       {link.label}
@@ -191,7 +190,7 @@ export default function Navbar() {
                   <div className="space-y-3 sm:space-y-4">
                     <Link
                       href="/profile"
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => setOpenForPathname(null)}
                       className="block"
                     >
                       <span className="text-[var(--content-primary)] font-light text-base sm:text-lg flex items-center gap-2">
@@ -204,14 +203,14 @@ export default function Navbar() {
                     </Link>
                     <Link
                       href="/pricing"
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => setOpenForPathname(null)}
                       className="block text-xs sm:text-sm text-[var(--accent)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light"
                     >
                       Planes Premium
                     </Link>
                     <button
                       onClick={() => {
-                        setIsOpen(false);
+                        setOpenForPathname(null);
                         signOut({ callbackUrl: '/' });
                       }}
                       className="text-xs sm:text-sm text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light"
@@ -222,7 +221,7 @@ export default function Navbar() {
                 ) : (
                   <Link
                     href="/auth/login"
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => setOpenForPathname(null)}
                     className="flex items-center gap-2 text-[var(--content-primary)] font-light text-base sm:text-lg"
                   >
                     Iniciar Sesion
