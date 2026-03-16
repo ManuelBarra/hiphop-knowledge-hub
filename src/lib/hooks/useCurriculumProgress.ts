@@ -121,6 +121,11 @@ export function useCurriculumProgress(branchId: string) {
     [state.completedLessons, state.watchedDocumentaries]
   )
 
+  // Emite evento para que useUserProgress recargue su estado global
+  const notifyProgressUpdate = useCallback(() => {
+    window.dispatchEvent(new Event('progress-updated'))
+  }, [])
+
   // Completar leccion
   const completeLesson = useCallback(
     async (lessonId: string, timeSpent?: number) => {
@@ -139,6 +144,7 @@ export function useCurriculumProgress(branchId: string) {
               completedLessons: [...prev.completedLessons, lessonId],
               totalPoints: prev.totalPoints + (data.xpEarned || 0)
             }))
+            notifyProgressUpdate()
           }
           return data
         }
@@ -147,7 +153,7 @@ export function useCurriculumProgress(branchId: string) {
         throw error
       }
     },
-    []
+    [notifyProgressUpdate]
   )
 
   // Completar ejercicio
@@ -159,24 +165,27 @@ export function useCurriculumProgress(branchId: string) {
 
       if (response.ok) {
         const data = await response.json()
-        setState(prev => ({
-          ...prev,
-          completedExercises: prev.completedExercises.includes(exerciseId)
-            ? prev.completedExercises
-            : [...prev.completedExercises, exerciseId],
-          exerciseStreaks: {
-            ...prev.exerciseStreaks,
-            [exerciseId]: data.streak
-          },
-          totalPoints: prev.totalPoints + (data.xpEarned || 0)
-        }))
+        if (!data.alreadyCompletedToday) {
+          setState(prev => ({
+            ...prev,
+            completedExercises: prev.completedExercises.includes(exerciseId)
+              ? prev.completedExercises
+              : [...prev.completedExercises, exerciseId],
+            exerciseStreaks: {
+              ...prev.exerciseStreaks,
+              [exerciseId]: data.streak
+            },
+            totalPoints: prev.totalPoints + (data.xpEarned || 0)
+          }))
+          notifyProgressUpdate()
+        }
         return data
       }
     } catch (error) {
       console.error('Error completing exercise:', error)
       throw error
     }
-  }, [])
+  }, [notifyProgressUpdate])
 
   // Marcar documental como visto
   const markDocumentaryWatched = useCallback(
@@ -185,7 +194,7 @@ export function useCurriculumProgress(branchId: string) {
         const response = await fetch(`/api/documentaries/${docId}/watched`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notes })
+          body: JSON.stringify({ notes, branchId })
         })
 
         if (response.ok) {
@@ -196,6 +205,7 @@ export function useCurriculumProgress(branchId: string) {
               watchedDocumentaries: [...prev.watchedDocumentaries, docId],
               totalPoints: prev.totalPoints + (data.xpEarned || 0)
             }))
+            notifyProgressUpdate()
           }
           return data
         }
@@ -204,7 +214,7 @@ export function useCurriculumProgress(branchId: string) {
         throw error
       }
     },
-    []
+    [branchId, notifyProgressUpdate]
   )
 
   // Obtener streak de ejercicio

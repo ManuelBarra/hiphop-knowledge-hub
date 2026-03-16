@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getDocumentaryById } from '@/data/resources'
+import { calcNewStreak } from '@/lib/xp'
 
 export async function POST(
   request: NextRequest,
@@ -17,6 +18,8 @@ export async function POST(
     const { docId } = await params
     const body = await request.json().catch(() => ({}))
     const notes = body.notes || null
+    const VALID_BRANCHES = ['mcing', 'djing', 'breaking', 'graffiti', 'knowledge', 'production']
+    const branchId: string | null = VALID_BRANCHES.includes(body.branchId) ? body.branchId : null
 
     // Verificar que el documental existe
     const doc = getDocumentaryById(docId)
@@ -81,14 +84,31 @@ export async function POST(
 
     // Dar XP por ver documental
     const xpReward = 25
+    const now = new Date()
+    const newStreak = calcNewStreak(userProgress.currentStreak, userProgress.lastActivity)
 
     await prisma.userProgress.update({
       where: { id: userProgress.id },
       data: {
         totalPoints: { increment: xpReward },
-        lastActivity: new Date()
+        currentStreak: newStreak,
+        lastActivity: now
       }
     })
+
+    // Actualizar XP de la rama si viene en el body
+    if (branchId) {
+      await prisma.branchProgress.upsert({
+        where: {
+          userProgressId_branchId: {
+            userProgressId: userProgress.id,
+            branchId
+          }
+        },
+        update: { points: { increment: xpReward } },
+        create: { userProgressId: userProgress.id, branchId, points: xpReward }
+      })
+    }
 
     return NextResponse.json({
       success: true,

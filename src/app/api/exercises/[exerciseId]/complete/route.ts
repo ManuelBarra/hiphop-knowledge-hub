@@ -91,22 +91,42 @@ export async function POST(
 
     // Bonus XP por streak del ejercicio
     const streakBonus = Math.min(newStreak * 5, 50) // Max 50 XP bonus
+    const xpEarned = 10 + streakBonus
 
-    // Actualizar XP + streak global
+    // Inferir rama del exerciseId (ej: "mcing-exercise-1" → "mcing")
+    const VALID_BRANCHES = ['mcing', 'djing', 'breaking', 'graffiti', 'knowledge', 'production']
+    const inferredBranch = exerciseId.split('-')[0]
+    const branchId = VALID_BRANCHES.includes(inferredBranch) ? inferredBranch : null
+
+    // Actualizar XP global + streak
     const globalStreak = calcNewStreak(userProgress.currentStreak, userProgress.lastActivity)
     await prisma.userProgress.update({
       where: { id: userProgress.id },
       data: {
-        totalPoints: { increment: 10 + streakBonus },
+        totalPoints: { increment: xpEarned },
         currentStreak: globalStreak,
         lastActivity: now
       }
     })
 
+    // Actualizar XP de la rama si se puede inferir
+    if (branchId) {
+      await prisma.branchProgress.upsert({
+        where: {
+          userProgressId_branchId: {
+            userProgressId: userProgress.id,
+            branchId
+          }
+        },
+        update: { points: { increment: xpEarned } },
+        create: { userProgressId: userProgress.id, branchId, points: xpEarned }
+      })
+    }
+
     return NextResponse.json({
       success: true,
       streak: newStreak,
-      xpEarned: 10 + streakBonus
+      xpEarned
     })
   } catch (error) {
     console.error('Error completing exercise:', error)

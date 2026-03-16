@@ -51,6 +51,12 @@ export function useUserProgress() {
     fetchProgress()
   }, [fetchProgress])
 
+  // Recargar cuando useCurriculumProgress notifique XP ganado
+  useEffect(() => {
+    window.addEventListener('progress-updated', fetchProgress)
+    return () => window.removeEventListener('progress-updated', fetchProgress)
+  }, [fetchProgress])
+
   const addXP = useCallback(
     async (branchId: string, points: number) => {
       if (!session) return null
