@@ -91,5 +91,23 @@ export const BREAKING_QUIZ: QuizQuestion[] = [
     explanation: 'Rock Steady Crew, fundada en 1977, es considerada la crew mas influyente y longeva del Breaking.',
     difficulty: 'basic',
     level: 'Toy'
+  },
+  {
+    id: 'br-q11',
+    question: 'Cual es el mecanismo biomecanico critico para sostener un Headspin durante mas de 3 segundos?',
+    options: ['Fuerza explosiva de biceps para el impulso', 'Tension cervical isometrica y activacion continua del core para estabilizar el eje de rotacion', 'Velocidad maxima del impulso inicial con los brazos', 'Contraccion de los gemelos para generar rotacion'],
+    correctIndex: 1,
+    explanation: 'El Headspin sostenido requiere tension isometrica del cuello que estabilice el punto de apoyo craneal, y activacion continua del core abdominal y lumbar para mantener el eje de rotacion vertical. Sin esta tension isometrica el eje se desvía y el giro se detiene o el breaker pierde el control.',
+    difficulty: 'expert',
+    level: 'Legend'
+  },
+  {
+    id: 'br-q12',
+    question: 'En competiciones profesionales de Breaking (Red Bull BC One, WDSF), que criterio de puntuacion tiene mayor ponderacion sobre el resto?',
+    options: ['Cantidad de power moves ejecutados', 'Creatividad y originalidad del set (variedad y conceptos unicos)', 'Numero de freezes perfectos', 'Velocidad de transicion entre movimientos'],
+    correctIndex: 1,
+    explanation: 'La creatividad y originalidad es el criterio principal en todas las competiciones de alto nivel. Ejecutar variaciones propias, conceptos unicos y secuencias originales puntua por encima de la cantidad de power moves o freezes. Un set creativo con menos moves tecnicos supera a uno tecnico sin personalidad.',
+    difficulty: 'expert',
+    level: 'King'
   }
 ]

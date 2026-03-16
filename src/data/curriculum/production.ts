@@ -1218,6 +1218,265 @@ export const PRODUCTION_LESSONS: Lesson[] = [
   },
 ]
 
+// ==================== LECCIONES AVANZADAS 2026 (del Tratado Integral) ====================
+
+const PRODUCTION_LESSONS_ADVANCED: Lesson[] = [
+  {
+    id: 'production-teoria-armonica-trap',
+    title: 'Teoría Armónica Avanzada: Intercambio Modal para Trap',
+    description: 'Más allá de la escala menor básica: cómo usar la escala menor armónica, el intercambio modal y el tritono para crear tensión psicoacústica en el trap y hip hop oscuro.',
+    duration: '50 min',
+    xpReward: 95,
+    level: 'Writer',
+    category: 'teoria',
+    prerequisites: ['production-melodias'],
+    estimatedPracticeTime: '3-4 semanas',
+    content: [
+      { type: 'heading', content: 'Por Qué la Teoría Importa en el Trap' },
+      { type: 'diagram', content: 'Music Theory for Producers: Minor Scales and Modal Interchange', imageUrl: 'https://img.youtube.com/vi/rqZQzlvTsPw/maxresdefault.jpg' },
+      { type: 'text', content: 'El trap no suena oscuro por accidente — es el resultado de aplicar matemáticamente escalas y progresiones específicas. La atmósfera tensa y amenazante que define los beats de Metro Boomin, Southside o Wheezy no es intuición pura: es intercambio modal aplicado de forma consistente.' },
+      { type: 'heading', content: 'Escala Menor Natural vs Escala Menor Armónica' },
+      { type: 'comparison', content: 'Diferencias entre escala menor natural y armónica en La menor', tableData: {
+        header: ['Escala', 'Notas (La menor)', '7º grado', 'Acorde V (quinto)'],
+        rows: [
+          ['Menor Natural (Eólica)', 'A-B-C-D-E-F-G', 'Sol natural (G)', 'Mi menor (Em) — sin tensión'],
+          ['Menor Armónica', 'A-B-C-D-E-F-G#', 'Sol sostenido (G#)', 'Mi mayor (E) — dominante con tritono'],
+        ]
+      }},
+      { type: 'text', content: 'El cambio es de un solo semitono —elevar el séptimo grado— pero el efecto armónico es radical. Al usar la escala menor armónica, el quinto acorde se convierte en mayor o dominante, creando una tensión intrínseca que la escala menor natural no tiene. Es el secreto detrás de las melodías que "resuelven" dramáticamente al final de un bucle.' },
+      { type: 'heading', content: 'El Tritono: La Física de la Tensión' },
+      { type: 'text', content: 'Al elevar el séptimo grado en La menor (Sol → Sol#), se crea un tritono entre Sol# y Re. Acústicamente, el tritono es el intervalo más inestable de la música occidental: sus frecuencias no forman una proporción simple y el oído humano los percibe como tensión irresoluible. La resolución hacia la tónica (V→i) libera esa tensión de forma catártica — es el climax dramático que aparece al final de cada ciclo de 4 u 8 compases en el trap profesional.' },
+      { type: 'formula', content: 'Mecánica del intercambio modal V→i', formula: 'ESCALA MENOR NATURAL: i - VII - VI - VII (sin tensión). INTERCAMBIO MODAL: en el acorde V, cambiar a escala menor armónica. El G# (sensible) anhela ascender a A (tónica). El D desciende a C (tercera menor). RESULTADO: resolución dramática que da climax al final de cada frase.' },
+      { type: 'heading', content: 'Aplicación Práctica: FL Studio Scale Highlighting' },
+      { type: 'list', content: 'Pasos para aplicar intercambio modal en el DAW:', items: [
+        'En FL Studio: abre el Piano Roll → botón Scale Highlighting → elige "A Minor" (Harmonic Minor para el acorde V)',
+        'Construye la progresión principal en escala menor natural: i (Am) - VI (F) - III (C) - VII (G)',
+        'En el compás donde va el acorde V: cambia el resaltado a "Harmonic Minor" — el G# aparece como nota válida',
+        'Toca el acorde E mayor (E-G#-B) en ese compás. Sientes la tensión aumentar.',
+        'Regresa a Am en el primer tiempo del compás siguiente: la resolución V→i.',
+        'En Ableton y Logic: usa "Scale" MIDI effect con Harmonic Minor para filtrar automáticamente las notas correctas',
+      ]},
+      { type: 'tip', content: 'El "Wheezy outro" que oyes al final de muchos beats de trap es frecuentemente una variación de la resolución V→i con menor armónica. Es la firma armónica del trap profesional: tensión acumulada durante 4 compases, liberación en el primero del siguiente ciclo.' },
+      { type: 'heading', content: 'El Rango Óptimo del 808 y la Elección de Tonalidad' },
+      { type: 'text', content: 'La física del 808 dicta que las frecuencias más contundentes se ubican entre 41 Hz y 49 Hz (notas E1-G1: Mi, Fa, Sol). Por eso gran parte del trap se compone en Mi menor (E minor) o Fa menor (F minor): las notas fundamentales del 808 caen exactamente en el rango de máxima "gordura" y peso percibido. Componer en Do menor obliga al 808 a tocar C1 (32 Hz), que es casi inaudible. Componer en La menor con las frases melódicas altas pero el 808 en E1-F1 es la solución profesional.' },
+      { type: 'comparison', content: 'Tonalidades recomendadas para maximizar el impacto del 808', tableData: {
+        header: ['Tonalidad', 'Nota fundamental del 808', 'Frecuencia', 'Resultado'],
+        rows: [
+          ['Mi menor (E minor)', 'E1', '41 Hz', 'Óptimo — máxima presión en el pecho y subgrave definido'],
+          ['Fa menor (F minor)', 'F1', '43.6 Hz', 'Óptimo — el más usado en trap comercial moderno'],
+          ['Sol menor (G minor)', 'G1', '49 Hz', 'Muy bueno — ligeramente más alto, más "punch" menos "depth"'],
+          ['La menor (A minor)', 'A1', '55 Hz', 'Funcional — menos sub pero más cuerpo tonal en el 808'],
+          ['Do menor (C minor)', 'C1', '32 Hz', 'Problemático — el 808 en C1 se pierde en sistemas pequeños'],
+        ]
+      }},
+      { type: 'practice_routine', content: 'Ejercicio de intercambio modal en 4 pasos', routineItems: [
+        { step: 'Paso 1 — Construye la progresión base', duration: '15 min', notes: 'Crea un loop de 4 compases en Fa menor natural: Fm - Db - Ab - Eb. Escúchalo varias veces.' },
+        { step: 'Paso 2 — Añade el acorde V alterado', duration: '10 min', notes: 'En el compás 4, sustituye Eb por C mayor (C-E-G). Ahora tienes el intercambio modal. Escucha la tensión.' },
+        { step: 'Paso 3 — Resuelve a la tónica', duration: '5 min', notes: 'Añade un quinto compás regresando a Fm. La resolución V→i debe sonar catártica.' },
+        { step: 'Paso 4 — Aplica al 808', duration: '20 min', notes: 'Programa las notas del 808 siguiendo la progresión. El 808 en F1 durante los compases Fm, bajando a C1 en el acorde C. Siente cómo el sub complementa la tensión armónica.' },
+      ]},
+      { type: 'exercise', content: 'EJERCICIO DE ANÁLISIS: Busca en YouTube "Mask Off - Future instrumental breakdown". Identifica en qué momento de la frase el 808 resuelve hacia la tónica y en qué compás suena la tensión del V acorde. La flauta samplada de "Prison Song" de Donald Byrd está en escala menor con resoluciones armónicas clásicas. Eso es lo que hace que el loop sea hipnótico.' },
+    ],
+    resources: [
+      { type: 'video', title: 'Music Theory for Trap Producers - Minor Scales and Modal Interchange', url: 'https://www.youtube.com/watch?v=rqZQzlvTsPw', description: 'Teoría musical aplicada al trap: escala menor armónica e intercambio modal explicado para productores', duration: '25 min' },
+      { type: 'video', title: 'Why Trap Music Sounds Scary - Tritone and Minor Harmonic Scale', url: 'https://www.youtube.com/watch?v=Y6jbBq48DsI', description: 'Explicación de la física del tritono y cómo genera tensión psicoacústica en el trap', duration: '18 min' },
+      { type: 'tool', title: 'Hooktheory - Chord Progressions in Minor Keys', url: 'https://www.hooktheory.com/', description: 'Explora progresiones de acordes en modo menor y sus patrones en música popular' },
+    ]
+  },
+
+  {
+    id: 'production-hihats-trap',
+    title: 'Hi-Hat Engineering: Tresillos, Rolls y Polirritmia',
+    description: 'La ingeniería completa de los platillos del trap moderno: tresillos, redobles en fusas, modulación de tono automatizada y cómo crear polirritmias que hacen mover el cuerpo de forma diferente.',
+    duration: '45 min',
+    xpReward: 85,
+    level: 'Writer',
+    category: 'tecnica',
+    prerequisites: ['production-drums-avanzados'],
+    estimatedPracticeTime: '4-6 semanas de práctica diaria',
+    content: [
+      { type: 'heading', content: 'Los Hi-Hats Como Instrumento Melódico' },
+      { type: 'diagram', content: 'Trap Hi Hat Programming Tutorial - Triplets, Rolls and Pitch', imageUrl: 'https://img.youtube.com/vi/4t69Vr71ZOc/maxresdefault.jpg' },
+      { type: 'text', content: 'El trap abandonó los patrones rectos de corcheas del boom bap clásico en favor de subdivisiones microscópicas y polirritmias. Un hi-hat de trap profesional no solo lleva el ritmo — crea energía cinética, anticipa el snare, y puede ser tan melódico como un instrumento de notas. La diferencia entre un beat aficionado y uno profesional frecuentemente se reduce a los 16 tracks de hi-hats.' },
+      { type: 'heading', content: 'Los 4 Pilares de la Programación de Hi-Hats' },
+      { type: 'comparison', content: 'Técnicas de secuenciación de hi-hats modernos', tableData: {
+        header: ['Técnica', 'Configuración en DAW', 'Efecto psicoacústico'],
+        rows: [
+          ['Tresillos (Triplets)', 'Cambiar la rejilla del Piano Roll a 1/3 o 1/6. Cada beat contiene 3 notas en lugar de 2.', 'Transición perceptual de conteo binario a ternario. Genera movimiento rodante y errático que distingue el trap del pop.'],
+          ['Redobles (Rolls)', 'Dibujar notas en valores de fusa (1/32) o semifusa (1/64) en ráfagas de 2-6 notas.', 'Adorno transicional ("flare"). Anticipa el snare o el primer tiempo. Crea expectación y tensión rítmica.'],
+          ['Modulación de Tono', 'Automatizar el pitch de notas individuales dentro de un redoble (+2, +4, +7 semitonos).', 'Convierte el hi-hat en instrumento melódico. Cambios de tono crean "ear candy" que sostiene la atención.'],
+          ['Swing y Groove', 'Desplazar las notas débiles fuera de la cuantización perfecta (swing 52-60%).', 'Elimina la rigidez digital. El ritmo respira y se siente humano, orgánico, como si una persona lo estuviera tocando.'],
+        ]
+      }},
+      { type: 'heading', content: 'Programar Tresillos: El Paso a Paso' },
+      { type: 'practice_routine', content: 'Configuración de tresillos por DAW', routineItems: [
+        { step: 'FL Studio', duration: '', notes: 'En el Step Sequencer: clic derecho en el botón de tiempo → elige 1/3 beat. En Piano Roll: menú Grid → 1/3 o selecciona "Triplet" en la dropdown del snap.' },
+        { step: 'Ableton Live', duration: '', notes: 'En el Clip editor: abre el piano roll → menú "Grid" → selecciona 1/8T (triplet). Las notas se alinean en subdivisión de tresillo automáticamente.' },
+        { step: 'Logic Pro', duration: '', notes: 'En Piano Roll: menú Snap → "Triplet". O usa el editor de cuantización con "1/8 Triplet" como valor base.' },
+        { step: 'MPC (hardware)', duration: '', notes: 'En el Sequencer: presiona MENU → Note Repeat → activa "Triplet". Toca el pad del hi-hat en tiempo real — la MPC inserta tresillos automáticamente.' },
+      ]},
+      { type: 'heading', content: 'Redobles: Cómo Programar Flares' },
+      { type: 'text', content: 'Un redoble bien programado es una aceleración hacia el snare que hace que el oyente anticipe inconscientemente el impacto. Los productores profesionales lo usan con precisión quirúrgica: generalmente en el tiempo débil del compás 3 o 4, los últimos 2 tiempos antes del snare del compás siguiente.' },
+      { type: 'list', content: 'Reglas de los redobles profesionales:', items: [
+        'Duración del roll: máximo 4-8 notas en 1/32 o 1/64. Un roll más largo pierde impacto.',
+        'Velocidad del roll: programar con velocity decreciente (127 → 90 → 60) para que suene natural, como una aceleración que pierde fuerza.',
+        'Posición: el roll debe terminar EXACTAMENTE en el downbeat del snare, no después.',
+        'Frecuencia: no más de 1-2 rolls por compás en el verso. En el estribillo pueden multiplicarse.',
+        'Variación: nunca el mismo roll dos compases consecutivos. Cambia la longitud, el tono o la posición para mantener al oyente alerta.',
+      ]},
+      { type: 'heading', content: 'Modulación de Tono: Hi-Hats que Cantan' },
+      { type: 'text', content: 'La técnica de pitch modulation transforma los hi-hats de simple elemento rítmico a instrumento melódico. En producers como Travis Scott o Don Toliver, el hi-hat tiene su propia línea melódica que complementa el 808 sin competir con él.' },
+      { type: 'formula', content: 'Técnica de pitch modulation en Piano Roll', formula: 'PROCEDIMIENTO: 1) Dibuja un roll de 8 notas en 1/32. 2) Selecciona cada nota individualmente. 3) Asigna pitches ascendentes: nota 1 = 0 semitonos, nota 2 = +2, nota 3 = +4, nota 4 = +7, nota 5 = +9, nota 6 = +12... RESULTADO: el hi-hat "sube" melódicamente durante el roll, creando un arpegio percusivo.' },
+      { type: 'heading', content: 'Síncopa y Polirritmia: Robando del Jazz y la Bossa Nova' },
+      { type: 'text', content: 'Los mejores productores de trap contemporáneo estudian géneros que no son trap. La síncopa del son cubano, el vaivén de la bossa nova, la asimetría del afrobeat: todos estos patrones tienen poliritmias que, extraídas de su contexto y aplicadas al trap, generan beats que "mueven diferente". La forma más simple de incorporar síncopa es acentuar el tiempo débil del compás (el "y" entre tiempos fuertes) con un hi-hat open o una variación de velocity.' },
+      { type: 'tip', content: 'Técnica de 2 pistas de hi-hat: PISTA 1: closed hi-hat en corcheas regulares. PISTA 2: open hi-hat en tresillos paneable al centro. RESULTADO: el cerebro escucha ambos simultáneamente y crea una polirritmia implícita. Es el secreto de muchos beats de Future.' },
+      { type: 'exercise', content: 'EJERCICIO AVANZADO: Crea un beat de 8 compases con estas restricciones específicas: (1) hi-hat principal en tresillos compases 1-4, (2) cambiar a corcheas compases 5-8, (3) añadir un roll en fusa justo antes de cada snare del compás 8, (4) modular el tono del último roll +12 semitonos. Escucha el contraste entre las dos secciones y cómo el roll marca la transición.' },
+    ],
+    resources: [
+      { type: 'video', title: 'How to Make Trap Hi-Hat Patterns - Triplets, Rolls and Pitch Modulation', url: 'https://www.youtube.com/watch?v=4t69Vr71ZOc', description: 'Tutorial completo de programación de hi-hats para trap: tresillos, rolls y técnicas de pitch', duration: '22 min' },
+      { type: 'video', title: 'Metro Boomin Hi-Hat Tutorial - How to Program Trap Drums', url: 'https://www.youtube.com/watch?v=DkeiKbqa5_M', description: 'Análisis del estilo de programación de hi-hats de Metro Boomin con ejemplos en DAW', duration: '18 min' },
+    ]
+  },
+
+  {
+    id: 'production-vocal-chain-pro',
+    title: 'Cadena Vocal Profesional: Ingeniería de Voces de Trap y Rap',
+    description: 'Arquitectura completa del procesamiento vocal profesional: dual compression FET+óptico, excitación armónica, Auto-Tune técnico, ad-libs avanzados y templates de sesión para artistas impacientes.',
+    duration: '60 min',
+    xpReward: 110,
+    level: 'King',
+    category: 'tecnica',
+    prerequisites: ['production-voces'],
+    estimatedPracticeTime: '2-3 meses de mezclas reales',
+    content: [
+      { type: 'heading', content: 'Por Qué la Cadena Vocal Define el Sonido del Género' },
+      { type: 'diagram', content: 'Professional Rap Vocal Chain: Every Plugin Explained', imageUrl: 'https://img.youtube.com/vi/2WR-6Z9hf2s/maxresdefault.jpg' },
+      { type: 'text', content: 'En la música urbana, el instrumental proporciona el lienzo pero la voz es el conducto primario de la emoción y el centro de gravedad comercial. El estándar del trap moderno requiere una producción vocal excepcionalmente presente, densa, saturada y con profundidad espacial. Ningún plugin por sí solo logra esto — requiere una arquitectura de cadena secuencial de 7 intervenciones acumulativas.' },
+      { type: 'heading', content: 'La Arquitectura Completa de la Cadena Vocal (7 Etapas)' },
+      { type: 'practice_routine', content: 'Orden de procesamiento vocal profesional', routineItems: [
+        { step: '1. Noise Gate / Expansor', duration: '', notes: 'Threshold: detecta el ruido de fondo de la cabina en silencio. Attack rápido (1ms). Ratio 10:1. Elimina zumbidos y clics en pausas sin afectar la voz.' },
+        { step: '2. Auto-Tune (retune speed = 0ms)', duration: '', notes: 'Velocidad de corrección a 0 milisegundos para el efecto robótico de trap. Para corrección transparente: 25-50ms. Situar ANTES de cualquier EQ para que trabaje con señal cruda.' },
+        { step: '3. EQ Substractivo (HPF + campanas negativas)', duration: '', notes: 'High-pass filter a 80-100 Hz para eliminar ruido subsónico. Cortar frecuencias "cajosas" (nasales) a 300-500 Hz con campana estrecha Q=4. Identificar resonancias de la habitación con barrido manual.' },
+        { step: '4. Compresor FET (Ataque ultrarrápido)', duration: '', notes: 'Emulación de 1176 (UAD, Waves). Ataque 0.1ms, Release 60ms. Ratio 8:1. Captura y doma transitorios vocales violentos y consonantes explosivas. Reducción 3-5dB. NO es para calidez — es para control de picos.' },
+        { step: '5. Compresor Óptico (Calidez y nivel)', duration: '', notes: 'Emulación LA-2A (UAD, Waves). Ataque más lento (~10ms), Release automático. Ratio 4:1. Nivela el volumen global y aporta calidez analógica y densidad al cuerpo de la voz. Trabaja donde el FET ya dомó los picos.' },
+        { step: '6. De-Esser (sibilancias) + EQ Aditivo (aire)', duration: '', notes: 'De-esser: campana dinámica centrada en 6-9 kHz. EQ aditivo: shelving suave en 12-16 kHz (+2dB) para "aire". Excitador armónico (Slate Fresh Air, Aural Exciter) para presencia sin agresividad.' },
+        { step: '7. Efectos espaciales (send auxiliares)', duration: '', notes: 'Delay estéreo (EchoBoy): 1/8 note, feedback 25%, wet solo en aux. Reverb plate (Valhalla, Lustrous): predelay 20ms, decay 1.2s, high-cut a 8kHz. La reverb cortada en agudos suena profesional y no "barata".' },
+      ]},
+      { type: 'heading', content: 'Dual Compression: Por Qué Dos Compresores en Serie' },
+      { type: 'text', content: 'Las vocales de rap tienen rango dinámico errático: un MC puede susurrar y gritar en la misma frase. Un solo compresor configurado para los picos aplasta la dinámica natural. Dos compresores en serie dividen la carga: el FET captura el 20% más agresivo de los picos con ataque instantáneo, y el óptico se encarga del 80% restante con más suavidad. El resultado es una voz controlada que suena naturalmente dinámica.' },
+      { type: 'heading', content: 'Compresión Paralela (NY Compression) para Voces' },
+      { type: 'text', content: 'Para voces que necesitan agresión extrema sin destruir su dinámica natural, se usa la compresión New York o paralela. Se enruta una copia de la voz a un canal auxiliar con un compresor configurado en modo destructivo (ratio 20:1, ataque inmediato, release lento). Esta señal aplastada y saturada se mezcla debajo de la voz prístina a volumen muy bajo. El resultado psicoacústico: la voz retiene claridad y dinámica pero adquiere peso, densidad y "pegada" que la ancla a los graves.' },
+      { type: 'heading', content: 'Procesamiento de Ad-Libs: La Capa Secundaria' },
+      { type: 'text', content: 'Los ad-libs (las exclamaciones y comentarios rítmicos secundarios) no buscan inteligibilidad lírica sino amplitud estéreo y percusión vocal. Su procesamiento es radicalmente diferente al de la voz principal.' },
+      { type: 'list', content: 'Procesamiento específico para ad-libs:', items: [
+        'EQ severo: corte masivo en graves (HPF a 300 Hz) Y agudos (LPF a 8 kHz). Efecto "radio" — no compiten frecuencialmente con la voz principal.',
+        'Pitch alterado: Little AlterBoy (Soundtoys) para forzar el tono a una octava baja o alta artificial. Crea el "doble fantasma" característico del trap.',
+        'Panning extremo: ad-lib izquierda panada a -70, ad-lib derecha a +70. Nunca en el centro donde vive la voz principal.',
+        'Reverb inmensa: 3-5 segundos de decay, mucho más que la voz principal. Los ad-libs deben "flotar" en el espacio.',
+        'Pitch automation: deslizamientos de tono en ad-libs específicos (efecto "swoosh" que sube o baja) usando pitch bend automation.',
+      ]},
+      { type: 'heading', content: 'Templates de Sesión: Preparación para Artistas Impacientes' },
+      { type: 'text', content: 'Un artista de trap en sesión no tiene paciencia para esperar 20 minutos mientras el ingeniero configura plugins. Los templates profesionales tienen todo pre-rutado: cuando el artista entra a grabar, la voz ya fluye automáticamente a través del gate, Auto-Tune y la compresión inicial, sonando casi mezclada en tiempo real. Esto permite al artista escuchar monitoreo prístino y grabar tomas más seguras.' },
+      { type: 'list', content: 'Elementos de un template de sesión profesional:', items: [
+        'Canal de voz principal (Lead): cadena completa de 7 etapas pre-cargada pero desactivada.',
+        'Canal de dobles vocales: procesamiento idéntico al lead pero con ligero pitch-shift (cents ±3-8) y delay de timing corto (10-20ms) para engrosar.',
+        'Canales de ad-libs (L/R): procesamiento de radio con panning y reverb ya configurados.',
+        'Send auxiliares: 3 buses pre-configurados (Delay corto, Delay largo, Reverb). Cada canal ya tiene sends ruteados con volúmenes por defecto.',
+        'Bus de voces master: compresor glue y EQ broad para cohesión del conjunto vocal.',
+        'Exportar como .als (Ableton), .logicx (Logic) o .flp (FL Studio) para reutilizar en cada sesión.',
+      ]},
+      { type: 'heading', content: 'Freezing y Committing: Gestión de CPU' },
+      { type: 'text', content: 'Una sesión de trap típica tiene 30-50 tracks de voces entre lead, dobles y ad-libs, cada uno con 5-7 plugins de procesamiento. Esto agota rápidamente la CPU de cualquier ordenador. La solución profesional es el freezing (Logic/Ableton) o el committing (Pro Tools): renderizar en tiempo real la cadena de plugins de una pista a un archivo de audio simple, liberando los recursos de CPU sin perder el procesamiento aplicado.' },
+      { type: 'tip', content: 'Regla de Abbey Road para la reverb: inserta un EQ en el canal de reverb (no en el insert de la voz — en el canal auxiliar de la reverb). Aplica un HPF a 200 Hz y un LPF a 10 kHz en la reverb. La reverb que pierde graves y agudos suena como un estudio de los años 60 — warm, presente, no digital.' },
+      { type: 'exercise', content: 'PROYECTO PRÁCTICO: Graba o descarga una vocal rap cruda sin procesar (puedes encontrar acapellas en Acapella Heaven o YouTube). Construye la cadena de 7 etapas desde cero. Documenta: (1) qué cambió en cada etapa, (2) qué parámetro tuvo más impacto, (3) cómo cambia la voz al activar/desactivar la compresión paralela. Exporta la versión "raw" y la versión procesada.' },
+    ],
+    resources: [
+      { type: 'video', title: 'Professional Rap Vocal Chain - Every Plugin Explained', url: 'https://www.youtube.com/watch?v=2WR-6Z9hf2s', description: 'Cadena vocal completa: gate, Auto-Tune, dual compression, de-esser, excitación armónica y efectos espaciales', duration: '35 min' },
+      { type: 'video', title: 'Ad-Libs Processing Tutorial - Trap and Hip Hop', url: 'https://www.youtube.com/watch?v=jgcORvsOepY', description: 'Cómo procesar ad-libs para que complementen la voz principal sin competir: EQ de radio, panning y reverb', duration: '20 min' },
+      { type: 'tool', title: 'Soundtoys Little AlterBoy - Pitch Shifting Creativo', url: 'https://www.soundtoys.com/product/little-alterboy/', description: 'Plugin para alterar formantes y pitch de ad-libs en tiempo real' },
+      { type: 'tool', title: 'Valhalla VintageVerb - Reverb de Referencia', url: 'https://valhalladsp.com/shop/reverb/valhalla-vintage-verb/', description: 'Reverberación de referencia para voces: plates y rooms con respuesta natural' },
+    ]
+  },
+
+  {
+    id: 'production-negocio-productor',
+    title: 'El Negocio del Productor: Beat Leasing, Puntos y SGAE',
+    description: 'El ecosistema completo del negocio musical para productores: estructura de beat leasing en BeatStars/Airbit, tipos de licencias, puntos del productor en sellos, splits editoriales, y registro en SGAE para productores en España.',
+    duration: '55 min',
+    xpReward: 100,
+    level: 'King',
+    category: 'profesional',
+    prerequisites: ['production-legalidades-samples'],
+    estimatedPracticeTime: '2-4 semanas para configurar tu negocio',
+    content: [
+      { type: 'heading', content: 'De Productor a Empresario' },
+      { type: 'diagram', content: 'How to Sell Beats Online: BeatStars and Licensing Explained', imageUrl: 'https://img.youtube.com/vi/gHt_yTwNAiM/maxresdefault.jpg' },
+      { type: 'text', content: 'Internet desplazó el poder corporativo de los sellos hacia los productores independientes. El modelo de beat leasing ha convertido un solo instrumental en un activo que genera ingresos recurrentes ilimitados. Entender la arquitectura legal y comercial de este ecosistema es tan importante como saber programar un beat.' },
+      { type: 'heading', content: 'Plataformas de Beat Leasing: BeatStars y Airbit' },
+      { type: 'text', content: 'Plataformas como BeatStars y Airbit son los mercados donde los productores venden licencias de sus instrumentales directamente a artistas de todo el mundo, sin intermediarios ni sellos. Un productor sube el beat, establece precios por tipo de licencia, y recibe pagos automáticos con contratos generados automáticamente.' },
+      { type: 'comparison', content: 'Estructura de licencias de beat leasing', tableData: {
+        header: ['Tipo de Licencia', 'Precio típico', 'Qué incluye', 'Restricciones clave'],
+        rows: [
+          ['Basic MP3 Lease', '$20-50', 'Archivo MP3 estéreo. Uso para grabación y distribución limitada.', 'Máximo 2.500 streams. Máximo 1.000 descargas pagadas. Sin uso en TV/sync. Crédito obligatorio.'],
+          ['Premium WAV Lease', '$50-100', 'Archivo WAV sin comprimir (mejor calidad). Más distribución permitida.', 'Máximo 10.000 streams. Sin stems incluidos. Sin exclusividad. Crédito obligatorio.'],
+          ['Unlimited Lease + Stems', '$150-300', 'Stems/trackouts separados (kick, bajo, melodía, etc.). Streams ilimitados.', 'Sin exclusividad — el productor puede seguir vendiéndolo. Content ID: múltiples artistas pueden reclamar el mismo beat en YouTube.'],
+          ['Exclusive Rights', '$300-5.000+', 'El beat se retira del mercado permanentemente. Uso ilimitado.', 'El productor conserva los derechos de composición (PA-Copyright) salvo pacto contrario. El buyer obtiene el master recording.'],
+        ]
+      }},
+      { type: 'warning', content: 'IMPORTANTE sobre Content ID con leases no exclusivos: si múltiples artistas graban sobre el mismo beat y lo suben a YouTube, los sistemas Content ID de YouTube detectan el beat como material duplicado. Cada artista que distribuyó el beat puede reclamar el contenido de los demás. Resultado: la monetización de YouTube se bloquea o se reparte entre todos los licenciatarios. Los leases ilimitados anulan el derecho del artista a monetizar agresivamente via Content ID personal.' },
+      { type: 'heading', content: 'Puntos del Productor en Contratos de Sello' },
+      { type: 'text', content: 'Cuando un artista firmado con un sello discográfico usa tu beat en un álbum comercial, la compensación trasciende el pago inicial. Entran en juego los "producer points" — una participación porcentual en las regalías de master recording (SR-Copyright) que el sello paga sobre cada venta y stream.' },
+      { type: 'formula', content: 'Mecánica de los producer points', formula: 'RANGO ESTÁNDAR: 3% (productor emergente) → 8% (productor de nombre). BASE DE CÁLCULO: sobre el "dealer price" neto del sello (precio de venta menos costos de distribución). RECOUPMENT: los puntos no se pagan hasta que el artista recupera el adelanto recibido del sello. SOLUCIÓN: la "Letter of Direction" fuerza al sello a pagar los puntos del productor DIRECTAMENTE, sin esperar el recoupment del artista.' },
+      { type: 'list', content: 'Cómo proteger tus producer points en un contrato de sello:', items: [
+        'Negocia siempre los puntos ANTES de ceder el beat al artista, no después de firmado el contrato con el sello.',
+        'Exige una "Letter of Direction" (carta de instrucción) firmada por el sello, autorizando el pago directo al productor independientemente del recoupment del artista.',
+        'Registra el beat con número de isrc antes de la distribución para identificar todas las explotaciones comerciales.',
+        'Tus producer points se aplican sobre el master recording royalty rate del sello — usualmente el 18-22% del dealer price que el sello paga al artista.',
+        'Si eres co-productor, divide los puntos proporcionalmente al trabajo aportado (documentado en el co-production agreement).',
+      ]},
+      { type: 'heading', content: 'El Publishing Split 50/50: Tu Derecho Como Compositor' },
+      { type: 'text', content: 'El productor que crea la melodía de un instrumental no solo cobra producer points del master — también es co-compositor y tiene derecho a una parte del PA-Copyright (Publishing). La norma del gremio establece un reparto 50/50 entre el productor instrumental y el letrista vocal. Si el artista no quiere negociar el split, considera no ceder el beat o cederlo con el split ya acordado por escrito antes de que grabe.' },
+      { type: 'comparison', content: 'Las dos fuentes de ingresos del productor en un sello', tableData: {
+        header: ['Fuente', 'Tipo de derecho', 'Cuándo se paga', 'Porcentaje típico'],
+        rows: [
+          ['Producer Points', 'Master Recording (SR-Copyright)', 'Después del recoupment del artista (sin Letter of Direction)', '3-8% del royalty del master'],
+          ['Publishing Split', 'Composición (PA-Copyright)', 'Directamente desde PROs (SGAE, ASCAP, BMI) sin depender del sello', '50% del publishing de la melodía'],
+        ]
+      }},
+      { type: 'heading', content: 'SGAE: Registro para Productores en España' },
+      { type: 'text', content: 'La Sociedad General de Autores y Editores (SGAE) es la entidad oficial en España que gestiona y recauda los derechos de autor cuando tu música suena en radio, televisión, clubs, restaurantes o cines. Registrar tus beats en SGAE es el mecanismo único para cobrar estas regalías de ejecución pública y proteger legalmente tu obra contra plagios.' },
+      { type: 'list', content: 'Proceso actualizado de registro en SGAE (2025-2026):', items: [
+        'AFILIACIÓN: entra en sgae.es → "Hazte socio" → elige categoría "Autor Musical" (no "Cesionario" ni "Editor" salvo que tengas empresa). El trámite es 100% digital desde 2023.',
+        'FORMATO DE ENTREGA: ya no se requiere notación en pentagrama. SGAE acepta archivos MIDI o MP3 de las obras. Exporta el beat masterizado en MP3 desde tu DAW.',
+        'REGISTRO DE OBRA: en el área privada de sgae.es → "Mis Obras" → "Registrar nueva obra" → sube el MP3, completa título, autores y porcentajes del split.',
+        'PLATAFORMA SHAMUSIC: servicio asociado que agiliza el registro individual de beats y permite protección urgente en menos de 24 horas para distribuciones inminentes.',
+        'ROYALTIES RECURRENTES: una vez registrado, SGAE recauda automáticamente cuando tu obra suena en emisoras nacionales, discotecas, tiendas y medios audiovisuales de España.',
+        'DISTRIBUCIÓN INTERNACIONAL: SGAE tiene acuerdos con más de 140 sociedades en el mundo (ASCAP, BMI, PRS, SACEM). Si tu canción suena en Francia o EE.UU., SGAE recauda en tu nombre y te transfiere el monto.',
+      ]},
+      { type: 'heading', content: 'Plataformas de Samples con Licencia Clara: Alternativa Legal al Muestreo' },
+      { type: 'comparison', content: 'Plataformas de samples legalmente seguros', tableData: {
+        header: ['Plataforma', 'Tipo de catálogo', 'Modelo legal'],
+        rows: [
+          ['Tracklib', 'Música real grabada (soul, jazz, funk de décadas pasadas)', 'Contratos automatizados. Suscripción + porcentaje de regalías transparente. Clearance de master Y publishing en un solo paso.'],
+          ['Splice', 'Loops y one-shots creados por productores modernos', 'Royalty-free via créditos mensuales. Descarga = licencia. Sin clearance adicional para uso comercial.'],
+          ['LANDR Samples', 'Samples de alta calidad generados para uso profesional', 'Suscripción mensual. Todos los samples son libres de regalías para uso comercial y sincronización.'],
+          ['Universal Music for Creators', 'Archivo de Universal Music Group', 'Licencias pre-negociadas para creators digitales. Modelo de revenue share.'],
+        ]
+      }},
+      { type: 'exercise', content: 'EJERCICIO PRÁCTICO: Si estás en España, ve a sgae.es y registra una cuenta (es gratuito). Navega hasta "Mis Obras" y analiza el formulario de registro. Identifica exactamente qué campos completarías para un beat tuyo: título, coautores, porcentajes, género musical. No tienes que registrar nada aún — el objetivo es conocer el proceso antes de que lo necesites urgentemente.' },
+    ],
+    resources: [
+      { type: 'video', title: 'How to Sell Beats Online - BeatStars Licensing Explained', url: 'https://www.youtube.com/watch?v=gHt_yTwNAiM', description: 'Guía completa de venta de beats en BeatStars: tipos de licencias, precios y configuración', duration: '30 min' },
+      { type: 'video', title: 'Producer Points Explained - Music Industry Contracts', url: 'https://www.youtube.com/watch?v=kI7RU4MbWKQ', description: 'Cómo negociar producer points con sellos discográficos: Letter of Direction y recoupment explicados', duration: '25 min' },
+      { type: 'document', title: 'SGAE - Registro de obras musicales', url: 'https://www.sgae.es/', description: 'Portal oficial de la SGAE para registro de obras y gestión de derechos en España' },
+      { type: 'document', title: 'BeatStars - Plataforma de venta de beats', url: 'https://www.beatstars.com/', description: 'La plataforma de beat leasing más grande del mundo: configura tu tienda y vende licencias' },
+      { type: 'document', title: 'Tracklib - Samples con clearance legal', url: 'https://www.tracklib.com/', description: 'Muestreo legal de música real: clearance de master y publishing en un solo paso' },
+    ]
+  },
+]
+
+const ALL_PRODUCTION_LESSONS: Lesson[] = [...PRODUCTION_LESSONS, ...PRODUCTION_LESSONS_ADVANCED]
+
 // ==================== QUIZ QUESTIONS ====================
 export const PRODUCTION_QUIZ: QuizQuestion[] = [
   {
@@ -1364,11 +1623,11 @@ export const PRODUCTION_QUIZ: QuizQuestion[] = [
 
 // Helper functions
 export function getProductionLessonById(id: string): Lesson | undefined {
-  return PRODUCTION_LESSONS.find(lesson => lesson.id === id)
+  return ALL_PRODUCTION_LESSONS.find(lesson => lesson.id === id)
 }
 
 export function getProductionLessonsByLevel(level: string): Lesson[] {
-  return PRODUCTION_LESSONS.filter(lesson => lesson.level === level)
+  return ALL_PRODUCTION_LESSONS.filter(lesson => lesson.level === level)
 }
 
 export function getProductionQuizByLevel(level: string): QuizQuestion[] {

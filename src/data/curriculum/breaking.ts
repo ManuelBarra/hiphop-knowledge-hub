@@ -2339,6 +2339,388 @@ export const BREAKING_LESSONS: Lesson[] = [
   }
 ]
 
+  // ==================== LECCIONES DEL TRATADO PROFESIONAL ====================
+  {
+    id: 'breaking-godowns',
+    title: 'Go-Downs: El Arte de la Transición al Suelo',
+    description: 'Los go-downs o drops son los movimientos que definen la calidad de un breaker. Domina Kneedrop, Spindown y Propeller Kick para transiciones fluidas e impactantes.',
+    duration: '40 min',
+    xpReward: 80,
+    level: 'Writer',
+    category: 'tecnica',
+    prerequisites: ['breaking-toprock', 'breaking-footwork'],
+    estimatedPracticeTime: '3-4 semanas',
+    practicalExercises: [
+      {
+        id: 'godown-kneedrop',
+        type: 'physical',
+        title: 'Kneedrop diario',
+        instructions: 'Practica el kneedrop desde Indian Step durante 10 minutos diarios. El objetivo es que la rodilla aterrice en silencio — sin golpe — y que el movimiento continúe sin pausa hacia el footwork.',
+        duration: '10 min',
+        frequency: 'diario',
+        verificationMethod: 'self'
+      }
+    ],
+    content: [
+      { type: 'heading', content: 'Por Qué los Go-Downs Definen al Breaker' },
+      { type: 'diagram', content: 'Go-Downs y transiciones al suelo en Breaking: Kneedrop, Spindown y Propeller Kick', imageUrl: 'https://img.youtube.com/vi/HvXnbYqkA50/maxresdefault.jpg' },
+      { type: 'text', content: 'Los go-downs o drops son los movimientos que permiten la transición fluida del nivel de pie (toprock) al nivel de suelo (footwork). Una formación profesional debe enfatizar que la calidad de un breaker se mide especialmente por la audacia y limpieza de estas transiciones. El objetivo técnico es descender sin interrumpir el flujo rítmico ni comprometer la integridad articular.' },
+      { type: 'video_embed', content: 'Go-Downs en Breaking: técnica de transición del toprock al footwork sin perder el ritmo', videoId: 'HvXnbYqkA50' },
+      { type: 'text', content: 'El error más común de los principiantes es tratar el go-down como una "parada" entre toprock y footwork. En breaking de nivel avanzado, el go-down es en sí mismo una declaración artística: es el momento en que tu cuerpo decide "entrar en el suelo" y esa decisión debe ser musical, audaz y técnicamente limpia. Los jueces del sistema Trivium evalúan las transiciones como indicadores directos del dominio de los 4 fundamentos.' },
+      { type: 'heading', content: 'El Kneedrop: El Go-Down Fundamental' },
+      { type: 'text', content: 'El Kneedrop es el go-down base que todo breaker debe dominar antes de aprender cualquier otro. La mecánica es aparentemente simple: desde el toprock, desciendes deslizando una rodilla al suelo mientras el otro pie permanece plantado como pivote. La dificultad real reside en que el movimiento debe ser completamente musical — la rodilla debe aterrizar exactamente en un acento del beat — y que el flujo hacia el footwork debe comenzar inmediatamente sin pausa.' },
+      { type: 'list', content: 'Mecánica detallada del Kneedrop:', items: [
+        'Posición inicial: Indian Step o cualquier paso de toprock en su fase lateral.',
+        'El descenso: Doblar la rodilla activa hacia adelante mientras el cuerpo desciende diagonalmente.',
+        'Aterrizaje: La rodilla toca el suelo de forma controlada — sin golpe, sin ruido. La espinilla se convierte en el nuevo apoyo.',
+        'Pivot de mano: La mano del mismo lado de la rodilla aterriza simultáneamente para distribuir el peso.',
+        'Transición inmediata: Sin pausa, el pie libre comienza el primer movimiento del 6-step. La rodilla y la mano forman el nuevo sistema de apoyo del downrock.',
+        'Musicalidad: El aterrizaje debe coincidir con el snare o el kick del beat. Un kneedrop fuera de tiempo delata falta de musicalidad.'
+      ]},
+      { type: 'heading', content: 'El Spindown: Entrada Girada con Impacto Visual' },
+      { type: 'text', content: 'El Spindown introduce un elemento de rotación al go-down, creando mayor espectacularidad y complejidad visual. El cuerpo realiza media o una rotación completa mientras desciende al suelo, aterrizando directamente en una posición de downrock o freeze.' },
+      { type: 'glossary', content: 'Variantes de go-down de mayor a menor complejidad', glossaryTerms: [
+        { term: 'Kneedrop básico', definition: 'Descenso directo de pie a rodilla. El go-down más accesible y musical. Base obligatoria antes de cualquier otra transición.' },
+        { term: 'Spindown (media vuelta)', definition: 'Desde el toprock, el cuerpo gira 180° mientras desciende al suelo. Aterriza en posición de downrock mirando en dirección opuesta a la de inicio.' },
+        { term: 'Propeller Kick (patada hélice)', definition: 'Un go-down de alto impacto donde una pierna ejecuta una trayectoria circular amplia (barrido) mientras el cuerpo desciende. Crea un gran arco visual antes de tocar el suelo. Requiere flexibilidad de cadera.' },
+        { term: 'Suicide Drop', definition: 'El go-down más dramático: el cuerpo cae de pie directamente hacia el suelo sin amortiguación aparente, aterrizando en espalda o costado. Extremo impacto visual. Requiere técnica avanzada de absorción de impacto.' },
+        { term: 'Corkscrew Down', definition: 'Rotación en espiral completa mientras se desciende. El cuerpo realiza más de 360° de rotación antes de llegar al suelo. Nivel avanzado.' },
+      ]},
+      { type: 'heading', content: 'El Propeller Kick: Barrido con Narrativa' },
+      { type: 'text', content: 'El Propeller Kick es el go-down con mayor presencia espacial de los tres fundamentales. La pierna activa describe una trayectoria circular amplia — como una hélice — que ocupa el espacio alrededor del cuerpo mientras este desciende al suelo. Este movimiento "limpia el espacio" visualmente antes de entrar al downrock, comunicando al rival y a los jueces que el breaker no solo controla su cuerpo sino que domina el espacio alrededor de él.' },
+      { type: 'comparison', content: 'Comparativa de los tres go-downs fundamentales', tableData: {
+        header: ['Go-Down', 'Dificultad técnica', 'Impacto visual', 'Musicalidad ideal', 'Requisito físico'],
+        rows: [
+          ['Kneedrop', 'Baja', 'Media', 'Snare o kick de beat', 'Flexibilidad básica de rodilla'],
+          ['Spindown', 'Media', 'Alta', 'Drop o cambio de sección', 'Core estable, sentido de rotación'],
+          ['Propeller Kick', 'Media-Alta', 'Muy alta', 'Acento fuerte, cambio de frase', 'Flexibilidad de cadera, amplitud de movimiento'],
+        ]
+      }},
+      { type: 'heading', content: 'La Secuencia Completa: Toprock → Go-Down → Footwork' },
+      { type: 'text', content: 'El go-down no es un movimiento aislado: es el conector entre dos mundos. Un breaker técnicamente completo puede ejecutar esta secuencia sin que haya ninguna interrupción perceptible en el flujo rítmico. La música no se detiene, el breaker no se detiene — solo cambia de nivel.' },
+      { type: 'practice_routine', content: 'Plan de práctica de go-downs por semana', routineItems: [
+        { step: 'Días 1-7 — Kneedrop aislado', duration: '15 min diarios', notes: 'Kneedrop desde Indian Step. Aterrizaje silencioso. Conectar con el snare. Sin continuar al footwork todavía.' },
+        { step: 'Días 8-14 — Kneedrop → 6-step completo', duration: '20 min diarios', notes: 'La rodilla aterriza y el 6-step empieza inmediatamente. Sin pausa de un frame. Grábate.' },
+        { step: 'Días 15-21 — Spindown básico', duration: '20 min diarios', notes: 'Media rotación lenta primero. Identificar dónde aterrizan las manos. Progresión de velocidad.' },
+        { step: 'Días 22-28 — Propeller Kick', duration: '20 min diarios', notes: 'Amplitud de la pierna activa. La trayectoria circular debe ser visible y limpia antes del descenso.' },
+      ]},
+      { type: 'warning', content: 'Los go-downs incorrectos generan un impacto acumulativo en rodillas, muñecas y escafoides. Practica siempre sobre superficie de madera o tatami con buena amortiguación. El linóleo duro causa lesiones de menisco a largo plazo. Nunca practiques go-downs sobre concreto sin protecciones.' },
+      { type: 'tip', content: 'La señal de que tu go-down es musical: cuando otra persona puede adivinar qué go-down vas a hacer escuchando solo la música. Si tus go-downs siempre ocurren en los mismos acentos del beat, el público puede "predecirlos" en el buen sentido — esa anticipación es lo que crea el impacto emocional del momento.' },
+      { type: 'exercise', content: 'EJERCICIO DE MUSICALIDAD: Toma "Think (About It)" de Lyn Collins. Esta es una de las canciones con el breakbeat más claro de la historia del breaking. Practica go-downs durante 3 minutos completos de la canción: cada vez que cae el snare, ejecuta un go-down diferente. El objetivo es hacer el go-down ANTES del snare — anticipar el beat — no después de escucharlo. Grábate y analiza si aterrizas en el acento o tarde.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Breaking Go-Downs Tutorial: Kneedrop, Spindown y Propeller', url: 'https://www.youtube.com/watch?v=HvXnbYqkA50', description: 'Tutorial de go-downs y transiciones del toprock al downrock en breaking' },
+      { type: 'video', title: 'Breaking Footwork: 6-step y Transiciones Fundamentales', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Cómo conectar go-downs con footwork de forma fluida y musical' }
+    ]
+  },
+
+  {
+    id: 'breaking-nutricion',
+    title: 'Nutrición y Bioenergética del B-Boy Profesional',
+    description: 'Plan nutricional completo para el rendimiento en breaking: distribución de macronutrientes, micronutrientes críticos, hidratación y el timing de la nutrición antes y después del entrenamiento.',
+    duration: '35 min',
+    xpReward: 70,
+    level: 'King',
+    category: 'practica',
+    prerequisites: ['breaking-fisiologia'],
+    content: [
+      { type: 'heading', content: 'El Breaking Exige una Nutrición de Atleta de Alto Rendimiento' },
+      { type: 'diagram', content: 'Nutrición para B-Boys: plan de macronutrientes y timing para rendimiento óptimo', imageUrl: 'https://img.youtube.com/vi/atRgAuBLM5Q/maxresdefault.jpg' },
+      { type: 'text', content: 'La dieta de un breaker profesional no difiere de la de un atleta de alto rendimiento. El bajo aporte energético (LEA — Low Energy Availability) es una preocupación común en la comunidad del breaking que puede derivar en fatiga crónica, mayor riesgo de fracturas por estrés y deterioro técnico gradual. Un b-boy que entrena 2-3 horas diarias sin cubrir sus requerimientos calóricos pierde músculo, reduce la densidad ósea y aumenta exponencialmente el riesgo de lesiones de muñeca y escafoides.' },
+      { type: 'video_embed', content: 'El breaking como deporte olímpico: demandas físicas y preparación atlética', videoId: 'atRgAuBLM5Q' },
+      { type: 'heading', content: 'Distribución de Macronutrientes: La Base del Rendimiento' },
+      { type: 'comparison', content: 'Requerimientos de macronutrientes para el B-Boy de entrenamiento intensivo', tableData: {
+        header: ['Macronutriente', 'Requerimiento diario', 'Función en el breaking', 'Fuentes recomendadas'],
+        rows: [
+          ['Carbohidratos', '3-5 g por kg de peso corporal', 'Combustible primario del glucógeno muscular — el que alimenta los rounds de alta intensidad y los power moves explosivos', 'Arroz integral, quinoa, avena, boniato, frutas, pan de centeno'],
+          ['Proteínas', '1.2-1.7 g por kg de peso corporal', 'Síntesis y reparación muscular después de sesiones de freezes, headspins y entrenamiento isométrico intenso', 'Pollo, pavo, pescado azul, huevos, legumbres, yogur griego, tofu'],
+          ['Grasas saludables', '20-35% de las calorías totales', 'Producción hormonal (testosterona), absorción de vitaminas liposolubles, anti-inflamatorio para articulaciones', 'Aguacate, aceite de oliva virgen extra, frutos secos, semillas de chía, salmón'],
+        ]
+      }},
+      { type: 'heading', content: 'Micronutrientes Críticos: Los que Más se Olvidan' },
+      { type: 'text', content: 'Los micronutrientes son los nutrientes que más se descuidan en la dieta del bailarín/atleta urbano. Sin embargo, son directamente responsables de la salud ósea (crítica en un deporte con tanto impacto articular), de la recuperación muscular y de la función neurológica necesaria para la coordinación de movimientos complejos.' },
+      { type: 'list', content: 'Micronutrientes críticos para el B-Boy y sus fuentes:', items: [
+        'Hierro: Transporte de oxígeno a los músculos durante los rounds de alta intensidad. Deficiencia = fatiga crónica inexplicable. Fuentes: carne magra de res, espinacas, lentejas, semillas de calabaza. Consumir con vitamina C para aumentar absorción.',
+        'Calcio: Densidad ósea — directamente relacionada con el riesgo de fracturas de escafoides y muñeca. Fuentes: yogur griego, leche, sardinas con espinas, brócoli, almendras.',
+        'Vitamina D: Absorción del calcio y función muscular. Los breakers que entrenan en interiores constantemente son propensos a deficiencia. Fuentes: exposición solar 15-20 min diarios, salmón, huevos, suplementación si es necesario.',
+        'Vitamina C: Síntesis de colágeno — directamente relacionada con la salud de tendones y ligamentos. Crítica para la recuperación de muñecas y tobillos. Fuentes: kiwi, naranja, pimiento rojo, fresas.',
+        'Vitamina E: Antioxidante muscular que reduce el daño por radicales libres del ejercicio intenso. Fuentes: aceite de girasol, almendras, avellanas, espinacas.',
+        'Magnesio: Relajación muscular y prevención de calambres durante sesiones largas. Fuentes: plátano, chocolate negro (+70%), legumbres, semillas de girasol.'
+      ]},
+      { type: 'heading', content: 'Hidratación: La Variable Más Subestimada' },
+      { type: 'text', content: 'Una deshidratación de apenas el 2% del peso corporal reduce el rendimiento cognitivo y físico en un 10-20%. Para un breaker, esto se traduce en pérdida de coordinación en movimientos complejos, aumento del tiempo de reacción en batallas y mayor riesgo de calambres durante windmills o headspins prolongados.' },
+      { type: 'formula', content: 'Protocolo de hidratación para sesiones de entrenamiento', formula: 'Base diaria: 3-4 litros de agua. Añadir 0.5L por cada hora de entrenamiento intenso. Bebida de rehidratación casera para sesiones >90 min: 1 litro de agua + 6 cucharaditas de azúcar + ½ cucharadita de sal. Esta fórmula previene calambres y mantiene el equilibrio electrolítico sin necesidad de bebidas deportivas industriales costosas.' },
+      { type: 'heading', content: 'Timing de la Nutrición: Cuándo Comer es Tan Importante Como Qué Comer' },
+      { type: 'comparison', content: 'Plan de nutrición pericompetición', tableData: {
+        header: ['Momento', 'Objetivo', 'Qué comer', 'Qué evitar'],
+        rows: [
+          ['3-4 horas antes de entrenar', 'Carga de glucógeno muscular completa', 'Comida principal: arroz + proteína + verduras. Porción moderada de grasas saludables.', 'Alimentos muy ricos en grasa o fibra — enlentecen el vaciado gástrico y pueden causar malestar durante power moves.'],
+          ['30-60 min antes de entrenar', 'Energía rápida sin saturar el estómago', 'Plátano, tostada con mantequilla de cacahuete, barrita de granola sin azúcar añadido, dátiles', 'Comidas copiosas. El estómago lleno durante headspins o windmills causa náuseas garantizadas.'],
+          ['Durante la sesión (>90 min)', 'Mantener glucemia estable', 'Agua + pequeños aportes de carbohidratos rápidos: plátano, gel energético, fruta seca', 'Bebidas muy azucaradas o procesadas que causan pico/bajada de glucosa.'],
+          ['Ventana post-entrenamiento (0-60 min)', 'Síntesis de proteína muscular + reposición de glucógeno', 'Batido de proteínas con leche + plátano, yogur griego con granola y frutas, leche con chocolate', 'Saltarse la comida post-entrenamiento — es el error que más retrasa la recuperación.'],
+          ['Noche (2-3h antes de dormir)', 'Recuperación nocturna y síntesis proteica durante el sueño', 'Proteína de absorción lenta: caseína, requesón, yogur griego, leche templada', 'Carbohidratos simples o azúcar — interfieren con las hormonas de recuperación nocturna.'],
+        ]
+      }},
+      { type: 'heading', content: 'Casos Específicos: Competición y Torneos Multi-Ronda' },
+      { type: 'text', content: 'El día de un torneo es nutricional y logísticamente diferente al día de entrenamiento normal. Los breakers tienen que gestionar múltiples rondas con intervalos de descanso variables, frecuentemente en entornos donde el acceso a comida de calidad es limitado.' },
+      { type: 'list', content: 'Protocolo nutricional para el día de competición:', items: [
+        'Desayuno 3-4h antes: Carbohidratos complejos (avena, pan integral) + proteína moderada (huevos, yogur). Nada experimental — solo lo que tu cuerpo conoce.',
+        'Snack entre rondas: Plátano + agua. Simple, rápido de digerir, no satura el estómago.',
+        'Hidratación constante: Beber pequeños sorbos entre rondas incluso si no tienes sed. La sed ya indica deshidratación iniciada.',
+        'Evitar azúcar procesada: Las bebidas energéticas o refrescos generan un pico de glucosa seguido de bajada que puede coincidir exactamente con tu ronda de semifinales.',
+        'Post-competición: Independientemente del resultado, comer dentro de los 60 minutos posteriores al último round. El cuerpo necesita recuperación aunque la mente esté en otro lugar.'
+      ]},
+      { type: 'tip', content: 'El "peso de combate" en breaking: muchos b-boys jóvenes intentan adelgazar para mejorar su relación peso/potencia. Esto es correcto en teoría, pero el método importa. Perder peso mediante restricción calórica severa deteriora la masa muscular y aumenta el riesgo de lesión. La composición corporal óptima se logra con entrenamiento progresivo + nutrición adecuada, no con dietas restrictivas.' },
+      { type: 'exercise', content: 'EJERCICIO PRÁCTICO: Durante una semana, lleva un diario nutricional simple. Escribe qué comes 1-2 horas antes de cada sesión de breaking y cómo te sientes durante la sesión (energía, calambres, concentración). Al final de la semana, identifica si hay correlaciones claras. Esta es la única manera de personalizar el protocolo nutricional a tu metabolismo específico.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Breaking como Deporte Olímpico: Preparación Física y Nutricional', url: 'https://www.youtube.com/watch?v=atRgAuBLM5Q', description: 'Demandas físicas del breaking de élite y su implicación nutricional' },
+      { type: 'document', title: 'ISSN - Nutrición Deportiva para Artes Marciales y Deportes de Combate', url: 'https://jissn.biomedcentral.com/', description: 'Journal of the International Society of Sports Nutrition — estudios sobre suplementación y nutrición de rendimiento' }
+    ]
+  },
+
+  {
+    id: 'breaking-etica-cypher',
+    title: 'Ética y Protocolo del Cypher: Las Reglas No Escritas',
+    description: 'El código de conducta que rige el cypher y la batalla de breaking. No tocar al oponente, el biting, el call-out y el respeto como valor supremo de la cultura.',
+    duration: '30 min',
+    xpReward: 65,
+    level: 'Writer',
+    category: 'historia',
+    prerequisites: ['breaking-historia'],
+    content: [
+      { type: 'heading', content: 'El Respeto Como Arquitectura Cultural' },
+      { type: 'diagram', content: 'Cultura del cypher: etiqueta, respeto y reglas no escritas del breaking', imageUrl: 'https://img.youtube.com/vi/Y8IUMLIkPaI/maxresdefault.jpg' },
+      { type: 'text', content: 'El breaking nació como alternativa a la violencia. El cypher — el círculo de baile donde ocurre la batalla — es un espacio sagrado gobernado por un código de conducta que ningún reglamento oficial escribe completamente pero que todo b-boy auténtico internaliza. Estas reglas no son arbitrarias: son el resultado de décadas de negociación cultural entre comunidades que usaban el baile como sustituto del conflicto físico. Violarlas no solo es una falta de respeto — es no entender la esencia de lo que estás haciendo.' },
+      { type: 'video_embed', content: 'Battle Skills 101: cómo comportarse y responder en una batalla de Breaking', videoId: 'Y8IUMLIkPaI' },
+      { type: 'heading', content: 'Las Cuatro Reglas Fundamentales del Cypher' },
+      { type: 'list', content: 'Reglas no escritas que todo b-boy debe conocer e internalizar:', items: [
+        '1. NO TOCAR AL OPONENTE: Cualquier contacto físico violento o agresivo está prohibido y resulta en descalificación inmediata. Más importante aún: el contacto involuntario o accidental debe ser reconocido inmediatamente con un gesto de respeto. El cypher es un espacio de combate simbólico — la fuerza física real lo destruye.',
+        '2. NO ACAPARAR EL ESPACIO: El cypher es un lugar de intercambio colectivo. Entrar, ejecutar tu ronda con intensidad total, y salir para que el flujo continúe. Un b-boy que monopoliza el centro impidiendo que otros entren no entiende el cypher — y se gana el rechazo de toda la comunidad.',
+        '3. PROHIBICIÓN DEL BITING: Copiar el estilo, los movimientos firma o las secuencias específicas de otro breaker en una batalla es considerado la falta más grave contra la integridad de la danza. El biting en una batalla equivale al plagio en la escritura — se penaliza con la pérdida inmediata de respeto de la comunidad, independientemente de quién lo haya visto o no.',
+        '4. RESPUESTA AL CALL-OUT: En una batalla de desafío espontáneo (call-out), se debe respetar el turno y no interrumpir a los que están en el centro hasta que el reto concluya. Responder a un call-out es obligatorio; ignorarlo es señal de cobardía o de que el b-boy no está preparado para el nivel que afirma tener.'
+      ]},
+      { type: 'heading', content: 'El Biting: La Falta Imperdonable' },
+      { type: 'text', content: 'El biting merece una explicación extendida porque es el concepto más malentendido por los principiantes. Existe una diferencia fundamental entre estudiar el estilo de otro b-boy (completamente aceptable y necesario) y replicar sus movimientos firma en una batalla (inaceptable). La primera es educación; la segunda es robo.' },
+      { type: 'comparison', content: 'Estudio del estilo vs. biting: la línea que separa ambos', tableData: {
+        header: ['Acción', '¿Es biting?', 'Por qué', 'Ejemplo'],
+        rows: [
+          ['Practicar el windmill de un b-boy admirado para desarrollar el tuyo propio', 'No', 'Aprendizaje técnico legítimo. El windmill no pertenece a nadie.', 'Estudiar los windmills de Ronnie para mejorar la técnica propia.'],
+          ['Usar el mismo acento musical característico de otro b-boy en un cypher casual', 'Zona gris', 'Depende de la intención y el contexto. En cypher casual: aprendizaje. En batalla: cuestionable.', 'Copiar el "freeze con mirada fija al rival" de Menno.'],
+          ['Ejecutar la secuencia de movimientos firma de otro b-boy en una batalla directa contra él', 'Biting flagrante', 'Es apropiarte del lenguaje propio de otra persona para derrotarla. La peor forma de deshonestidad.', 'Usar la combinación característica de footwork de Ken Swift en una batalla contra Ken Swift.'],
+          ['Referenciar conscientemente un movimiento para "responder" al rival que lo acaba de hacer', 'No — es battle mode', 'Responder al vocabulario del rival con el mismo vocabulario pero superándolo es táctica de batalla honorable.', 'El rival hace un airchair → tú haces un airchair más limpio inmediatamente después.'],
+        ]
+      }},
+      { type: 'heading', content: 'El Call-Out: El Desafío Directo' },
+      { type: 'text', content: 'El call-out es el momento en que un b-boy señala directamente a otro en el cypher, iniciando una batalla improvisada sin formato oficial. Es uno de los gestos culturales más cargados de significado en el breaking: estás diciendo públicamente "creo que puedo superarte". Esta afirmación tiene consecuencias: si el que recibe el call-out acepta y gana, su estatus sube. Si el que lo hace pierde, debe hacerlo con gracia.' },
+      { type: 'list', content: 'Protocolo del call-out:', items: [
+        'El desafiante entra al cypher y señala claramente al retado — contacto visual directo, gesto explícito.',
+        'El retado tiene la opción de aceptar (entrando al cypher a responder) o declinar (asintiendo con la cabeza y apartándose).',
+        'Declinar un call-out es culturalmente aceptable si hay una razón legítima (lesión, incompatibilidad de niveles obvios) pero reduce el estatus social del que declina.',
+        'El desafiante ejecuta su ronda primero. El retado responde. El público del cypher decide informalmente quién ganó.',
+        'Al final de la batalla, ambos deben saludarse — choque de puños, abrazo — independientemente del resultado. El respeto post-batalla es obligatorio.'
+      ]},
+      { type: 'heading', content: 'La Actitud en el Cypher: Confianza vs. Arrogancia' },
+      { type: 'text', content: 'Existe una diferencia capital entre la confianza — que es una fortaleza en la batalla — y la arrogancia, que es una falta de respeto hacia la comunidad. La confianza significa que entras al cypher sabiendo lo que vales, que ejecutas con plena convicción, que no te disculpas por ocupar el espacio. La arrogancia significa despreciar a otros b-boys, reírse de los errores del rival, o actuar como si las reglas del cypher no aplicasen a ti.' },
+      { type: 'quote', content: '"El breaking nos enseñó que puedes ser el más duro de la sala sin tener que demostrar que eres el más duro de la sala. Tu baile lo demuestra. Las palabras sobran." — Crazy Legs, Rock Steady Crew' },
+      { type: 'tip', content: 'La mejor manera de aprender el protocolo del cypher no es leerlo sino vivirlo. Ve a cyphers locales sin competir las primeras veces: solo observa. Observa quién es respetado y por qué. Observa cómo entran los breakers más experimentados, cómo se saludan, cómo responden a los call-outs. El protocolo se absorbe por osmosis cultural antes de que sea necesario aplicarlo.' },
+      { type: 'exercise', content: 'EJERCICIO CULTURAL: La próxima vez que asistas a un cypher o jam de breaking, proponte documentar 5 momentos donde se aplica el protocolo cultural: un saludo post-batalla, una respuesta a un call-out, un momento donde alguien da espacio para que otro entre, un elogio a un rival después de un movimiento bien ejecutado. Escribe qué gestos específicos se usaron para comunicar respeto. Esto es etnografía de la cultura — la base del conocimiento auténtico.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Battle Skills 101: Cypher Etiquette y Cómo Responder en Batalla', url: 'https://www.youtube.com/watch?v=Y8IUMLIkPaI', description: 'Fundamentos del comportamiento correcto en el cypher y la batalla' },
+      { type: 'video', title: 'Historia del Breaking: La Cultura del Cypher Explicada', url: 'https://www.youtube.com/watch?v=GTMtoye9UCY', description: 'Contexto cultural del cypher desde sus orígenes en el Bronx' }
+    ]
+  },
+
+  {
+    id: 'breaking-espana',
+    title: 'El Breaking en España: De las Bases Americanas a París 2024',
+    description: 'Historia del breaking ibérico: la llegada del hip hop a través de las bases militares estadounidenses, la construcción de la escena local y los referentes españoles en la élite mundial.',
+    duration: '35 min',
+    xpReward: 70,
+    level: 'Writer',
+    category: 'historia',
+    prerequisites: ['breaking-historia'],
+    content: [
+      { type: 'heading', content: 'El Camino del Bronx a la Península Ibérica' },
+      { type: 'diagram', content: 'Historia del Hip Hop en España: llegada del breaking y la cultura urbana', imageUrl: 'https://img.youtube.com/vi/GTMtoye9UCY/maxresdefault.jpg' },
+      { type: 'text', content: 'La historia del breaking en España no puede entenderse sin su contexto geopolítico específico. A diferencia de la mayoría de países europeos donde la cultura hip hop llegó a través de los medios de comunicación, en España tuvo un vector único: las bases militares estadounidenses. Las bases de Torrejón de Ardoz (Madrid), Morón de la Frontera (Sevilla) y Rota (Cádiz) albergaban miles de militares y sus familias, muchos de ellos afroamericanos y latinos que habían crecido rodeados de la cultura hip hop neoyorquina.' },
+      { type: 'video_embed', content: 'Historia del Hip Hop y el Breaking: del Bronx a España', videoId: 'GTMtoye9UCY' },
+      { type: 'heading', content: 'Las Bases Militares: El Primer Epicentro (1983-1988)' },
+      { type: 'text', content: 'A principios de los años 80, los soldados jóvenes de las bases de Torrejón y Rota comenzaron a organizar block parties en los alrededores de las instalaciones que replicaban lo que conocían del Bronx y del sur de los Ángeles. Los jóvenes españoles de los barrios adyacentes — muchos de ellos de comunidades marginales en los extrarradios de Madrid y Cádiz — observaban y aprendían. Esta transmisión directa, de persona a persona, sin intermediarios mediáticos, garantizó que el breaking llegara a España con su dimensión cultural intacta, no como un producto de entretenimiento sino como una forma de vida.' },
+      { type: 'text', content: 'El programa de televisión "La edad de Oro" (1983-1985), emitido por TVE y dirigido por Paloma Chamorro, fue el primer escaparate televisivo del hip hop en España. Su impacto fue extraordinario: jóvenes de Madrid, Barcelona, Bilbao y Valencia vieron por primera vez a b-boys actuando, a DJs scratching y a MCs rimando. Para muchos, fue el momento fundacional. La generación que creció viendo "La edad de Oro" construyó la primera escena hip hop española.' },
+      { type: 'timeline', content: 'Cronología del breaking en España', timelineEvents: [
+        { year: 1983, event: '"La edad de Oro" en TVE retransmite actuaciones de b-boys y DJs. Primera exposición masiva del hip hop en España.' },
+        { year: 1984, event: 'Formación de las primeras crews en Madrid y Barcelona. Los barrios de Vallecas, Carabanchel y el área metropolitana de Madrid son los primeros epicentros.' },
+        { year: 1986, event: 'Creación de las primeras asociaciones culturales de hip hop en España. El breaking se organiza institucionalmente por primera vez.' },
+        { year: 1990, event: 'Participación de breakers españoles en las primeras ediciones de Battle of the Year (Alemania). La escena española entra en contacto con el circuito europeo.' },
+        { year: 1995, event: 'Explosión de las academias de breaking en las grandes ciudades. El hip hop se enseña por primera vez en formato de escuela.' },
+        { year: 2000, event: 'Los b-boys españoles comienzan a aparecer en campeonatos europeos. Surge la primera generación que compite a nivel internacional con regularidad.' },
+        { year: 2018, event: 'El breaking entra en los Juegos Olímpicos de la Juventud (Buenos Aires). Los federados españoles inician el proceso de integración en el sistema WDSF.' },
+        { year: 2024, event: 'Breaking en los Juegos Olímpicos de París. España tiene representación oficial en el proceso clasificatorio olímpico.' }
+      ]},
+      { type: 'heading', content: 'La Geografía del Breaking Español' },
+      { type: 'text', content: 'El breaking en España no se desarrolló de forma homogénea. Cada región desarrolló una identidad propia influenciada por su contexto social y cultural específico.' },
+      { type: 'list', content: 'Los epicentros regionales del breaking en España:', items: [
+        'Madrid: El epicentro histórico. Comunidades de Vallecas, Carabanchel y Villaverde fueron los primeros territorios donde el breaking arraigó. La influencia de las bases militares cercanas (Torrejón) fue directa. La escena madrileña mezcló desde el principio influencias americanas directas con la cultura obrera del extrarradio.',
+        'Cataluña: Barcelona desarrolló una escena que integró rápidamente las influencias europeas (especialmente alemanas y francesas) con la cultura latinoamericana presente en la ciudad. El festival Sonar y la escena electronic también influyeron en cómo el breaking se desarrolló allí — más orientado al performance artístico.',
+        'País Vasco: La escena vasca, influenciada por el movimiento punk/rock que ya existía en la región, desarrolló un breaking especialmente comprometido políticamente. La cultura hip hop vasca siempre tuvo una dimensión de identidad cultural propia que se expresó también en el breaking.',
+        'Valencia y la Comunitat Valenciana: Con acceso al puerto y más conexión con el Mediterráneo, la escena valenciana absorbió influencias de la escena italiana y francesa, desarrollando un estilo con fuerte componente visual y artístico.'
+      ]},
+      { type: 'heading', content: 'El Breaking Iberoamericano y la Conexión Latinoamericana' },
+      { type: 'text', content: 'La relación entre el breaking español y el latinoamericano es de influencia bidireccional. En los años 90, la comunidad latinoamericana que emigraba a España — especialmente de Ecuador, Colombia, República Dominicana y Perú — trajo sus propias tradiciones de danza urbana y enriqueció la escena local. Barrios como Lavapiés en Madrid se convirtieron en puntos de fusión donde el breaking interactuaba con el reggaetón, la salsa y la cumbia, produciendo un estilo distintivamente iberoamericano que mezcla el vocabulario técnico del breaking con la musicalidad latina.' },
+      { type: 'heading', content: 'La Profesionalización: De la Calle a la Academia y al Olimpismo' },
+      { type: 'text', content: 'La entrada del breaking en los Juegos Olímpicos generó en España un proceso de institucionalización acelerado. La Federación Española de Danzas y Bailes Deportivos (FEDBD) asumió la tutela del breaking como disciplina deportiva, creando un sistema de competición nacional que alimenta el proceso clasificatorio olímpico. Este proceso es polémico dentro de la comunidad breaking española: muchos breakers de la generación fundacional ven la federación deportiva como una amenaza a la autenticidad cultural, mientras que los más jóvenes ven en el olimpismo una oportunidad de profesionalización y reconocimiento.' },
+      { type: 'quote', content: '"El breaking llegó a España de la mano de soldados americanos y de películas de VHS. Pero lo que se construyó aquí, con nuestros barrios y nuestra música, ya es nuestro. El breaking español tiene su propio ADN." — Testimonio de un b-boy de la primera generación, Madrid, 1997.' },
+      { type: 'tip', content: 'Para comprender el breaking iberoamericano en profundidad, busca las jams y cyphers locales de tu ciudad. La historia oral del breaking — los relatos de los b-boys de la primera generación sobre cómo llegó la cultura a su barrio — es insustituible y complementa cualquier información escrita o audiovisual.' },
+      { type: 'exercise', content: 'INVESTIGACIÓN LOCAL: Investiga la historia del breaking en tu ciudad o región. Preguntas guía: ¿Cuándo llegó el breaking? ¿Quiénes fueron los primeros b-boys? ¿Qué espacios (parques, centros cívicos, calles) fueron los primeros cyphers? Si puedes, entrevista a un b-boy de la primera generación local — su testimonio oral es historia viva que no aparece en ningún libro.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Historia del Hip Hop en España: La Edad de Oro y la Escena Urbana', url: 'https://www.youtube.com/watch?v=GTMtoye9UCY', description: 'Contexto histórico del hip hop y el breaking en España desde los años 80' },
+      { type: 'documentary', title: 'Hip Hop 50 - El Movimiento Global', url: 'https://www.youtube.com/watch?v=atRgAuBLM5Q', description: 'Documental sobre la expansión global del hip hop y cómo llegó a Europa e Iberoamérica' }
+    ]
+  },
+
+  {
+    id: 'breaking-menno-psicologia',
+    title: 'La Psicología de Élite: El Battle Breakthrough de Menno',
+    description: 'Las herramientas mentales del b-boy más laureado del mundo: Memory Castle, Targeting, gestión de la energía en torneos largos y el arte de pescar movimientos desde el error.',
+    duration: '40 min',
+    xpReward: 100,
+    level: 'Legend',
+    category: 'profesional',
+    prerequisites: ['breaking-batalla-estrategia', 'breaking-trivium'],
+    content: [
+      { type: 'heading', content: 'El Campeón No es Solo el Más Técnico' },
+      { type: 'diagram', content: 'Bboy Menno: preparación mental y estrategia de élite para campeonatos mundiales de breaking', imageUrl: 'https://img.youtube.com/vi/xVa7INgVdBs/maxresdefault.jpg' },
+      { type: 'text', content: 'Menno van Gorp es el b-boy más galardonado en la historia competitiva del breaking: tres veces campeón del Red Bull BC One (2014, 2017, 2019), múltiples veces ganador del Battle of the Year y uno de los favoritos en el circuito olímpico. Su dominio técnico es extraordinario, pero los propios competidores que han bailado contra él señalan algo diferente: su preparación mental. Menno no improvisa bajo presión — opera desde un sistema de herramientas psicológicas que le permiten rendir al máximo cuando el resto colapsa.' },
+      { type: 'video_embed', content: 'Bboy Menno: preparación mental, estrategia de batalla y filosofía de élite', videoId: 'xVa7INgVdBs' },
+      { type: 'heading', content: 'Memory Castle: Recordar Bajo Presión Extrema' },
+      { type: 'text', content: 'El "Memory Castle" (Palacio de la Memoria) es una técnica de memoria cognitiva adaptada por Menno al contexto de la batalla. En un torneo de alto nivel, un b-boy puede enfrentarse a 6-8 batallas en un día, con intervalos de descanso variables. Bajo la presión extrema de una final, el estrés hormonal (cortisol, adrenalina) interfiere directamente con la memoria de trabajo, haciendo que los sets más complejos "se borren" del acceso consciente exactamente cuando más se necesitan.' },
+      { type: 'text', content: 'La solución de Menno: no memorizar sets completos como secuencias rígidas, sino construir un "palacio de la memoria" donde cada "habitación" contiene una combinación, un freeze o un momento musical específico. Bajo presión, en lugar de intentar recordar una secuencia lineal (que puede romperse si olvidas el paso 4), recorre el palacio mental y selecciona qué habitación visitar según lo que está haciendo el rival y lo que está tocando el DJ.' },
+      { type: 'list', content: 'Cómo construir tu Memory Castle para breaking:', items: [
+        '1. Identifica tus 5 freezes de mayor impacto y mayor consistencia. Estos son 5 "habitaciones" fijas del palacio.',
+        '2. Identifica tus 3 combinaciones de footwork más características. Tres habitaciones más.',
+        '3. Identifica tus power moves más fiables — los que salen al 90%+ bajo fatiga. Más habitaciones.',
+        '4. Asigna a cada elemento un "disparador" musical específico: cierto tipo de beat, cierto acento, cierto cambio de sección. El disparador es la llave de la habitación.',
+        '5. Practica el acceso aleatorio: en sesión libre, pide a alguien que cambie la música inesperadamente. Tú debes acceder instantáneamente a la habitación correcta del palacio sin pensar.',
+        '6. El palacio se expande con el tiempo: cada nuevo elemento que dominas al 90% merece su habitación. Nunca añadas algo al palacio que no puedas ejecutar bajo fatiga real.'
+      ]},
+      { type: 'heading', content: 'Targeting: Los Freezes Como Declaraciones Directas' },
+      { type: 'text', content: 'El "Targeting" es la técnica de ejecutar los movimientos más impactantes — especialmente los freezes de mayor dificultad — mirando fijamente al oponente. Esta técnica tiene un doble efecto: psicológico y semiótico. Psicológicamente, interrumpe la concentración del rival y le envía una señal de dominio. Semióticamete, le dice al juez y al público "hice esto con plena conciencia de que él estaba mirando — y no me importa".' },
+      { type: 'text', content: 'El targeting mal ejecutado, sin embargo, se convierte en arrogancia vacía. Si el freeze que ejecutas mirando al rival tiene un error técnico o no está limpio, el efecto se invierte: en lugar de intimidar, das información al rival sobre dónde están tus limitaciones. Menno insiste en que el targeting solo debe usarse con movimientos que puedas ejecutar perfectamente al 95%+ incluso bajo la máxima presión nerviosa.' },
+      { type: 'comparison', content: 'Targeting efectivo vs. targeting contraproducente', tableData: {
+        header: ['Tipo', 'Característica', 'Efecto en batalla', 'Cuándo usarlo'],
+        rows: [
+          ['Targeting efectivo', 'Freeze limpio, sin oscilación, mirada sostenida al rival, acento musical perfecto', 'Intimidación real. El rival debe responder a algo que percibe como superior.', 'Solo cuando el movimiento está al 95%+ de consistencia bajo presión.'],
+          ['Targeting con gesto cultural (burn)', 'Movimiento de toprock o footwork seguido de señalar al rival', 'Declaración de combate, muy valorada en cyphers auténticos', 'Cuando sientes que tienes control total de la batalla — es una declaración de victoria.'],
+          ['Targeting en el momento incorrecto', 'Freeze con oscilación o error técnico + mirada al rival', 'El rival y los jueces ven el error amplificado por la intención de targeting', 'Nunca. Si hay duda sobre la calidad de la ejecución, no targets.'],
+          ['Targeting constante sin variación', 'Mirar al rival en cada freeze de forma mecánica y sin musicalidad', 'Se vuelve predecible y pierde su efecto intimidatorio rápidamente', 'El targeting debe ser selectivo para ser poderoso — un freeze targeting vale más que diez.'],
+        ]
+      }},
+      { type: 'heading', content: 'Gestión de la Energía en Torneos de Múltiples Días' },
+      { type: 'text', content: 'Los torneos internacionales de breaking frecuentemente se extienden a lo largo de dos o tres días, con clasificaciones el día 1, cuartos y semifinales el día 2, y la final el día 3. La gestión de la energía — física, cognitiva y emocional — a lo largo de este arco temporal es una habilidad que Menno ha convertido en parte central de su preparación.' },
+      { type: 'list', content: 'Principios de gestión de energía en torneos largos (metodología Menno):', items: [
+        'Ser "más fuerte" a medida que avanza la competición: el objetivo no es llegar a la final con mucha energía — es llegar a la final siendo más fuerte que en las rondas anteriores. Esto requiere reserva deliberada en las primeras rondas.',
+        'El entrenamiento bajo fatiga acumulada es la única preparación real: en los meses previos a un torneo importante, entrenar específicamente en estado de fatiga — después de una sesión ya realizada, o en el día 3 de un bloque intensivo — para que el cuerpo aprenda a rendir en ese estado.',
+        'Recuperación entre batallas: 20 minutos de reposo completo (tumbado, no de pie), hidratación activa y reposición de carbohidratos simples entre batallas de un mismo día.',
+        'Separación cognitiva: después de una batalla ganada, "cerrar" esa batalla mentalmente y no pensar en ella. Toda la energía cognitiva disponible se orienta hacia el siguiente rival, no hacia analizar el pasado.',
+        'Sueño como herramienta de rendimiento: en torneos de múltiples días, dormir lo suficiente la noche entre jornadas es tan importante como el entrenamiento. La consolidación de memoria motora ocurre durante el sueño — lo que practicaste se asienta mientras duermes.'
+      ]},
+      { type: 'heading', content: 'Aceptación del Error: Pescar Nuevos Movimientos desde el Fallo' },
+      { type: 'text', content: 'Uno de los conceptos más contraculturales del battle breakthrough de Menno es la "aceptación del error". En la mentalidad convencional de competición, el error es una catástrofe que interrumpe el set y da ventaja al rival. En la visión de Menno, el error es una oportunidad de demostrar algo que ningún set perfecto puede demostrar: que tienes suficiente control técnico y creatividad para integrar el fallo en una nueva transición y continuar sin perder el hilo musical.' },
+      { type: 'text', content: 'Esta habilidad — "pescar" nuevos movimientos desde la posición accidental en que el error te dejó — es lo que los jueces llaman "control total del cuerpo". Un b-boy que cae de un windmill puede intentar recuperarse nerviosamente o puede desde esa posición inesperada en el suelo iniciar una secuencia de footwork completamente nueva que nadie esperaba. La segunda opción transforma el error en creatividad visible.' },
+      { type: 'quote', content: '"Cuando cometes un error en una batalla, tienes una fracción de segundo para decidir si ese error define tu round o si tú defines ese error. Los campeones siempre eligen lo segundo." — Menno van Gorp' },
+      { type: 'practice_routine', content: 'Plan de entrenamiento para desarrollar las 4 herramientas mentales', routineItems: [
+        { step: 'Memory Castle — Semanas 1-4', duration: '15 min semanales de mapeo mental', notes: 'Cataloga tus movimientos en "habitaciones". Practica acceso aleatorio con cambios de música inesperados.' },
+        { step: 'Targeting — Práctica diaria integrada', duration: 'Cada sesión: 10 min de freezes con targeting', notes: 'Selecciona UN freeze. Practícalo con targeting hasta que sea al 95% de consistencia. No uses targeting en movimientos que no estén a ese nivel.' },
+        { step: 'Aceptación del error — Ejercicio semanal', duration: '20 min por sesión, 1 vez/semana', notes: 'Practica "crash and continue": ejecuta un windmill deliberadamente mal parado y continúa con footwork sin pausa. El objetivo es que el error sea invisible para el observador.' },
+        { step: 'Gestión de energía — Simulacro mensual', duration: 'Sesión completa de 4 horas', notes: 'Simula un torneo de un día: calentamiento + 4 batallas con descansos de 20 min entre ellas. Mantén intensidad máxima en cada "batalla" incluso en la cuarta.' },
+      ]},
+      { type: 'warning', content: 'Las herramientas mentales de Menno solo funcionan si la base técnica es sólida. El Memory Castle es inútil si no tienes movimientos al 90%+. El targeting es contraproducente si los freezes no son consistentes. La aceptación del error solo es posible si dominas suficientes transiciones alternativas. Trabaja la técnica primero, las herramientas mentales sobre esa base.' },
+      { type: 'exercise', content: 'EJERCICIO DE BATTLE BREAKTHROUGH: Grábate durante una sesión de práctica libre de 20 minutos. Sin interrupciones, sin paradas para corregirte. Al terminar, cuenta: (a) cuántos errores técnicos tuviste, (b) en cuántos de esos errores lograste continuar sin pausa visible, (c) en cuántos el error te "detuvo" completamente. El objetivo a largo plazo es que el ratio (b)/(a) sea superior al 80%. Esto es lo que Menno llama "control total del cuerpo".' }
+    ],
+    resources: [
+      { type: 'video', title: 'Bboy Menno - Filosofía de Entrenamiento y Preparación Mental', url: 'https://www.youtube.com/watch?v=xVa7INgVdBs', description: 'Menno van Gorp explica su sistema de preparación mental para campeonatos mundiales' },
+      { type: 'video', title: 'Red Bull BC One Final - Menno vs. El Mundo', url: 'https://www.youtube.com/watch?v=8uLXqNcXn3k', description: 'Análisis de las técnicas de batalla y targeting de Menno en competición real' }
+    ]
+  },
+
+  {
+    id: 'breaking-pedagogia',
+    title: 'Metodología Pedagógica: Enseñar Breaking a la Nueva Generación',
+    description: 'Diseño curricular y técnicas de enseñanza para instructores de breaking: separar creación de evaluación, la Transmutación, Decoraciones y el análisis de video como herramienta pedagógica.',
+    duration: '45 min',
+    xpReward: 110,
+    level: 'Legend',
+    category: 'profesional',
+    prerequisites: ['breaking-batalla-estrategia', 'breaking-trivium'],
+    estimatedPracticeTime: '6 meses de práctica pedagógica supervisada',
+    content: [
+      { type: 'heading', content: 'El Instructor como Arquitecto del Potencial Humano' },
+      { type: 'diagram', content: 'Metodología de enseñanza del Breaking: pedagogía innovadora para instructores profesionales', imageUrl: 'https://img.youtube.com/vi/GTMtoye9UCY/maxresdefault.jpg' },
+      { type: 'text', content: 'La enseñanza del breaking requiere una estructura pedagógica que combine la técnica rigurosa con la libertad creativa. El error más frecuente de los instructores sin formación pedagógica es aplicar al breaking la misma metodología que funcionaría para enseñar matemáticas o natación: corrección constante, evaluación permanente, estándarización de los movimientos. Esta metodología mata la creatividad — el recurso más valioso del breaking — antes de que pueda desarrollarse.' },
+      { type: 'video_embed', content: 'Cómo enseñar breaking a principiantes: metodología de iniciación al b-boying', videoId: 'GTMtoye9UCY' },
+      { type: 'heading', content: 'El Principio Fundamental: Separar Creación de Evaluación' },
+      { type: 'text', content: 'El principio pedagógico más importante en la enseñanza del breaking es la separación temporal y contextual del acto de creación del acto de evaluación. Durante las fases de improvisación, exploración y práctica libre, el instructor debe suprimir completamente la evaluación externa y permitir que las ideas fluyan sin juicios internos ni externos. La corrección técnica se realiza en un momento separado, usando análisis de video, no interrupciones en tiempo real.' },
+      { type: 'comparison', content: 'Pedagogía convencional vs. pedagogía de breaking', tableData: {
+        header: ['Aspecto', 'Pedagogía convencional', 'Pedagogía de breaking efectiva'],
+        rows: [
+          ['Corrección del error', 'Interrupción inmediata del movimiento para corregir', 'Observar → dejar terminar la secuencia → análisis en video posterior'],
+          ['Evaluación de progreso', 'Comparación con un estándar fijo externo', 'Comparación del alumno consigo mismo en el tiempo'],
+          ['Creatividad', 'Dentro de los límites técnicos definidos por el instructor', 'Libertad total durante fases de improvisación; técnica en fases separadas'],
+          ['Error técnico', 'Fracaso que se debe corregir inmediatamente', 'Información sobre dónde está el límite actual del alumno — no un fracaso'],
+          ['Rol del instructor durante la práctica libre', 'Supervisión activa con feedback constante', 'Observación silenciosa; el feedback se entrega en la sesión de análisis'],
+        ]
+      }},
+      { type: 'heading', content: 'La Transmutación: Crear Infinito desde Uno' },
+      { type: 'text', content: 'La "Transmutación" es el concepto pedagógico más poderoso para desarrollar la originalidad del alumno. La premisa es simple: cambiar UN solo detalle de un movimiento existente genera una variación completamente nueva. Aplicado consistentemente, este principio permite a un alumno con un vocabulario técnico limitado crear un estilo personal rico y diverso.' },
+      { type: 'list', content: 'Dimensiones de la Transmutación aplicadas al breaking:', items: [
+        'Velocidad: El mismo 6-step ejecutado al doble de velocidad es un movimiento diferente con un significado diferente en el contexto de la batalla.',
+        'Dirección: Un windmill que comienza hacia la izquierda en lugar de la derecha crea un efecto visual completamente diferente.',
+        'Nivel: Una transición de footwork que normalmente ocurre a nivel de suelo ejecutada parcialmente elevando las caderas se convierte en un nuevo elemento.',
+        'Tempo: Ejecutar un freeze exactamente 1 tiempo antes o después del snare cambia completamente su musicalidad e impacto.',
+        'Combinación: Fusionar el final de un movimiento con el inicio de otro que normalmente no van juntos crea un combo único. Esta es la fuente de la mayoría de los "moves firma" de los grandes b-boys.',
+        'Contexto: El mismo backspin ejecutado como inicio de un set vs. como respuesta directa a un rival tiene significados completamente diferentes — esto es transmutación contextual.'
+      ]},
+      { type: 'heading', content: 'Las Decoraciones: Amplificando el Movimiento con Miembros Libres' },
+      { type: 'text', content: 'Las "Decoraciones" son gestos añadidos con los miembros que no están cargando peso — los brazos durante un footwork, el brazo libre durante un freeze, los pies durante un power move. Estos gestos no son movimientos técnicos en sí mismos — son capas adicionales de expresión artística que añaden personalidad e intención al vocabulario base.' },
+      { type: 'list', content: 'Tipos de decoraciones y su función expresiva:', items: [
+        'Decoraciones de brazos en footwork: Mientras los pies dibujan el patrón del 6-step, los brazos pueden realizar gestos de combate (herencia del uprocking), movimientos de popping o simplemente ampliar el espacio visual del bailarín.',
+        'Head nods y gestos faciales: La cara es el instrumento más expresivo del cuerpo y el más ignorado en la pedagogía técnica del breaking. Enseñar a los alumnos a "activar" la expresión facial durante los freezes transforma completamente la presencia escénica.',
+        'Mirada: A dónde miras durante un freeze define su significado. Mirada al suelo = introspección. Mirada al rival = targeting. Mirada al público = comunión. Los alumnos deben practicar las tres intenciones conscientemente.',
+        'Postura del torso en toprock: El mismo Indian Step con el pecho abierto hacia afuera vs. contraído hacia adentro comunica cosas completamente diferentes sobre el estado mental del b-boy.',
+        'Énfasis rítmico adicional: Un golpe sutil de hombro en el snare añadido a cualquier movimiento base lo conecta más claramente a la música y amplifica su musicalidad percibida.'
+      ]},
+      { type: 'heading', content: 'El Análisis de Video: La Herramienta Pedagógica Insustituible' },
+      { type: 'text', content: 'El análisis de video es la herramienta pedagógica más poderosa disponible para el instructor de breaking moderno. El cerebro del alumno tiene un "mapa interno" de cómo se mueve que frecuentemente no corresponde a la realidad observable. Ver en video lo que realmente está haciendo — comparado con lo que cree estar haciendo — es a menudo la experiencia pedagógica más transformadora posible.' },
+      { type: 'list', content: 'Protocolo de análisis de video para sesiones de instrucción:', items: [
+        'Grabación sin interferencia: Grabar siempre sin que el alumno sepa exactamente cuándo se está filmando. La consciencia de la cámara altera el comportamiento.',
+        'Primera visión sin pausa: Ver el video completo una vez sin interrupciones. Primera impresión.',
+        'Segunda visión frame by frame en los momentos críticos: Identificar el frame exacto donde ocurre el error técnico (no antes, no después).',
+        'Comparación con referencia: Mostrar al alumno el mismo movimiento ejecutado por un b-boy de nivel superior — no para que lo copie, sino para que tenga un marco visual de referencia.',
+        'Autoevaluación antes del feedback del instructor: Pedir al alumno que identifique él mismo qué salió mal antes de dar el feedback. Desarrolla el "ojo crítico interno".',
+        'Documentar el progreso: Guardar videos de diferentes momentos del proceso de aprendizaje. Ver la evolución en el tiempo es el motivador más poderoso disponible.'
+      ]},
+      { type: 'heading', content: 'Propuesta Curricular por Niveles: Del Principiante al Profesional' },
+      { type: 'comparison', content: 'Estructura pedagógica del programa de breaking por niveles', tableData: {
+        header: ['Nivel', 'Duración estimada', 'Contenidos principales', 'Criterio de avance'],
+        rows: [
+          ['Inicial (Cimentación)', '3-6 meses', 'Historia y cultura Hip Hop. Toprock básico (Indian Step, Cross Step). Footwork básico (6-step, 3-step). Freezes fundamentales (baby freeze, headstand). Introducción al ritmo y compás.', 'Ejecución fluida del 6-step completo + Indian Step musical + baby freeze sin oscilación.'],
+          ['Intermedio (Desarrollo)', '6-12 meses', 'Go-downs dinámicos. Power moves básicos (windmills, backspins). Hilos (threading) y variaciones de footwork. Fuerza de core y flexibilidad. Cyphers amistosos.', 'Windmill de 3+ rotaciones + go-down musical + 2 variaciones propias del 6-step.'],
+          ['Avanzado (Especialización)', '12-24 meses', 'Power moves de alta complejidad (flares, airflares, 1990s). Desarrollo de movimientos firma. Estrategia de batalla y psicología de competición. Análisis de video propio.', 'Flare de 2+ rotaciones + freeze de alto impacto + participación regular en batallas locales.'],
+          ['Profesional (Maestría)', '24+ meses', 'Metodología de enseñanza y anatomía aplicada. Gestión de carrera y marketing digital. Preparación para el sistema de juzgamiento WDSF. Prácticas en compañías o producciones audiovisuales.', 'Capacidad de enseñar nivel inicial/intermedio de forma autónoma + actuación en evento de nivel nacional.'],
+        ]
+      }},
+      { type: 'tip', content: 'El error pedagógico más costoso en la enseñanza del breaking es avanzar a un alumno de nivel antes de que haya consolidado el nivel actual. Un breaker que pasa al intermedio sin dominar el 6-step fluido ni el go-down musical construye sobre arena. Los cimientos débiles colapsan bajo el peso de la complejidad técnica de los levels avanzados, y la corrección posterior es mucho más costosa que la consolidación original.' },
+      { type: 'exercise', content: 'PRÁCTICA PEDAGÓGICA: Diseña una clase de 60 minutos para un alumno de nivel inicial (primer mes). Especifica: (a) estructura de tiempos (calentamiento, técnica, práctica libre, análisis), (b) qué movimientos enseñas y en qué orden, (c) cómo aplicas el principio de separación creación/evaluación, (d) qué criterio usas para determinar si el alumno está listo para avanzar al siguiente elemento. Si tienes acceso a un alumno real, implementa la clase y documenta los resultados.' }
+    ],
+    resources: [
+      { type: 'video', title: 'How to Teach Breakdance to Beginners - Pedagogía del Breaking', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Metodología de enseñanza del breaking a principiantes: fundamentos pedagógicos' },
+      { type: 'video', title: 'Breaking Education: From Street to Academy', url: 'https://www.youtube.com/watch?v=5SjMhxjwexI', description: 'Cómo la academia ha sistematizado el conocimiento del breaking sin perder su esencia cultural' }
+    ]
+  },
+
 export function getBreakingLessons(): Lesson[] {
   return BREAKING_LESSONS
 }

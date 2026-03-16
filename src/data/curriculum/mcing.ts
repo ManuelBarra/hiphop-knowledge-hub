@@ -1044,6 +1044,80 @@ export const MCING_LESSONS: Lesson[] = [
   },
 
   {
+    id: 'mcing-microfono-acustica',
+    title: 'Ingeniería Acústica del MC: Micrófono, Sonido y Performance Profesional',
+    description: 'Física del sonido aplicada al MC: tipos de micrófono, efecto de proximidad, acústica de sala, gestión del monitor y protocolo de sound check. El conocimiento técnico que elimina la dependencia total de terceros en el escenario.',
+    duration: '40 min',
+    xpReward: 85,
+    level: 'King',
+    category: 'tecnica',
+    prerequisites: ['mcing-grabacion'],
+    estimatedPracticeTime: '3 semanas',
+    content: [
+      { type: 'heading', content: 'El MC como Ingeniero de Sonido Amateur' },
+      { type: 'diagram', content: 'Técnica de micrófono profesional para vocalistas y MC en vivo y estudio', imageUrl: 'https://img.youtube.com/vi/K7NMn5xforw/maxresdefault.jpg' },
+      { type: 'text', content: 'La mayoría de los MCs delegan el sonido completamente a técnicos externos. El MC de nivel King entiende los principios físicos del sonido lo suficiente para colaborar con el técnico, corregir problemas en el momento y conseguir el mejor resultado en cualquier contexto. Este conocimiento elimina la dependencia total de terceros y convierte cada actuación en una colaboración informada, no en un acto de fe.' },
+      { type: 'video_embed', content: 'Anatomía de la voz y el sonido: física aplicada al MC', videoId: 'K7NMn5xforw' },
+      { type: 'heading', content: 'Tipos de Micrófono: El Arsenal del MC en Vivo y Estudio' },
+      { type: 'comparison', content: 'Micrófonos para el MC: comparativa técnica', tableData: {
+        header: ['Tipo', 'Principio Físico', 'Contexto Ideal', 'Modelos de Referencia', 'Por Qué Importa'],
+        rows: [
+          ['Dinámico cardioide', 'Bobina electromagnética — convierte vibración mecánica en señal eléctrica', 'Actuaciones en vivo: robusto, sin alimentación externa', 'Shure SM58, Sennheiser e835', 'Estándar de conciertos en vivo — rechaza ruido de monitor y sonido lateral, aguanta presión sonora extrema sin distorsionar'],
+          ['Dinámico supercardioide', 'Mayor rechazo lateral que el cardioide estándar (patrón más estrecho)', 'Escenarios con alta densidad de monitores', 'Shure Beta 58A, Sennheiser e945', 'Mejor aislamiento cuando hay mucho retorno de monitor — reduce el riesgo de feedback y permite más volumen en escena'],
+          ['Condensador gran diafragma', 'Cápsula electrostática — sensibilidad muy superior, rango frecuencial amplio', 'Estudio de grabación: máxima fidelidad', 'Shure SM7B, Rode NT1, Neumann U87', 'El SM7B es el estándar de grabaciones profesionales de rap por su respuesta en frecuencias medias que favorece el timbre de la voz masculina'],
+        ]
+      }},
+      { type: 'tip', content: 'Regla práctica: SM58 en directo, SM7B en estudio. No es una cuestión de precio sino de adecuación técnica. El SM7B registró "Thriller" de Michael Jackson y "Confessions of a Dangerous Mind" de Kanye West — no por ser el más caro, sino por ser el más adecuado para la voz del MC en contexto controlado. No compres condensadores caros para grabar en habitaciones sin tratamiento acústico: recogerán el ruido de la sala con igual fidelidad que tu voz.' },
+      { type: 'heading', content: 'El Efecto de Proximidad: Herramienta Expresiva, No Solo Física' },
+      { type: 'text', content: 'El efecto de proximidad (proximity effect) es un fenómeno físico propio de los micrófonos con patrón polar direccional: cuanto más cerca está la fuente sonora del diafragma, más se amplifican las frecuencias graves en la señal de salida. Para el MC, este fenómeno es una herramienta expresiva de primer orden — si se usa de forma deliberada y con contraste.' },
+      { type: 'formula', content: 'Efecto de proximidad por distancia', formula: 'A 15 cm: respuesta plana (neutra) | A 8 cm: +3 dB en graves (80-200 Hz) | A 3 cm: +6 a +10 dB en graves | Resultado perceptivo: voz más gruesa, profunda y autoritaria' },
+      { type: 'list', content: 'Aplicaciones expresivas del efecto de proximidad:', items: [
+        'Apertura de alto impacto: acercarse al micrófono en las primeras 2-3 palabras del verso añade gravedad sónica y autoridad vocal en el arranque.',
+        'Punch lines y remates: aproximarse deliberadamente justo antes del último beat crea "peso sónico" que amplifica el impacto percibido sin necesidad de gritar.',
+        'Contraste dinámico tímbrico: alternar entre 3 cm (graves potenciados, voz densa) y 15 cm (sonido natural y abierto) crea variación de timbre sin cambiar el volumen subjetivo.',
+        'Apertura emocional: alejarse ligeramente suaviza el timbre en pasajes reflexivos o narrativos, comunicando vulnerabilidad controlada sin perder presencia vocal.'
+      ]},
+      { type: 'warning', content: 'Trampa del efecto de proximidad: si siempre estás pegado al micrófono, el efecto pierde su valor expresivo. Solo funciona cuando hay contraste deliberado. Un MC que vive a 2 cm del micrófono simplemente suena con demasiados graves — el técnico tendrá que filtrarlos constantemente desde la consola, eliminando así tu recurso expresivo antes de que llegue al público.' },
+      { type: 'heading', content: 'Técnica de Distancia y Ángulo: La Geometría del Sonido' },
+      { type: 'comparison', content: 'Distancia óptima según contexto y objetivo expresivo', tableData: {
+        header: ['Distancia al Micrófono', 'Efecto Sonoro', 'Uso Ideal'],
+        rows: [
+          ['1-3 cm', 'Máximo efecto de proximidad: voz grave, íntima, densa', 'Punch lines, apertura del verso, momentos de autoridad máxima'],
+          ['5-8 cm (estándar de performance)', 'Balance óptimo: presencia vocal sin exceso de graves', 'Narración principal, barras de velocidad media, flow estándar'],
+          ['10-15 cm', 'Sonido más abierto y natural, reducción de graves', 'Storytelling emocional, pasajes reflexivos, momentos de apertura'],
+          ['20+ cm', 'Pérdida de presencia, sonido aéreo y ambiental', 'Evitar en vivo; en estudio puede aportar el "aire" de la voz en pasajes muy suaves'],
+        ]
+      }},
+      { type: 'text', content: 'El ángulo es tan determinante como la distancia. La respuesta de frecuencias de un micrófono cardioide es más neutra en el eje frontal directo (0°). A 45° se pierden entre 2 y 6 dB en frecuencias superiores a 4 kHz — exactamente el rango donde vive la claridad de las consonantes. Un MC que inclina habitualmente el micrófono o que lo sostiene apuntando hacia el suelo pierde brillo y definición consonántica sin saberlo ni notar la diferencia hasta que escucha la grabación.' },
+      { type: 'heading', content: 'Acústica de Sala: El Contexto que el MC No Controla, Pero Puede Entender' },
+      { type: 'list', content: 'Cómo adaptar la técnica vocal según el tipo de recinto:', items: [
+        'Sala sin tratamiento acústico (ensayo / garaje): reflexiones caóticas enmascaran la dicción. Coloca el setup lejos de las esquinas. Articula con claridad exagerada. Reduce al mínimo el efecto de reverberación en el FX del sistema de PA.',
+        'Estudio de grabación tratado: reverberación mínima y controlada. El micrófono capta la voz directa con mínima coloración ambiental. Ajusta la distancia al micrófono según el nivel de "sequedad" o calidez que quieras conseguir en la toma.',
+        'Local de concierto mediano (100-500 personas): reverberación de 0.8 a 1.5 segundos. Articula con más definición que en ensayo. Las sibilantes (/s/, /z/) y las oclusivas (/p/, /t/, /k/) deben ser nítidas para que no se pierdan en la reverberación de sala.',
+        'Sala grande o estadio: reverberación de 2 a 5 segundos. Rapear más lento y con más pausa entre frases de lo habitual. En estas condiciones, la velocidad extrema convierte el flow en una masa ininteligible incluso con técnica vocal perfecta.',
+        'Festival al aire libre: prácticamente sin reverberación pero con latencia del sistema de PA (0.1-0.5 segundos de delay entre el micrófono y las torres de sonido). El MC debe ignorar el sonido de la sala y orientarse exclusivamente por el monitor o por el IEM (auricular in-ear monitor).'
+      ]},
+      { type: 'heading', content: 'El Monitor: El Dispositivo que Decide el Performance' },
+      { type: 'text', content: 'El monitor (cuña o wedge) es el altavoz del escenario apuntando al MC que le permite escucharse a sí mismo durante la actuación. Una mezcla de monitor incorrecta es una de las causas más frecuentes de performances por debajo del potencial técnico — y una causa directa de lesiones vocales: el MC que no se escucha bien en el monitor inconscientemente compensa forzando la laringe para "sentir" su propia voz en el pecho.' },
+      { type: 'practice_routine', content: 'Protocolo de sound check profesional en 5 pasos', routineItems: [
+        { step: 'Verificación de señal', duration: '2 min', notes: 'Habla al micrófono diciendo "uno dos, uno dos" — no "hola". La repetición del mismo patrón fonético ayuda al técnico a calibrar el nivel con precisión. El técnico no puede hacer su trabajo bien con una sola sílaba.' },
+        { step: 'Calibración al nivel real de performance', duration: '2 min', notes: 'Rapea o habla al MISMO volumen y energía que usarás en la actuación. El error más común: hablar suave durante el sound check. Resultado: la voz satura en el concierto porque el técnico calibró para un nivel incorrecto.' },
+        { step: 'Gestión del monitor: comunicación precisa', duration: '3 min', notes: 'Escucha el monitor y comunica ajustes específicos al técnico de manera precisa. No digas "más voz" — di "más de mi voz en el monitor derecho, sin reverb, por favor". La precisión elimina 10-15 minutos de prueba y error.' },
+        { step: 'Balance voz / pista o beat', duration: '2 min', notes: 'Confirma que puedes escucharte sobre la música sin forzar la laringe. El monitor debe ser suficiente para orientarte rítmicamente, no debe ser un concierto privado — el exceso de monitor en escena es la causa más común de feedback.' },
+        { step: 'Prueba de 30 segundos al 100% de energía', duration: '1 min', notes: 'Ejecuta los primeros 30 segundos del primer tema a plena potencia. Si el nivel estaba calibrado para energía de sound check, la voz saturará durante el concierto.' },
+      ]},
+      { type: 'exercise', content: 'EJERCICIO DE DISTANCIA Y ÁNGULO: Graba con el micrófono de tu móvil el mismo verso cuatro veces: a 15 cm frontal, a 5 cm frontal, a 5 cm a 45° y a 5 cm apuntando hacia abajo (ángulo habitual del MC principiante). Escucha las cuatro tomas comparativamente y documenta las diferencias en graves, presencia y claridad consonántica. Esta experiencia sensorial directa interioriza en 10 minutos lo que una explicación teórica tarda horas en transmitir.' },
+      { type: 'tip', content: 'James Brown tenía una relación instintiva con el micrófono que pocos estudiaron conscientemente: lo usaba como un tercer brazo, un instrumento expresivo autónomo. Sus variaciones de distancia durante la actuación eran completamente deliberadas y servían a la narrativa musical de cada momento. Para Brown, el micrófono no era un amplificador — era un instrumento de expresión dinámica. El MC de nivel King empieza a pensar en él exactamente de esa manera.' }
+    ],
+    resources: [
+      { type: 'video', title: 'How to Use a Microphone Like a Pro: Technique, Proximity and Angle', url: 'https://www.youtube.com/watch?v=rgP_zKTvlE8', description: 'Técnica profesional de micrófono: efecto de proximidad, ángulo y control vocal en vivo y estudio' },
+      { type: 'video', title: 'Sound Check Guide for Live Performers - Step by Step', url: 'https://www.youtube.com/watch?v=V4c6VASWhQw', description: 'Protocolo completo de sound check para artistas vocales con técnico de sonido' },
+      { type: 'document', title: 'Sweetwater — Proximity Effect Explained', url: 'https://www.sweetwater.com/insync/proximity-effect/', description: 'Explicación técnica del efecto de proximidad con gráficas de respuesta de frecuencias reales' },
+      { type: 'document', title: 'Shure — Vocal Microphone Technique Guide', url: 'https://pubs.shure.com/', description: 'Guía técnica oficial de Shure sobre selección y técnica de micrófono para voz en directo y estudio' }
+    ]
+  },
+
+  {
     id: 'mcing-rimas-avanzadas',
     title: 'Taxonomía Completa de Rimas: Construcción Sistemática del Arsenal Fonético',
     description: 'Clasificación técnica exhaustiva de todos los tipos de rima. De las consonantes perfectas a las ghost rhymes y los bloques multisílaba como unidades de construcción rítmica.',

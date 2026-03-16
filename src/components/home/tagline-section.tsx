@@ -17,10 +17,9 @@ export function TaglineSection() {
           transition={{ duration: 1, ease: jomorEase }}
           className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl text-[var(--content-primary)] font-extralight leading-[1.4] sm:leading-[1.35] lg:leading-[1.3] tracking-tight text-balance"
         >
-          El Hip Hop no es un genero. Es una filosofia con seis formas de expresion.
-          Cada camino tiene su historia, su tecnica y su codigo.{' '}
-          <span className="text-[var(--accent)] italic">Aqui los exploramos todos.</span>{' '}
-          Sin atajos. Sin falsas promesas. Solo la cultura en su forma mas pura.
+          El Hip Hop no es un género musical. Es una filosofía de vida con seis formas de expresión que nació en las calles del Bronx y conquistó el mundo. Cada elemento tiene su historia, su técnica y su código de honor.{' '}
+          <span className="text-[var(--accent)] italic">Aquí los exploramos todos.</span>{' '}
+          Sin atajos. Sin versión para principiantes. Solo la cultura en su forma más pura.
         </motion.p>
       </div>
     </section>

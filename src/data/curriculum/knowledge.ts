@@ -927,10 +927,413 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
   }
 ]
 
+// ==================== LECCIONES NUEVAS (del Tratado Epistemología y Praxis del Hip Hop) ====================
+const KNOWLEDGE_LESSONS_ADVANCED: Lesson[] = [
+  {
+    id: 'knowledge-five-percenters',
+    title: 'La Nación del 5 Por Ciento y el Léxico del Rap',
+    description: 'La doctrina filosófica que transformó el lenguaje del Hip Hop: Clarence 13X, la Matemática Suprema y cómo Rakim, Wu-Tang y Jay-Z infundieron teología urbana en el rap global.',
+    duration: '45 min',
+    xpReward: 90,
+    level: 'Writer',
+    category: 'teoria',
+    prerequisites: ['knowledge-cinco-elementos'],
+    estimatedPracticeTime: '2 semanas',
+    content: [
+      { type: 'heading', content: 'Una Doctrina Que Nadie Presentó en los Medios' },
+      { type: 'diagram', content: 'La Nación del 5 Por Ciento - Influencia filosófica en el hip hop clásico', imageUrl: 'https://img.youtube.com/vi/a9XlxBc1orc/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'Para comprender la era dorada del hip hop (fines de los 80, década de los 90), especialmente el rap de Nueva York, es imprescindible conocer la Five Percent Nation, también llamada Nation of Gods and Earths. Esta organización filosófica y espiritual, fundada en Harlem en 1964 por Clarence 13X, es responsable de gran parte del vocabulario, las referencias y la cosmovisión que aparecen en los álbumes más influyentes de la historia del rap. Sin este conocimiento, la densidad lírica de Rakim, Wu-Tang Clan o Brand Nubian resulta opaca. Con él, se abre una arquitectura de significado que cambia completamente la experiencia de escuchar esas obras.'
+      },
+      { type: 'video_embed', content: 'Five Percent Nation and Hip Hop - The Philosophical Foundation of Rap', videoId: 'a9XlxBc1orc' },
+      {
+        type: 'text',
+        content: 'Clarence 13X era miembro de la Nación del Islam bajo la dirección de Malcolm X. En 1964, tras diferencias teológicas con la organización, abandonó la mezquita y se instaló en las calles de Harlem para enseñar directamente a los jóvenes que frecuentemente quedaban fuera del alcance de las instituciones religiosas. Su premisa central subvertía radicalmente la teología islámica tradicional: el hombre negro original no era simplemente creado por Alá. Era Alá. El hombre negro es Dios. Esta afirmación, que en el contexto de los Estados Unidos de los años 60 era a la vez teológicamente radical y políticamente explosiva, se convirtió en el núcleo de una pedagogía de empoderamiento que transformaría el hip hop veinte años después.'
+      },
+      { type: 'comparison', content: 'La Jerarquía de la Humanidad según la Five Percent Nation', tableData: {
+        header: ['Grupo', '% de la Humanidad', 'Descripción y Función'],
+        rows: [
+          ['El 85%', '85 por ciento', 'Las masas ciegas. Personas que no conocen la verdad sobre sí mismas ni sobre el universo. Son fácilmente manipuladas por el sistema. No son malvadas: simplemente no tienen acceso a la verdad.'],
+          ['El 10%', '10 por ciento', 'Los explotadores. Quienes conocen la verdad pero la ocultan deliberadamente para mantener su poder sobre el 85%. Las instituciones del poder político, económico y religioso convencional.'],
+          ['El 5%', '5 por ciento', 'Los Poor Righteous Teachers (Pobres Maestros Justos). Individuos iluminados cuya misión es enseñar la verdad a las masas. En el hip hop: el MC como maestro comunitario.'],
+        ]
+      }},
+      { type: 'heading', content: 'La Matemática Suprema y el Alfabeto Supremo' },
+      {
+        type: 'text',
+        content: 'La innovación pedagógica más original de los Five Percenters fue el desarrollo de dos sistemas de conocimiento esotérico: la Matemática Suprema y el Alfabeto Supremo. En la Matemática Suprema, cada dígito del 0 al 9 tiene un significado filosófico preciso. El 1 es Knowledge (Conocimiento), el 2 es Wisdom (Sabiduría), el 3 es Understanding (Comprensión). En el Alfabeto Supremo, cada letra del alfabeto inglés corresponde a un concepto. La A es Allah, la B es Be/Born (Ser/Nacer), la C es See/Cee (Ver).'
+      },
+      {
+        type: 'text',
+        content: 'Estos sistemas no eran meras curiosidades espirituales. Funcionaban como herramientas de comunicación codificada y de empoderamiento intelectual: la juventud urbana que dominaba estos sistemas tenía acceso a un vocabulario sofisticado y exclusivo que les diferenciaba, les cohesionaba como comunidad y les dotaba de una cosmología propia en la que no eran víctimas de la historia sino sus protagonistas activos. Este vocabulario se filtró directamente al rap y transformó el lenguaje del hip hop a una escala que resulta difícil de sobreestimar.'
+      },
+      { type: 'glossary', content: 'Vocabulario de la Five Percent Nation en el hip hop', glossaryTerms: [
+        { term: 'Cipher (Cypher)', definition: 'Literalmente el número cero en la Matemática Suprema: el estado de perfección circular y completitud. En el hip hop, el círculo de práctica hereda esta connotación de perfección y totalidad. No es solo un formato de actuación: es un espacio de completitud filosófica.' },
+        { term: 'Knowledge', definition: 'El número 1 en la Matemática Suprema. La base de todo entendimiento. Cuando un MC dice "drop some knowledge", está usando literalmente el lenguaje de los Five Percenters.' },
+        { term: 'God', definition: 'En el lenguaje interno de los Five Percenters, designa al hombre negro. "The God" como saludo o referencia es una afirmación de divinidad intrínseca. Rakim fue apodado "The God MC" dentro de este marco conceptual.' },
+        { term: 'Build / Destroy', definition: 'Dos de las acciones fundamentales del pensamiento y el habla. "Building" es añadir algo positivo y constructivo al conocimiento colectivo. "Destroying" es eliminar la ignorancia o la falsedad. "Let me build on this" en un rap significa "déjame desarrollar este argumento".' },
+        { term: 'Peace', definition: 'Saludo estándar entre los Five Percenters. No es solo un deseo de ausencia de violencia: es una afirmación de conocimiento, poder y presencia positiva.' },
+        { term: 'The 85%', definition: 'Las masas ciegas. En el rap, cuando un MC describe a quienes no comprenden el mensaje profundo de su obra, los está clasificando dentro del 85%. "Talking to the 85" es hablar de forma que las masas no entiendan el mensaje real.' },
+      ]},
+      { type: 'heading', content: 'Los Artistas: La Diseminación Global' },
+      {
+        type: 'text',
+        content: 'Rakim Allah (nacido William Michael Griffin Jr.) es el ejemplo más puro de la integración de la filosofía Five Percenter en el MCing. Cuando llegó al estudio para grabar con Eric B. en 1986, aportó un estilo lírico radicalmente diferente a todo lo anterior: flujo multisílábico interno, referencias densas a la Matemática Suprema y una presencia vocal que comunicaba autoridad sin necesidad de gritar. Su álbum Paid in Full (1987) está saturado de referencias directas. La frase de apertura de "I Know You Got Soul": "It ain't where you're from, it's where you're at" es una formulación típicamente Five Percenter: la identidad no es geográfica sino espiritual y epistémica.'
+      },
+      {
+        type: 'text',
+        content: 'Wu-Tang Clan llevó la mitología Five Percenter a una escala global. RZA, GZA, Method Man, Raekwon, Ghostface Killah, ODB y los demás miembros fundadores construyeron toda la mitología del grupo sobre los cimientos de la filosofía de los Five Percenters combinada con artes marciales, comics y cultura urbana. Enter the Wu-Tang (36 Chambers) (1993) es simultáneamente un álbum de hip hop y un texto filosófico codificado. Los números, los colores, las alusiones a las cámaras del templo de Shaolin, todas tienen correspondencias en la Matemática Suprema y el Alfabeto Supremo. RZA ha dado múltiples entrevistas donde explica en detalle este sistema de significado.'
+      },
+      { type: 'list', content: 'Artistas formados o influenciados por la Five Percent Nation:', items: [
+        'Rakim: miembro activo. "The God MC". Paid in Full (1987), Follow the Leader (1988). Transformó la técnica del MCing.',
+        'Brand Nubian: álbum debut One for All (1990) funciona como manifiesto musical de las enseñanzas Five Percenter.',
+        'Wu-Tang Clan: RZA, GZA, Method Man. Toda su mitología está construida sobre la Matemática Suprema.',
+        'Big Daddy Kane: miembro activo. Uno de los mejores MCs técnicos de la era dorada.',
+        'Nas: no miembro oficial pero usa consistentemente el marco conceptual. Illmatic (1994) tiene referencias directas.',
+        'Jay-Z: porta cadenas con la estrella de ocho puntas del 5%. Sus letras incorporan el vocabulario y la cosmología Five Percenter.',
+        'Busta Rhymes: las referencias a geometría sagrada y cosmología en su obra son directamente deudoras de los Five Percenters.'
+      ]},
+      {
+        type: 'quote',
+        content: '"I think, therefore I am" es para Descartes. Para el 5%: "I know, therefore I am God." La diferencia es epistemológica: no es el pensamiento lo que define la existencia, sino el conocimiento. — Adaptación del marco Five Percenter'
+      },
+      {
+        type: 'tip',
+        content: 'La Five Percent Nation no es una religión organizada con jerarquía centralizada, sino una filosofía de vida con nodos locales independientes. No tienes que aceptar sus premisas teológicas para entender su influencia en el hip hop. Es exactamente igual que no necesitar ser marxista para entender la influencia de Marx en el pensamiento del siglo XX.'
+      },
+      {
+        type: 'exercise',
+        content: 'ANÁLISIS LÍRICO: Escucha "Follow the Leader" de Eric B & Rakim (1988) completa con la letra a la vista. Identifica todas las referencias a la Matemática Suprema y el Alfabeto Supremo que puedas encontrar. Luego haz lo mismo con "C.R.E.A.M." de Wu-Tang Clan (1993). Documenta los términos encontrados y su significado dentro del marco Five Percenter.'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Five Percent Nation and Hip Hop - The Philosophical Connection', url: 'https://www.youtube.com/watch?v=a9XlxBc1orc', description: 'La conexión entre la Nación del 5 Por Ciento y el vocabulario filosófico del hip hop clásico' },
+      { type: 'video', title: 'RZA Explains Five Percent Philosophy in Wu-Tang', url: 'https://www.youtube.com/watch?v=Ge3TlHRPJfI', description: 'RZA explica cómo la filosofía Five Percenter fundamenta la mitología de Wu-Tang Clan' }
+    ]
+  },
+
+  {
+    id: 'knowledge-mujeres-pioneras',
+    title: 'Las Pioneras: Mujeres que Construyeron el Hip Hop',
+    description: 'Sha-Rock, Queen Latifah, Lauryn Hill y las demás arquitectas invisibles del hip hop. La historia que las narrativas androcéntricas dejaron fuera del canon.',
+    duration: '40 min',
+    xpReward: 85,
+    level: 'Writer',
+    category: 'historia',
+    prerequisites: ['knowledge-genesis'],
+    estimatedPracticeTime: '1 semana',
+    content: [
+      { type: 'heading', content: 'Desmantelar la Narrativa: Las Mujeres No Fueron Periféricas' },
+      { type: 'diagram', content: 'Mujeres pioneras del Hip Hop - Sha-Rock, Queen Latifah, Lauryn Hill', imageUrl: 'https://img.youtube.com/vi/l2Q9oEJq2dU/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'La historia oficial del hip hop tiene una patología crónica: las mujeres aparecen en los márgenes o desaparecen directamente. Los nombres que dominan los libros, los documentales y las listas canónicas son casi exclusivamente masculinos. Esta ausencia no refleja la realidad histórica: refleja el sesgo de quienes han escrito la historia. Un estudio riguroso del hip hop exige recuperar activamente las contribuciones de las mujeres que fueron innovadoras técnicas, pioneras comerciales y voces de activismo interseccional. Sin ellas, el relato del hip hop es incompleto, y un relato incompleto es un relato falso.'
+      },
+      { type: 'video_embed', content: 'Female MCs in Hip Hop History - The Untold Story', videoId: 'l2Q9oEJq2dU' },
+      { type: 'heading', content: 'Sha-Rock: La Madre del Micrófono' },
+      {
+        type: 'text',
+        content: 'Sharon Green, conocida como Sha-Rock, fue la primera mujer MC en grabar en vinilo comercialmente. Como el "+1" en el grupo Funky 4 + 1, actuó en un entorno donde la participación femenina raramente era tomada en serio, y no solo sobrevivió sino que innovó. La contribución técnica específica de Sha-Rock al arte del MCing fue la "cámara de eco" (echo chamber): un estilo vocal rítmico donde las frases se superponen y resuenan sobre sí mismas, creando una textura hipnótica que redefinió las posibilidades expresivas del micrófono en el rap temprano. Esta técnica quedó documentada en "That\'s The Joint" (1980).'
+      },
+      {
+        type: 'text',
+        content: 'El 14 de febrero de 1981, Funky 4 + 1 actuó en Saturday Night Live. Era la primera vez que un grupo de hip hop actuaba en televisión nacional estadounidense en prime time. Sha-Rock estaba en ese escenario. La explosión de nuevas MCs que siguió en los años inmediatos no fue coincidencia: habían visto que era posible porque Sha-Rock lo había hecho antes que nadie.'
+      },
+      { type: 'heading', content: 'Queen Latifah: Poder, Política y "Ladies First"' },
+      {
+        type: 'text',
+        content: 'Dana Owens, Queen Latifah, emergió en 1989 en un momento en que el auge del gangsta rap había convertido la misoginia en estética dominante. Como miembro del colectivo afrocentrista Native Tongues (junto a A Tribe Called Quest, De La Soul y Jungle Brothers), Latifah colocó a la mujer como figura de respeto, fuerza y autoridad intelectual en lugar de objeto visual.'
+      },
+      {
+        type: 'text',
+        content: 'Su álbum debut All Hail the Queen (1989) incluyó "Ladies First", colaboración con la rapera británica Monie Love. El videoclip de "Ladies First" es un artefacto histórico de primer orden: mientras Latifah y Love rapean sobre identidad femenina y empoderamiento, el video muestra imágenes del Apartheid en Sudáfrica. La canción trazaba paralelismos explícitos entre el racismo institucionalizado en los Estados Unidos y la opresión del pueblo sudafricano, convirtiendo el hip hop en herramienta de activismo racial transnacional en un momento en que el Apartheid seguía siendo vigente. Fue también una de las primeras colaboraciones de alto perfil entre mujeres raperas, desmintiendo el mito de que solo podían existir en competencia entre sí.'
+      },
+      { type: 'heading', content: 'Lauryn Hill: El Control Total de la Narrativa' },
+      {
+        type: 'text',
+        content: 'Lauryn Hill no fue solo una artista exitosa: fue la primera mujer en demostrar, con un argumento comercial inapelable, que el genio femenino era tan legítimo como el masculino en el hip hop. The Miseducation of Lauryn Hill (1998) fue producido, escrito, rapeado y cantado por ella. En la ceremonia de los Grammy de 1999, fue nominada a diez galardones y ganó cinco: Álbum del Año, Mejor Álbum de Rap, Mejor Álbum de R&B, Mejor Performance de R&B Femenina y Mejor Canción de R&B. Era la primera artista femenina en la historia en alcanzar cinco Grammy en una sola noche.'
+      },
+      {
+        type: 'text',
+        content: 'Lo que hacía The Miseducation radical no era solo el nivel artístico, sino lo que aboradaba: amor propio, respeto, embarazo y maternidad, espiritualidad, crítica a las instituciones religiosas, el peso de las expectativas sobre las mujeres negras. Era una obra introspectiva en un género que tendía a la proyección externa y la afirmación del ego. Demostró que la vulnerabilidad y la profundidad emocional no eran debilidades sino fuerzas artísticas.'
+      },
+      { type: 'comparison', content: 'Las Pioneras: Contribuciones específicas', tableData: {
+        header: ['Artista', 'Innovación Específica', 'Impacto en la Cultura'],
+        rows: [
+          ['Sha-Rock', 'Primera MC en vinilo. Invención de la técnica "echo chamber". Primera aparición de hip hop en TV nacional (SNL 1981).', 'Abrió la puerta a todas las MCs que vinieron después. Sin ella, no hay mapa para que las demás la sigan.'],
+          ['MC Lyte', 'Primera rapera en lanzar un álbum en solitario (Lyte as a Rock, 1988). Rimas técnicamente igual de complejas que sus contemporáneos masculinos.', 'Demostró que el rap de alta complejidad técnica no era territorio exclusivamente masculino.'],
+          ['Queen Latifah', 'Posicionamiento político explícito anti-misoginia y anti-Apartheid. Native Tongues. "Ladies First" como manifiesto.',  'Creó el modelo del hip hop femenino como activismo interseccional, no como respuesta al hip hop masculino.'],
+          ['Roxanne Shanté', 'El "battle rap" como arte. Técnica rítmica avanzada desde los 14 años. La "Roxanne Wars" como momento definitorio del battle rap.',  'Fue la primera en demostrar que las mujeres podían no solo participar en battles sino dominarlos.'],
+          ['Missy Elliott', 'Innovación visual y sonora sin precedentes. Producción, dirección y rap en sus propios términos estéticos.',  'Demostró que el control total de una artista sobre su imagen, sonido y visión era posible y comercialmente viable.'],
+          ['Lauryn Hill', 'Control total de producción, escritura, rap y canto. The Miseducation (1998). 5 Grammys en una noche.',  'La validación comercial e institucional definitiva del genio femenino en el hip hop.'],
+        ]
+      }},
+      {
+        type: 'quote',
+        content: '"Ladies First" no era una petición de permiso. Era una declaración de soberanía. — Análisis sobre Queen Latifah y Monie Love, 1989'
+      },
+      {
+        type: 'warning',
+        content: 'La "historia del hip hop" que presenta solo hombres no es una historia incompleta por accidente. Es el resultado de decisiones editoriales, de qué artistas se documenta, a quién se entrevista, qué grabaciones se preservan. La recuperación de las historias de las pioneras es un acto político de corrección histórica, no una concesión a la "corrección política".'
+      },
+      {
+        type: 'exercise',
+        content: 'INVESTIGACIÓN HISTÓRICA: Investiga a MC Lyte y su álbum Lyte as a Rock (1988). Escucha al menos tres canciones. Responde: ¿Cómo es su técnica de rima comparada con sus contemporáneos masculinos de la misma época? ¿De qué temas habla? ¿Por qué crees que su nombre aparece mucho menos en los cánones del hip hop que artistas masculinos de igual o menor impacto del mismo periodo?'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Female MCs in Hip Hop - The Forgotten Pioneers', url: 'https://www.youtube.com/watch?v=l2Q9oEJq2dU', description: 'Historia de las pioneras femeninas del hip hop y sus contribuciones técnicas y culturales' },
+      { type: 'video', title: 'Queen Latifah - Ladies First (Official Video)', url: 'https://www.youtube.com/watch?v=eLCjJMtYEAs', description: 'El videoclip de "Ladies First" como documento histórico de activismo anti-Apartheid y empoderamiento femenino' },
+      { type: 'document', title: 'Tricia Rose - Black Noise (1994)', url: 'https://www.middletownworks.org/documents/rose-blacknoise.pdf', description: 'Primer análisis académico serio del hip hop, escrito por una mujer. Incluye análisis exhaustivo de las raperas de la primera era.' }
+    ]
+  },
+
+  {
+    id: 'knowledge-hhbe-pedagogia',
+    title: 'Pedagogía Hip Hop: HHBE, Freire y Science Genius',
+    description: 'El marco teórico completo de la Hip Hop Based Education: Paulo Freire, Gloria Ladson-Billings, Christopher Emdin y el programa Science Genius con GZA en escuelas de Nueva York.',
+    duration: '50 min',
+    xpReward: 95,
+    level: 'King',
+    category: 'teoria',
+    prerequisites: ['knowledge-impacto', 'knowledge-cypher-metodologia'],
+    estimatedPracticeTime: '3 semanas',
+    content: [
+      { type: 'heading', content: 'HHBE: Más que un Truco Nemotécnico' },
+      { type: 'diagram', content: 'Hip Hop Based Education - Dr. Christopher Emdin y la pedagogía crítica', imageUrl: 'https://img.youtube.com/vi/2y9NHB3GHIE/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'La Hip Hop Based Education (HHBE), o Pedagogía del Hip Hop, es un enfoque metodológico desarrollado y sistematizado por investigadores como el Dr. Christopher Emdin (Teachers College, Columbia University) y Edmund Adjapong. Es crítico entender desde el principio lo que la HHBE NO es: no consiste en poner letra de rap a las tablas de multiplicar para captar la atención. No es un truco pedagógico. La HHBE se define como la incorporación auténtica y práctica de los elementos creativos, las realidades vividas y el lenguaje de la juventud urbana en el proceso formal de enseñanza-aprendizaje, de manera que los estudiantes se conviertan en sujetos activos de su educación.'
+      },
+      { type: 'video_embed', content: 'Dr. Christopher Emdin - Hip Hop Based Education and Science', videoId: '2y9NHB3GHIE' },
+      {
+        type: 'text',
+        content: 'La HHBE se reconoce como una evolución directa de la "pedagogía culturalmente sustentable" formulada por Gloria Ladson-Billings en los años 90. Ladson-Billings argumentaba que los estudiantes negros y latinos fracasaban sistemáticamente en las escuelas no por falta de capacidad sino porque las escuelas los obligaban a abandonar su identidad cultural a la puerta del aula. Una pedagogía verdaderamente efectiva no pide a los estudiantes que olviden quiénes son para aprender: construye sobre quiénes son.'
+      },
+      { type: 'heading', content: 'Paulo Freire y la Conciencia Crítica' },
+      {
+        type: 'text',
+        content: 'Las raíces filosóficas más profundas de la HHBE se encuentran en Paulo Freire, el educador y filósofo brasileño, y su obra fundamental Pedagogía del Oprimido (1968). Freire argumentaba que la educación tradicional opera según el "modelo bancario": el maestro deposita información en los estudiantes como si fueran recipientes vacíos, y los estudiantes la devuelven en los exámenes. Este modelo no solo es pedagógicamente ineficaz, sino políticamente conservador: reproduce las estructuras de poder existentes al formar sujetos pasivos que aceptan la realidad como dada.'
+      },
+      {
+        type: 'text',
+        content: 'La alternativa de Freire es la "pedagogía dialógica": el aprendizaje ocurre a través del diálogo entre iguales (maestro y estudiante se enseñan mutuamente), de la problematización de la realidad (no como hecho inmutable sino como construcción histórica que puede transformarse), y del desarrollo de la "conciencia crítica" o concientización: la capacidad de reflexionar sobre las propias condiciones de vida para intervenir activamente en ellas. Teóricos como A.A. Akom y Bettina Love proponen que el hip hop es exactamente el vehículo freireano que la pedagogía necesitaba para las comunidades urbanas del siglo XXI: las letras, los ritmos y los principios de la cultura como textos críticos para interrogar el racismo sistémico y construir agencia.'
+      },
+      { type: 'comparison', content: 'Educación Bancaria vs. Pedagogía Hip Hop (Freire aplicado)', tableData: {
+        header: ['Dimensión', 'Educación Bancaria (Freire)', 'Pedagogía Hip Hop (HHBE)'],
+        rows: [
+          ['Rol del estudiante', 'Receptor pasivo de información', 'Co-creador del conocimiento; el experto en su propia experiencia'],
+          ['Rol del docente', 'Transmisor de contenidos definitivos', 'Facilitador del diálogo; aprende con los estudiantes'],
+          ['Fuente del conocimiento', 'El currículo oficial y el libro de texto', 'La experiencia vivida + los textos académicos en diálogo'],
+          ['Objetivo final', 'Reproducción de información evaluable', 'Desarrollo de conciencia crítica y capacidad de intervención social'],
+          ['Herramienta central', 'El examen estandarizado', 'El cypher, la canción, la batalla verbal como espacio de reflexión'],
+        ]
+      }},
+      { type: 'heading', content: 'Science Genius: La Revolución en la Educación STEM' },
+      {
+        type: 'text',
+        content: 'Science Genius es el programa más citado y documentado de la HHBE, y uno de los experimentos pedagógicos más creativos de la educación contemporánea. El Dr. Christopher Emdin, basándose en años de investigación sobre el fracaso sistemático de la educación científica en escuelas secundarias de comunidades urbanas, propuso una solución radical: invitar a GZA, del Wu-Tang Clan, a colaborar con él en secundarias de bajos recursos de Nueva York.'
+      },
+      {
+        type: 'text',
+        content: 'GZA —un hombre que abandonó la escuela pero que es conocido en el hip hop como "The Genius" por su extraordinaria densidad lírica e intelectual— visitó las aulas y desafió a los estudiantes a escribir y ejecutar rimas métricamente precisas y científicamente rigurosas sobre materias de biología, química y física. Los estudiantes podían escribir raps explicando el proceso de fotosíntesis, la fisiopatología de la anemia de células falciformes o la segunda ley de la termodinámica. El programa culminaba en una competencia llamada Science Genius B.A.T.T.L.E.S. (Bring Attention to Transforming, Teaching, and Learning Science).'
+      },
+      { type: 'list', content: 'Por qué Science Genius funciona (análisis pedagógico):', items: [
+        'La composición de un rap científicamente riguroso exige que el estudiante investigue a fondo el concepto: no se puede rimar sobre fotosíntesis sin entender la fotosíntesis.',
+        'La revisión iterativa del rap (para mejorar las rimas, el flujo y la precisión científica) es exactamente el proceso de revisión académica que los maestros buscan pero raramente consiguen.',
+        'La actuación pública del rap implica vocabulario técnico especializado ante una audiencia que puede verificarlo, creando responsabilidad epistémica.',
+        'El trabajo colaborativo (crews componiendo juntas) desarrolla las habilidades de trabajo en equipo que los empleadores demandan y la educación tradicional raramente practica.',
+        'El hip hop como vehículo reduce la ansiedad ante el fracaso: en una batalla de rap, el "error" no desacredita sino que invita a mejorar la próxima vez.'
+      ]},
+      {
+        type: 'quote',
+        content: '"Si le preguntas a un estudiante de un barrio pobre qué hace GZA, te dirá que hace rap. Si le preguntas qué hace el rap de GZA, te empezará a hablar de astrofísica, biología marina y filosofía clásica. El problema no era el estudiante. Era que nadie le había preguntado en el idioma correcto." — Christopher Emdin'
+      },
+      {
+        type: 'tip',
+        content: 'La HHBE no requiere que el docente sea fan del hip hop o que sepa rapear. Requiere que esté dispuesto a reconocer la inteligencia y la creatividad que los estudiantes ya traen al aula, y a construir sobre esa base en lugar de pedirles que la dejen fuera.'
+      },
+      {
+        type: 'exercise',
+        content: 'DISEÑO PEDAGÓGICO: Elige un tema de cualquier materia (puede ser historia, biología, matemáticas, lengua). Diseña una actividad de 30 minutos siguiendo el modelo HHBE: (1) Qué elemento del hip hop usarías (cypher, battle, rap escrito, graffiti conceptual). (2) Cómo conectaría la experiencia vivida de los estudiantes con el contenido académico. (3) Cómo evaluarías sin examen tradicional. Documenta tu diseño y comparte en la próxima sesión grupal.'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Dr. Christopher Emdin - Hip Hop Based Education', url: 'https://www.youtube.com/watch?v=2y9NHB3GHIE', description: 'Emdin explica el marco teórico de la HHBE y el programa Science Genius con GZA' },
+      { type: 'video', title: 'GZA Science Genius - Hip Hop in STEM Education', url: 'https://www.youtube.com/watch?v=Bnfk5JjB0gE', description: 'GZA explica el programa Science Genius y por qué el hip hop puede transformar la educación científica' },
+      { type: 'document', title: 'Paulo Freire - Pedagogía del Oprimido (1968)', url: 'https://www.paulofreire.org/pedagogia-del-oprimido', description: 'La obra fundacional de la pedagogía crítica: base filosófica de toda la HHBE' }
+    ]
+  },
+
+  {
+    id: 'knowledge-terapia-hiphop',
+    title: 'Hip Hop Therapy: La Cultura como Herramienta Clínica',
+    description: 'El Dr. Edgar Tyson en Miami 1996, la terapia basada en samples, las aplicaciones con jóvenes en riesgo y cómo los ritmos regulan el sistema nervioso traumatizado.',
+    duration: '45 min',
+    xpReward: 90,
+    level: 'King',
+    category: 'profesional',
+    prerequisites: ['knowledge-impacto'],
+    estimatedPracticeTime: '2 semanas',
+    content: [
+      { type: 'heading', content: 'Cuando los Modelos Occidentales No Llegan' },
+      { type: 'diagram', content: 'Hip Hop Therapy - Aplicaciones clínicas y trabajo social comunitario', imageUrl: 'https://img.youtube.com/vi/lqM90eQi5-M/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'En 1996, el Dr. Edgar H. Tyson trabajaba en instalaciones residenciales para jóvenes maltratados y sin hogar en el condado de Miami-Dade, Florida. Los modelos psicológicos occidentales disponibles —fundamentalmente terapias verbales estáticas— tenían un problema sistemático: no llegaban a sus pacientes. Los jóvenes con quienes trabajaba, en su mayoría afroamericanos y latinos con historias de trauma complejo, encontraban los protocolos clínicos ajenos, irrelevantes y desconectados de su realidad. La terapia que se suponía debía ayudarles les resultaba otro espacio donde se les pedía que se adaptaran a un marco que no era el suyo.'
+      },
+      { type: 'video_embed', content: 'Hip Hop Therapy - How Music Heals Urban Youth', videoId: 'lqM90eQi5-M' },
+      {
+        type: 'text',
+        content: 'Tyson introdujo el hip hop en las sesiones de terapia grupal. El descubrimiento fue inmediato y poderoso: los jóvenes mostraban un deseo que nunca habían demostrado en terapia convencional de escribir canciones, analizarlas y discutirlas en grupo. Tyson acuñó el término Hip Hop Therapy (HHT) y presentó su modelo en 1998. No como una técnica de distracción o una herramienta de rapport, sino como un marco clínico sistemático con fundamentos teóricos específicos.'
+      },
+      { type: 'heading', content: 'La Metáfora del Sample: Terapia Basada en Samples' },
+      {
+        type: 'text',
+        content: 'La genialidad del diseño metodológico de la HHT reside en la metáfora que la organiza: la terapia basada en samples. En la producción de hip hop, un productor toma un sample (fragmento) de un disco antiguo y lo recontextualiza en una producción nueva, extrayendo lo que tiene valor y descartando lo que ya no funciona. El sample adquiere un nuevo significado en el nuevo contexto. La HHT hace exactamente lo mismo con las terapias clínicas establecidas.'
+      },
+      { type: 'comparison', content: 'La HHT como terapia basada en samples', tableData: {
+        header: ['Modalidad Terapéutica "Sampleada"', 'Componente Integrado en la HHT', 'Por qué funciona con jóvenes urbanos'],
+        rows: [
+          ['Terapia Cognitivo-Conductual (TCC)', 'Identificación y modificación de patrones de pensamiento distorsionados a través del análisis crítico de letras de rap', 'Las letras familiares son un texto menos amenazante para examinar pensamientos que los formularios clínicos abstractos'],
+          ['Terapia Narrativa', 'Creación de canciones propias como forma de construir y reencuadrar la propia narrativa vital', 'El rap como forma artística legitima la narración de historias propias en primera persona'],
+          ['Terapia Expresiva / Arte-terapia', 'Composición, beatboxing y breaking como expresión corporal del estado emocional no verbalizable', 'El trauma a menudo no tiene palabras; el cuerpo y el ritmo acceden donde el lenguaje no puede'],
+          ['Enfoque centrado en soluciones', 'Las letras de rap que abordan la superación de la adversidad como modelos de resiliencia', 'La cultura hip hop tiene una extensa biblioteca de narrativas de resistencia y supervivencia'],
+          ['Terapia de grupo dialéctica', 'El cypher como espacio de feedback colectivo, validación mutua y práctica de la empatía', 'La estructura horizontal del cypher distribuye el poder de manera diferente a la terapia de grupo tradicional'],
+        ]
+      }},
+      {
+        type: 'text',
+        content: 'J.C. Hall, trabajador social e investigador que implementó la HHT después de Tyson, creó programas que instalaban estudios de grabación dentro de escuelas secundarias del Bronx para abordar el duelo y el trauma comunitario. La lógica era directa: en el Bronx de los años 90, muchos jóvenes habían perdido a amigos o familiares por la violencia. Las intervenciones terapéuticas convencionales no alcanzaban el nivel de trauma que experimentaban. El estudio de grabación convertía la expresión del duelo en un acto de creación, y la creación en un acto de agencia. No solo puedes sobrevivir la pérdida: puedes crear algo a partir de ella.'
+      },
+      { type: 'heading', content: 'La Base Biológica: Ritmo y Sistema Nervioso' },
+      {
+        type: 'text',
+        content: 'La HHT tiene también una fundamentación biológica que la distingue de una mera preferencia pedagógica. El trauma genera desregulación del sistema nervioso autónomo: el cuerpo queda atrapado en estados de hiperactivación (alerta extrema, agresividad, ansiedad) o hipoactivación (disociación, entumecimiento emocional). Las terapias exclusivamente verbales tienen dificultades para acceder a estos estados fisiológicos porque el lenguaje está mediado por la corteza prefrontal, que en estados de estrés traumático está parcialmente offline.'
+      },
+      {
+        type: 'text',
+        content: 'El ritmo, la música y el movimiento físico, en cambio, tienen vías de acceso al sistema nervioso que no requieren la mediación cortical. La sincronía física colectiva —escuchar el mismo beat, moverse juntos, rapear al unísono— produce estados de co-regulación del sistema nervioso que crean la "ventana de tolerancia" necesaria para el procesamiento terapéutico. En términos sencillos: el cuerpo en ritmo compartido con otros cuerpos es una de las experiencias más reguladoras que existe. Eso es exactamente lo que el hip hop ofrece en cada session, en cada cypher, en cada jam.'
+      },
+      { type: 'list', content: 'Indicaciones y aplicaciones documentadas de la HHT:', items: [
+        'Duelo y pérdida: jóvenes que han perdido familiares o amigos por violencia, enfermedad o abandono',
+        'Trauma complejo: historias de maltrato, negligencia o exposición crónica a la violencia',
+        'Aislamiento y desconexión: jóvenes que no encuentran acceso a grupos de pares o espacios de pertenencia',
+        'Bajo rendimiento escolar asociado a trauma: la regulación emocional mejora el rendimiento cognitivo',
+        'Identidad y autoestima: la creación artística construye sentido de agencia y valía personal',
+        'Prevención de recaídas en abuso de sustancias: el hip hop como comunidad alternativa a los entornos de consumo'
+      ]},
+      {
+        type: 'quote',
+        content: '"El hip hop no es terapia de segunda categoría para pacientes que no soportan la terapia real. Es terapia de primera categoría para poblaciones a las que la terapia convencional ha fallado sistemáticamente." — Dr. Edgar H. Tyson'
+      },
+      {
+        type: 'tip',
+        content: 'La HHT no requiere que el terapeuta sea experto en hip hop. Requiere competencia cultural: respeto genuino por la cultura, humildad para aprender del paciente, y disposición a trabajar dentro de un marco que no surgió de la psicología occidental. La competencia técnica clínica se aplica; solo cambia el vehículo.'
+      },
+      {
+        type: 'exercise',
+        content: 'REFLEXIÓN APLICADA: Piensa en una situación personal difícil que hayas atravesado (puede ser antigua, no necesariamente traumática). Escribe una estrofa de rap (8-16 barras) sobre esa situación desde la perspectiva de quien la superó o está procesando. No tiene que rimar perfectamente. El objetivo no es crear arte: es experimentar el proceso de transformar una experiencia en narración rítmica. Reflexiona después: ¿Qué cambió en tu relación con esa experiencia al transformarla en algo que puedes escuchar o releer?'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Hip Hop Therapy - How Urban Music Heals Youth Trauma', url: 'https://www.youtube.com/watch?v=lqM90eQi5-M', description: 'Aplicaciones clínicas del hip hop en trabajo social y salud mental con jóvenes en riesgo' },
+      { type: 'document', title: 'Edgar H. Tyson - Hip Hop Therapy: An Exploratory Study (1998)', url: 'https://www.researchgate.net/publication/240237804_Hip_Hop_Therapy_An_Exploratory_Study', description: 'El artículo original donde Tyson presenta el marco de la Hip Hop Therapy por primera vez' }
+    ]
+  },
+
+  {
+    id: 'knowledge-ia-etica',
+    title: 'Hip Hop e Inteligencia Artificial: El Knowledge en la Era Digital',
+    description: 'La IA generativa, la clonación de voz, el derecho de publicidad y cómo el Street Knowledge debe evolucionar para proteger la cultura del hip hop en el entorno digital.',
+    duration: '40 min',
+    xpReward: 100,
+    level: 'Legend',
+    category: 'profesional',
+    prerequisites: ['knowledge-mentoria', 'knowledge-plan-12-semanas'],
+    estimatedPracticeTime: 'Aplicacion permanente en la era digital',
+    content: [
+      { type: 'heading', content: 'El Cajón Infinito: Creatividad sin Límites, Riesgos sin Precedentes' },
+      { type: 'diagram', content: 'Hip Hop e Inteligencia Artificial - Ética digital y derechos de los artistas', imageUrl: 'https://img.youtube.com/vi/Q0YHEBpE5Fw/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'La producción de hip hop ha estado históricamente ligada a la técnica del "digging in the crates": la búsqueda meticulosa y a veces obsesiva en cajas de discos de vinilo polvorientos para encontrar el sample perfecto. Este proceso era físico, artesanal y culturalmente específico: requería conocimiento musical, paciencia y criterio estético. Wyclef Jean ha descrito la irrupción de la IA generativa en la producción musical como el paso del "crate" físico al "cajón infinito": de repente, cualquier sonido imaginable puede generarse en segundos, sin la fricción creativa del proceso de búsqueda.'
+      },
+      { type: 'video_embed', content: 'AI and Hip Hop - The Future of Music Creation and Artist Rights', videoId: 'Q0YHEBpE5Fw' },
+      {
+        type: 'text',
+        content: 'Esta transformación radical de la producción musical plantea preguntas que el hip hop debe responder desde sus propios valores. La cultura que nació del bricolage tecnológico, de transformar equipos descartados en instrumentos revolucionarios, de reutilizar fragmentos de discos ajenos para crear algo nuevo: ¿cómo se relaciona con una tecnología que puede generar música, voces e identidades sonoras sin que un ser humano haya creado el material original? ¿Qué es el sampling cuando el sample no es de nadie? ¿Y qué es la identidad artística cuando una máquina puede replicar tu voz con mayor precisión que tú mismo?'
+      },
+      { type: 'heading', content: 'Clonación Vocal e IA: El Derecho de Publicidad' },
+      {
+        type: 'text',
+        content: 'La primera amenaza concreta que la IA plantea a los artistas del hip hop es la clonación vocal. Las herramientas de síntesis de voz por IA pueden, con unos minutos de audio de entrenamiento, generar una voz que imita con precisión perturbadora la de cualquier artista. Ya han circulado grabaciones generadas por IA que suenan como Drake, Kendrick Lamar o Eminem. En algunos casos, estas grabaciones llegaron a plataformas de streaming antes de ser retiradas.'
+      },
+      {
+        type: 'text',
+        content: 'El marco legal que regula esto es el "derecho de publicidad" (right of publicity), un subconjunto de las leyes de privacidad y derechos de persona en Estados Unidos. Este derecho establece que la voz, la imagen y la identidad de una persona no pueden ser utilizadas para generar beneficio económico sin su permiso explícito. Aplicado a la IA: una empresa no puede entrenar un modelo con la voz de un artista y luego vender ese modelo sin la autorización del artista y sin una compensación acordada. Las plataformas tecnológicas que operan éticamente se esfuerzan por entrenar sus modelos exclusivamente con voces autorizadas por los propios artistas.'
+      },
+      { type: 'heading', content: 'El Problema del Sesgo Algorítmico: Cuando la IA Hereda la Discriminación' },
+      {
+        type: 'text',
+        content: 'Un tema menos visible pero igualmente urgente es el sesgo algorítmico en las herramientas de IA musicales. Los modelos de IA aprenden de los datos con los que son entrenados. Si esos datos reflejan décadas de discriminación racial en la industria musical —artistas negros y latinos sistemáticamente subrepresentados en los archivos, subcomentados en las reseñas, subcategorizados en los géneros—, los modelos heredarán y amplificarán esos sesgos. Una IA entrenada principalmente en música editada por majors occidentales puede generar música "neutra" que en realidad está centrada estéticamente en lo que las majors han promovido históricamente: música blanca de clase media.'
+      },
+      { type: 'comparison', content: 'Principios UNESCO para el uso ético de la IA en contextos culturales', tableData: {
+        header: ['Principio UNESCO', 'Descripción', 'Aplicación al Hip Hop'],
+        rows: [
+          ['Transparencia', 'Los sistemas de IA deben poder explicar sus decisiones', 'Los algoritmos de recomendación musical deben poder explicar por qué sugieren ciertos artistas y no otros'],
+          ['Privacidad', 'Los datos de los usuarios y artistas deben estar protegidos', 'Los datos de escucha de comunidades y los historiales de los estudiantes no pueden ser vendidos o explotados comercialmente'],
+          ['Justicia y No Discriminación', 'Los sistemas de IA no deben perpetuar sesgos existentes', 'Los algoritmos deben ser auditados para detectar subrepresentación de artistas negros, latinos y de género no normativo'],
+          ['Responsabilidad', 'Alguien debe responder por los errores y daños de los sistemas de IA', 'Las plataformas que alojan deepfakes de artistas son responsables del daño causado aunque no los hayan creado ellas directamente'],
+          ['Bienestar humano', 'El desarrollo de la IA debe subordinarse al bienestar humano', 'El "cajón infinito" no puede ser un pretexto para dejar sin ingresos a los productores humanos que crearon las referencias que entrenan la IA'],
+        ]
+      }},
+      { type: 'heading', content: 'Street Entrepreneurialism en la Era de la IA' },
+      {
+        type: 'text',
+        content: 'El Noveno Elemento del hip hop según KRS-One es el Street Entrepreneurialism: la capacidad de crear comercio y autosuficiencia económica dentro de la comunidad sin depender de las instituciones del capital convencional. En la era de la IA, este principio adquiere nuevas dimensiones. Un artista que no comprende cómo funcionan los contratos de licencia para datos de entrenamiento, que no ha registrado sus obras en las entidades de gestión de derechos antes de que sean ingeridas por modelos de IA, o que firma contratos con plataformas sin entender las cláusulas sobre datos, está cediendo su patrimonio sin compensación.'
+      },
+      {
+        type: 'text',
+        content: 'Entidades como GEMA (Alemania), BUMA/STEMRA (Países Bajos) y WIN (Worldwide Independent Network) han sido las primeras en desarrollar marcos de "distribución justa del valor" (fair value distribution) para la era de la IA. El principio es simple pero su implementación es compleja: si una IA aprende de tu música, tienes derecho a una compensación proporcional. La cultura hip hop, que siempre ha operado en los márgenes del sistema de derechos, tiene ahora un interés directo en comprender y participar activamente en la definición de estos marcos legales antes de que sean establecidos sin su participación.'
+      },
+      { type: 'list', content: 'Alfabetización digital (Tech Literacy) como evolución del Street Knowledge:', items: [
+        'Entender los contratos de licencia de datos: qué permites que hagan con tu música cuando "aceptas los términos de uso"',
+        'Conocer las entidades de gestión de derechos en tu país y qué protecciones ofrecen frente a la IA',
+        'Registrar sistemáticamente tus obras antes de su distribución digital',
+        'Entender cómo funcionan los algoritmos de recomendación y por qué favorecen ciertos perfiles de artista',
+        'Participar en las conversaciones públicas sobre regulación de la IA en el sector musical',
+        'Saber qué herramientas de IA puedes usar para potenciar tu creatividad sin ceder derechos'
+      ]},
+      {
+        type: 'quote',
+        content: '"La IA no es el enemigo del hip hop. La ignorancia sobre la IA sí lo es. El hip hop nació apropiando la tecnología disponible para crear algo nuevo. La tecnología de la IA es la siguiente frontera que la cultura debe aprender a apropiar, no a temer ni a rechazar ciegamente." — Adaptación del espíritu fundacional del hip hop'
+      },
+      {
+        type: 'tip',
+        content: 'El hip hop tiene una ventaja única para afrontar la era de la IA: su historia completa es una historia de innovación tecnológica desde la marginalidad. DJ Kool Herc no tenía acceso a instrumentos convencionales: creó una nueva tecnología musical con dos tocadiscos. Grandmaster Flash no tenía formación en ingeniería de audio: la desarrolló él mismo. La cultura ya ha hecho esto antes. La pregunta no es si puede hacerlo otra vez, sino con qué conocimiento específico afrontará este próximo ciclo.'
+      },
+      {
+        type: 'exercise',
+        content: 'AUDITORÍA DIGITAL: Revisa los "Términos de Servicio" de la plataforma de distribución musical o streaming que más usas (Spotify, Apple Music, SoundCloud, YouTube Music). Busca específicamente las cláusulas sobre uso de datos y licencias. ¿Qué dice el contrato sobre el uso de tu música para entrenar modelos de IA? ¿Hay cláusula opt-out? Documenta lo que encuentres y compártelo con otros artistas de tu entorno. Esta información vale más que cualquier tutorial de producción.'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'AI and Hip Hop - The Future of Music in the Age of Artificial Intelligence', url: 'https://www.youtube.com/watch?v=Q0YHEBpE5Fw', description: 'Debate sobre IA generativa, derechos de los artistas y el futuro de la creación musical en el hip hop' },
+      { type: 'document', title: 'UNESCO Recommendation on the Ethics of AI (2021)', url: 'https://unesdoc.unesco.org/ark:/48223/pf0000381137', description: 'El marco normativo de la UNESCO para el desarrollo ético de la IA, con especial atención a cultura y diversidad' },
+      { type: 'document', title: 'WIN - Worldwide Independent Network: AI and Music Rights', url: 'https://winformusic.org/resources/', description: 'Recursos de la red mundial de sellos independientes sobre derechos de autor y protección frente a la IA' }
+    ]
+  }
+]
+
+// Merge all lessons into single export array
+const ALL_KNOWLEDGE_LESSONS: Lesson[] = [...KNOWLEDGE_LESSONS, ...KNOWLEDGE_LESSONS_ADVANCED]
+
 export function getKnowledgeLessons(): Lesson[] {
-  return KNOWLEDGE_LESSONS
+  return ALL_KNOWLEDGE_LESSONS
 }
 
 export function getKnowledgeLessonById(id: string): Lesson | undefined {
-  return KNOWLEDGE_LESSONS.find(l => l.id === id)
+  return ALL_KNOWLEDGE_LESSONS.find(l => l.id === id)
 }

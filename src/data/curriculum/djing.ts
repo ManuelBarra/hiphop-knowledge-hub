@@ -539,6 +539,463 @@ export const DJING_LESSONS: Lesson[] = [
     ]
   },
 
+  // ==================== LECCIONES DEL MANUAL PROFESIONAL 2026 ====================
+  {
+    id: 'djing-ia-2026',
+    title: 'IA y el DJ en 2026: El Exoesqueleto Creativo',
+    description: 'Cómo la Inteligencia Artificial está transformando el DJing moderno: stems en tiempo real, biometría de audiencias y el debate humano vs. máquina.',
+    duration: '35 min',
+    xpReward: 85,
+    level: 'Legend',
+    category: 'profesional',
+    prerequisites: ['djing-competencias'],
+    content: [
+      { type: 'heading', content: 'El Nuevo Paradigma: La IA como Exoesqueleto' },
+      { type: 'diagram', content: 'Algoriddim djay Pro AI: separación de stems y mezcla asistida por IA en tiempo real', imageUrl: 'https://img.youtube.com/vi/YgtWBqPBgNQ/maxresdefault.jpg' },
+      { type: 'text', content: 'En 2026, la Inteligencia Artificial en el DJing trasciende la simple sincronización de ritmos (sync). Los asistentes de mezcla de nueva generación emplean algoritmos de aprendizaje automático capaces de analizar la microestructura de las composiciones sonoras y decodificar el impacto emocional intrínseco de cada pista. La IA no sustituye al DJ: actúa como exoesqueleto creativo que libera al profesional de la carga técnica mecánica.' },
+      { type: 'video_embed', content: 'Algoriddim djay Pro AI: separación de stems y mezcla asistida por inteligencia artificial', videoId: 'YgtWBqPBgNQ' },
+      { type: 'heading', content: 'Separación de Stems en Tiempo Real' },
+      { type: 'text', content: 'La tecnología de separación de stems en tiempo real es la innovación más disruptiva para la cabina desde el CDJ. Herramientas como el ecosistema Algoriddim djay Pro permiten aislar instantáneamente las frecuencias vocales, los arreglos instrumentales y la percusión de una pista estéreo pregrabada, facilitando la creación de mashups y remezclas exclusivas directamente en directo.' },
+      { type: 'list', content: 'Capacidades de stems en tiempo real (2026):', items: [
+        'Extracción de vocals: separar la voz de una pista comercial en vivo para usarla sobre otro beat.',
+        'Aislamiento de percusión: extraer el loop de batería y layerear sobre instrumentales propias.',
+        'Separation de instrumentales: quitar la batería para crear versiones acapella + melodía.',
+        'Neural mix: mezclar stems individuales de dos canciones creando combinaciones imposibles en el studio tradicional.',
+        'Exportación sin compresión: stems de máxima calidad para remezclas analíticas posteriores.'
+      ]},
+      { type: 'heading', content: 'IA para Masterización Automática y Análisis de Audiencia' },
+      { type: 'text', content: 'Las redes neuronales actuales son capaces de masterizar automáticamente grabaciones de sets en vivo, corrigiendo imperfecciones transitorias y optimizando el rango dinámico para cumplir con los estándares de sonoridad LUFS exigidos por las plataformas de streaming. A nivel de club, el desarrollo de sensores biométricos y cámaras de análisis algorítmico evalúa en tiempo real las expresiones faciales, el nivel de energía térmica y el movimiento cinético del público para retroalimentar la selección musical del DJ.' },
+      { type: 'comparison', content: 'IA en el DJing: aplicaciones por nivel de madurez (2026)', tableData: {
+        header: ['Aplicación IA', 'Madurez Tecnológica', 'Adopción en Cabina', 'Impacto Real'],
+        rows: [
+          ['Sync automático de BPM', 'Madura (>10 años)', 'Universal', 'Bajo (herramienta básica)'],
+          ['Stem separation en tiempo real', 'Avanzada (2023-2026)', 'Alta en setups premium', 'Alto — transforma la actuación'],
+          ['Harmonic mixing sugerido por IA', 'Madura', 'Alta', 'Medio — acelera decisiones'],
+          ['Análisis biométrico de audiencia', 'Experimental', 'Muy baja', 'Potencial alto, sin estándar'],
+          ['Masterización automática post-set', 'Avanzada', 'Media', 'Alto para distribución digital'],
+          ['Avatares virtuales / Actuación VR', 'Emergente', 'Baja', 'Disruptivo a medio plazo'],
+        ]
+      }},
+      { type: 'heading', content: 'El Debate: ¿La IA Sustituye al DJ?' },
+      { type: 'quote', content: '"La conexión empática y emocional entre el artista humano y su audiencia permanece inalterable. La IA se erige no como un sustituto, sino como un exoesqueleto creativo."' },
+      { type: 'text', content: 'La literatura técnica y los profesionales coinciden: la IA no puede replicar la capacidad de lectura emocional del público, la narrativa artística biográfica ni la conexión física entre el DJ y la sala. Lo que sí automatiza son las tareas mecánicas repetitivas: análisis de BPM, etiquetado de tonalidades, transiciones básicas. El DJ que adopta estas herramientas libera ciclos cognitivos para enfocarse en lo irreemplazable: la selección musical con alma, la manipulación emocional de la sala y la construcción de identidad artística.' },
+      { type: 'heading', content: 'Realidad Virtual y Actuaciones Holográficas' },
+      { type: 'text', content: 'Proyectos como las actuaciones holográficas del tipo Hatsune Miku y los ecosistemas algorítmicos de plataformas como Mubert introducen entidades virtuales e hiperrealistas que permiten actuaciones inmersivas a distancia. Para el DJ humano, esto no es una amenaza sino una extensión: la identidad artística puede existir simultáneamente en múltiples geografías mediante representación holográfica o avatar interactivo, sin requerir la presencia física.' },
+      { type: 'tip', content: 'La herramienta más valiosa que debes dominar en 2026 no es el stem separation en sí, sino la habilidad de integrar estas capacidades en tu flujo creativo sin perder tu voz artística. La IA hace lo técnico mecánico; tú haces lo humano irreproducible.' },
+      { type: 'exercise', content: 'EJERCICIO: Descarga la versión de prueba de Algoriddim djay Pro. Elige una pista conocida y activa el Neural Mix para separar sus stems en tiempo real. Experimenta mezclando los vocals de esa pista sobre el beat de otra completamente diferente. Documenta qué combinaciones suenan musicalmente coherentes y por qué.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Algoriddim djay Pro AI - Neural Mix y Stems en Tiempo Real', url: 'https://www.youtube.com/watch?v=YgtWBqPBgNQ', description: 'Demo oficial de separación de stems e IA en djay Pro 5' },
+      { type: 'tool', title: 'Algoriddim djay Pro', url: 'https://www.algoriddim.com/', description: 'Software DJ con IA para stems, neural mix y mezcla asistida' },
+      { type: 'tool', title: 'Mubert', url: 'https://mubert.com/', description: 'Generación de música por IA para contextos de streaming y actuación' }
+    ]
+  },
+
+  {
+    id: 'djing-certificacion',
+    title: 'Certificación Académica: Berklee, DJP y los Estándares Globales',
+    description: 'Panorama de los programas académicos que definen el estándar profesional del DJ en 2026: Berklee College, DJP Music School, Point Blank y el DJ Test.',
+    duration: '30 min',
+    xpReward: 70,
+    level: 'Writer',
+    category: 'profesional',
+    content: [
+      { type: 'heading', content: 'La Profesionalización del Sector' },
+      { type: 'diagram', content: 'Berklee College of Music: programa de DJ profesional con Traktor Pro de Native Instruments', imageUrl: 'https://img.youtube.com/vi/WBhLLHbxLDk/maxresdefault.jpg' },
+      { type: 'text', content: 'La profesionalización definitiva del sector ha impulsado la creación de infraestructuras pedagógicas rigurosas y estandarizadas. La obtención de una certificación como DJ profesional exige la superación de módulos que integran destreza biomecánica, teoría musical, ingeniería de audio y estrategias de negocio en la industria musical.' },
+      { type: 'heading', content: 'Berklee College of Music: El Estándar Internacional' },
+      { type: 'text', content: 'Berklee ofrece programas de pregrado especializados en DJing moderno. Su curso "Learn to DJ with Traktor" (código mtec-365), estructurado como un curso online de 12 semanas con un valor de 3 créditos académicos ($1.575 USD), guía al estudiante desde los fundamentos de la mezcla hasta el diseño de actuaciones en directo complejas.' },
+      { type: 'list', content: 'Resultados de aprendizaje exigidos en Berklee (programa Traktor):', items: [
+        'Diseño de sets cohesivos con narrativa musical definida.',
+        'Ejecución magistral del beatmatching manual y automático.',
+        'Mezcla por frases (phrasing) de 8 y 16 compases.',
+        'Uso quirúrgico de ecualizadores (EQ) y filtros en transiciones.',
+        'Personalización avanzada de la interfaz Traktor Pro.',
+        'BeatJump, modo Flux y técnicas avanzadas de bucle.',
+        'Remixing: warping de audio, mapeo de tempo, diseño de sonido.'
+      ]},
+      { type: 'comparison', content: 'Programas de certificación DJ 2026', tableData: {
+        header: ['Institución', 'Enfoque', 'Duración', 'Herramientas Principales'],
+        rows: [
+          ['Berklee College (EE.UU.)', 'Transición básico → actuación creativa en vivo', 'Online, 12 semanas (3 créditos, $1.575)', 'Traktor Pro, MIDI avanzado'],
+          ['Berklee Remixing', 'Deconstrucción, warping y stems para distribución', 'Online, 12 semanas (3 créditos, $1.575)', 'A cappellas, stems, DAWs'],
+          ['DJP Music School (Madrid)', 'Certificación técnica DVS y software multipista', 'Presencial, prácticas ilimitadas', 'Serato, Rekordbox, Pioneer/Technics'],
+          ['YMS Valencia', 'Producción musical integral + DJing experto', '660 horas (330 teoría + 330 práctica)', 'Ableton Suite, Max for Live'],
+          ['Point Blank (Londres/Ibiza)', 'Carrera DJ/Productor, posicionamiento industrial', 'Presencial y online, mentoría', 'Ableton, hardware profesional'],
+          ['Pulse Barcelona', 'Escena electrónica catalana, clases one-to-one', 'Presencial y online', 'CDJ-3000, Technics, Ableton'],
+        ]
+      }},
+      { type: 'heading', content: 'El Módulo DJP Music School: Estructura por Niveles' },
+      { type: 'text', content: 'El "Programa Certificado DJ Profesional" de DJP Music School está diseñado en módulos progresivos de alta densidad. El Módulo 1 evalúa conceptos fundamentales: arquitectura de la cabina, estructura musical, ajuste de ritmos, sincronización entre vinilos y reproductores digitales (CDJ), manejo de Serato y Rekordbox, y operativa con DVS (Digital Vinyl System). El Módulo 2 exige dominio de mezcla armónica, 3-Deck Mixing, efectos externos, Hot Cues y preparación rigurosa de bibliotecas.' },
+      { type: 'heading', content: 'El DJ Test: Autodiagnóstico Profesional' },
+      { type: 'text', content: 'El "DJ Test" es una herramienta de autodiagnóstico donde los profesionales son calificados en un espectro porcentual (0-100) sobre cinco dimensiones clave.' },
+      { type: 'list', content: 'Dimensiones del DJ Test:', items: [
+        'Equipamiento: Conocimiento técnico del hardware y software de la cabina.',
+        'Descubrimiento musical: Capacidad para encontrar y curar nueva música de calidad.',
+        'Técnicas analógicas: Dominio del scratching, beatmatching manual y manipulación física del vinilo.',
+        'Lectura de audiencia: Habilidad para leer y responder a la sala en tiempo real.',
+        'Táctica de promoción comercial: Gestión de marca, presencia digital y relaciones con promotores.'
+      ]},
+      { type: 'tip', content: 'La certificación académica no reemplaza las horas en la cabina, pero sí establece credibilidad ante promotores, venues y agencias de booking que buscan profesionales que puedan demostrar fundamentos sólidos y verificables.' },
+      { type: 'exercise', content: 'EJERCICIO DE AUTODIAGNÓSTICO: Aplica el marco del DJ Test a tu propio nivel actual. Puntúate del 0 al 10 en cada dimensión (equipamiento, descubrimiento musical, técnicas analógicas, lectura de audiencia, táctica comercial). Identifica tus dos dimensiones más débiles y diseña un plan de 3 meses para mejorarlas específicamente.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Berklee Online - DJ Courses and Music Production', url: 'https://www.youtube.com/watch?v=WBhLLHbxLDk', description: 'Descripción general de los programas académicos de DJing en Berklee Online' },
+      { type: 'tool', title: 'Berklee Online - DJ Courses', url: 'https://online.berklee.edu/', description: 'Cursos certificados online de Berklee para DJs y productores' },
+      { type: 'tool', title: 'DJP Music School', url: 'https://www.djpmusicschool.com/', description: 'Escuela DJ profesional en Madrid con certificación técnica' }
+    ]
+  },
+
+  {
+    id: 'djing-psicoac-avanzada',
+    title: 'Psicoacústica y Arquitectura Musical del DJ Profesional',
+    description: 'Fundamentos científicos de la mezcla: phrasing matemático, Memory Cues en Rekordbox, Rueda de Camelot avanzada y equilibrio frecuencial multibanda para transiciones de calidad de masterización.',
+    duration: '45 min',
+    xpReward: 90,
+    level: 'King',
+    category: 'teoria',
+    prerequisites: ['djing-phrasing', 'djing-harmonic-mixing'],
+    content: [
+      { type: 'heading', content: 'El Phrasing como Competencia Base de la Pirámide' },
+      { type: 'diagram', content: 'Phrasing y arquitectura musical: Memory Cues en Rekordbox y estructura de frases musicales', imageUrl: 'https://img.youtube.com/vi/Kn_1BSsz4Vw/maxresdefault.jpg' },
+      { type: 'text', content: 'La unidad de medida crítica para el DJ profesional no es el compás individual, sino la "frase" musical. La inmensa mayoría de las pistas diseñadas para la pista de baile están estructuradas rítmicamente en macro-bloques de 8 o 16 compases. Cualquier evento significativo — introducción de un instrumento, entrada del vocal principal, el drop — ocurre matemáticamente al inicio de una nueva frase.' },
+      { type: 'text', content: 'Si un DJ superpone los ritmos de dos canciones pero ignora la alineación de sus frases estructurales, la energía de ambas pistas colisionará de manera disonante, interrumpiendo la biomecánica del baile. Los tutores avanzados enfatizan que el phrasing debe ser la competencia base en la pirámide de habilidades, antecediendo a cualquier intento de aplicar ecualización o efectos.' },
+      { type: 'heading', content: 'Memory Cues en Rekordbox: Taxonomía Profesional' },
+      { type: 'text', content: 'La pedagogía moderna exige el uso metódico del software para mapear visualmente cada bloque estructural. En Rekordbox, los Memory Cues (puntos de memoria) deben insertarse al inicio de cada frase crítica y organizarse con una taxonomía de nombres estandarizada.' },
+      { type: 'list', content: 'Sistema de Memory Cues recomendado por la industria:', items: [
+        'INTRO: Inicio de la introducción instrumental (sin vocals ni drop).',
+        'VOCAL IN: Primera entrada de elementos vocales o líricos.',
+        'BUILD: Inicio del build-up hacia el drop (si existe).',
+        'DROP: El punto climático de energía máxima.',
+        'BREAK: Sección de descanso o breakdown instrumental.',
+        'OUTRO: Comienzo del fade-out o sección final mixable.',
+        'MIX IN: El punto óptimo para iniciar la mezcla entrante.',
+        'MIX OUT: El punto límite donde la canción debe haber salido.'
+      ]},
+      { type: 'heading', content: 'Mezcla Armónica Avanzada: Más Allá del Camelot Básico' },
+      { type: 'text', content: 'El sistema Camelot simplifica la tonalidad musical en 24 códigos (1A-12A, 1B-12B). La mezcla armónica avanzada va más allá de los movimientos básicos para explorar las relaciones funcionales entre tonalidades: dominante, subdominante y modos paralelos.' },
+      { type: 'comparison', content: 'Movimientos armónicos avanzados en el Círculo de Quintas', tableData: {
+        header: ['Relación Tonal', 'Movimiento Camelot', 'Efecto Emocional', 'Uso Óptimo'],
+        rows: [
+          ['Misma tonalidad', 'e.g. 8A → 8A', 'Perfectamente fluida, invisible', 'Mezclas largas de club, continuidad pura'],
+          ['Vecino inmediato', '8A → 9A o 7A', 'Ligero cambio de energía, natural', 'Transiciones estándar de 16 compases'],
+          ['Relativa mayor/menor', '8A → 8B', 'Cambio de carácter dramático pero compatible', 'Cambios de mood intencionales'],
+          ['Subdominante (+5)', '8A → 1A', 'Relajación y resolución, reduce tensión', 'Descenso de energía controlado'],
+          ['Dominante (+7)', '8A → 3A', 'Tensión acumulativa, anticipación', 'Builds hacia drops, momentos climáticos'],
+          ['Sustitución tritonal (+6)', '8A → 2A', 'Disonancia funcional, moderno y audaz', 'Sets de vanguardia, electrónica experimental'],
+        ]
+      }},
+      { type: 'heading', content: 'El Método del Equilibrio Frecuencial: Psicoacústica en la Cabina' },
+      { type: 'text', content: 'Cuando dos pistas se superponen durante una transición, sus frecuencias interactúan acústicamente. El DJ profesional aplica el "Método del Equilibrio Frecuencial": usa psicoacústica, compresión multibanda y ecualización paramétrica para garantizar que las frecuencias graves y agudas de las pistas en transición no se cancelen entre sí, manteniendo un estándar de masterización de superventas en el entorno acústico del club.' },
+      { type: 'list', content: 'Principios del equilibrio frecuencial en transiciones:', items: [
+        'Nunca dos bajos simultáneos abiertos: las frecuencias de 60-100 Hz de dos pistas distintas casi nunca están en fase; se cancelan o crean distorsión.',
+        'Corte de medios en la entrada: bajar los medios del track entrante durante 8 compases suaviza la percepción de "dos canciones a la vez".',
+        'Brillo gradual: los altos del track entrante deben subir progresivamente, no bruscamente, para evitar la sensación de choque.',
+        'Compresión multibanda mental: el DJ debe imaginar la firma espectral de cada canción y anticipar los conflictos antes de que ocurran.',
+        'Stem analysis: usar visualizadores espectrales en Rekordbox o Serato para identificar dónde viven las frecuencias problemáticas de cada pista.'
+      ]},
+      { type: 'formula', content: 'El ciclo de transición profesional', formula: 'Compás 1-8: Track A full / Track B sin bajos → Compás 9-16: Track A sin bajos / Track B full → Compás 17-24: Fade completo de Track A, ajuste fino de EQ en Track B. Duración total de transición: 16-32 compases para calidad de club.' },
+      { type: 'tip', content: 'Herramientas como Mixing Key 11 Pro escanean masivamente las bibliotecas musicales, identifican claves, sugieren alteraciones tonales y permiten exportar archivos segmentados por stems. Invertir en un análisis correcto de tu biblioteca antes de actuar multiplica la calidad de cada transición.' },
+      { type: 'exercise', content: 'EJERCICIO AVANZADO: Toma 5 pistas de tu biblioteca y analiza su espectro frecuencial en un visualizador. Identifica en qué rango de Hz está el elemento dominante de cada una. Luego construye una secuencia de transiciones donde cada pareja de canciones tenga perfiles frecuenciales complementarios (una con bajo pesado + otra con medios ricos). Mezcla la secuencia aplicando el protocolo de equilibrio frecuencial y graba el resultado para análisis.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Harmonic Mixing y Camelot Wheel - Tutorial avanzado', url: 'https://www.youtube.com/watch?v=ePxFvNGaBQk', description: 'Mezcla armónica avanzada: Rueda de Camelot y movimientos del Círculo de Quintas' },
+      { type: 'video', title: 'Memory Cues en Rekordbox - Organización profesional', url: 'https://www.youtube.com/watch?v=1U40_W2nS3w', description: 'Cómo insertar y nombrar Memory Cues en Rekordbox para sets de club' },
+      { type: 'tool', title: 'Mixing Key 11 Pro', url: 'https://www.mixedinkey.com/', description: 'Software de análisis de tonalidades y stems para bibliotecas DJ' }
+    ]
+  },
+
+  {
+    id: 'djing-hardware-profesional',
+    title: 'Ecosistema de Hardware Profesional: CDJ-3000, Mezcladores y Platos Híbridos',
+    description: 'Guía técnica completa del hardware de cabina profesional en 2026: especificaciones del CDJ-3000, mezcladores de gama alta, rotarios de boutique y la revolución de los platos híbridos.',
+    duration: '50 min',
+    xpReward: 85,
+    level: 'Writer',
+    category: 'tecnica',
+    prerequisites: ['djing-fundamentos'],
+    content: [
+      { type: 'heading', content: 'El Estándar Industrial: Pioneer CDJ-3000' },
+      { type: 'diagram', content: 'Pioneer CDJ-3000: el reproductor profesional estándar de la industria en clubs y festivales', imageUrl: 'https://img.youtube.com/vi/0v9gQP8p6NE/maxresdefault.jpg' },
+      { type: 'text', content: 'El ecosistema dominante en la infraestructura global de clubs de alta gama, grandes festivales y productoras de eventos recae sobre la arquitectura de Pioneer DJ (AlphaTheta). El reproductor insignia es el Pioneer CDJ-3000, considerado el pilar no negociable en los Riders Técnicos de los artistas top mundiales. Su supremacía se basa en unas especificaciones de ingeniería acústica de grado audiófilo y procesadores multinúcleo que garantizan cero latencia bajo estrés térmico.' },
+      { type: 'video_embed', content: 'Pioneer CDJ-3000: tutorial completo del reproductor profesional estándar de la industria', videoId: '0v9gQP8p6NE' },
+      { type: 'comparison', content: 'Especificaciones técnicas del Pioneer CDJ-3000', tableData: {
+        header: ['Métrica', 'Especificación'],
+        rows: [
+          ['Convertidor D/A', '32 bit'],
+          ['Distorsión Armónica Total (THD)', '< 0.0018 %'],
+          ['Respuesta de Frecuencia', '4 Hz — 40.000 Hz'],
+          ['Nivel de Salida de Audio', '2.0 Vrms (1 kHz, 0 dB)'],
+          ['Pantalla', 'LCD HD táctil a color de 9 pulgadas'],
+          ['Hot Cues de hardware', '8 Hot Cues con iluminación RGB'],
+          ['Conectividad', 'Pro DJ Link (LAN), USB, SD Card'],
+          ['Peso', '5.5 kg'],
+          ['Dimensiones', '329 × 118 × 453 mm'],
+        ]
+      }},
+      { type: 'heading', content: 'Mezcladores: Del Estándar al Purismo Rotario' },
+      { type: 'text', content: 'El flujo de señal de los reproductores se concentra en mezcladores multicanal de alto rendimiento. Las beast analógico-digitales como el DJM-V10 (6 canales, compresión individual por canal) y el estándar industrial DJM-A9 dictan el paradigma de la ecualización de club. Paralelamente, los puristas del sonido profundo están adoptando mezcladores rotarios de boutique como el AlphaTheta Euphonia, que prescinde de faders lineales verticales en favor de potenciómetros circulares, maximizando la delicadeza en las curvas de mezcla.' },
+      { type: 'list', content: 'Mezcladores de referencia por segmento (2026):', items: [
+        'Pioneer DJM-A9: Estándar absoluto de club. 4 canales, Magvel Pro fader, filtros avanzados, interfaz de audio integrada.',
+        'Pioneer DJM-V10: 6 canales con compresión individual. El mezclador de festival de máxima flexibilidad.',
+        'Allen & Heath Xone:96: Favorito de los DJs de techno y deep house. Filtros analógicos Xone legendarios.',
+        'AlphaTheta Euphonia: Mezclador rotario premium. Sin crossfader, control puro mediante potenciómetros. Precio: >$2.000.',
+        'Rane Seventy-Two MKII: El mezclador de batalla estándar para turntablistas y scratch DJs. Magnet crossfader.',
+        'Pioneer DJM-S11: Mezclador all-in-one para trabajo standalone con stems integrados y platinas virtuales.'
+      ]},
+      { type: 'heading', content: 'La Revolución: Los Platos Híbridos' },
+      { type: 'text', content: 'La innovación material más asombrosa de 2026 se encuentra en el dominio del tocadiscos híbrido. El Pioneer PLX-CRSS12 fusiona la reproducción analógica de vinilos genuinos con un control DVS (Digital Vinyl System) libre de brazo fonocaptor, eliminando el salto de aguja por subgraves en grandes estadios.' },
+      { type: 'comparison', content: 'Comparativa de giradiscos 2026', tableData: {
+        header: ['Modelo', 'Naturaleza', 'Precio USD', 'Wow/Flutter', 'Conectividad'],
+        rows: [
+          ['Pioneer PLX-CRSS12', 'Híbrido: Analógico + DVS sin aguja', '$1.399', '≤ 0.15% WRMS', 'USB-C, RCA analógico, MAGVEL CLAMP'],
+          ['Rane Twelve MKII', 'Controlador MIDI motorizado (sin vinilo real)', '$899', 'N/A (digital)', 'USB-B, MIDI'],
+          ['Technics SL-1200 MK7', 'Analógico direct-drive clásico', '$1.699 (GR)', '0.025% WRMS', 'RCA phono fijo + tierra'],
+          ['Technics SL-1200 MK2 (usado)', 'Analógico clásico (el estándar histórico)', '$600-1.000', '0.025% WRMS', 'RCA phono fijo + tierra'],
+        ]
+      }},
+      { type: 'heading', content: 'El PLX-CRSS12: Por Qué es Disruptivo' },
+      { type: 'text', content: 'El PLX-CRSS12 neutraliza el némesis histórico del turntablista: el salto de aguja por ondas expansivas de subgraves en grandes estadios. La información de rotación se transmite mediante el sistema MAGVEL CLAMP (disco de control magnético sin aguja), lo que permite regular la resistencia del plato según preferencia neuromuscular. Además, integra Performance Pads mapeables por MIDI en el chasis del plato e incorpora pantallas OLED para retroalimentación visual en vivo.' },
+      { type: 'heading', content: 'Sistemas All-in-One: Para Setups Autónomos' },
+      { type: 'text', content: 'Para bedroom DJs, streaming studios y eventos corporativos sin necesidad de transportar múltiples equipos, el mercado 2026 ofrece robustas alternativas all-in-one. Controladores como el Pioneer Opus Quad y el AlphaTheta XDJ-AZ integran la potencia del CDJ y el mezclador en un único chasis, sin necesidad de ordenador portátil. Estos equipos ejecutan directamente desde USB/SD con el motor Rekordbox integrado.' },
+      { type: 'tip', content: 'La inversión en hardware de cabina debe alinearse con tu contexto real: ¿estás en gira regular? → CDJ-3000 + DJM-A9 es obligatorio. ¿Streamer desde estudio o eventos corporativos? → Un all-in-one es más eficiente. ¿Turntablista purista? → Technics SL-1200 + Rane Seventy-Two + Serato DVS.' },
+      { type: 'exercise', content: 'EJERCICIO DE CONOCIMIENTO DE RIDER: Diseña el rider técnico ideal para un set tuyo de 60 minutos en un festival mediano. Especifica modelo exacto de reproductores, mezclador, monitores de cabina, número de tomas de corriente y espacio de mesa requerido. Compara tu rider con los riders publicados por DJs de nivel similar en su sitio web o EPK.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Pioneer CDJ-3000 - Overview Completo', url: 'https://www.youtube.com/watch?v=0v9gQP8p6NE', description: 'Tutorial oficial del CDJ-3000: todas las funciones del reproductor estándar de la industria' },
+      { type: 'video', title: 'PLX-CRSS12 vs Technics SL-1200 - Comparativa Técnica', url: 'https://www.youtube.com/watch?v=LBPpww37_f4', description: 'Comparativa de platos híbridos y analógicos para turntablismo moderno' },
+      { type: 'tool', title: 'Pioneer DJ', url: 'https://www.pioneerdj.com/', description: 'Catálogo oficial de hardware CDJ, DJM y All-in-One' }
+    ]
+  },
+
+  {
+    id: 'djing-record-pools',
+    title: 'Record Pools y Curaduría Musical Profesional',
+    description: 'Sistema profesional de adquisición y gestión de música: plataformas de record pools, arquitecturas de clasificación y la construcción de una biblioteca fonográfica de élite.',
+    duration: '35 min',
+    xpReward: 75,
+    level: 'Writer',
+    category: 'profesional',
+    prerequisites: ['djing-fundamentos'],
+    content: [
+      { type: 'heading', content: 'La Espina Dorsal del DJ: Su Biblioteca Musical' },
+      { type: 'diagram', content: 'Record Pools profesionales: BPM Supreme, DJcity y gestión de biblioteca musical para DJs', imageUrl: 'https://img.youtube.com/vi/KjUn5JFp2HQ/maxresdefault.jpg' },
+      { type: 'text', content: 'La capacidad de poseer el archivo fonográfico adecuado, en la calidad audiófila requerida y de manera lícita, es el prerrequisito ineludible del éxito. La dependencia exclusiva de plataformas de streaming es incompatible con el trabajo profesional de cabina: la latencia de red, los límites de tarifa plana y la ausencia de versiones editadas específicamente para DJs convierten al streaming en una herramienta de escucha, no de trabajo.' },
+      { type: 'heading', content: '¿Qué es un DJ Record Pool?' },
+      { type: 'text', content: 'Un DJ Record Pool es una plataforma digital de consorcio donde, mediante el pago de una suscripción mensual o anual unificada, los DJs reciben acceso de tarifa plana y derechos de descarga ilimitada para mantener el audio perpetuamente en sus discos duros. La propuesta de valor reside en la optimización previa de las canciones para el uso en cabina: versiones Intro y Outro con rejillas de percusión extra, Acapellas aisladas, instrumentales, edits limpios (clean) sin blasfemias para radio y eventos.' },
+      { type: 'comparison', content: 'Record Pools principales en 2026', tableData: {
+        header: ['Plataforma', 'Especialidad', 'Costo/mes', 'App Móvil'],
+        rows: [
+          ['BPM Supreme', 'Omnigénero, equilibrio óptimo para formatos comerciales', '$19.99', 'Sí'],
+          ['Digital DJ Pool', 'Velocidad de descarga, profesionales con restricciones temporales', '$20.00', 'Sí'],
+          ['DJcity', 'Hegemonía en Hip-Hop, Reggaetón y R&B comercial', '$30.00', 'No'],
+          ['zipDJ', 'Catálogo curado para electrónica pura (House, Techno, D&B)', '$35.00', 'No'],
+          ['Direct Music Service (DMS)', 'Bodas, eventos privados móviles, Open Format retro', 'Variable', 'Variable'],
+          ['Club Killers', 'EDM, Big Room y bangers de festival de alta energía', 'Variable', 'Variable'],
+          ['Promo Only', 'Material audiovisual sincronizado para Video-DJs corporativos', 'Variable', 'Variable'],
+        ]
+      }},
+      { type: 'heading', content: 'Bandcamp: El Abrevadero del Talento Exclusivo' },
+      { type: 'text', content: 'Paralelamente a los record pools de comercialización masiva, la adquisición de rarezas experimentales y el apoyo directo al productor underground depende de plataformas de pago por pista como Bandcamp. En 2026, Bandcamp se establece como el abrevadero donde el talento minucioso encuentra material sin comprimir que garantiza exclusividad, alejando el set de un DJ del sonido genérico clónico propagado por las masas.' },
+      { type: 'heading', content: 'Arquitectura de la Biblioteca: Taxonomía Profesional' },
+      { type: 'text', content: 'Una gestión defectuosa de etiquetado semántico convierte miles de terabytes de música en ruido inutilizable durante la alta tensión de una actuación. La biblioteca profesional requiere una taxonomía de clasificación impecable.' },
+      { type: 'list', content: 'Sistema de etiquetado recomendado para biblioteca DJ:', items: [
+        'BPM: Analizado automáticamente por Rekordbox o Serato. Verificar manualmente los géneros irregulares (jazz, soul, latin).',
+        'Key (Tonalidad): Código Camelot asignado por Mixed In Key o Rekordbox. Obligatorio para harmonic mixing.',
+        'Energía (1-10): Escala subjetiva de intensidad. 1 = ambient / 10 = festival peak time.',
+        'Fecha de lanzamiento: Para secciones throwback, nostalgia y periodización histórica.',
+        'Género primario y secundario: Clasificación dual para pistas que cruzan estilos.',
+        'Versión: Intro / Outro / Clean / Acapella / Instrumental / Remix. Crítico para el workflow de cabina.',
+        'Playlists de contexto: "Boda aperitivo", "Club 2AM", "Festival build", "Chill warm-up". Organizar por escenario de actuación, no solo por género.'
+      ]},
+      { type: 'tip', content: 'Rekordbox permite exportar colecciones completas con todos los metadatos, Hot Cues y Memory Cues a USB. La preparación de la biblioteca antes de cada actuación, dedicando 30-60 minutos a revisar el material nuevo y organizar playlists contextuales, es el hábito que diferencia al profesional del amateur.' },
+      { type: 'warning', content: 'La descarga de música desde plataformas sin licencia (YouTube rippers, sitios de descarga ilegales) tiene implicaciones legales directas y también de calidad: las conversiones no autorizadas frecuentemente tienen artefactos de compresión, BPM incorrectos y ausencia de las versiones editadas para DJ. El pool de pago es una inversión en la calidad de tu trabajo, no un gasto.' },
+      { type: 'exercise', content: 'EJERCICIO DE GESTIÓN: Toma tu biblioteca actual. Identifica cuántas canciones tienen: (a) BPM analizado, (b) tonalidad/key asignada, (c) etiqueta de energía, (d) versión clasificada (intro/outro/clean/remix). Diseña un protocolo de etiquetado para el 100% de tu biblioteca y comprométete a mantenerlo actualizado. El objetivo es poder construir un set de 60 minutos en 15 minutos de preparación.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Los Mejores Record Pools para DJs - Comparativa 2024', url: 'https://www.youtube.com/watch?v=KjUn5JFp2HQ', description: 'Comparativa detallada de BPM Supreme, DJcity, zipDJ y otros record pools profesionales' },
+      { type: 'tool', title: 'BPM Supreme', url: 'https://www.bpmsupreme.com/', description: 'Record pool omnigénero, recomendado para DJs versátiles' },
+      { type: 'tool', title: 'DJcity', url: 'https://www.djcity.com/', description: 'El pool de referencia para Hip-Hop, R&B y Reggaetón' },
+      { type: 'tool', title: 'Bandcamp', url: 'https://bandcamp.com/', description: 'Plataforma de compra directa para material exclusivo y underground' }
+    ]
+  },
+
+  {
+    id: 'djing-lectura-pista',
+    title: 'Reading the Crowd: Neuropsicología del Entretenimiento en Vivo',
+    description: 'La habilidad más valiosa e intangible del DJ: leer y manipular emocionalmente la pista de baile. Señales cinésicas, empatía cognitiva vs. asertividad temática y la carpeta de crossovers como sonda de reconocimiento.',
+    duration: '40 min',
+    xpReward: 90,
+    level: 'King',
+    category: 'profesional',
+    prerequisites: ['djing-phrasing', 'djing-harmonic-mixing'],
+    content: [
+      { type: 'heading', content: 'La Habilidad que No Enseña el Software' },
+      { type: 'diagram', content: 'Reading the crowd: neuropsicología del entretenimiento y lectura de la pista de baile', imageUrl: 'https://img.youtube.com/vi/f4xDa-RR5QU/maxresdefault.jpg' },
+      { type: 'text', content: 'Un dominio algorítmico del tempo y un conocimiento enciclopédico de la discografía son atributos vacíos si no están subordinados a la habilidad más valiosa del repertorio de un DJ: la capacidad para leer y manipular emocionalmente la pista de baile. A nivel sociológico, la multitud en un club se comporta como una entidad biológica unificada cuyas reacciones están mediadas por fluctuaciones en el espectro sónico.' },
+      { type: 'video_embed', content: 'Cómo leer a la multitud siendo DJ: señales cinésicas y respuesta emocional de la pista de baile', videoId: 'f4xDa-RR5QU' },
+      { type: 'heading', content: 'La Metodología del Scan Visual Continuo' },
+      { type: 'text', content: 'La metodología empírica descarta la permanencia del campo visual del DJ anclado en las ondas espectrales del monitor digital. Para procesar la retroalimentación biorrítmica de la audiencia, el profesional debe operar el hardware basándose puramente en la memoria táctil del controlador o el vinilo, permitiendo que sus ojos escaneen constantemente el entorno físico de la pista.' },
+      { type: 'list', content: 'Indicadores primarios de conexión con la pista (antes de la explosión cinética):', items: [
+        'Nodding (asentimiento rítmico de la cabeza): El indicador más fiable de que el compás ha conectado. Precursor neurológico del baile sostenido.',
+        'Foot tapping (pulsación inconsciente del pie): El cuerpo sigue el ritmo antes de que la mente lo decida conscientemente.',
+        'Shoulder movement (movimiento de hombros): Señal de que el groove está siendo procesado sensorialmente.',
+        'Group formation (grupos que se organizan): Las personas que se acercan entre sí indican cohesión de la experiencia.',
+        'Floor density (densidad en pista): Si la pista se despuebla progresivamente, la selección musical no está funcionando.',
+        'Drink-to-dance ratio: Si la mayoría está bebiendo y mirando pero sin bailar, el set necesita ajuste de energía o género.'
+      ]},
+      { type: 'heading', content: 'Los Dos Constructos Cognitivos: Empatía y Asertividad' },
+      { type: 'comparison', content: 'Empatía Cognitiva vs. Asertividad Temática', tableData: {
+        header: ['Dimensión', 'Empatía Cognitiva', 'Asertividad Temática'],
+        rows: [
+          ['Definición', 'Proyección psicológica sobre la psique de la audiencia: entender qué emociones requiere la sala en cada momento', 'Capacidad de mantener el rumbo de la narrativa artística en momentos de duda o presión externa'],
+          ['Cuándo activarla', 'Cuando la pista se despuebla, la energía cae o hay señales claras de desconexión', 'Cuando hay solicitudes incompatibles o cuando el set está funcionando y la tentación es desviarse'],
+          ['Fallo por exceso', 'Perder identidad artística propia; set genérico y sin carácter', 'Perder al público; narcisismo artístico que vacía la pista'],
+          ['Indicadores de éxito', 'La pista recupera densidad y energía después de un pivote', 'El set mantiene coherencia narrativa y el público confía en el DJ como guía emocional'],
+        ]
+      }},
+      { type: 'heading', content: 'Empatía en Acción: El Pivote Musical' },
+      { type: 'text', content: 'Si una secuencia de pistas sofisticadas pero disonantes está despoblando la pista (caída drástica de densidad y movimiento en la sala), la empatía obliga al ejecutante a pivotar su selección musical inmediatamente, reconociendo que la experiencia compartida supera las ambiciones individualistas de validación personal. El ego artístico es el enemigo número uno del DJ empático.' },
+      { type: 'heading', content: 'Asertividad en Acción: Las Solicitudes y los Descensos de Energía' },
+      { type: 'text', content: 'La asertividad temática implica saber cuándo implementar descensos deliberados de energía para fatigar biológicamente a la pista, creando la tensión necesaria para el próximo estallido emocional. También implica la firmeza diplomática para declinar sugerencias musicales inapropiadas o incompatibles con la progresión armónica del evento. Rechazar una solicitud de forma cortés pero firme protege la narrativa del set.' },
+      { type: 'heading', content: 'La Carpeta de Crossovers: Sonda de Reconocimiento' },
+      { type: 'text', content: 'Una técnica heurística recomendada por residentes de élite es la implementación sistemática de la "carpeta de crossovers, mashups y remixes" durante los primeros tercios de la sesión. Desplegar estas pistas familiares remezcladas en el formato base del evento actúa como sonda de reconocimiento: al observar las micro-reacciones del público, el DJ infiere la composición demográfica de la sala y puede trazar de forma predictiva la ruta estilística para el resto de la noche.' },
+      { type: 'tip', content: 'La regla de los 3 movimientos: si has hecho 3 cambios consecutivos de energía o estilo y la pista sigue sin responder, no hagas el cuarto cambio inmediatamente. Mantén el último estado por 8-16 compases y observa. A veces la sala necesita tiempo para procesar y la impaciencia del DJ destruye el proceso.' },
+      { type: 'warning', content: 'El "DJ Test" público: nunca testees material experimental en las primeras 2 horas de un set en una sala que no conoces. Los primeros 60-90 minutos son para establecer confianza con la audiencia mediante material conocido y probado. El testeo de material nuevo va en el momento de máxima conexión, cuando el público ya confía en tu criterio.' },
+      { type: 'exercise', content: 'EJERCICIO DE OBSERVACIÓN: Ve a un evento de DJ como espectador (sin actuar). Dedica los primeros 30 minutos exclusivamente a observar la relación entre la música y el movimiento de la sala. Documenta: ¿qué tipo de pistas generan más densidad en pista? ¿En qué momento del set se producen los picos y valles de energía? ¿Cómo responde el DJ cuando la pista cae? Compara las decisiones del DJ con lo que tú habrías hecho.' }
+    ],
+    resources: [
+      { type: 'video', title: 'How to Read the Crowd as a DJ - Técnicas Profesionales', url: 'https://www.youtube.com/watch?v=f4xDa-RR5QU', description: 'Estrategias profesionales para leer y responder a la audiencia en tiempo real' },
+      { type: 'video', title: 'DJ Energy and Crowd Control - Advanced Techniques', url: 'https://www.youtube.com/watch?v=Kn_1BSsz4Vw', description: 'Control de energía y gestión de la narrativa emocional del set' }
+    ]
+  },
+
+  {
+    id: 'djing-marca-booking',
+    title: 'Construcción de Marca, Ghost Production y Ecosistema Comercial',
+    description: 'De técnico a empresario: producción original, la realidad del ghost production en la industria, marketing omnicanal, EPK profesional y el modelo de booking en España.',
+    duration: '45 min',
+    xpReward: 100,
+    level: 'Legend',
+    category: 'profesional',
+    prerequisites: ['djing-competencias'],
+    content: [
+      { type: 'heading', content: 'El DJ como Emprendedor' },
+      { type: 'diagram', content: 'Construcción de marca para DJ: redes sociales, EPK, Spotify for Artists y ecosistema de booking', imageUrl: 'https://img.youtube.com/vi/_3byEqeS9FU/maxresdefault.jpg' },
+      { type: 'text', content: 'La maestría acústica debe conjugarse con el espíritu empresarial para consolidar la viabilidad financiera en el competitivo mercado global de 2026. La figura del DJ ha trascendido el mero acto de reproducción musical para erigirse en el de un emprendedor, director de marketing y curador de su propia identidad corporativa.' },
+      { type: 'heading', content: 'La Producción Original como Vector de Autoridad' },
+      { type: 'text', content: 'Resulta estadísticamente inviable para un talento ascender a la escala de festivales y estadios masivos limitándose a reproducir el catálogo ajeno. La creación y el lanzamiento de producciones propias establece autoridad en la industria, inyecta un elemento diferenciador irreplicable en el directo y constituye el vector magnético principal para atraer patrocinadores y agencias.' },
+      { type: 'heading', content: 'Ghost Production: La Realidad de la Industria' },
+      { type: 'text', content: 'Es un dato de dominio público dentro de la anatomía corporativa de la industria que un porcentaje significativo del talento listado en el DJ Mag Top 100 delega activamente la compleja ingeniería de estudio a productores asalariados en la sombra (Ghost Producers). Esta tercerización contractual de la labor de composición permite a los DJs centrar todo su caudal energético en el diseño de su identidad de marca, el rendimiento en giras y la gestión masiva de audiencias.' },
+      { type: 'comparison', content: 'Modelos de producción: ventajas y compromisos', tableData: {
+        header: ['Modelo', 'Ventajas', 'Compromisos', 'Perfil Típico'],
+        rows: [
+          ['Producción propia', 'Autenticidad máxima, control creativo total, narrativa artística coherente', 'Alto costo temporal (500-1000h por álbum), requiere skills de producción avanzados', 'DJ/Producer tipo Madlib, DJ Shadow, Four Tet'],
+          ['Ghost Production', 'Libera tiempo para marca, giras y performance; output rápido', 'Desconexión entre identidad pública y producción; riesgo reputacional si se revela', 'DJs de festival EDM, DJ Mag Top 100 comerciales'],
+          ['Colaboración abierta', 'Combina fuerzas, crédito compartido, comunidad', 'División de royalties, posibles conflictos creativos', 'Equipos como The Chainsmokers, Disclosure'],
+          ['Stems y edits propios', 'Exclusividad en el set, diferenciación sin producción full', 'Limitado a remezclas del material existente', 'DJ técnicos de club que priorizan la actuación'],
+        ]
+      }},
+      { type: 'heading', content: 'Marketing Omnicanal: El Ecosistema Digital del DJ' },
+      { type: 'text', content: 'El marketing contemporáneo demanda una cadencia implacable de distribución en redes sociales. El ecosistema algorítmico de Instagram (Reels) y TikTok favorece el material fragmentario y dinámico: behind-the-scenes, tutoriales de transiciones de 15 segundos y fragmentos visuales crudos de la cabina en directo.' },
+      { type: 'list', content: 'Infraestructura de marca digital obligatoria para el DJ profesional:', items: [
+        'Spotify for Artists: Perfil verificado, Artist Pick actualizado, lanzamientos con pitching previo a playlists editoriales.',
+        'Electronic Press Kit (EPK): Documento profesional con foto de alta resolución, bio bilingüe (ES/EN), rider técnico, listado de actuaciones anteriores, links de redes sociales y contacto de booking.',
+        'Newsletter / Email directo: Lista propia de contactos es el único canal que no depende de algoritmos externos.',
+        'Bandsintown: Sincronización automática de fechas de actuación para distribución en redes afiliadas.',
+        'SoundCloud / Mixcloud: Repositorio de mixes y sets grabados para el proceso de booking inicial.',
+        'YouTube channel: Sets grabados en video, tutoriales y contenido educativo posicionan como autoridad técnica.'
+      ]},
+      { type: 'heading', content: 'El Ecosistema de Booking en España: Modelo Barcelona' },
+      { type: 'text', content: 'La expansión geográfica requiere infraestructura logística que proporcionan las agencias de booking y management. En la Península Ibérica, y singularmente en Barcelona, la industria exhibe un modelo fértil construido sobre pilares como el Sónar y el Primavera Sound, complementados por propuestas anuales y emergentes.' },
+      { type: 'list', content: 'Agencias de booking especializadas en España (2026):', items: [
+        'Surtribe Agency: Dominante en talento emergente para el mercado de géneros urbanos (reggaetón, dembow, hip-hop). Sede dual Madrid-Barcelona.',
+        'Stelar Booking / Dskonnect: Electrónica pura, techno industrial y vanguardia. Artistas como Arcanoid, Pelacha, Alderaan.',
+        'TT Music / Mixpeople: Representación 360° desde dance pop ibérico hasta operaciones masivas de alquiler de hardware audiovisual corporativo.',
+        'Independencia inicial: Los primeros 2-3 años de carrera raramente involucran una agencia. Autogestión + networking directo con promotores locales es la ruta más frecuente.'
+      ]},
+      { type: 'list', content: 'Fuentes de monetización del DJ moderno (diversificación requerida):', items: [
+        'Gig fees (honorarios de espectáculos): La fuente principal. Variable según nivel, mercado y tipo de evento.',
+        'Regalías mecánicas por streaming: Requiere producciones propias distribuidas en plataformas.',
+        'Ventas de merchandising: Camisetas, vinilos limitados, productos físicos con identidad de marca.',
+        'Contenido educativo / Masterclasses: Enseñar técnica online es un ingreso recurrente con baja inversión de tiempo marginal.',
+        'Influencer marketing para marcas de audio: Patrocinios de Pioneer DJ, Serato, Sennheiser, etc. para artistas con audiencias verificadas.',
+        'Sincronización: Licenciar música propia para publicidad, films, videojuegos.'
+      ]},
+      { type: 'exercise', content: 'EJERCICIO DE MARCA: Crea tu EPK básico. Incluye: foto profesional de cabina, bio de 150 palabras (primera persona, en español e inglés), lista de 5 venues donde has actuado, rider técnico simplificado (2 CDJ-3000 o similar + mezclador + booth monitors) y 2-3 links de sets grabados. Envíalo a 3 promotores locales de tu ciudad esta semana. El booking empieza con el primer email enviado.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Cómo Construir tu Marca como DJ en 2024 - Estrategia Completa', url: 'https://www.youtube.com/watch?v=_3byEqeS9FU', description: 'Estrategia omnicanal para DJs: redes sociales, EPK, Spotify for Artists y booking' },
+      { type: 'video', title: 'Ghost Production en la Industria: La Verdad sobre los DJs Top', url: 'https://www.youtube.com/watch?v=k7V3_HkaYcY', description: 'Realidad del ghost production en el mundo del DJing profesional' },
+      { type: 'tool', title: 'Bandsintown for Artists', url: 'https://artists.bandsintown.com/', description: 'Sincronización de fechas de gira para distribución en redes afiliadas' }
+    ]
+  },
+
+  {
+    id: 'djing-legal-rider',
+    title: 'Rider Técnico, SGAE y el Marco Legal del DJ en 2026',
+    description: 'Derechos de autor, contratos profesionales, rider técnico detallado y la nueva jurisprudencia de la IA musical: navegando el marco legal del DJ contemporáneo.',
+    duration: '50 min',
+    xpReward: 110,
+    level: 'Legend',
+    category: 'profesional',
+    prerequisites: ['djing-marca-booking'],
+    content: [
+      { type: 'heading', content: 'El DJ Opera Sobre el Tejido Legal' },
+      { type: 'diagram', content: 'Contratos DJ, rider técnico y derechos de autor: marco legal del artista de música electrónica', imageUrl: 'https://img.youtube.com/vi/JGqx0hq48xs/maxresdefault.jpg' },
+      { type: 'text', content: 'La inmersión en la élite comercial del DJ no escapa a la rigidez de las estructuras legales. Un artista moderno opera invariablemente sobre el tejido de la Propiedad Intelectual, los contratos mercantiles y la inminente frontera regulatoria de los modelos de IA generativa musical en 2026.' },
+      { type: 'heading', content: 'El Contrato de Actuación: Anatomía Profesional' },
+      { type: 'text', content: 'La relación entre la agencia representativa del DJ y el promotor local queda cementada a través de un contrato formal que establece inamoviblemente las fechas, la ubicación, el porcentaje de honorarios garantizados, la retención de impuestos, las disposiciones sobre videograbaciones o streaming, y el régimen sancionador en caso de incumplimiento flagrante.' },
+      { type: 'list', content: 'Cláusulas imprescindibles en todo contrato de actuación DJ:', items: [
+        'Honorario garantizado vs. porcentaje de taquilla: Establecer cuál prevalece y en qué condiciones.',
+        'Retención IRPF (España): El promotor está obligado a retener un porcentaje del caché para la declaración fiscal del artista.',
+        'Cláusula de grabación/streaming: Autorización explícita o denegación de grabar, retransmitir o distribuir la actuación.',
+        'Cláusula de cancelación: Quién asume los costos si cancela el promotor vs. si cancela el artista, con plazos específicos.',
+        'Rider técnico como anexo contractual: El rider forma parte del contrato; su incumplimiento puede ser motivo de rescisión con honorarios.',
+        'Cláusula de exclusividad territorial: Radio geográfico y temporal en el que el DJ no puede actuar para la competencia.'
+      ]},
+      { type: 'heading', content: 'El Technical Rider: El Documento Más Importante del Escenario' },
+      { type: 'text', content: 'El Rider Técnico es un pliego de requerimientos no negociables que el promotor está jurídicamente obligado a facilitar in situ para asegurar la viabilidad tecnológica de la actuación. La ausencia o degradación del material provisto genera un incumplimiento material que puede habilitar al artista para suspender el evento con el cobro íntegro de su caché.' },
+      { type: 'list', content: 'Rider técnico estándar de un DJ de nivel medio-alto en 2026:', items: [
+        'Reproductores: 2x Pioneer CDJ-3000 (o CDJ-2000NXS2 como mínimo aceptable) interconectados mediante cable LAN para Pro DJ Link.',
+        'Mezcladora: Pioneer DJM-A9 o DJM-900NXS2 como mínimo. Si hay vinilos: Rane Seventy-Two + 2x Technics SL-1200 MK7.',
+        'Monitores de cabina: Par de booth monitors estéreo posicionados a nivel de oídos, con amplificación separada controlable desde la cabina.',
+        'Conectividad: Mínimo 3 tomas de corriente independientes + adaptadores de la región de origen del artista.',
+        'Espacio físico: Mesa de mínimo 120 cm de largo con iluminación de trabajo. Espacio seguro y accesible para discos duros y accesorios.',
+        'Conectividad a internet: Para Rekordbox streaming o integración de redes sociales en directo (si aplica).',
+        'Stage plot: Mapa de escenario con medidas exactas para festivals que involucren setups B2B o formatos complejos.'
+      ]},
+      { type: 'heading', content: 'SGAE y Derechos de Comunicación Pública en España' },
+      { type: 'text', content: 'Para el despliegue de la industria musical en España, el marco de los derechos patrimoniales recae bajo la tutela de la SGAE (Sociedad General de Autores y Editores). Esta entidad gestiona colectivamente los derechos de más de 120.000 socios creativos. La comunicación pública del repertorio de música grabada impone sobre los recintos físicos la obligación de negociar y tributar una licencia de explotación de uso comercial.' },
+      { type: 'list', content: 'Obligaciones SGAE para venues y DJs en España:', items: [
+        'Discotecas, salas de fiesta y bares musicales: El recinto —no el DJ— es el obligado tributario ante la SGAE por la música reproducida.',
+        'Streaming de actuaciones: La retransmisión online de sets con música comercial requiere licencias adicionales de la SGAE para el ámbito digital.',
+        'Prohibición de mutilación: Los contratos de ejecución pública prohíben la deformación o mutilación de grabaciones (añadir efectos no consensuados, superponer letras con fines comerciales que violen los derechos morales del autor).',
+        'Material propio: Si el DJ reproduce exclusivamente sus propias producciones registradas en la SGAE, puede reclamar las regalías generadas por esas actuaciones.'
+      ]},
+      { type: 'heading', content: 'La Jurisprudencia de la IA Musical en 2026' },
+      { type: 'text', content: 'El mayor terremoto legal del espectro creativo radica en la intersección de la producción musical y los modelos de IA generativa. La Oficina de Derechos de Autor de los Estados Unidos ha consolidado su doctrina sobre un criterio rector fundamental: la Autoría Humana Significativa (Meaningful Human Authorship).' },
+      { type: 'text', content: 'La jurisprudencia de casos pioneros (Zarya of the Dawn, 2023; Heart on My Sleeve, 2023) establece que el producto material generado directamente por IA sin intervención orgánica superior a un prompt de texto es insusceptible de protección legal bajo el copyright internacional. Los deepfakes vocales son ilegales y las plataformas tienen obligación de retiro inmediato.' },
+      { type: 'comparison', content: 'Marco legal del audio generado por IA en 2026', tableData: {
+        header: ['Escenario', 'Capa Gratuita (Free Tier)', 'Capa Suscripción (Paid Tier)', 'Integración Híbrida Sustancial'],
+        rows: [
+          ['Explotación comercial', 'Ilegal, solo uso personal', 'Permitida legalmente', 'Permitida'],
+          ['Titularidad de autoría', 'Propiedad total de la plataforma', 'Zona gris jurídica', 'Propiedad exclusiva del humano'],
+          ['Detección en Spotify', 'Filtrado como spam algorítmico', 'Aceptado pero etiquetado como IA', 'Aceptación plena como pista normal'],
+          ['Exportación de stems', 'Baja calidad, comprimidos', 'Alta fidelidad para estudio', 'Stems para recomposición profunda'],
+        ]
+      }},
+      { type: 'text', content: 'Para el DJ/productor que incorpora stems generados por IA en su flujo creativo, existen caminos para garantizar sus derechos: usar aplicaciones de suscripción pagada bajo el "Modelo de Licencia Autorizada", y aplicar transformación cognitiva evidente mediante arreglo estructural sustantivo (edición fuerte, mezcla con instrumentación analógica, adición de elementos humanos). El bloque musical resultante queda cobijado legalmente con estatus de copyright.' },
+      { type: 'tip', content: 'La regla práctica para el DJ en 2026: Si usas IA para generar material musical, asegúrate de que tu contribución humana es tan dominante que alguien escuchando el resultado final no podría identificar "dónde está la IA". Si la IA generó el 80% del sonido y tú solo ajustaste el volumen, no tienes copyright. Si la IA generó materiales brutos y tú construiste encima de ellos con tu criterio artístico, sí tienes copyright.' },
+      { type: 'exercise', content: 'EJERCICIO LEGAL: Revisa tus últimas 10 producciones o edits. Para cada una, documenta: (a) qué porcentaje del material es 100% humano, (b) qué porcentaje tiene contribución de IA, (c) qué transformación aplicaste al material de IA. Esto no es solo un ejercicio académico: si algún día hay una disputa de copyright, este registro será tu evidencia de autoría.' }
+    ],
+    resources: [
+      { type: 'video', title: 'Contratos DJ: Lo que Debes Saber Antes de Firmar', url: 'https://www.youtube.com/watch?v=JGqx0hq48xs', description: 'Guía de contratos de actuación para DJs: cláusulas esenciales y protección legal' },
+      { type: 'tool', title: 'SGAE', url: 'https://www.sgae.es/', description: 'Gestión de derechos de autor en España para DJs y productores' },
+      { type: 'document', title: 'US Copyright Office - AI and Copyright', url: 'https://www.copyright.gov/ai/', description: 'Guía oficial de la jurisprudencia de IA y copyright de la Oficina de Derechos de Autor de EE.UU.' }
+    ]
+  },
+
   // ==================== LECCIONES NUEVAS (del Tratado Avanzado) ====================
   {
     id: 'djing-historia-tecnica',

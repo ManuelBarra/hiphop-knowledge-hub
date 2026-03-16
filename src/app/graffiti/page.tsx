@@ -15,9 +15,9 @@ const FILTERS = [
 ]
 
 const tips = [
-  { num: '01', title: 'Herramientas', desc: 'Usa nuestro canvas digital con diferentes brochas, sprays y efectos para crear tu arte.' },
-  { num: '02', title: 'Votaciones', desc: 'La comunidad vota las mejores piezas. Mientras mas votos, mas XP ganas.' },
-  { num: '03', title: 'Hall of Fame', desc: 'Las piezas mas votadas entran al Hall of Fame permanente de la plataforma.' },
+  { num: '01', title: 'Canvas con física real', desc: 'Elige cap, color y presión. El spray simula el comportamiento real: chorreones, degradados, transparencias. Practica técnica antes de ir al muro.' },
+  { num: '02', title: 'La comunidad puntúa', desc: 'Cada like suma XP a tu rama Graffiti. Las piezas con más votos suben al top semanal. El respeto lo da la calidad, no el tiempo en la plataforma.' },
+  { num: '03', title: 'Hall of Fame', desc: 'Las piezas más votadas de cada semana entran al Hall of Fame permanente. Tu firma en el historial de la escena.' },
 ]
 
 export default function GraffitiPage() {
@@ -55,8 +55,9 @@ export default function GraffitiPage() {
           </h1>
           <div className="mt-8 max-w-xl">
             <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-              El muro digital de la comunidad. Crea tu pieza, compartela
-              y gana respeto con cada like.
+              El muro digital de la comunidad. Canvas con física de spray real,
+              caps profesionales y fondos de spots de todo el mundo. Pinta,
+              compártela y que la escena decida.
             </p>
           </div>
 
@@ -130,8 +131,8 @@ export default function GraffitiPage() {
                 Tema: &ldquo;Underground&rdquo;
               </h2>
               <p className="text-[var(--content-secondary)] font-light mt-4 leading-relaxed max-w-lg">
-                Crea una pieza que represente el espiritu underground del Hip Hop.
-                Las 3 mejores piezas ganaran insignias especiales y XP bonus.
+                Crea una pieza que represente el espíritu underground del Hip Hop.
+                Las 3 mejores piezas ganarán insignias especiales y XP bonus.
               </p>
 
               <div className="flex gap-6 mt-8 text-sm text-[var(--content-muted)] font-light">

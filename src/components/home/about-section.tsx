@@ -38,10 +38,7 @@ export function AboutSection() {
             className="flex flex-col justify-end"
           >
             <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light leading-[1.7] sm:leading-[1.8] mb-10 sm:mb-12 lg:mb-16">
-              Hip Hop for Life es tu guia para entender y vivir la cultura desde sus raices.
-              No necesitas permiso para empezar. No necesitas equipo costoso.
-              Solo necesitas hambre de aprender y respeto por lo que viniste a buscar.
-              Tu punto de partida esta aqui. El resto depende de ti.
+              Hip Hop for Life existe para que la cultura no se pierda en el consumo superficial. No somos una playlist ni un documental de Netflix. Somos la guía para que entiendas de dónde viene cada elemento, por qué importa y cómo se practica en serio. No necesitas permiso para empezar. Solo hambre de aprender y respeto por lo que viniste a buscar.
             </p>
 
             {/* Stats row */}

@@ -27,7 +27,7 @@ export function MethodologySection() {
             <span className="text-[var(--accent)] italic">en la calle</span>
           </h2>
           <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-xl mx-auto leading-relaxed">
-            Tu consciencia de la práctica define tu progreso. No hay atajos, pero sí hay un camino probado.
+            No hay ningún tutorial que sustituya las horas de práctica. Pero hay una secuencia que funciona: la misma que usaron los fundadores del movimiento.
           </p>
         </motion.div>
 

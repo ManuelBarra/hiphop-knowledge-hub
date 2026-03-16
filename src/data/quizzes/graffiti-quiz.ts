@@ -91,5 +91,23 @@ export const GRAFFITI_QUIZ: QuizQuestion[] = [
     explanation: 'PHASE 2 es reconocido como el creador del bubble style, un estilo fundamental en la evolucion del graffiti.',
     difficulty: 'advanced',
     level: 'King'
+  },
+  {
+    id: 'gr-q11',
+    question: 'Cuantas variables controla el "can control" tecnico profesional del writer?',
+    options: ['2 variables (presion y distancia)', '3 variables (presion, distancia y angulo)', '4 variables (presion, distancia, angulo y velocidad de trazo)', '5 o mas variables'],
+    correctIndex: 2,
+    explanation: 'El can control profesional domina 4 variables simultaneas: presion sobre la valvula (intensidad del flujo), distancia a la superficie (radio de impacto), angulo de la boquilla (direccion del haz) y velocidad de desplazamiento (densidad del deposito). Cada variable es interdependiente.',
+    difficulty: 'expert',
+    level: 'Legend'
+  },
+  {
+    id: 'gr-q12',
+    question: 'Que metodo de transferencia de boceto se usa en murales de gran formato cuando no hay proyector disponible?',
+    options: ['Pantografo', 'Cuadricula de division proporcional (grid method)', 'Calco con papel carbono', 'Plantilla de vinilo'],
+    correctIndex: 1,
+    explanation: 'El grid method (cuadricula proporcional) consiste en dividir el boceto en una cuadricula y replicar cada celda a escala ampliada en la pared. Es el estandar para exteriores sin electricidad: no requiere tecnologia y puede ejecutarse con cuerda y yeso.',
+    difficulty: 'expert',
+    level: 'Legend'
   }
 ]

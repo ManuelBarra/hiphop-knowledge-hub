@@ -27,7 +27,7 @@ export function ExplainerSection() {
             <span className="text-[var(--accent)] italic">Con las herramientas que necesitas.</span>
           </h2>
           <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-2xl leading-relaxed">
-            No es un blog ni un canal de YouTube. Es una plataforma construida para que puedas aprender, practicar y demostrar lo que sabes. Desde el primer tag hasta el certificado.
+            No es un blog ni una playlist curada. Es la plataforma que te da el currículo, las herramientas y la comunidad para aprender Hip Hop en serio. De Toy a Legend, paso a paso.
           </p>
         </motion.div>
 

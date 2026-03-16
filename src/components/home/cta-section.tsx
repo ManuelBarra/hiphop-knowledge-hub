@@ -48,7 +48,7 @@ export function CTASection() {
             transition={{ duration: 0.8, ease: jomorEase, delay: 0.6 }}
             className="text-[var(--content-muted)] text-xs sm:text-sm font-light mt-8 sm:mt-10 lg:mt-12"
           >
-            Hip Hop for Life - Preservando la cultura. Guiando el futuro.
+            Hip Hop for Life · La plataforma de los que van en serio.
           </motion.p>
         </motion.div>
       </div>

@@ -84,7 +84,10 @@ export function EditorPanel() {
     if (editorRef.current) {
       editorRef.current.setContent('')
     }
+    const { title, currentId } = useBarAnalyzerStore.getState()
     useBarAnalyzerStore.getState().createNew()
+    // Preserve title and id — "Limpiar" only clears text content, not the document identity
+    useBarAnalyzerStore.setState({ title, currentId })
   }, [])
 
   return (

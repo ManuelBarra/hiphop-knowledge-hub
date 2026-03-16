@@ -5,7 +5,8 @@ import { X, ChevronLeft, ChevronRight, CheckCircle, Zap } from 'lucide-react'
 import { jomorEase } from '@/lib/motion'
 import { LessonContentBlock } from '@/components/lesson/LessonContentBlock'
 import { SuggestedVideo } from '@/components/lesson/SuggestedVideo'
-import type { Lesson } from '@/types'
+import { ExerciseTracker } from '@/components/lesson/ExerciseTracker'
+import type { Lesson, Exercise } from '@/types'
 
 interface LessonModalProps {
   lesson: Lesson | null
@@ -17,6 +18,9 @@ interface LessonModalProps {
   onStepChange: (step: number) => void
   onPlayVideo: (url: string) => void
   getYouTubeId: (url: string) => string | null
+  completedExercises?: string[]
+  exerciseStreaks?: Record<string, number>
+  onCompleteExercise?: (exerciseId: string) => Promise<void>
 }
 
 export function LessonModal({
@@ -29,6 +33,9 @@ export function LessonModal({
   onStepChange,
   onPlayVideo,
   getYouTubeId,
+  completedExercises = [],
+  exerciseStreaks = {},
+  onCompleteExercise,
 }: LessonModalProps) {
   if (!lesson) return null
 
@@ -110,13 +117,31 @@ export function LessonModal({
               </AnimatePresence>
 
               {isLastStep && (
-                <SuggestedVideo
-                  videoResources={videoResources}
-                  nonVideoResources={nonVideoResources}
-                  playingVideoUrl={playingVideoUrl}
-                  onPlayVideo={onPlayVideo}
-                  getYouTubeId={getYouTubeId}
-                />
+                <>
+                  <SuggestedVideo
+                    videoResources={videoResources}
+                    nonVideoResources={nonVideoResources}
+                    playingVideoUrl={playingVideoUrl}
+                    onPlayVideo={onPlayVideo}
+                    getYouTubeId={getYouTubeId}
+                  />
+                  {lesson.practicalExercises && lesson.practicalExercises.length > 0 && (
+                    <div className="mt-6">
+                      <p className="text-xs uppercase tracking-wider text-[var(--content-muted)] mb-3 font-light">
+                        Práctica diaria
+                      </p>
+                      {lesson.practicalExercises.map((exercise: Exercise) => (
+                        <ExerciseTracker
+                          key={exercise.id}
+                          exercise={exercise}
+                          streak={exerciseStreaks[exercise.id] ?? 0}
+                          onComplete={onCompleteExercise ? () => onCompleteExercise(exercise.id) : undefined}
+                          disabled={!onCompleteExercise}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
             </div>
 

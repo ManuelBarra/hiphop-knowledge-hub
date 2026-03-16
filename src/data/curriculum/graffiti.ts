@@ -1070,10 +1070,299 @@ export const GRAFFITI_LESSONS: Lesson[] = [
   }
 ]
 
+// ==================== LECCIONES NUEVAS (del Tratado Integral de Graffiti) ====================
+const GRAFFITI_LESSONS_ADVANCED: Lesson[] = [
+  {
+    id: 'graffiti-control-can',
+    title: 'Control del Can: Las 4 Variables',
+    description: 'El dominio tecnico del aerosol como instrumento: presion, distancia, angulo y velocidad. Protocolo de calentamiento y los 3 errores del principiante.',
+    duration: '45 min',
+    xpReward: 80,
+    level: 'Writer',
+    category: 'tecnica',
+    prerequisites: ['graffiti-quimica-aerosol'],
+    estimatedPracticeTime: '3-4 semanas de entrenamiento diario en carton',
+    practicalExercises: [
+      {
+        id: 'control-can-warmup',
+        type: 'writing',
+        title: 'Protocolo de calentamiento diario',
+        instructions: 'Antes de cualquier sesion de spray, realiza los 3 ejercicios de calentamiento en carton: (1) puntos de precision 5mm, (2) rectas infinitas perfectamente paralelas, (3) circulos y cuadrados a diferentes velocidades. Minimo 15 minutos antes de pintar la pieza real.',
+        duration: '15 minutos antes de cada sesion',
+        frequency: 'Cada sesion de pintura',
+        verificationMethod: 'self'
+      },
+      {
+        id: 'control-can-tabla-distancias',
+        type: 'observation',
+        title: 'Tabla personal de distancias',
+        instructions: 'Con tu bote de MTN 94 y cap Skinny, pinta franjas verticales a 2cm, 5cm, 10cm, 15cm, 20cm, 30cm y 40cm de un carton. Fotografialas y anota el grosor real del trazo en cada caso. Esta tabla personal es tu referencia permanente para ese bote + cap concreto.',
+        duration: '30 minutos',
+        verificationMethod: 'self'
+      }
+    ],
+    content: [
+      { type: 'heading', content: 'El Aerosol es un Instrumento: Hay que Aprender a Tocarlo' },
+      { type: 'diagram', content: 'Can Control Master Tutorial - Las 4 variables del aerosol profesional', imageUrl: 'https://img.youtube.com/vi/aFmHkQVi9yA/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'El aerosol no se maneja: se toca. La diferencia entre un writer que "usa spray" y uno que "domina el aerosol" es exactamente la misma que entre alguien que pulsa teclas en un piano y alguien que toca musica. Un instrumento de alto rendimiento solo da sus mejores resultados cuando el ejecutante comprende sus mecanismos internos y ha desarrollado la musculatura especifica para controlarlo. En el caso del aerosol, ese control se articula en torno a cuatro variables interdependientes que determinan absolutamente el resultado de cada trazo: presion, distancia, angulo y velocidad.'
+      },
+      { type: 'video_embed', content: 'Can Control Master Tutorial - Tecnica avanzada de aerosol', videoId: 'aFmHkQVi9yA' },
+      {
+        type: 'text',
+        content: 'Estas cuatro variables no actuan de forma independiente: cada una modifica el efecto de las otras tres. Un trazo a alta presion + distancia corta + velocidad lenta producira un goteo catastrofico. Ese mismo trazo a alta presion + distancia media + velocidad rapida producira una linea gruesa y limpia. La maestria del can control es la capacidad de ajustar las cuatro variables simultaneamente, de manera instintiva, en cada centimetro del trazo. Esto no se aprende en horas: requiere semanas de practica deliberada con objetivos especificos, como aprende el musico sus escalas antes de improvisar.'
+      },
+      { type: 'glossary', content: 'Las 4 variables del control del aerosol', glossaryTerms: [
+        { term: 'Presion del dedo (P)', definition: 'La fuerza aplicada sobre la valvula, de 0% (valvula cerrada) a 100% (apertura maxima). Controla directamente el caudal de aerosol. Presion parcial (~60-80%) da lineas mas controladas que la presion total en trabajos de precision.' },
+        { term: 'Distancia al muro (D)', definition: 'La separacion entre la boquilla del cap y la superficie. A 2-3cm: trazo concentrado y saturado, riesgo de goteo. A 10-15cm: trazo normal de trabajo. A 20-30cm: overspray difuminado. A 40+cm: velo casi imperceptible. Cada cap tiene su "zona optima" especifica.' },
+        { term: 'Angulo de inclinacion (A)', definition: 'La inclinacion del bote respecto al muro, de 90 grados (perpendicular) a 30 grados (casi paralelo). El angulo afecta la forma del patron de atomizacion y la distribucion del pigmento en el soporte. Angulo de 45 grados es el estandar para degradados y fades.' },
+        { term: 'Velocidad de desplazamiento (V)', definition: 'La rapidez del movimiento horizontal o vertical de la mano. Velocidad lenta = mayor deposito de pigmento. Velocidad rapida = menor deposito, trazo mas sutil. La velocidad debe ser constante a lo largo de toda la linea para un resultado homogeneo.' },
+      ]},
+      { type: 'heading', content: 'Los 3 Defectos del Principiante y Su Correccion' },
+      {
+        type: 'text',
+        content: 'Los errores de can control en principiantes son siempre los mismos y tienen siempre la misma causa: no haber calibrado las cuatro variables entre si. Identificar el error propio es el primer paso para corregirlo. El diagnostico es directo: si sabes cual de los cuatro parametros esta mal ajustado, tienes la solucion en la mano.'
+      },
+      { type: 'comparison', content: 'Diagnostico de errores de can control', tableData: {
+        header: ['Error', 'Causa raiz', 'Correccion especifica'],
+        rows: [
+          ['Goteo (chorreon)', 'D demasiado corta + V demasiado lenta + P alta', 'Alejar el bote 5cm. Acelerar el movimiento. Si persiste: reducir presion al 70%.'],
+          ['Trazo palido y granulado', 'D excesiva + V demasiado rapida + P insuficiente', 'Acercar el bote a la zona optima del cap. Reducir velocidad. Aumentar presion gradualmente.'],
+          ['Bordes de rebaba / "overspray sucio"', 'D correcta pero A perpendicular en vez de paralela al movimiento', 'Inclinar ligeramente el bote en la direccion del movimiento (unos 15 grados). El chorro adelanta el trazo y el sobrante cae fuera del trazo activo.'],
+          ['Trazo de grosor irregular', 'V no constante: aceleraciones y frenadas durante el trazo', 'Practica el trazo en el aire (sin pintar) hasta que el movimiento sea metronomico. Luego aplica al muro.'],
+        ]
+      }},
+      { type: 'heading', content: 'Protocolo de Calentamiento: Siempre Antes de la Pieza' },
+      {
+        type: 'text',
+        content: 'El calentamiento no es opcional: es el ritual que conecta el cuerpo y la mente con el instrumento antes de cualquier trabajo serio. Un deportista de alto nivel no compite sin calentamiento muscular previo; un writer profesional no afronta una pieza compleja sin haber ejecutado primero sus ejercicios de can control. El calentamiento cumple tres funciones: activa la precision motora fina de los dedos, establece la "zona optima" del bote y el cap concretos de ese dia (que puede variar por temperatura ambiente, nivel de gas, desgaste del cap), y prepara psicologicamente al writer para el nivel de atencion que requiere el trabajo fino.'
+      },
+      { type: 'practice_routine', content: 'Protocolo de calentamiento estandar (15 minutos)', routineItems: [
+        { step: 'Ejercicio 1 — Puntos de precision', duration: '5 minutos', notes: 'Sobre carton, practica puntos de 5mm de diametro con el cap Skinny. Objetivo: que todos los puntos tengan el mismo diametro y no gotee ninguno. Cap a 3cm del carton, impulso rapido y breve de presion.' },
+        { step: 'Ejercicio 2 — Rectas infinitas', duration: '5 minutos', notes: 'Lineas horizontales perfectamente paralelas entre si, de extremo a extremo del carton, separadas 2cm. Velocidad constante. Evalua: grosor uniforme, sin aceleraciones visibles, bordes limpios.' },
+        { step: 'Ejercicio 3 — Circulos y cuadrados', duration: '5 minutos', notes: 'Circulos de 10cm de diametro y cuadrados de 10cm de lado. Primero lento (maximo control), luego a velocidad media, luego rapido. El circulo es el ejercicio mas dificil: requiere coordinar el movimiento de todo el brazo con la presion constante del dedo.' },
+      ]},
+      {
+        type: 'text',
+        content: 'El ejercicio de circulos y cuadrados es el test de nivel mas honesto que existe en el can control. Para trazar un circulo perfecto con aerosol, el writer debe coordinar simultaneamente el movimiento circular del brazo (desde el hombro, no desde la muneca), la presion constante del dedo durante toda la trayectoria, y la velocidad uniforme en cada punto de la curva, incluyendo los tramos donde el movimiento cambia de direccion. Si el circulo queda ovalado, la velocidad no era constante. Si queda con el grosor variable, la presion cambio. Si queda abierto, el movimiento de retorno no fue preciso. El circulo no miente.'
+      },
+      { type: 'formula', content: 'Formula de la zona optima de trabajo', formula: 'Zona Optima = [ D_minima (primer goteo) + 3cm ] hasta [ D_maxima (primer overspray visible) - 3cm ]. Cada combinacion bote+cap+temperatura tiene su propia zona optima. El calentamiento diario la calibra.' },
+      {
+        type: 'tip',
+        content: 'TECNICA AVANZADA: El "trazo de entrada" de una linea debe empezar FUERA del area de trabajo, con la lata ya en movimiento a la velocidad correcta ANTES de llegar al punto de inicio. Igual que el pianista ataca la nota con el movimiento ya iniciado, no desde el reposo. Si arrancas el movimiento justo en el punto de inicio, el trazo tendra inevitablemente una acumulacion de pigmento al principio (rebaba de arranque). Llama a este patron "entrada en carrerilla".'
+      },
+      {
+        type: 'exercise',
+        content: 'EJERCICIO DE CALIBRACION (hacer una vez con cada bote nuevo): Dibuja 7 franjas verticales paralelas a distancias de 2, 5, 10, 15, 20, 30 y 40 cm del carton, misma velocidad, misma presion. Mide el ancho real de cada franja y fotografialas. Esta es tu tabla personal de comportamiento para esa combinacion bote+cap. Guarda la foto en el movil como referencia permanente.'
+      },
+      {
+        type: 'warning',
+        content: 'El can control no puede aprenderse viendo videos ni leyendo teoría. Solo se desarrolla con la lata en la mano, en carton, repitiendo los ejercicios hasta que los ajustes de las 4 variables sean instintivos. El tiempo minimo realista para desarrollar can control funcional es 3-4 semanas de practica diaria de 30 minutos. Intentar pintar piezas serias antes de ese umbral es una inversion de tiempo ineficiente: los errores tecnicos contaminan el aprendizaje del diseno.'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Can Control Tutorial - Las 4 variables del aerosol', url: 'https://www.youtube.com/watch?v=aFmHkQVi9yA', description: 'Control del can: presion, distancia, angulo y velocidad como sistema integral' }
+    ]
+  },
+
+  {
+    id: 'graffiti-muralismo-gran-formato',
+    title: 'Muralismo a Gran Formato',
+    description: 'Metodologia completa para escalar disenos al muro: sistema de cuadricula, metodo doodle grid, proyeccion y las 7 fases de ejecucion profesional.',
+    duration: '55 min',
+    xpReward: 110,
+    level: 'King',
+    category: 'profesional',
+    prerequisites: ['graffiti-profesional', 'graffiti-tecnicas-avanzadas'],
+    estimatedPracticeTime: 'Aplicar en cada proyecto mural real',
+    content: [
+      { type: 'heading', content: 'Del Boceto al Muro: La Ingenieria del Escalado' },
+      { type: 'diagram', content: 'Como pintar murales - Metodologia profesional de gran formato', imageUrl: 'https://img.youtube.com/vi/v2fWNjlXJGU/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'Pintar un mural de 20 metros cuadrados sin metodologia es un camino seguro al fracaso o, en el mejor caso, a un resultado inconsistente con el boceto original. La diferencia entre el muralista amateur y el profesional no esta solo en la habilidad tecnica con el aerosol: esta en la metodologia de escalado. Un boceto de 20x30 cm tiene proporciones, relaciones de tamano y distribuciones de peso visual que deben preservarse al escalarse a 4x5 metros. Sin un sistema preciso, las cabezas quedan demasiado grandes, las letras se desequilibran, y los espacios negativos desaparecen o se expanden de manera no intencionada.'
+      },
+      { type: 'video_embed', content: 'Tecnica profesional para murales de gran formato', videoId: 'v2fWNjlXJGU' },
+      {
+        type: 'text',
+        content: 'Existen tres metodos principales para transferir un diseno al muro: el sistema de cuadricula clasico, el metodo del doodle grid, y la proyeccion. Cada uno tiene ventajas especificas segun el contexto: el tamano del muro, la disponibilidad de electricidad, el tiempo disponible, y el nivel de precision requerido por el diseno. Un muralista profesional domina los tres y elige el mas apropiado para cada proyecto.'
+      },
+      { type: 'list', content: 'Los 3 metodos de escalado y cuando usar cada uno:', items: [
+        'Cuadricula clasica: Para disenos geometricos y lettering. Rapido, no requiere electricidad. Funciona en cualquier superficie y cualquier tamano.',
+        'Doodle grid (cuadricula de boceto): Para disenos organicos o figurativos complejos donde la cuadricula rigida distorsiona la fluidez. El grid se dibuja en el boceto Y en el muro con tiza.',
+        'Proyeccion: Para el maximo de precision en disenos muy detallados o fotorrealistas. Requiere proyector y oscuridad relativa. Ideal para murales interiores o trabajo nocturno.'
+      ]},
+      { type: 'heading', content: 'Metodo 1: Sistema de Cuadricula' },
+      {
+        type: 'text',
+        content: 'El sistema de cuadricula es el metodo mas antiguo y fiable de escalado en la historia del arte. Alberto Durero lo describio en el siglo XVI en su Underweysung der Messung. Los muralistas del Renacimiento italiano lo usaban para transferir cartones preparatorios a paredes de 100 metros cuadrados con precision centimetrica. Hoy los writers lo usan para exactamente lo mismo: convertir un boceto de blackbook en un mural de varios metros.'
+      },
+      {
+        type: 'text',
+        content: 'El procedimiento es matematicamente simple. Sobre el boceto original, dibuja con lapiz una cuadricula de cuadros iguales (por ejemplo, cuadros de 2cm). Cuenta los cuadros horizontal y verticalmente. En el muro, dibuja con tiza o aerosol diluido una cuadricula proporcional donde cada cuadro equivale al tamano correspondiente al escalado deseado (por ejemplo, si quieres un mural 10 veces mayor, cada cuadro del muro mide 20cm). Luego reproduce el contenido de cada cuadro del boceto en el cuadro correspondiente del muro. El ojo solo tiene que gestionar un cuadro a la vez, no la imagen completa, lo que hace el escalado enormemente mas preciso y manejable.'
+      },
+      { type: 'formula', content: 'Formula de escalado para cuadricula', formula: 'Factor de escala = Dimension mural / Dimension boceto\nEjemplo: Boceto 30cm ancho → Muro 300cm ancho → Factor = 10x\nSi el boceto tiene cuadros de 2cm → Cuadros del muro = 2cm × 10 = 20cm\nVerificar: Numero de cuadros igual en boceto y muro (15 columnas × 10 filas, por ejemplo).' },
+      { type: 'heading', content: 'Metodo 2: Doodle Grid (Para Disenos Organicos)' },
+      {
+        type: 'text',
+        content: 'El doodle grid es una variante del sistema de cuadricula pensada especificamente para disenos con formas organicas donde la cuadricula regular produce un efecto de "cortar" la imagen en trozos demasiado geometricos que dificultan la reproduccion fluida de curvas. En el doodle grid, la cuadricula no es una malla regular: son lineas de referencia dibujadas siguiendo los contornos principales del diseno (la silueta de un personaje, las curvas de las letras, los ejes de simetria de la composicion). Estas lineas de referencia se trasladan al muro con tiza, proporcionando los mismos puntos de anclaje pero respetando mejor la logica organica del diseno.'
+      },
+      {
+        type: 'text',
+        content: 'Los muralistas de personajes figurativos (retratos, animales, cuerpos humanos) prefieren el doodle grid porque les permite marcar puntos de referencia criticos: la linea del ojo, el contorno de la mandibula, el eje central del torso, los puntos de articulacion de los brazos. Con estas referencias en el muro, el artista puede dibujar las formas curvas libremente entre los puntos de anclaje, manteniendo las proporciones sin quedar encorsetado por una malla rigida que a menudo interfiere visualmente con el proceso de boceto en el muro.'
+      },
+      { type: 'heading', content: 'Metodo 3: Proyeccion' },
+      {
+        type: 'text',
+        content: 'La proyeccion es el metodo mas preciso disponible para transferir un diseno a un muro. Un proyector de video conectado a un ordenador o movil proyecta el boceto digital sobre la superficie del muro, y el artista simplemente traza los contornos proyectados con aerosol o marcador. El resultado es un nivel de precision que ninguna cuadricula manual puede igualar, especialmente en disenos fotorrealistas o con proporciones anatomicas muy especificas.'
+      },
+      {
+        type: 'text',
+        content: 'La proyeccion tiene dos limitaciones practicas importantes. Primero, requiere oscuridad relativa para que la imagen proyectada sea visible sobre el muro: en exterior de dia, es inutilizable. Esto limita su uso a interiores o a trabajos nocturnos. Segundo, produce una dependencia que puede debilitar el desarrollo de la capacidad de boceto libre: algunos muralistas que empiezan usando siempre proyeccion nunca desarrollan la habilidad de escalar disenos sin ella. La recomendacion es usarla como herramienta ocasional para proyectos de maxima exigencia, no como sustituto permanente de las habilidades de escalado manual.'
+      },
+      { type: 'heading', content: 'Las 7 Fases de Ejecucion de un Mural Profesional' },
+      {
+        type: 'text',
+        content: 'Un mural profesional no se ejecuta en una sola fase de "pintar". Se ejecuta en un proceso estructurado de capas que construye la obra de lo general a lo particular, de lo opaco a lo transparente, de lo estructural a lo decorativo. Este orden no es arbitrario: cada fase crea las condiciones optimas para la siguiente. Saltarse fases o invertir el orden compromete el resultado final de manera que frecuentemente no puede corregirse sin repintar todo desde cero.'
+      },
+      { type: 'practice_routine', content: 'Las 7 fases del mural profesional', routineItems: [
+        { step: 'Fase 1 - Preparacion y imprimacion', duration: 'Variable (1-4 horas segun tamano)', notes: 'Lijar superficies rugosas, tapar grietas, limpiar suciedad y grasa. Aplicar imprimacion blanca (pliolite o similar para exterior). Sin este paso, los colores del aerosol no adhieren correctamente y la durabilidad se reduce drasticamente.' },
+        { step: 'Fase 2 - Fondo (background)', duration: 'Variable', notes: 'Aplicar el color o degradado del fondo. El fondo cubre toda la superficie y establece el "tono" de la luz ambiental de toda la composicion. Debe secar completamente antes de la fase 3.' },
+        { step: 'Fase 3 - Sketch en el muro', duration: 'Variable (30min - 2h)', notes: 'Transferir el diseno al muro usando el metodo elegido (cuadricula, doodle grid o proyeccion). El sketch se ejecuta con aerosol gris o negro muy diluido (a maxima distancia, presion minima) o con tiza. Este paso establece las proporciones definitivas antes de comprometerse con colores.' },
+        { step: 'Fase 4 - Rellenos primarios (fills)', duration: 'Variable (la mas larga)', notes: 'Aplicar los colores principales de relleno de manera plana, de dentro hacia afuera. Empezar siempre por los elementos del fondo (atras) y avanzar hacia el frente. Nunca empezar por los detalles: los rellenos planos primero.' },
+        { step: 'Fase 5 - Modelado y volumen', duration: 'Variable', notes: 'Anadir sombras, degradados y transiciones de color para crear profundidad y volumen. Aplicar la tecnica del fade para las transiciones. Este paso transforma los rellenos planos en formas tridimensionales.' },
+        { step: 'Fase 6 - Detalles y outlines', duration: 'Variable (alta concentracion)', notes: 'Outlines finales con cap skinny, highlights blancos en aristas convexas, texturas de detalle, ojos, facciones. Este es el paso de maxima precision y el que mas tiempo por metro cuadrado requiere.' },
+        { step: 'Fase 7 - Barniz protector', duration: '1-2 horas', notes: 'Aplicar barniz anti-UV para exterior (Pintyplus Tech Barniz o similar) en dos manos cruzadas. El barniz protege de la decoloracion por UV, la lluvia acida y el graffiti vandal (hace la superficie mas facil de limpiar). Sin barniz, un mural exterior pierde el 30-40% de su calidad de color en 2 anos.' },
+      ]},
+      {
+        type: 'text',
+        content: 'El trabajo de arriba hacia abajo es una regla de oro en el muralismo que los principiantes con frecuencia ignoran. Siempre empezar por la parte superior del mural y bajar hacia la parte inferior. La razon es practica: el aerosol tiene un overspray (particulas de pintura que flotan en el aire y se depositan mas alla del objetivo). Si pinta la parte inferior primero y luego la superior, el overspray de los colores superiores caera sobre los detalles ya completados de la parte inferior, contaminandolos. Trabajando de arriba a abajo, el overspray solo cae sobre areas que aun no han sido ejecutadas o que seran cubiertas en fases posteriores.'
+      },
+      { type: 'tip', content: 'Para murales de mas de 5 metros de altura, es fundamental trabajar en secciones horizontales con andamio o plataforma. Nunca trabajar desde escaleras: la inestabilidad de la escalera se transmite directamente a la firmeza del trazo. Un andamio estable donde el artista puede estar de pie y moverse libremente es una inversion que se recupera en calidad y eficiencia.' },
+      {
+        type: 'exercise',
+        content: 'EJERCICIO: Toma un boceto existente (tu nombre en letras o un character pequeno) y aplica el sistema de cuadricula para escalarlo x5. Si el boceto tiene 10cm de ancho, la version escalada debe tener 50cm. Usa papel grande o varias hojas pegadas. Evalua: Donde pierde precision el escalado? Que partes de tu diseno son mas dificiles de reproducir en cuadricula a cuadricula? Esto te indicara donde tu diseno depende demasiado de detalle fino que no funcionara en gran formato.'
+      },
+      {
+        type: 'warning',
+        content: 'El mayor error de presupuesto en murales es no incluir el tiempo de preparacion de la superficie en el calculo. Lijar, limpiar e imprimar puede llevar tanto tiempo como pintar el mural mismo, especialmente en superficies exteriores deterioradas. Si cotizas sin contar la preparacion, o la absorbes como "costo propio" para mantener el precio competitivo, estas trabajando gratis durante horas. El presupuesto debe siempre incluir: diagnostico de la superficie, materiales de preparacion, tiempo de preparacion, y en caso necesario, costo de andamio o plataforma elevadora.'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Como pintar murales paso a paso - Metodologia profesional', url: 'https://www.youtube.com/watch?v=v2fWNjlXJGU', description: 'Proceso completo de muralismo: cuadricula, fases de ejecucion y tecnicas de escalado' }
+    ]
+  },
+
+  {
+    id: 'graffiti-seguridad-laboral',
+    title: 'Seguridad Laboral y Toxicologia',
+    description: 'Los riesgos reales del aerosol: toxicologia de disolventes, proteccion respiratoria NIOSH y prevencion de lesiones cronicas. Lo que ningun tutorial te dice.',
+    duration: '40 min',
+    xpReward: 75,
+    level: 'King',
+    category: 'profesional',
+    prerequisites: ['graffiti-quimica-aerosol'],
+    estimatedPracticeTime: 'Conocimiento de aplicacion permanente en cada sesion',
+    content: [
+      { type: 'heading', content: 'El Riesgo que Nadie Menciona en los Tutoriales' },
+      { type: 'diagram', content: 'Spray Paint Safety Guide - Proteccion respiratoria para artistas', imageUrl: 'https://img.youtube.com/vi/oHaGmBhv60I/maxresdefault.jpg' },
+      {
+        type: 'text',
+        content: 'Los tutoriales de graffiti en YouTube tienen millones de visualizaciones y cubren con precision tecnica exhaustiva los fades, las perspectivas y los sistemas de color. Casi ninguno dedica mas de un segundo a la seguridad laboral. Esta omision no es inocente: es el resultado de una cultura que romantiza el trabajo en condiciones adversas (paredes sin ventilacion, trabajo nocturno sin proteccion, exposicion cronica a disolventes) como parte de la autenticidad del writing. El resultado documentado de esta cultura es una tasa de enfermedades respiratorias y neurologicas significativamente elevada entre writers veteranos que trabajaron durante anos sin proteccion adecuada.'
+      },
+      { type: 'video_embed', content: 'Spray Paint Safety - Proteccion respiratoria profesional', videoId: 'oHaGmBhv60I' },
+      {
+        type: 'text',
+        content: 'Los disolventes del aerosol profesional no son "peligrosos si los bebes". Son sustancias quimicas volatiles que se vaporizan instantaneamente al salir del bote y que el sistema respiratorio absorbe de manera eficientisima en cada inhalacion. El tolueno, el xileno y la acetona (los tres disolventes mas comunes en aerosoles de alta gama) tienen umbrales de toxicidad aguda bajos y efectos de toxicidad cronica bien documentados tras exposicion repetida. "Bien documentado" significa que hay estudios clinicos con decenas de miles de casos que muestran exactamente que le pasa al higado, al sistema nervioso y al aparato respiratorio de las personas que trabajan con estos compuestos sin proteccion.'
+      },
+      { type: 'glossary', content: 'Toxicologia de los tres disolventes principales', glossaryTerms: [
+        { term: 'Tolueno (Metilbenceno)', definition: 'COV aromatico, SNC-depresivo, liposoluble. Cruza facilmente la barrera hematoencefalica. Exposicion aguda: euforia transitoria, vertigo, cefalea. Exposicion cronica (trabajo sin mascarilla >3h/semana durante meses): neuropatia periferica, hepatotoxicidad, nefrotoxicidad. TLV-TWA de ACGIH: 20 ppm (80 mg/m3). Algunos botes de aerosol industrial pueden superar los 200 ppm en espacios cerrados.' },
+        { term: 'Xileno (Dimetilbenceno)', definition: 'Tres isomeros (o, m, p). Irritante de mucosas en exposicion aguda: ojos, nariz, garganta. Depresion del SNC. Metabolismo hepatico: convierte en acido metilhipurico excretado en orina. Marcador de exposicion: se detecta en analisis de orina. TLV-TWA: 100 ppm. Mas toxico que tolueno en exposicion aguda, pero menos en cronica.' },
+        { term: 'Acetona (2-Propanona)', definition: 'La menos neurotoxica de las tres. Buena noticia: metabolito normal del cuerpo humano (cetogenesis). Mala noticia: es el disolvente de mayor volatilidad y el que mas rapidamente satura el aire en espacios cerrados. TLV-TWA: 250 ppm. Irritante ocular y de vias respiratorias superiores en concentraciones moderadas.' },
+      ]},
+      { type: 'heading', content: 'Proteccion Respiratoria: Que Realmente Funciona' },
+      {
+        type: 'text',
+        content: 'Existe una confusion muy extendida en la comunidad writer entre los diferentes tipos de mascarillas, que lleva a muchos artistas a creer que estan protegidos cuando en realidad no lo estan. Una mascarilla quirurgica de papel o tela (las que se usaron masivamente durante la pandemia de COVID-19) filtra particulas mecanicas (polvo, esporas, gotitas de agua) pero NO filtra vapores quimicos organicos. Los vapores de tolueno, xileno y acetona son moleculas gaseosas infinitamente mas pequenas que cualquier particula filtrable por fibras mecanicas. Atraviesan la mascarilla quirurgica como si no existiera. Llevar una mascarilla quirurgica mientras pintas con aerosol es peor que no llevar nada, porque da falsa sensacion de proteccion.'
+      },
+      {
+        type: 'text',
+        content: 'La proteccion respiratoria real contra vapores organicos requiere cartuchos de carbon activado especificos para compuestos organicos volatiles (COV). El carbon activado tiene una superficie especifica enorme (hasta 1500 m2 por gramo) que atrapa las moleculas organicas por adsorcion. Los cartuchos NIOSH tipo OV (Organic Vapor) o combinados OV/P100 son el estandar de la industria para trabajos con disolventes. El filtro P100 anadido retiene adicionalmente las particulas de pigmento en suspension (que aunque menos toxicas que los vapores, pueden causar silicosis y enfermedades pulmonares cronicas con exposicion repetida).'
+      },
+      { type: 'comparison', content: 'Tipos de proteccion respiratoria: que protege y que no', tableData: {
+        header: ['Tipo de mascarilla', 'Protege contra vapores organicos?', 'Protege contra particulas de pigmento?', 'Uso recomendado'],
+        rows: [
+          ['Mascarilla quirurgica (papel/tela)', 'NO. Completamente ineficaz.', 'Minimo: grandes particulas solo.', 'Infecciones respiratorias. Inutil con aerosol.'],
+          ['FFP2/KN95 de filtracion mecanica', 'NO. No contiene carbon activado.', 'Si, filtra >94% de particulas >0.4 micras.', 'Polvo de lijado. No para vapores quimicos.'],
+          ['Mascarilla media cara + cartucho OV', 'SI. Carbon activado filtra COV eficazmente.', 'Parcial, segun cartucho.', 'Trabajo con aerosol en espacios semiabiertos.'],
+          ['Mascarilla media cara + cartucho OV/P100', 'SI. Maxima proteccion combinada.', 'SI. >99.97% de particulas.', 'ESTANDAR RECOMENDADO para trabajo profesional con aerosol.'],
+          ['Mascarilla cara completa + OV/P100', 'SI. + proteccion ocular integrada.', 'SI.', 'Espacios muy cerrados, pinturas de alta toxicidad, trabajo prolongado.'],
+        ]
+      }},
+      { type: 'heading', content: 'La Prueba de Ajuste: El Paso que Todos Omiten' },
+      {
+        type: 'text',
+        content: 'Comprar la mascarilla correcta es el primer paso, pero no el ultimo. Una mascarilla con el cartucho OV/P100 correcto pero con un ajuste deficiente al rostro es casi tan inutil como no llevar mascarilla. El aire siempre encuentra el camino de menor resistencia: si hay una fuga entre la mascarilla y la piel de la cara, el 100% del vapor organico tomara ese camino en lugar de pasar por el carbon activado del cartucho. Esta fuga es indetectable sin una prueba de ajuste activa.'
+      },
+      { type: 'practice_routine', content: 'Prueba de ajuste (seal test) - 2 minutos antes de cada uso', routineItems: [
+        { step: 'Test de presion positiva', duration: '30 segundos', notes: 'Cubre las salidas de exhalacion con las palmas. Exhala suavemente. Si la mascarilla se infla ligeramente y no escapa aire por los bordes, el ajuste es correcto. Si sientes aire salir por alguna zona del borde, ajusta las correas o recoloca la mascarilla.' },
+        { step: 'Test de presion negativa', duration: '30 segundos', notes: 'Cubre los cartuchos/entrada de aire con las palmas. Inhala suavemente. La mascarilla debe "colapsarse" ligeramente hacia tu cara. Si sientes que entra aire por los bordes sin pasar por los cartuchos, hay una fuga. Ajusta y repite.' },
+        { step: 'Verificacion de posicion', duration: '30 segundos', notes: 'El borde inferior de la mascarilla debe cubrir la barbilla completamente. El clip nasal metalico debe estar adaptado exactamente al contorno de tu nariz (usar ambas manos para moldearlo, nunca solo una). Las correas superiores e inferiores deben estar a igual tension.' },
+      ]},
+      { type: 'heading', content: 'Proteccion Dermica y Ergonomia' },
+      {
+        type: 'text',
+        content: 'Los disolventes organicos penetran facilmente la piel intacta. La exposicion dermica cronica a tolueno y xileno produce dermatitis de contacto, que en fases avanzadas puede convertirse en eccema profesional cronificado. Los writers con anos de experiencia frecuentemente muestran enrojecimiento, sequedad extrema y descamacion en manos, munecas y antebrazos, zonas tipicamente expuestas durante el trabajo. La solucion es simple: guantes de nitrilo de al menos 0.2mm de espesor. El latex natural no es suficiente contra disolventes aromaticos: el tolueno lo atraviesa en menos de 30 minutos. Los guantes de nitrilo de calidad industrial tienen un tiempo de permeacion superior a 4 horas para tolueno y xileno.'
+      },
+      { type: 'list', content: 'Equipamiento de proteccion personal completo para muralista:', items: [
+        'Mascarilla media cara 3M o Moldex con cartuchos OV/P100: proteccion respiratoria completa',
+        'Guantes de nitrilo industrial >0.2mm: proteccion contra disolventes dermicos',
+        'Gafas de seguridad (no gafas de sol): proteccion ocular contra overspray y salpicaduras',
+        'Ropa de trabajo manga larga: minimizar la superficie de piel expuesta al overspray',
+        'Calzado cerrado y resistente: las latas vacias pesan y ruedan',
+        'Sunscreen en zonas expuestas si trabajo exterior prolongado (5+ horas)'
+      ]},
+      { type: 'heading', content: 'Espacios de Trabajo: Ventilacion como Prioridad' },
+      {
+        type: 'text',
+        content: 'La ventilacion no es un extra de comodidad: es la variable mas importante de la seguridad en el trabajo con aerosol. En exterior con viento natural, la concentracion de vapores organicos en el aire circundante del writer raramente supera el TLV (threshold limit value) de seguridad para tolueno y xileno, incluso sin mascarilla. En interior sin ventilacion, pintando durante una hora con aerosol de alta gama, la concentracion de vapores puede superar el TLV en 3-5x en un espacio de 50m2. La mascarilla OV/P100 es imprescindible en esas condiciones, pero la ventilacion activa (puertas y ventanas abiertas, ventilador orientado a empujar el aire hacia afuera) es la primera medida de reduccion del riesgo.'
+      },
+      {
+        type: 'text',
+        content: 'La ventilacion cruzada (entrada de aire fresco por un lado del espacio, salida del aire contaminado por el lado opuesto) es significativamente mas efectiva que la ventilacion unilateral. Con ventilacion cruzada activa y mascarilla OV/P100, el trabajo en interiores de tamano medio (30-80m2) puede realizarse con un nivel de exposicion aceptable. Sin ninguno de los dos elementos, el riesgo aumenta de manera no lineal con el tiempo de trabajo.'
+      },
+      {
+        type: 'quote',
+        content: '"He visto a writers veteranos con 20 anos de carrera que no pueden subir un tramo de escaleras sin quedarse sin aliento. No es genetica: es el resultado de 20 anos de pintar sin mascarilla en espacios cerrados." - Statement anonimo en un foro de arte urbano europeo'
+      },
+      {
+        type: 'tip',
+        content: 'Los cartuchos OV/P100 tienen una vida util limitada. La mayoria de fabricantes (3M, Moldex, Honeywell) indica que los cartuchos deben reemplazarse cada 40 horas de uso o cada 6 meses desde que se abre el envase (lo que ocurra primero). Un cartucho saturado no filtra: el carbon activado ha alcanzado su capacidad de adsorcion y los vapores pasan sin ser atrapados. El olor a disolvente a traves de la mascarilla es la senal de que el cartucho esta saturado y debe reemplazarse inmediatamente.'
+      },
+      {
+        type: 'exercise',
+        content: 'AUDITORIA DE SEGURIDAD: Analiza tu propio entorno de trabajo habitual. Contesta: (1) Donde pinto habitualmente? (ventilacion disponible). (2) Que mascarilla uso actualmente? (tipo y cartucho). (3) Cuanto tiempo llevo de trabajo por sesion sin mascarilla? Basandote en el contenido de esta leccion, identifica los 2-3 cambios mas urgentes que debes hacer en tu protocolo de seguridad. Hazlos antes de tu proxima sesion.'
+      },
+      {
+        type: 'warning',
+        content: 'Los sintomas de exposicion aguda a disolventes (mareo, dolor de cabeza, nauseas, sensacion de euforia o "colocado") no son senales de que "el trabajo va bien": son senales de intoxicacion activa del sistema nervioso. Si experimentas alguno de estos sintomas mientras trabajas, detente inmediatamente, sal al exterior, respira aire fresco durante 10-15 minutos. Si los sintomas no mejoran en 20 minutos, busca atencion medica. La "resistencia" a los efectos que desarrollan algunos writers con anos de exposicion NO indica que el cuerpo se haya adaptado: indica que el umbral de percepcion de los sintomas se ha elevado debido al dano neurologico acumulado.'
+      }
+    ],
+    resources: [
+      { type: 'video', title: 'Spray Paint Safety - Respiratory Protection for Artists', url: 'https://www.youtube.com/watch?v=oHaGmBhv60I', description: 'Seguridad laboral: mascarillas NIOSH, toxicologia de disolventes y protocolo de proteccion' },
+      { type: 'document', title: '3M OV/P100 Respirator Guide', url: 'https://www.3m.com/3M/en_US/safety-centers-of-expertise-us/respiratory-protection/', description: 'Guia tecnica de proteccion respiratoria 3M' }
+    ]
+  }
+]
+
+// Merge all lessons into single export array
+const ALL_GRAFFITI_LESSONS: Lesson[] = [...GRAFFITI_LESSONS, ...GRAFFITI_LESSONS_ADVANCED]
+
 export function getGraffitiLessons(): Lesson[] {
-  return GRAFFITI_LESSONS
+  return ALL_GRAFFITI_LESSONS
 }
 
 export function getGraffitiLessonById(id: string): Lesson | undefined {
-  return GRAFFITI_LESSONS.find(l => l.id === id)
+  return ALL_GRAFFITI_LESSONS.find(l => l.id === id)
 }

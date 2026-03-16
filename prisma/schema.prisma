@@ -436,6 +436,23 @@ model AdminAuditLog {
   @@index([createdAt])
 }
 
+// ==================== CERTIFICATES ====================
+
+model Certificate {
+  id          String   @id @default(cuid())
+  code        String   @unique // e.g. "MCING-4X2K9"
+  userId      String
+  userName    String
+  branchId    String   // mcing, djing, breaking, graffiti, knowledge, production
+  branchName  String
+  level       String   // Toy, Writer, King, Legend
+  totalPoints Int      @default(0)
+  issuedAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([code])
+}
+
 // ==================== RATE LIMITING ====================
 
 model RateLimit {

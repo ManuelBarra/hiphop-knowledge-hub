@@ -17,12 +17,16 @@ export async function GET() {
         isPremium: true,
         premiumSource: true,
         premiumGrantedAt: true,
+        artistProfile: { select: { id: true } },
       }
     })
 
+    // Hip Hop Heads (users with artist profile) get premium access
+    const isPremium = (user?.isPremium ?? false) || !!user?.artistProfile
+
     return NextResponse.json({
-      isPremium: user?.isPremium ?? false,
-      source: user?.premiumSource ?? null,
+      isPremium,
+      source: user?.premiumSource ?? (user?.artistProfile ? 'artist' : null),
       grantedAt: user?.premiumGrantedAt ?? null,
     })
   } catch (error) {

@@ -155,11 +155,11 @@ function PricingContent() {
                   ))}
                   <li className="flex items-start gap-3">
                     <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                    <span className="text-[var(--content-secondary)] font-light">Graffiti Wall ilimitado</span>
+                    <span className="text-[var(--content-secondary)] font-light">Graffiti Wall sin límite de piezas</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                    <span className="text-[var(--content-secondary)] font-light">Quizzes ilimitados en todos los niveles</span>
+                    <span className="text-[var(--content-secondary)] font-light">Quizzes desbloqueados en todos los niveles y ramas</span>
                   </li>
                 </ul>
               </div>
@@ -169,7 +169,7 @@ function PricingContent() {
                   <Lock className="w-4 h-4 text-[var(--content-muted)] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm text-[var(--content-secondary)] font-light">
-                      Toy y Writer siempre son gratuitos. Premium desbloquea King y Legend.
+                      Toy y Writer son gratuitos para siempre. Premium desbloquea King y Legend — el nivel donde está la técnica real.
                     </p>
                   </div>
                 </div>
@@ -193,7 +193,7 @@ function PricingContent() {
                   <Crown className="w-10 h-10 text-[var(--feedback-success)] mx-auto mb-4" />
                   <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Ya eres Premium</h3>
                   <p className="text-sm text-[var(--content-muted)] font-light mb-6">
-                    Tienes acceso completo a todo el contenido King y Legend.
+                    Tienes acceso completo a todo el contenido de nivel King y Legend. Ya no hay puertas cerradas.
                   </p>
                   <Link
                     href="/doforlove"

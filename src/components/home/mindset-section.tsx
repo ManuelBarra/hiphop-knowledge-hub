@@ -27,7 +27,7 @@ export function MindsetSection() {
             <span className="text-[var(--accent)] italic">mental</span>
           </h2>
           <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-4 sm:mt-6 max-w-xl mx-auto leading-relaxed">
-            Antes de dominar cualquier elemento, necesitas entender cómo piensa un verdadero estudiante de la cultura.
+            Tener técnica sin mentalidad te lleva hasta cierto punto. Los grandes del Hip Hop llegaron donde llegaron porque primero cambiaron su manera de pensar.
           </p>
         </motion.div>
 

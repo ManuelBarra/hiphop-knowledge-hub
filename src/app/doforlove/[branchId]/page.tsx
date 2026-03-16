@@ -3,6 +3,7 @@
 import { notFound, useParams } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { BRANCHES } from '@/data/hiphop-data'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
 import { getBranchSpecificTitle } from '@/types/ranks'
@@ -17,6 +18,7 @@ import {
   Gamepad2,
   Trophy,
   Crown,
+  Medal,
 } from 'lucide-react'
 import { canAccessLevel } from '@/lib/stripe'
 import { jomorEase } from '@/lib/motion'
@@ -27,6 +29,8 @@ export default function BranchRoadmapPage() {
   const branch = BRANCHES.find((b) => b.id === branchId)
 
   const { getBranchPoints, isLoading, isAuthenticated, isPremium } = useUserProgress()
+  const [certCode, setCertCode] = useState<string | null>(null)
+  const [certLoading, setCertLoading] = useState(false)
 
   if (!branch) {
     notFound()
@@ -51,6 +55,23 @@ export default function BranchRoadmapPage() {
   }
 
   const maxPoints = branch.levels[branch.levels.length - 1].pointsRequired
+
+  async function handleGenerateCert() {
+    setCertLoading(true)
+    try {
+      const res = await fetch('/api/certificates/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ branchId })
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setCertCode(data.code)
+      }
+    } finally {
+      setCertLoading(false)
+    }
+  }
 
   const quickActions = [
     { href: `/doforlove/${branchId}/lessons`, icon: BookOpen, label: 'Lecciones', sub: 'Aprende los fundamentos' },
@@ -330,6 +351,61 @@ export default function BranchRoadmapPage() {
         </div>
       </section>
 
+      {/* Certificate section — visible when Writer+ */}
+      {isAuthenticated && currentPoints >= 500 && (
+        <section className="px-6 lg:px-12 pb-16">
+          <div className="max-w-[90rem] mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6, ease: jomorEase }}
+              className="py-10 border-y border-[var(--border-subtle)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+            >
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <Medal className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em]">
+                    Certificado
+                  </span>
+                </div>
+                <p className="text-[var(--content-primary)] font-light">
+                  Certifica tu nivel en {branch.title}
+                </p>
+                <p className="text-sm text-[var(--content-muted)] font-light mt-1">
+                  {certCode
+                    ? 'Tu certificado ha sido generado'
+                    : 'Genera un certificado verificable y compártelo'
+                  }
+                </p>
+              </div>
+
+              {certCode ? (
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-[var(--content-secondary)] tracking-widest text-sm">{certCode}</span>
+                  <Link
+                    href={`/certificate/${certCode}`}
+                    target="_blank"
+                    className="inline-flex items-center gap-2 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-5 py-2.5 hover:bg-[var(--content-primary)] hover:text-[var(--content-inverse)] transition-all duration-500"
+                  >
+                    Ver certificado
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              ) : (
+                <button
+                  onClick={handleGenerateCert}
+                  disabled={certLoading}
+                  className="inline-flex items-center gap-2 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-2.5 hover:bg-[var(--content-primary)] hover:text-[var(--content-inverse)] transition-all duration-500 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {certLoading ? 'Generando...' : 'Obtener certificado'}
+                  <Medal className="w-4 h-4" />
+                </button>
+              )}
+            </motion.div>
+          </div>
+        </section>
+      )}
+
       {/* Login prompt */}
       {!isAuthenticated && (
         <section className="px-6 lg:px-12 pb-32">
@@ -345,7 +421,7 @@ export default function BranchRoadmapPage() {
               </p>
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-white hover:text-[var(--content-inverse)] transition-all duration-500"
+                className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-6 py-3 hover:bg-[var(--content-primary)] hover:text-[var(--content-inverse)] transition-all duration-500"
               >
                 Entrar ahora
                 <ArrowUpRight className="w-4 h-4" />

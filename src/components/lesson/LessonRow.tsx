@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Clock, Zap, CheckCircle, ArrowUpRight, Dumbbell, Crown } from 'lucide-react'
 import { canAccessLevel } from '@/lib/stripe'
 import { jomorEase } from '@/lib/motion'
+import { PrerequisiteBadge } from '@/components/lesson/PrerequisiteGate'
 import type { Lesson } from '@/types'
 
 interface LessonRowProps {
@@ -13,6 +14,8 @@ interface LessonRowProps {
   isCompleted: boolean
   isPremium: boolean
   onStart: (lesson: Lesson) => void
+  completedLessons?: string[]
+  watchedDocumentaries?: string[]
 }
 
 export function LessonRow({
@@ -22,6 +25,8 @@ export function LessonRow({
   isCompleted,
   isPremium,
   onStart,
+  completedLessons = [],
+  watchedDocumentaries = [],
 }: LessonRowProps) {
   const num = String(globalIndex + 1).padStart(2, '0')
   const isLocked = !canAccessLevel(isPremium, lesson.level)
@@ -51,6 +56,11 @@ export function LessonRow({
           <span className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light">
             {lesson.category}
           </span>
+          <PrerequisiteBadge
+            lesson={lesson}
+            completedLessons={completedLessons}
+            watchedDocumentaries={watchedDocumentaries}
+          />
         </div>
         <p className="text-sm text-[var(--content-muted)] font-light hidden md:block">
           {lesson.description}

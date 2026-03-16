@@ -1,43 +1,68 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Play,
   Pause,
-  SkipForward,
-  SkipBack,
-  SpeakerHigh,
   Heart,
   ShareNetwork,
   MusicNote,
   VinylRecord,
   ArrowUpRight,
+  SpinnerGap,
 } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { jomorEase } from '@/lib/motion'
 
-interface Track {
+interface SelloTrack {
   id: string
   title: string
   artist: string
-  duration: string
-  plays: number
-  liked: boolean
+  isVerified: boolean
+  coverUrl: string | null
+  genre: string | null
+  bpm: number | null
+  releaseYear: number | null
+  soundcloudUrl: string | null
+  youtubeUrl: string | null
+  spotifyUrl: string | null
+  isForSale: boolean
+  price: number | null
 }
 
-// Coming soon placeholder tracks — will be replaced with real DB data
-const mockTracks: Track[] = [
-  { id: '1', title: 'Underground Anthem', artist: 'MC Raices', duration: '3:45', plays: 1234, liked: false },
-  { id: '2', title: 'Callejero', artist: 'B-Flow', duration: '4:12', plays: 892, liked: true },
-  { id: '3', title: 'Desde el Bronx', artist: 'DJ Scratch Master', duration: '3:28', plays: 2341, liked: false },
-  { id: '4', title: 'Cypher Session', artist: 'La Crew', duration: '5:01', plays: 567, liked: false },
-  { id: '5', title: 'Old School Vibes', artist: 'MC Veterano', duration: '4:33', plays: 1876, liked: true },
-]
+interface SelloStats {
+  trackCount: number
+  artistCount: number
+}
 
 const CONTACT_EMAIL = 'sello@hiphopforlife.com'
 
-function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: number; isPlaying: boolean; onPlay: () => void }) {
-  const [liked, setLiked] = useState(track.liked)
+function ExternalLink({ url, label }: { url: string; label: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-[10px] text-[var(--accent)] hover:underline font-light"
+    >
+      {label}
+    </a>
+  )
+}
+
+function TrackRow({
+  track,
+  index,
+  isPlaying,
+  onPlay,
+}: {
+  track: SelloTrack
+  index: number
+  isPlaying: boolean
+  onPlay: () => void
+}) {
+  const [liked, setLiked] = useState(false)
+  const externalUrl = track.soundcloudUrl || track.youtubeUrl || track.spotifyUrl
 
   return (
     <div
@@ -51,45 +76,69 @@ function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: nu
           {isPlaying ? (
             <Pause size={14} weight="fill" className="text-[var(--accent)]" />
           ) : (
-            <span className="text-sm text-[var(--content-muted)] font-light group-hover:hidden">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-          )}
-          {!isPlaying && (
-            <Play size={14} weight="fill" className="text-[var(--content-muted)] hidden group-hover:block" />
+            <>
+              <span className="text-sm text-[var(--content-muted)] font-light group-hover:hidden">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <Play
+                size={14}
+                weight="fill"
+                className="text-[var(--content-muted)] hidden group-hover:block"
+              />
+            </>
           )}
         </button>
       </div>
 
       {/* Track Info */}
       <div className="col-span-5 md:col-span-4 min-w-0">
-        <h4 className={`font-light truncate ${isPlaying ? 'text-[var(--accent)]' : 'text-[var(--content-primary)]'}`}>
+        <h4
+          className={`font-light truncate ${isPlaying ? 'text-[var(--accent)]' : 'text-[var(--content-primary)]'}`}
+        >
           {track.title}
         </h4>
-        <p className="text-xs text-[var(--content-muted)] font-light truncate">{track.artist}</p>
+        <p className="text-xs text-[var(--content-muted)] font-light truncate">
+          {track.artist}
+          {track.isVerified && (
+            <span className="ml-1.5 text-[var(--accent)]">✓</span>
+          )}
+        </p>
       </div>
 
-      {/* Duration */}
+      {/* Genre / BPM */}
       <div className="hidden md:block col-span-2 text-sm text-[var(--content-muted)] font-light">
-        {track.duration}
+        {track.genre ?? '—'}
+        {track.bpm && (
+          <span className="block text-[10px] text-[var(--content-muted)]/60">
+            {track.bpm} BPM
+          </span>
+        )}
       </div>
 
-      {/* Plays */}
+      {/* Year */}
       <div className="hidden md:block col-span-2 text-sm text-[var(--content-muted)] font-light">
-        {track.plays.toLocaleString()}
+        {track.releaseYear ?? '—'}
       </div>
 
       {/* Actions */}
       <div className="col-span-6 md:col-span-3 flex items-center justify-end gap-2">
+        {externalUrl && <ExternalLink url={externalUrl} label="Escuchar" />}
         <button
           onClick={() => setLiked(!liked)}
           className={`p-2 transition-colors duration-300 ${
-            liked ? 'text-[var(--feedback-error)]' : 'text-[var(--content-muted)] hover:text-[var(--content-primary)]'
+            liked
+              ? 'text-[var(--feedback-error)]'
+              : 'text-[var(--content-muted)] hover:text-[var(--content-primary)]'
           }`}
         >
           <Heart size={16} weight={liked ? 'fill' : 'regular'} />
         </button>
-        <button className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300">
+        <button
+          onClick={() => {
+            if (externalUrl) navigator.clipboard.writeText(externalUrl)
+          }}
+          className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300"
+        >
           <ShareNetwork size={16} />
         </button>
       </div>
@@ -98,24 +147,38 @@ function TrackRow({ track, index, isPlaying, onPlay }: { track: Track; index: nu
 }
 
 export default function SelloPage() {
-  const [currentTrack, setCurrentTrack] = useState<string | null>('1')
+  const [tracks, setTracks] = useState<SelloTrack[]>([])
+  const [stats, setStats] = useState<SelloStats>({ trackCount: 0, artistCount: 0 })
+  const [loading, setLoading] = useState(true)
+  const [currentTrackId, setCurrentTrackId] = useState<string | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [volume, setVolume] = useState(75)
 
-  const current = mockTracks.find(t => t.id === currentTrack)
+  useEffect(() => {
+    fetch('/api/sello')
+      .then(r => r.json())
+      .then(data => {
+        setTracks(data.tracks ?? [])
+        setStats(data.stats ?? { trackCount: 0, artistCount: 0 })
+        if (data.tracks?.length > 0) setCurrentTrackId(data.tracks[0].id)
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false))
+  }, [])
+
+  const current = tracks.find(t => t.id === currentTrackId)
 
   const handlePlay = (trackId: string) => {
-    if (currentTrack === trackId) {
+    if (currentTrackId === trackId) {
       setIsPlaying(!isPlaying)
     } else {
-      setCurrentTrack(trackId)
+      setCurrentTrackId(trackId)
       setIsPlaying(true)
     }
   }
 
-  const stats = [
-    { label: 'Tracks', value: '42' },
-    { label: 'Artistas', value: '18' },
+  const statsRow = [
+    { label: 'Tracks', value: loading ? '—' : stats.trackCount.toString() },
+    { label: 'Artistas', value: loading ? '—' : stats.artistCount.toString() },
     { label: 'Nuevo track', value: 'Cada viernes' },
   ]
 
@@ -137,9 +200,11 @@ export default function SelloPage() {
                 Sello{' '}
                 <span className="italic text-[var(--accent)]">Underground</span>
               </h1>
-              <span className="self-start mt-3 text-[10px] px-2.5 py-1 rounded-full border border-amber-500/40 text-amber-400 font-light uppercase tracking-wider">
-                Próximamente
-              </span>
+              {!loading && tracks.length === 0 && (
+                <span className="self-start mt-3 text-[10px] px-2.5 py-1 rounded-full border border-[var(--accent)]/40 text-[var(--accent)] font-light uppercase tracking-wider">
+                  Próximamente
+                </span>
+              )}
             </div>
             <div className="mt-8 max-w-xl">
               <p className="text-[var(--content-secondary)] font-light leading-relaxed">
@@ -174,52 +239,65 @@ export default function SelloPage() {
               </span>
 
               <div className="flex items-center gap-8 mt-8">
-                <div className="w-24 h-24 bg-[var(--surface-overlay)] rounded-lg flex items-center justify-center flex-shrink-0">
-                  <VinylRecord size={48} className={`text-[var(--content-muted)] ${isPlaying ? 'animate-spin' : ''}`} style={{ animationDuration: '3s' }} />
+                <div className="w-24 h-24 bg-[var(--surface-overlay)] rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  {current?.coverUrl ? (
+                    <img src={current.coverUrl} alt={current.title} className="w-full h-full object-cover" />
+                  ) : (
+                    <VinylRecord
+                      size={48}
+                      className={`text-[var(--content-muted)] ${isPlaying ? 'animate-spin' : ''}`}
+                      style={{ animationDuration: '3s' }}
+                    />
+                  )}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <h2 className="text-2xl font-light text-[var(--content-primary)] truncate">
                     {current?.title || 'Selecciona un track'}
                   </h2>
-                  <p className="text-[var(--content-muted)] font-light text-sm">{current?.artist || '—'}</p>
+                  <p className="text-[var(--content-muted)] font-light text-sm">
+                    {current?.artist || '—'}
+                    {current?.isVerified && (
+                      <span className="ml-1.5 text-[var(--accent)]">✓</span>
+                    )}
+                  </p>
 
-                  {/* Progress Bar */}
-                  <div className="mt-6">
-                    <div className="progress-bar h-1">
-                      <div className="progress-bar-fill" style={{ width: '33%' }} />
-                    </div>
-                    <div className="flex justify-between text-[10px] text-[var(--content-muted)] font-light mt-2">
-                      <span>1:23</span>
-                      <span>{current?.duration || '0:00'}</span>
-                    </div>
-                  </div>
+                  {/* External listen link */}
+                  {current && (current.soundcloudUrl || current.youtubeUrl || current.spotifyUrl) && (
+                    <a
+                      href={current.soundcloudUrl || current.youtubeUrl || current.spotifyUrl!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-4 text-xs text-[var(--accent)] hover:underline font-light"
+                    >
+                      <MusicNote size={12} />
+                      Escuchar en {current.soundcloudUrl ? 'SoundCloud' : current.youtubeUrl ? 'YouTube' : 'Spotify'}
+                      <ArrowUpRight size={12} />
+                    </a>
+                  )}
 
                   {/* Controls */}
-                  <div className="flex items-center gap-4 mt-4">
-                    <button className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300">
-                      <SkipBack size={16} />
-                    </button>
+                  <div className="flex items-center gap-4 mt-6">
                     <button
                       onClick={() => setIsPlaying(!isPlaying)}
-                      className="w-10 h-10 bg-[var(--accent)] text-[var(--gray-950)] rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
+                      className="w-10 h-10 bg-[var(--accent)] text-[var(--content-inverse)] rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
                     >
-                      {isPlaying ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" className="ml-0.5" />}
+                      {isPlaying ? (
+                        <Pause size={16} weight="fill" />
+                      ) : (
+                        <Play size={16} weight="fill" className="ml-0.5" />
+                      )}
                     </button>
-                    <button className="p-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-300">
-                      <SkipForward size={16} />
-                    </button>
-                    <div className="flex items-center gap-2 ml-4">
-                      <SpeakerHigh size={14} className="text-[var(--content-muted)]" />
-                      <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        value={volume}
-                        onChange={(e) => setVolume(Number(e.target.value))}
-                        className="w-16 accent-[var(--accent)]"
-                      />
-                    </div>
+                    {current?.genre && (
+                      <span className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light">
+                        {current.genre}
+                      </span>
+                    )}
+                    {current?.bpm && (
+                      <span className="text-[10px] text-[var(--content-muted)] font-light">
+                        {current.bpm} BPM
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -232,7 +310,7 @@ export default function SelloPage() {
               transition={{ duration: 0.6, delay: 0.5, ease: jomorEase }}
               className="md:pl-12 divide-y divide-[var(--border-subtle)]"
             >
-              {stats.map((stat) => (
+              {statsRow.map((stat) => (
                 <div key={stat.label} className="py-6 first:pt-0 md:first:pt-6">
                   <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-2">
                     {stat.label}
@@ -254,26 +332,44 @@ export default function SelloPage() {
             </span>
           </div>
 
-          {/* Table Header */}
-          <div className="grid grid-cols-12 items-center gap-4 py-3 border-b border-[var(--border-subtle)] text-[10px] text-[var(--content-muted)] uppercase tracking-wider font-light">
-            <div className="col-span-1">#</div>
-            <div className="col-span-5 md:col-span-4">Titulo</div>
-            <div className="hidden md:block col-span-2">Duracion</div>
-            <div className="hidden md:block col-span-2">Plays</div>
-            <div className="col-span-6 md:col-span-3 text-right">Acciones</div>
-          </div>
+          {loading ? (
+            <div className="flex items-center justify-center py-16">
+              <SpinnerGap size={32} className="animate-spin text-[var(--accent)]" />
+            </div>
+          ) : tracks.length === 0 ? (
+            <div className="text-center py-24 border-y border-[var(--border-subtle)]">
+              <MusicNote size={48} className="text-[var(--content-muted)] mx-auto mb-4" />
+              <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">
+                La discoteca esta vacia
+              </h3>
+              <p className="text-sm text-[var(--content-muted)] font-light">
+                Se el primero en enviar tu musica al Sello Underground
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Table Header */}
+              <div className="grid grid-cols-12 items-center gap-4 py-3 border-b border-[var(--border-subtle)] text-[10px] text-[var(--content-muted)] uppercase tracking-wider font-light">
+                <div className="col-span-1">#</div>
+                <div className="col-span-5 md:col-span-4">Titulo</div>
+                <div className="hidden md:block col-span-2">Genero</div>
+                <div className="hidden md:block col-span-2">Año</div>
+                <div className="col-span-6 md:col-span-3 text-right">Acciones</div>
+              </div>
 
-          <div className="divide-y divide-[var(--border-subtle)]">
-            {mockTracks.map((track, index) => (
-              <TrackRow
-                key={track.id}
-                track={track}
-                index={index}
-                isPlaying={currentTrack === track.id && isPlaying}
-                onPlay={() => handlePlay(track.id)}
-              />
-            ))}
-          </div>
+              <div className="divide-y divide-[var(--border-subtle)]">
+                {tracks.map((track, index) => (
+                  <TrackRow
+                    key={track.id}
+                    track={track}
+                    index={index}
+                    isPlaying={currentTrackId === track.id && isPlaying}
+                    onPlay={() => handlePlay(track.id)}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -297,7 +393,7 @@ export default function SelloPage() {
             <div className="flex justify-start md:justify-end">
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Quiero%20enviar%20mi%20m%C3%BAsica&body=Hola%2C%20soy%20artista%20y%20me%20gustar%C3%ADa%20que%20mi%20m%C3%BAsica%20forme%20parte%20del%20Sello%20Underground.`}
-                className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity duration-400"
+                className="inline-flex items-center gap-3 text-sm font-light text-[var(--content-inverse)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity duration-400"
               >
                 Enviar mi musica
                 <ArrowUpRight size={16} />

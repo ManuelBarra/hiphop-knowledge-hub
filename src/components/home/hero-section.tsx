@@ -103,13 +103,20 @@ export function HeroSection() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/hero-hiphop.jpg')" }}
-      />
+      {/* Background image — crossfade per slide */}
+      <AnimatePresence>
+        <motion.div
+          key={`bg-${slide.id}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.9, ease: 'easeInOut' }}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url('${slide.image}')` }}
+        />
+      </AnimatePresence>
       {/* Overlay for text legibility */}
-      <div className="absolute inset-0 bg-[var(--surface-base)]/80" />
+      <div className="absolute inset-0 bg-[var(--surface-base)]/75" />
 
       <motion.div style={{ opacity, y }} className="relative max-w-[90rem] mx-auto w-full">
         {/* Counter */}

@@ -10,6 +10,7 @@ interface LessonLevelGroupProps {
   completedLessons: string[]
   isPremium: boolean
   onStartLesson: (lesson: Lesson) => void
+  watchedDocumentaries?: string[]
 }
 
 export function LessonLevelGroup({
@@ -19,6 +20,7 @@ export function LessonLevelGroup({
   completedLessons,
   isPremium,
   onStartLesson,
+  watchedDocumentaries = [],
 }: LessonLevelGroupProps) {
   return (
     <div>
@@ -45,6 +47,8 @@ export function LessonLevelGroup({
             isCompleted={completedLessons.includes(lesson.id)}
             isPremium={isPremium}
             onStart={onStartLesson}
+            completedLessons={completedLessons}
+            watchedDocumentaries={watchedDocumentaries}
           />
         ))}
       </div>

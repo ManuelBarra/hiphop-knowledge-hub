@@ -91,5 +91,23 @@ export const MCING_QUIZ: QuizQuestion[] = [
     explanation: 'El Tresillo o Triplet Flow, popular en el Trap, divide el compas en grupos de 3.',
     difficulty: 'intermediate',
     level: 'Writer'
+  },
+  {
+    id: 'mc-q11',
+    question: 'En una batalla de freestyle, que define una "replica" exitosa frente al rival?',
+    options: ['Repetir las mismas palabras del rival', 'Responder directamente al argumento del rival con mayor creatividad o agudeza', 'Usar vocabulario mas elaborado', 'Rapear mas rapido que el rival'],
+    correctIndex: 1,
+    explanation: 'Una replica exitosa toma el argumento, insulto o tema del rival y lo rebate, gira o supera con ingenio. No es solo velocidad ni vocabulario: es la capacidad de conectar la respuesta con lo que dijo el oponente.',
+    difficulty: 'intermediate',
+    level: 'King'
+  },
+  {
+    id: 'mc-q12',
+    question: 'Que tecnica lirica consiste en que la misma secuencia de silabas tenga dos significados completamente distintos segun como se agrupe?',
+    options: ['Anafora', 'Aliteracion', 'Calambur', 'Polisindeton'],
+    correctIndex: 2,
+    explanation: 'El calambur es la reagrupacion silabica que genera un segundo significado. Ejemplo: "Es capaz" / "Esca paz". Es una de las figuras mas valoradas en la batalla espanola porque requiere dominio fonico y conceptual simultaneo.',
+    difficulty: 'advanced',
+    level: 'King'
   }
 ]

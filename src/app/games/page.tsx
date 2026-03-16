@@ -17,7 +17,7 @@ const games = [
   {
     id: 'pasapalabra',
     title: 'Pasapalabra Hip Hop',
-    description: 'El clasico rosco adaptado a la cultura. Demuestra tu conocimiento de la A a la Z.',
+    description: 'El rosco clásico adaptado a la cultura. Una letra, una definición, una respuesta. Repasa historia, artistas y conceptos de la A a la Z.',
     Icon: Circle,
     players: '1 jugador',
     duration: '10-15 min',
@@ -27,11 +27,11 @@ const games = [
   {
     id: 'drinking',
     title: 'Drinking Game',
-    description: 'Preguntas, retos y reglas para pasarla bien con tu crew. Bebe con responsabilidad.',
+    description: 'Preguntas, retos y reglas para la crew. Hiphopero que no sabe, bebe. El único quiz donde el nivel de conocimiento tiene consecuencias reales.',
     Icon: BeerBottle,
     players: '2+ jugadores',
     duration: '30+ min',
-    difficulty: 'Facil',
+    difficulty: 'Fácil',
     available: true,
   },
 ]
@@ -56,8 +56,8 @@ export default function GamesPage() {
             </h1>
             <div className="mt-8 max-w-xl">
               <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                Pon a prueba tu conocimiento y pasa el rato con tu crew.
-                Aprende mientras te diviertes.
+                El conocimiento no siempre se aprende estudiando. A veces
+                se aprende compitiendo. Pon a prueba lo que sabes.
               </p>
             </div>
           </motion.div>
@@ -170,7 +170,7 @@ export default function GamesPage() {
                   <span className="italic text-[var(--accent)]">Global</span>
                 </h2>
                 <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                  Los mejores jugadores de la comunidad. Gana XP jugando y sube en el ranking.
+                  Cada partida suma XP. El ranking es público. No hay diferencia entre el que estudia y el que demuestra — aquí se mide lo mismo.
                 </p>
               </div>
               <div className="flex justify-start md:justify-end">

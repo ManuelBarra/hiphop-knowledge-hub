@@ -71,14 +71,14 @@ export default function LeaderboardPage() {
             transition={{ duration: 0.8, ease: jomorEase }}
           >
             <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              Competencia
+              El Ranking
             </span>
             <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
               Leaderboard
             </h1>
             <div className="mt-6">
               <p className="text-[var(--content-secondary)] font-light">
-                Los mejores de la comunidad
+                Cada XP cuenta. Cada lección suma. Aquí se ve quién trabaja de verdad.
               </p>
             </div>
           </motion.div>
@@ -127,9 +127,9 @@ export default function LeaderboardPage() {
           ) : leaderboard.length === 0 ? (
             <div className="py-24 text-center border-y border-[var(--border-subtle)]">
               <User size={48} className="text-[var(--content-muted)] mx-auto mb-6" />
-              <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">No hay datos todavia</h3>
+              <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Nadie ha empezado todavía</h3>
               <p className="text-[var(--content-muted)] font-light mb-8">
-                Se el primero en aparecer en el leaderboard
+                Sé el primero. Completa lecciones y quizzes para ganar XP y entrar en el ranking.
               </p>
               <Link
                 href="/games/pasapalabra"
@@ -201,7 +201,7 @@ export default function LeaderboardPage() {
           {/* Footer */}
           <div className="mt-16 text-center">
             <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em]">
-              Gana XP jugando Pasapalabra y completando lecciones
+              Completa lecciones · aprueba quizzes · pinta en el muro · sube al ranking
             </p>
           </div>
         </div>

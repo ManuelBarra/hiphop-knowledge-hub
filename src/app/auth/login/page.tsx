@@ -1,15 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, Suspense } from 'react'
 import { signIn } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Envelope, Lock, SpinnerGap, ArrowLeft } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const callbackUrl = searchParams.get('callbackUrl') ?? '/doforlove'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -30,7 +32,7 @@ export default function LoginPage() {
       if (result?.error) {
         setError('Error al iniciar sesion. Verifica tus credenciales.')
       } else {
-        router.push('/doforlove')
+        router.push(callbackUrl)
         router.refresh()
       }
     } catch {
@@ -41,7 +43,7 @@ export default function LoginPage() {
   }
 
   const handleGoogleLogin = () => {
-    signIn('google', { callbackUrl: '/doforlove' })
+    signIn('google', { callbackUrl })
   }
 
   return (
@@ -179,5 +181,13 @@ export default function LoginPage() {
         </div>
       </motion.div>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   )
 }

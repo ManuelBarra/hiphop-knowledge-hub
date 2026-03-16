@@ -27,10 +27,7 @@ export function DoForLoveSection() {
               <span className="text-[var(--accent)] italic">Love</span>
             </h2>
             <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light leading-[1.7] sm:leading-[1.8] mt-6 sm:mt-8 max-w-lg">
-              Cada elemento tiene su ruta trazada. Lecciones organizadas de Toy a Legend.
-              Documentales esenciales. Ejercicios practicos. Recursos verificados.
-              No es un curso con principio y fin. Es una biblioteca viva que crece contigo.
-              Entra cuando quieras. Avanza a tu ritmo.
+              Seis caminos. Un mapa. Cada rama del Hip Hop tiene su propio currículo: desde los fundamentos básicos hasta las técnicas de nivel profesional. Lecciones con video, ejercicios prácticos, documentales esenciales y recursos verificados. No es un curso con principio y fin. Es una biblioteca viva que crece con la cultura. Entra cuando quieras. Avanza a tu ritmo. Pero avanza.
             </p>
           </motion.div>
 

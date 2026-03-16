@@ -440,7 +440,7 @@ export default function HipHopHeadsPage() {
               <span className="italic text-[var(--accent)]">Heads</span>
             </h1>
             <p className="mt-6 text-[var(--content-secondary)] font-light leading-relaxed text-lg max-w-2xl">
-              Artistas, productores y referentes de la cultura. Perfiles verificados de la escena global con foco en Latinoamérica.
+              MCers, DJs, writers, breakers y productores. La escena real documentada desde dentro, sin pasar por medios convencionales. Con foco en Latinoamérica.
             </p>
           </motion.div>
 
@@ -494,7 +494,7 @@ export default function HipHopHeadsPage() {
           {artists.length === 0 && (
             <div className="py-24 text-center">
               <p className="text-[var(--content-muted)] font-light">
-                No hay artistas en esta categoría todavía.
+                Todavía no hay perfiles en esta rama. La escena está creciendo.
               </p>
             </div>
           )}
@@ -509,7 +509,7 @@ export default function HipHopHeadsPage() {
               <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-widest mb-3">¿Eres parte de la escena?</p>
               <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-2">Agrega tu perfil</h2>
               <p className="text-sm text-[var(--content-muted)] font-light max-w-md">
-                Si eres artista, productor, b-boy o graffer y quieres un perfil verificado en Hip Hop Heads, escríbenos.
+                Si haces MCing, DJing, Breaking, Graffiti, Conocimiento o Producción y quieres un perfil verificado en la plataforma, escríbenos. Sin filtros de fama.
               </p>
             </div>
             <a

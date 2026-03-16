@@ -26,7 +26,7 @@ export function PlatformFeaturesSection() {
             La plataforma
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[var(--content-primary)] font-extralight mt-3 sm:mt-4 tracking-tight">
-            Más que lecciones
+            Todo lo que necesitas para aprender, practicar y crecer
           </h2>
         </motion.div>
 

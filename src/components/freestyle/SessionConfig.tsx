@@ -103,8 +103,8 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
             className="space-y-6"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Modo de sesión</h2>
-              <p className="text-sm text-[var(--content-muted)] mt-1">Elige cómo quieres practicar</p>
+              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Solo o con alguien</h2>
+              <p className="text-sm text-[var(--content-muted)] mt-1">Define el contexto antes de encender el mic</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -120,7 +120,7 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
               >
                 <User size={32} className={mode === 'solo' ? 'text-[var(--accent)] mx-auto' : 'text-[var(--content-muted)] mx-auto'} />
                 <p className="mt-3 font-medium text-[var(--content-primary)]">Solo</p>
-                <p className="text-xs text-[var(--content-muted)] mt-1">Practica a tu ritmo</p>
+                <p className="text-xs text-[var(--content-muted)] mt-1">Sin presión. Solo tú y el beat.</p>
               </button>
               <button
                 onClick={() => setMode('versus')}
@@ -134,7 +134,7 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
               >
                 <Users size={32} className={mode === 'versus' ? 'text-[var(--accent)] mx-auto' : 'text-[var(--content-muted)] mx-auto'} />
                 <p className="mt-3 font-medium text-[var(--content-primary)]">Versus</p>
-                <p className="text-xs text-[var(--content-muted)] mt-1">Compite con alguien</p>
+                <p className="text-xs text-[var(--content-muted)] mt-1">Turnos. Quien tire mejor, gana.</p>
               </button>
             </div>
           </motion.div>
@@ -150,8 +150,8 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
             className="space-y-6"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Elige un beat</h2>
-              <p className="text-sm text-[var(--content-muted)] mt-1">O deja vacío para acapella</p>
+              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Elige el beat</h2>
+              <p className="text-sm text-[var(--content-muted)] mt-1">Beats de productores reales. Escucha y elige — o acapella.</p>
             </div>
 
             <BeatSelector
@@ -183,8 +183,8 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
             className="space-y-6"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Configura las rondas</h2>
-              <p className="text-sm text-[var(--content-muted)] mt-1">Selecciona tipos o usa un preset</p>
+              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Las rondas</h2>
+              <p className="text-sm text-[var(--content-muted)] mt-1">Cada tipo trabaja una habilidad diferente. Elige o usa un preset.</p>
             </div>
 
             {/* Presets */}
@@ -255,8 +255,8 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
             className="space-y-8"
           >
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Todo listo</h2>
-              <p className="text-sm text-[var(--content-muted)] mt-1">Revisa tu sesión antes de empezar</p>
+              <h2 className="text-2xl font-bold text-[var(--content-primary)]">Todo listo.</h2>
+              <p className="text-sm text-[var(--content-muted)] mt-1">El mic está encendido. Solo falta tú.</p>
             </div>
 
             <div className="space-y-4 p-6 rounded-xl bg-[var(--surface-raised)] border border-[var(--border-subtle)]">

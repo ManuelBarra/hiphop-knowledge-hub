@@ -39,9 +39,9 @@ export default function DoForLovePage() {
             </h1>
             <div className="mt-8 max-w-xl">
               <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                Cada elemento tiene su ruta trazada. Lecciones de Toy a Legend.
-                Documentales esenciales. Ejercicios practicos. Entra cuando quieras.
-                Avanza a tu ritmo.
+                Seis elementos. Un solo mapa. Lecciones de Toy a Legend, documentales
+                esenciales, ejercicios prácticos y quizzes. Tu progreso, tu ritmo —
+                pero siempre hacia adelante.
               </p>
             </div>
           </motion.div>
@@ -69,7 +69,7 @@ export default function DoForLovePage() {
               <div>
                 <p className="text-[var(--content-primary)] font-light text-lg">Tu progreso, tu legado</p>
                 <p className="text-[var(--content-muted)] text-sm font-light mt-1">
-                  Inicia sesion para guardar tu avance y competir en el ranking
+                  Inicia sesión para guardar tu progreso y aparecer en el ranking.
                 </p>
               </div>
               <Link href="/auth/login">
@@ -127,7 +127,7 @@ export default function DoForLovePage() {
                 <div className="h-8 w-24 bg-[var(--surface-overlay)] rounded animate-pulse" />
               ) : (
                 <p className="text-2xl font-light text-[var(--content-primary)]">
-                  {currentStreak} {currentStreak === 1 ? 'dia' : 'dias'}
+                  {currentStreak} {currentStreak === 1 ? 'día' : 'días'}
                 </p>
               )}
             </div>
@@ -270,8 +270,9 @@ export default function DoForLovePage() {
                     Tutoriales de <span className="italic">Máquinas</span>
                   </h3>
                   <p className="text-sm text-[var(--content-muted)] font-light mt-3 max-w-md leading-relaxed">
-                    Domina el hardware. MPC, SP-404, Roland 404, Akai Force, Maschine.
-                    Tutoriales por nivel y estilos de produccion.
+                    MPC, SP-404, Roland 404, Akai Force, Maschine. Vídeos por nivel:
+                    Toy, Writer, King y Legend. Boom Bap, Trap, Lo-Fi y más. El hardware
+                    donde nació el sonido — dominado paso a paso.
                   </p>
                 </div>
                 <ArrowUpRight

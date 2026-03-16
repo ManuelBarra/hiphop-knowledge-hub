@@ -11,7 +11,7 @@ const TOOLS = [
     icon: TextAa,
     label: 'Analizador de Barras',
     description:
-      'Cuenta sílabas, detecta esquemas de rima y analiza el flujo de tus letras verso a verso.',
+      'Pega tu letra. En segundos: sílabas por verso, esquema de rima y Flow Score 0–100. Si algo no encaja en el beat, aquí lo ves.',
     tag: 'MCing',
     tagColor: 'text-amber-400',
   },
@@ -20,7 +20,7 @@ const TOOLS = [
     icon: SpeakerHigh,
     label: 'Tutoriales de Máquinas',
     description:
-      'MPC, SP-404, Roland, Maschine y más. Estilos de Hip Hop con referentes, productores y características.',
+      'MPC, SP-404, Roland, Maschine. Tutoriales por nivel — de Toy a Legend. Aprende el hardware donde se construyó el sonido del Hip Hop.',
     tag: 'Producción',
     tagColor: 'text-orange-400',
   },
@@ -38,7 +38,7 @@ const TOOLS = [
     icon: Trophy,
     label: 'Ranking',
     description:
-      'Los MCs, writers y b-boys con más XP de la plataforma. Competencia real por el nivel Legend.',
+      'Cada lección, quiz y sesión de freestyle suma XP. El ranking es público. La única forma de subir es aprender.',
     tag: 'Comunidad',
     tagColor: 'text-violet-400',
   },
@@ -62,7 +62,7 @@ export default function SetSkillsPage() {
               <span className="italic text-[var(--accent)]">Skills</span>
             </h1>
             <p className="mt-6 text-[var(--content-secondary)] font-light leading-relaxed text-lg max-w-xl">
-              El lab del MC y el productor. Analiza barras, entrena freestyle y domina las máquinas.
+              El conocimiento sin práctica no va a ningún lado. Aquí están las herramientas para que lo que aprendes en Do It For Love lo ejecutes de verdad.
             </p>
           </motion.div>
 

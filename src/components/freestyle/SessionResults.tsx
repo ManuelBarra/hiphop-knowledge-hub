@@ -50,7 +50,7 @@ export function SessionResults({ onNewSession, onReplay }: SessionResultsProps) 
         <h2 className="text-2xl font-bold text-[var(--content-primary)] mt-4">
           Sesión completada
         </h2>
-        <p className="text-sm text-[var(--content-muted)] mt-1">Buen trabajo</p>
+        <p className="text-sm text-[var(--content-muted)] mt-1">Eso es práctica real. Aquí se crece.</p>
       </div>
 
       {/* Stats */}

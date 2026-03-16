@@ -91,68 +91,69 @@ function buildDecorations(
   verses: VerseAnalysis[],
   clusterColors: Map<string, string>,
   lineToCluster: Map<number, string>,
-  textLines: string[],
+  allTextLines: string[],
 ): DecorationData[] {
   const decorations: DecorationData[] = []
 
-  // Calculate line offsets in the full document
-  // In Tiptap/ProseMirror, each paragraph is a node.
-  // Position: doc(0) > paragraph(1) > text content
-  // Each paragraph adds 2 positions (open + close tags)
-  let docPos = 1 // Start after doc open tag
+  // Calculate line offsets in the full document.
+  // ProseMirror position model: each paragraph node occupies open(1) + content + close(1) = length+2 tokens.
+  // Paragraph content starts at: 1 (doc start) + sum of preceding paragraph nodeSizes
+  // nodeSize of a paragraph = 2 + textLength
+  let docPos = 1 // Start inside first paragraph (after its open tag)
+  let nonEmptyIdx = 0 // Tracks index into verses[] / lineToCluster (non-empty lines only)
 
-  for (let i = 0; i < textLines.length; i++) {
-    const line = textLines[i]
+  for (let i = 0; i < allTextLines.length; i++) {
+    const line = allTextLines[i]
     const lineStart = docPos
 
-    const clusterId = lineToCluster.get(i)
-    if (clusterId && clusterColors.has(clusterId)) {
-      const color = clusterColors.get(clusterId)!
-      const verse = verses[i]
+    if (line.trim()) {
+      // Only non-empty lines have decoration data
+      const clusterId = lineToCluster.get(nonEmptyIdx)
+      if (clusterId && clusterColors.has(clusterId)) {
+        const color = clusterColors.get(clusterId)!
+        const verse = verses[nonEmptyIdx]
 
-      if (verse && verse.rhymeEnd) {
-        // Find the rhyme ending position in the line
-        const words = line.trim().split(/\s+/)
-        const lastWord = words[words.length - 1] || ''
-        const lastWordStart = line.lastIndexOf(lastWord)
+        if (verse && verse.rhymeEnd) {
+          // Find the rhyme ending position in the line
+          const words = line.trim().split(/\s+/)
+          const lastWord = words[words.length - 1] || ''
+          const lastWordStart = line.lastIndexOf(lastWord)
 
-        if (lastWordStart >= 0) {
-          // Find where the rhyme starts within the last word
-          const cleanLast = lastWord.toLowerCase().replace(/[^a-záéíóúüñ]/g, '')
-          const rhymeLen = verse.rhymeEnd.length
-          const wordCleanLen = cleanLast.length
-
-          // Calculate boundary: how many alpha chars from end = rhymeEnd length
-          let alphaCount = 0
-          let boundary = lastWord.length
-          for (let j = lastWord.length - 1; j >= 0; j--) {
-            if (/[a-záéíóúüñ]/i.test(lastWord[j])) {
-              alphaCount++
-              if (alphaCount >= rhymeLen) {
-                boundary = j
-                break
+          if (lastWordStart >= 0) {
+            // Calculate boundary: how many alpha chars from end = rhymeEnd length
+            const rhymeLen = verse.rhymeEnd.length
+            let alphaCount = 0
+            let boundary = lastWord.length
+            for (let j = lastWord.length - 1; j >= 0; j--) {
+              if (/[a-záéíóúüñ]/i.test(lastWord[j])) {
+                alphaCount++
+                if (alphaCount >= rhymeLen) {
+                  boundary = j
+                  break
+                }
               }
             }
-          }
 
-          const from = lineStart + lastWordStart + boundary
-          const to = lineStart + lastWordStart + lastWord.length
+            const from = lineStart + lastWordStart + boundary
+            const to = lineStart + lastWordStart + lastWord.length
 
-          if (from < to) {
-            decorations.push({
-              from,
-              to,
-              color,
-              type: 'rhyme',
-              clusterId,
-            })
+            if (from < to) {
+              decorations.push({
+                from,
+                to,
+                color,
+                type: 'rhyme',
+                clusterId,
+              })
+            }
           }
         }
       }
+      nonEmptyIdx++
     }
 
-    // Move to next line: content length + 1 (for newline/paragraph boundary)
-    docPos += line.length + 1
+    // Each paragraph occupies: open(1) + content(line.length) + close(1) = line.length + 2
+    docPos += line.length + 2
   }
 
   return decorations
@@ -285,8 +286,8 @@ export function runAnalysis(
     }
   }
 
-  // Build decorations using non-empty lines mapped to original text positions
-  const decorations = buildDecorations(verses, clusterColors, lineToCluster, nonEmptyLines)
+  // Build decorations using ALL text lines (including blanks) to correctly compute ProseMirror positions
+  const decorations = buildDecorations(verses, clusterColors, lineToCluster, textLines)
 
   // Phase 9: Detect intermediate rhymes (mid-line words matching end-rhyme patterns)
   const internalHighlights = detectInternalHighlights(
