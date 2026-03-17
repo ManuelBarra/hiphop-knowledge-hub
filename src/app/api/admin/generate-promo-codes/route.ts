@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Acceso denegado' }, { status: 403 })
     }
 
-    const { count, batch = 'launch' } = await req.json() as { count: number; batch?: string }
+    const { count, batch = 'launch', isArtist = false } = await req.json() as { count: number; batch?: string; isArtist?: boolean }
 
     if (!count || typeof count !== 'number' || count < 1 || count > 1000) {
       return NextResponse.json({ error: 'count debe ser entre 1 y 1000' }, { status: 400 })
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     await prisma.promoCode.createMany({
-      data: codes.map((code) => ({ code, batch })),
+      data: codes.map((code) => ({ code, batch, isArtist: Boolean(isArtist) })),
       skipDuplicates: true,
     })
 

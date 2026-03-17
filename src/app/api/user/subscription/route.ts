@@ -17,16 +17,27 @@ export async function GET() {
         isPremium: true,
         premiumSource: true,
         premiumGrantedAt: true,
+        premiumExpiresAt: true,
+        trialEndsAt: true,
         artistProfile: { select: { id: true } },
       }
     })
 
-    // Hip Hop Heads (users with artist profile) get premium access
-    const isPremium = (user?.isPremium ?? false) || !!user?.artistProfile
+    const now = new Date()
+    const isInTrial = !!(user?.trialEndsAt && user.trialEndsAt > now)
+    const isPaidPremium = !!(
+      user?.isPremium &&
+      (!user.premiumExpiresAt || user.premiumExpiresAt > now)
+    )
+    const isArtist = !!user?.artistProfile
+    const isPremium = isPaidPremium || isArtist || isInTrial
 
     return NextResponse.json({
       isPremium,
-      source: user?.premiumSource ?? (user?.artistProfile ? 'artist' : null),
+      isInTrial,
+      trialEndsAt: user?.trialEndsAt ?? null,
+      premiumExpiresAt: user?.premiumExpiresAt ?? null,
+      source: user?.premiumSource ?? (isArtist ? 'artist' : isInTrial ? 'trial' : null),
       grantedAt: user?.premiumGrantedAt ?? null,
     })
   } catch (error) {

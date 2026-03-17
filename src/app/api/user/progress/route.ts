@@ -22,12 +22,23 @@ export async function GET() {
       }),
       prisma.user.findUnique({
         where: { id: session.user.id },
-        select: { isPremium: true, artistProfile: { select: { id: true } } }
+        select: {
+          isPremium: true,
+          premiumExpiresAt: true,
+          trialEndsAt: true,
+          artistProfile: { select: { id: true } },
+        }
       })
     ])
 
-    // Pro subscribers OR Hip Hop Heads (artists) get full access
-    const isPremium = (userPremium?.isPremium ?? false) || !!userPremium?.artistProfile
+    const now = new Date()
+    const isInTrial = !!(userPremium?.trialEndsAt && userPremium.trialEndsAt > now)
+    const isPaidPremium = !!(
+      userPremium?.isPremium &&
+      (!userPremium.premiumExpiresAt || userPremium.premiumExpiresAt > now)
+    )
+    const isArtist = !!userPremium?.artistProfile
+    const isPremium = isPaidPremium || isArtist || isInTrial
 
     // Get graffiti count
     const graffitiCount = await prisma.graffitiPiece.count({
@@ -58,10 +69,10 @@ export async function GET() {
           quizAttempts: true,
         },
       })
-      return NextResponse.json({ progress: newProgress, graffitiCount: 0, isPremium })
+      return NextResponse.json({ progress: newProgress, graffitiCount: 0, isPremium, trialEndsAt: userPremium?.trialEndsAt ?? null })
     }
 
-    return NextResponse.json({ progress, graffitiCount, isPremium })
+    return NextResponse.json({ progress, graffitiCount, isPremium, trialEndsAt: userPremium?.trialEndsAt ?? null })
   } catch (error) {
     console.error('Error fetching progress:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

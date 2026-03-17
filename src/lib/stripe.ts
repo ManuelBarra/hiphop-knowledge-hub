@@ -25,14 +25,14 @@ export const stripe = {
 }
 
 export const PREMIUM_PLAN = {
-  name: 'Premium — Para Siempre',
-  price: 10, // €10 one-time
-  priceId: process.env.STRIPE_PREMIUM_PRICE_ID,
+  name: 'Premium — Anual',
+  price: 10, // €10/año
+  priceId: process.env.STRIPE_ANNUAL_PRICE_ID,
   features: [
     'Lecciones nivel King y Legend',
     'Todo el contenido premium',
     'Certificados avanzados de todas las ramas',
-    'Acceso de por vida — sin renovaciones',
+    'Acceso ilimitado — renueva cada año',
   ],
 }
 

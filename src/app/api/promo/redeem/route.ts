@@ -22,10 +22,16 @@ export async function POST(req: NextRequest) {
     // Check if user is already premium
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { isPremium: true }
+      select: { isPremium: true, premiumExpiresAt: true }
     })
 
-    if (user?.isPremium) {
+    const now = new Date()
+    const isActivePremium = !!(
+      user?.isPremium &&
+      (!user.premiumExpiresAt || user.premiumExpiresAt > now)
+    )
+
+    if (isActivePremium) {
       return NextResponse.json({ error: 'Ya tienes acceso premium' }, { status: 400 })
     }
 
@@ -42,7 +48,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Código ya utilizado' }, { status: 409 })
     }
 
-    const now = new Date()
+    // Artist codes grant lifetime access; regular codes grant 1 year
+    const isArtistCode = promoCode.isArtist
+    const premiumExpiresAt = isArtistCode
+      ? null
+      : new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000)
 
     // Grant premium in a transaction
     await prisma.$transaction([
@@ -59,19 +69,31 @@ export async function POST(req: NextRequest) {
           isPremium: true,
           premiumGrantedAt: now,
           premiumSource: 'promo_code',
+          premiumExpiresAt,
         }
       }),
-      prisma.premiumAccess.create({
-        data: {
+      prisma.premiumAccess.upsert({
+        where: { userId: session.user.id },
+        create: {
           userId: session.user.id,
           promoCode: normalizedCode,
           source: 'promo_code',
           grantedAt: now,
+          expiresAt: premiumExpiresAt,
+        },
+        update: {
+          promoCode: normalizedCode,
+          grantedAt: now,
+          expiresAt: premiumExpiresAt,
         }
       })
     ])
 
-    return NextResponse.json({ success: true })
+    return NextResponse.json({
+      success: true,
+      isLifetime: isArtistCode,
+      premiumExpiresAt,
+    })
   } catch (error) {
     console.error('Promo redeem error:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

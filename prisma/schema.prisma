@@ -22,6 +22,8 @@ model User {
   isPremium        Boolean           @default(false)
   premiumGrantedAt DateTime?
   premiumSource    String?           // 'stripe' | 'promo_code' | 'admin'
+  trialEndsAt      DateTime?         // 7 days from registration, free trial
+  premiumExpiresAt DateTime?         // null = lifetime, date = annual subscription expiry
   accounts         Account[]
   sessions         Session[]
   progress         UserProgress?
@@ -80,9 +82,11 @@ model PremiumAccess {
   user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   stripeSessionId       String?  @unique
   stripePaymentIntentId String?
+  stripeSubscriptionId  String?  @unique
   promoCode             String?
   source                String   // 'stripe' | 'promo_code'
   grantedAt             DateTime @default(now())
+  expiresAt             DateTime?  // null = lifetime, date = annual subscription expiry
   createdAt             DateTime @default(now())
 }
 
@@ -90,6 +94,7 @@ model PromoCode {
   id        String    @id @default(cuid())
   code      String    @unique
   batch     String    @default("launch")
+  isArtist  Boolean   @default(false)  // true = lifetime access for Hip Hop Heads
   usedBy    String?
   usedAt    DateTime?
   createdAt DateTime  @default(now())

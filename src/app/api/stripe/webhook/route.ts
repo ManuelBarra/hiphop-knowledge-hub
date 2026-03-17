@@ -35,6 +35,18 @@ export async function POST(req: Request) {
         break
       }
 
+      case 'invoice.payment_succeeded': {
+        const invoice = event.data.object as Stripe.Invoice
+        await handleInvoicePaymentSucceeded(invoice)
+        break
+      }
+
+      case 'customer.subscription.deleted': {
+        const subscription = event.data.object as Stripe.Subscription
+        await handleSubscriptionDeleted(subscription)
+        break
+      }
+
       case 'payment_intent.payment_failed': {
         const paymentIntent = event.data.object as Stripe.PaymentIntent
         console.error('Payment failed for user:', paymentIntent.metadata?.userId)
@@ -58,6 +70,10 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
   }
 
   const now = new Date()
+  const premiumExpiresAt = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000) // +1 year
+
+  // Retrieve subscription ID from session
+  const subscriptionId = session.subscription as string | undefined
 
   await prisma.$transaction([
     prisma.user.update({
@@ -66,6 +82,7 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
         isPremium: true,
         premiumGrantedAt: now,
         premiumSource: 'stripe',
+        premiumExpiresAt,
       },
     }),
     prisma.premiumAccess.upsert({
@@ -73,15 +90,69 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
       create: {
         userId,
         stripeSessionId: session.id,
-        stripePaymentIntentId: session.payment_intent as string | undefined,
+        stripeSubscriptionId: subscriptionId,
         source: 'stripe',
         grantedAt: now,
+        expiresAt: premiumExpiresAt,
       },
       update: {
         stripeSessionId: session.id,
-        stripePaymentIntentId: session.payment_intent as string | undefined,
+        stripeSubscriptionId: subscriptionId,
         grantedAt: now,
+        expiresAt: premiumExpiresAt,
       },
     }),
   ])
+}
+
+async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
+  // Only handle renewal cycles, not the initial payment (handled by checkout.session.completed)
+  if (invoice.billing_reason !== 'subscription_cycle') return
+
+  const subscriptionId = invoice.subscription as string | undefined
+  if (!subscriptionId) return
+
+  // Find user via PremiumAccess record
+  const premiumAccess = await prisma.premiumAccess.findUnique({
+    where: { stripeSubscriptionId: subscriptionId },
+    select: { userId: true },
+  })
+
+  if (!premiumAccess) {
+    console.error('No PremiumAccess found for subscription:', subscriptionId)
+    return
+  }
+
+  const newExpiry = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000) // +1 year from now
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: premiumAccess.userId },
+      data: { premiumExpiresAt: newExpiry },
+    }),
+    prisma.premiumAccess.update({
+      where: { stripeSubscriptionId: subscriptionId },
+      data: { expiresAt: newExpiry },
+    }),
+  ])
+}
+
+async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
+  const premiumAccess = await prisma.premiumAccess.findUnique({
+    where: { stripeSubscriptionId: subscription.id },
+    select: { userId: true },
+  })
+
+  if (!premiumAccess) {
+    console.error('No PremiumAccess found for deleted subscription:', subscription.id)
+    return
+  }
+
+  await prisma.user.update({
+    where: { id: premiumAccess.userId },
+    data: {
+      isPremium: false,
+      premiumExpiresAt: null,
+    },
+  })
 }

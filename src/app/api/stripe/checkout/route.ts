@@ -1,4 +1,4 @@
-// POST /api/stripe/checkout - Create one-time premium checkout session
+// POST /api/stripe/checkout - Create annual subscription checkout session
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { getStripe, PREMIUM_PLAN } from '@/lib/stripe'
@@ -44,10 +44,10 @@ export async function POST() {
       })
     }
 
-    // Create one-time payment checkout session
+    // Create annual subscription checkout session
     const checkoutSession = await getStripe().checkout.sessions.create({
       customer: customerId,
-      mode: 'payment',
+      mode: 'subscription',
       payment_method_types: ['card'],
       line_items: [
         {
@@ -60,10 +60,10 @@ export async function POST() {
       metadata: {
         userId: session.user.id,
       },
-      payment_intent_data: {
+      subscription_data: {
         metadata: {
           userId: session.user.id,
-        }
+        },
       },
     })
 

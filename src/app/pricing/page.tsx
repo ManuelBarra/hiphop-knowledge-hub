@@ -107,11 +107,11 @@ function PricingContent() {
               Acceso Premium
             </span>
             <h1 className="text-[clamp(2rem,5vw,5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight mb-6">
-              Premium para siempre.<br />
-              <span className="text-[var(--accent)]">€10 único pago.</span>
+              Premium anual.<br />
+              <span className="text-[var(--accent)]">€10 al año.</span>
             </h1>
             <p className="text-[var(--content-secondary)] font-light text-lg max-w-xl leading-relaxed">
-              Sin suscripciones. Sin renovaciones. Un pago, acceso de por vida a todo el contenido King y Legend.
+              Acceso completo a todo el contenido King y Legend. Se renueva automáticamente cada año — cancela cuando quieras.
             </p>
           </motion.div>
 
@@ -209,10 +209,10 @@ function PricingContent() {
                   <div className="border border-[var(--border-default)] rounded-xl p-8">
                     <div className="flex items-baseline gap-2 mb-2">
                       <span className="text-[clamp(2.5rem,5vw,4rem)] font-extralight text-[var(--content-primary)] leading-none">€10</span>
-                      <span className="text-[var(--content-muted)] font-light">de por vida</span>
+                      <span className="text-[var(--content-muted)] font-light">/ año</span>
                     </div>
                     <p className="text-sm text-[var(--content-muted)] font-light mb-8">
-                      Pago único — nunca más te cobramos nada
+                      Suscripción anual — cancela cuando quieras
                     </p>
 
                     <AnimatePresence>

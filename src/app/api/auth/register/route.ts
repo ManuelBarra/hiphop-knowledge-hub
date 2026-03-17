@@ -77,12 +77,13 @@ export async function POST(request: NextRequest) {
     // Hash password
     const hashedPassword = await hashPassword(password)
 
-    // Create user
+    // Create user with 7-day free trial
     const user = await prisma.user.create({
       data: {
         email: email.toLowerCase(),
         name: name || email.split('@')[0],
         password: hashedPassword,
+        trialEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
       },
     })
 
