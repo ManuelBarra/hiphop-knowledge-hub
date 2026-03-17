@@ -109,7 +109,7 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
   // Only handle renewal cycles, not the initial payment (handled by checkout.session.completed)
   if (invoice.billing_reason !== 'subscription_cycle') return
 
-  const subscriptionId = invoice.subscription as string | undefined
+  const subscriptionId = invoice.parent?.subscription_details?.subscription as string | undefined
   if (!subscriptionId) return
 
   // Find user via PremiumAccess record

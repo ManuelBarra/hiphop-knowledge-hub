@@ -979,7 +979,7 @@ const KNOWLEDGE_LESSONS_ADVANCED: Lesson[] = [
       { type: 'heading', content: 'Los Artistas: La Diseminación Global' },
       {
         type: 'text',
-        content: 'Rakim Allah (nacido William Michael Griffin Jr.) es el ejemplo más puro de la integración de la filosofía Five Percenter en el MCing. Cuando llegó al estudio para grabar con Eric B. en 1986, aportó un estilo lírico radicalmente diferente a todo lo anterior: flujo multisílábico interno, referencias densas a la Matemática Suprema y una presencia vocal que comunicaba autoridad sin necesidad de gritar. Su álbum Paid in Full (1987) está saturado de referencias directas. La frase de apertura de "I Know You Got Soul": "It ain't where you're from, it's where you're at" es una formulación típicamente Five Percenter: la identidad no es geográfica sino espiritual y epistémica.'
+        content: `Rakim Allah (nacido William Michael Griffin Jr.) es el ejemplo más puro de la integración de la filosofía Five Percenter en el MCing. Cuando llegó al estudio para grabar con Eric B. en 1986, aportó un estilo lírico radicalmente diferente a todo lo anterior: flujo multisílábico interno, referencias densas a la Matemática Suprema y una presencia vocal que comunicaba autoridad sin necesidad de gritar. Su álbum Paid in Full (1987) está saturado de referencias directas. La frase de apertura de "I Know You Got Soul": "It ain't where you're from, it's where you're at" es una formulación típicamente Five Percenter: la identidad no es geográfica sino espiritual y epistémica.`
       },
       {
         type: 'text',

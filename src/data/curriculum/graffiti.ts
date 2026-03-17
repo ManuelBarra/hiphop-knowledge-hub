@@ -1094,7 +1094,7 @@ const GRAFFITI_LESSONS_ADVANCED: Lesson[] = [
       },
       {
         id: 'control-can-tabla-distancias',
-        type: 'observation',
+        type: 'physical',
         title: 'Tabla personal de distancias',
         instructions: 'Con tu bote de MTN 94 y cap Skinny, pinta franjas verticales a 2cm, 5cm, 10cm, 15cm, 20cm, 30cm y 40cm de un carton. Fotografialas y anota el grosor real del trazo en cada caso. Esta tabla personal es tu referencia permanente para ese bote + cap concreto.',
         duration: '30 minutos',

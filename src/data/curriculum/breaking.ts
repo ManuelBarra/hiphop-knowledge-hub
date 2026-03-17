@@ -2336,8 +2336,7 @@ export const BREAKING_LESSONS: Lesson[] = [
         description: 'Crazy Legs narra la historia de Rock Steady Crew en primera persona: fundación, valores y legado'
       }
     ]
-  }
-]
+  },
 
   // ==================== LECCIONES DEL TRATADO PROFESIONAL ====================
   {
@@ -2720,6 +2719,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'video', title: 'Breaking Education: From Street to Academy', url: 'https://www.youtube.com/watch?v=5SjMhxjwexI', description: 'Cómo la academia ha sistematizado el conocimiento del breaking sin perder su esencia cultural' }
     ]
   },
+]
 
 export function getBreakingLessons(): Lesson[] {
   return BREAKING_LESSONS
