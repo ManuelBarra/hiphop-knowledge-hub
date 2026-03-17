@@ -8,23 +8,23 @@ export interface SyllableInfo {
   word: string
   syllables: string[]
   count: number
-  tonicIndex: number         // index within syllables[] of the stressed syllable
+  tonicIndex: number
   accentuation: Accentuation
-  tonicVowelIndex: number    // char index of the tonic vowel within the original word
+  tonicVowelIndex: number
 }
 
 export interface SinalefaInfo {
   wordAIndex: number
   wordBIndex: number
-  position: number           // char position in the full line
-  syllablesReduced: number   // always 1
+  position: number
+  syllablesReduced: number
 }
 
 export interface PhonemePattern {
-  consonant: string   // full phoneme pattern from tonic vowel
-  assonant: string    // vowels only
-  attenuated: string  // vowels with i≈e, u≈o in unstressed positions
-  simulated: string   // consonants grouped by articulation
+  consonant: string
+  assonant: string
+  attenuated: string
+  simulated: string
 }
 
 export type RhymeQuality = 'consonante' | 'asonante' | 'atenuada' | 'simulada'
@@ -39,101 +39,70 @@ export interface RhymeMatch {
   clusterId: string
 }
 
-export interface MultiRhyme {
-  vowelPattern: string
-  lines: number[]          // line indices involved
-  matchLength: number      // number of consecutive vowels matched
-  positions: Array<{ line: number; wordStart: number; wordEnd: number }>
-}
-
-export interface FiguraRetorica {
-  type: 'aliteracion' | 'anafora' | 'metafora' | 'simil'
-  label: string
-  lines: number[]
-}
-
 export interface VerseAnalysis {
   text: string
-  syllables: number          // metric syllable count (with sinalefa + accent compensation)
-  rawSyllables: number       // raw syllable count (no adjustments)
+  syllables: number
+  rawSyllables: number
   words: number
   rhymeEnd: string
   sinalefas: SinalefaInfo[]
-  accentCompensation: number // -1, 0, or +1
-}
-
-export interface RDFResult {
-  rdfScore: number      // raw density
-  flowScore: number     // 0-100 combined score
-  avgMatchLength: number
-  maxMatchLength: number
-  totalRhymes: number
-  multiRhymeCount: number
+  accentCompensation: number
 }
 
 export interface AnalyzerSettings {
-  seseo: boolean              // true = s/z/c(e,i) → /s/ (default true, LATAM)
-  commaBreaksSinalefa: boolean // true = commas block sinalefa (default false for rap)
-  sinalefaStrict: boolean     // true = apply tonic clash rule
-  minMultiLength: number      // min vowels for multisyllabic detection (default 2)
-  windowSize: number          // comparison window for rhyme detection (default 8)
+  seseo: boolean
+  commaBreaksSinalefa: boolean
+  sinalefaStrict: boolean
+  minMultiLength: number
+  windowSize: number
 }
+
+export type RhymeScheme = 'AABB' | 'ABAB' | 'ABBA' | 'AAAA' | 'mixed' | 'free'
 
 export const DEFAULT_SETTINGS: AnalyzerSettings = {
   seseo: true,
   commaBreaksSinalefa: false,
   sinalefaStrict: false,
   minMultiLength: 2,
-  windowSize: 8,
+  windowSize: 16,
 }
 
-export interface DecorationData {
-  from: number
-  to: number
+// ─── New display types ───────────────────────────────────────────
+
+export interface WordDisplay {
+  raw: string           // original word with punctuation
+  clean: string         // letters only
+  syllables: string[]   // ['ven', 'go']
+  hyphenated: string    // 'ven-go'
+  sinalefaAfter: boolean // sinalefa with next word
+}
+
+export interface LineResult {
+  allLineIndex: number   // index in all lines (inc. empty)
+  nonEmptyIndex: number  // index among non-empty lines (-1 if empty)
+  isEmpty: boolean
+  text: string
+  words: WordDisplay[]
+  rawSyllables: number
+  metricSyllables: number
+  sinalefaCount: number
+  accentCompensation: number
+  rhymeLabel: string | null
+  clusterId: string | null
+  clusterColor: string | null
+}
+
+export interface RhymeCluster {
+  id: string
   color: string
-  type: 'rhyme' | 'multi' | 'sinalefa'
-  clusterId?: string
+  label: string
+  lineIndices: number[]  // nonEmpty indices
 }
 
-export type RhymeScheme = 'AABB' | 'ABAB' | 'ABBA' | 'AAAA' | 'mixed' | 'free'
-
-export interface InternalHighlight {
-  word: string    // original word as it appears in the text
-  color: string   // cluster color
-}
-
-export interface AnalysisResult {
-  verses: VerseAnalysis[]
+export interface AnalysisOutput {
+  lines: LineResult[]
+  scheme: string | null
+  clusters: RhymeCluster[]
   totalBars: number
   avgSyllables: number
-  minSyllables: number
-  maxSyllables: number
-  rhymeScheme: RhymeScheme
-  rhymeMatches: RhymeMatch[]
-  multiRhymes: MultiRhyme[]
-  rhymeClusters: Map<string, number[]>  // clusterId → line indices
-  clusterColors: Map<string, string>    // clusterId → hex color
-  internalHighlights: Map<number, InternalHighlight[]>  // lineIdx → mid-line rhyme words
-  rdf: RDFResult
-  figures: FiguraRetorica[]
-  schemeLabels: string[]
-  decorations: DecorationData[]
 }
-
-// Worker messages
-export interface AnalyzeRequest {
-  type: 'analyze'
-  text: string
-  settings: AnalyzerSettings
-}
-
-export interface AnalyzeResponse {
-  type: 'result'
-  result: Omit<AnalysisResult, 'rhymeClusters' | 'clusterColors'> & {
-    rhymeClusters: Array<[string, number[]]>
-    clusterColors: Array<[string, string]>
-  }
-}
-
-export type WorkerMessage = AnalyzeRequest
-export type WorkerResponse = AnalyzeResponse

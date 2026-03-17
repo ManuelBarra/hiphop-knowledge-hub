@@ -63,6 +63,7 @@ export function splitSyllables(word: string): string[] {
     // If we're at the last character, close the syllable
     if (i === w.length - 1) {
       syllables.push(current)
+      current = '' // reset so post-loop check doesn't duplicate
       break
     }
 
@@ -128,11 +129,21 @@ function findConsonantBreak(word: string, start: number): number {
 
   const clusterLen = end - start
 
-  // If followed by end of word, all consonants go to coda
-  if (end >= word.length) return start
+  // FIX: when the cluster runs to end of word, ALL consonants stay in the
+  // current syllable's coda (return end, not start).
+  // Previously returned `start`, which left them orphaned as a spurious syllable.
+  if (end >= word.length) return end
 
   // Single consonant → onset of next syllable
   if (clusterLen === 1) return start
+
+  // Digraphs 'll', 'rr', 'ch' are single phonemes — always go intact to next onset
+  if (clusterLen >= 2) {
+    const firstTwo = word[start] + word[start + 1]
+    if (firstTwo === 'll' || firstTwo === 'rr' || firstTwo === 'ch') {
+      return start
+    }
+  }
 
   // Two consonants
   if (clusterLen === 2) {
@@ -143,15 +154,10 @@ function findConsonantBreak(word: string, start: number): number {
   }
 
   // Three or more consonants
-  if (clusterLen >= 3) {
-    // Check if last two form a valid cluster
-    if (isValidOnsetCluster(word[end - 2], word[end - 1])) {
-      return end - 2 // last two go to next onset
-    }
-    return end - 1 // only last consonant goes to next onset
+  if (isValidOnsetCluster(word[end - 2], word[end - 1])) {
+    return end - 2 // last two go to next onset
   }
-
-  return start
+  return end - 1 // only last consonant goes to next onset
 }
 
 /**
