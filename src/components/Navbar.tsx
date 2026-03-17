@@ -28,7 +28,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { data: session, status } = useSession();
   const pathname = usePathname();
-  const { totalPoints, currentRank, isLoading: progressLoading } = useUserProgress();
+  const { totalPoints, currentRank, progressInfo, isPremium, isInTrial, trialDaysLeft, isLoading: progressLoading } = useUserProgress();
   const savedScrollY = useRef(0);
 
   const isOpen = openForPathname === pathname;
@@ -102,12 +102,35 @@ export default function Navbar() {
               <div className="w-16 h-6 bg-[var(--surface-overlay)] rounded-full animate-pulse" />
             ) : session ? (
               <div className="flex items-center gap-3 xl:gap-4">
-                <Link href="/doforlove">
-                  <span className="text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light tracking-wide uppercase">
-                    {progressLoading ? '...' : `${currentRank.badge} ${totalPoints} XP`}
+                {/* XP + rank progress */}
+                <Link href="/profile" className="flex flex-col items-end gap-0.5 group">
+                  <span className="text-[10px] xl:text-[11px] text-[var(--content-secondary)] group-hover:text-[var(--content-primary)] transition-colors duration-500 font-light tracking-wide uppercase">
+                    {progressLoading ? '···' : `${currentRank.badge} ${totalPoints} XP`}
                   </span>
+                  {!progressLoading && progressInfo.nextRank && (
+                    <span className="text-[9px] text-[var(--content-muted)] font-light tracking-wide">
+                      {progressInfo.pointsToNext} XP → {progressInfo.nextRank.name}
+                    </span>
+                  )}
                 </Link>
                 <span className="text-[var(--border-default)]">|</span>
+                {/* Trial / Premium badge */}
+                {!progressLoading && isInTrial && (
+                  <>
+                    <Link href="/pricing" className="text-[10px] xl:text-[11px] text-[var(--accent)] hover:opacity-70 transition-opacity font-light tracking-wide">
+                      Trial · {trialDaysLeft}d
+                    </Link>
+                    <span className="text-[var(--border-default)]">|</span>
+                  </>
+                )}
+                {!progressLoading && isPremium && !isInTrial && (
+                  <>
+                    <span className="text-[10px] xl:text-[11px] text-[var(--accent)] font-light tracking-wide">
+                      👑 Premium
+                    </span>
+                    <span className="text-[var(--border-default)]">|</span>
+                  </>
+                )}
                 <Link href="/profile" className="flex items-center gap-1.5 text-[10px] xl:text-[11px] text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light tracking-wide">
                   <User size={12} />
                   <span className="max-w-[100px] truncate">
@@ -199,15 +222,32 @@ export default function Navbar() {
                       </span>
                       <span className="block text-xs sm:text-sm text-[var(--content-muted)] font-light mt-1">
                         {currentRank.badge} {currentRank.name} &middot; {totalPoints} XP
+                        {progressInfo.nextRank && ` · ${progressInfo.pointsToNext} XP to ${progressInfo.nextRank.name}`}
                       </span>
                     </Link>
-                    <Link
-                      href="/pricing"
-                      onClick={() => setOpenForPathname(null)}
-                      className="block text-xs sm:text-sm text-[var(--accent)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light"
-                    >
-                      Planes Premium
-                    </Link>
+                    {isInTrial && (
+                      <Link
+                        href="/pricing"
+                        onClick={() => setOpenForPathname(null)}
+                        className="block text-xs sm:text-sm text-[var(--accent)] font-light"
+                      >
+                        Trial gratuito &middot; {trialDaysLeft} {trialDaysLeft === 1 ? 'día' : 'días'} restantes → Activar Premium
+                      </Link>
+                    )}
+                    {isPremium && !isInTrial && (
+                      <span className="block text-xs sm:text-sm text-[var(--accent)] font-light">
+                        👑 Premium activo
+                      </span>
+                    )}
+                    {!isInTrial && !isPremium && (
+                      <Link
+                        href="/pricing"
+                        onClick={() => setOpenForPathname(null)}
+                        className="block text-xs sm:text-sm text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 font-light"
+                      >
+                        Planes Premium
+                      </Link>
+                    )}
                     <button
                       onClick={() => {
                         setOpenForPathname(null);

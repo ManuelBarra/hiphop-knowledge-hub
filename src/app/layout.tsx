@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import TrialBanner from "@/components/ui/TrialBanner";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -94,6 +95,7 @@ export default function RootLayout({
 
               {/* Main Content — padding-top matches fixed navbar height */}
               <main className="relative min-h-screen pt-16 sm:pt-[72px] lg:pt-20">
+                <TrialBanner />
                 {children}
               </main>
 

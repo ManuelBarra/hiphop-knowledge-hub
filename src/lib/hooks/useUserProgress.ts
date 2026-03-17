@@ -23,6 +23,7 @@ export function useUserProgress() {
   const { data: session, status } = useSession()
   const [progress, setProgress] = useState<UserProgress | null>(null)
   const [isPremium, setIsPremium] = useState(false)
+  const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -39,6 +40,7 @@ export function useUserProgress() {
       const data = await response.json()
       setProgress(data.progress || data)
       setIsPremium(data.isPremium ?? false)
+      setTrialEndsAt(data.trialEndsAt ?? null)
       setError(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error desconocido')
@@ -86,6 +88,12 @@ export function useUserProgress() {
   const currentRank = calculateRank(totalPoints)
   const progressInfo = calculateProgress(totalPoints)
 
+  const now = new Date()
+  const isInTrial = !!(trialEndsAt && new Date(trialEndsAt) > now)
+  const trialDaysLeft = isInTrial
+    ? Math.max(1, Math.ceil((new Date(trialEndsAt!).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)))
+    : 0
+
   const getBranchPoints = (branchId: string) => {
     return progress?.branches?.find((b) => b.branchId === branchId)?.points ?? 0
   }
@@ -93,6 +101,8 @@ export function useUserProgress() {
   return {
     progress,
     isPremium,
+    isInTrial,
+    trialDaysLeft,
     isLoading,
     error,
     isAuthenticated: status === 'authenticated',
