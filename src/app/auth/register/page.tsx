@@ -2,9 +2,8 @@
 
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Envelope, Lock, User, SpinnerGap, ArrowLeft, Check, X } from '@phosphor-icons/react'
+import { Envelope, Lock, User, SpinnerGap, ArrowLeft, Check, X, CheckCircle } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
 
@@ -21,13 +20,14 @@ const passwordRequirements: PasswordRequirement[] = [
 ]
 
 export default function RegisterPage() {
-  const router = useRouter()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [emailExists, setEmailExists] = useState(false)
+  const [registered, setRegistered] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
 
   const passwordMeetsRequirements = passwordRequirements.every(req => req.test(password))
@@ -48,6 +48,7 @@ export default function RegisterPage() {
     }
 
     setIsLoading(true)
+    setEmailExists(false)
 
     try {
       const response = await fetch('/api/auth/register', {
@@ -59,25 +60,16 @@ export default function RegisterPage() {
       const data = await response.json()
 
       if (!response.ok) {
+        if (response.status === 409) {
+          setEmailExists(true)
+          return
+        }
         throw new Error(data.error || 'Error al crear la cuenta')
       }
 
-      // Auto login after registration
-      const result = await signIn('credentials', {
-        email,
-        password,
-        redirect: false,
-      })
-
-      if (result?.error) {
-        // Registration succeeded but login failed, redirect to login
-        router.push('/auth/login')
-      } else {
-        router.push('/doforlove')
-        router.refresh()
-      }
+      setRegistered(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Ocurrio un error')
+      setError(err instanceof Error ? err.message : 'Ocurrió un error. Inténtalo de nuevo.')
     } finally {
       setIsLoading(false)
     }
@@ -85,6 +77,34 @@ export default function RegisterPage() {
 
   const handleGoogleRegister = () => {
     signIn('google', { callbackUrl: '/doforlove' })
+  }
+
+  // Success state
+  if (registered) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-6">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, ease: jomorEase }}
+          className="w-full max-w-md text-center"
+        >
+          <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-green-500/10 flex items-center justify-center">
+            <CheckCircle size={32} className="text-green-400" />
+          </div>
+          <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-3">¡Cuenta creada!</h2>
+          <p className="text-[var(--content-muted)] font-light mb-8">
+            Revisa tu email para verificar tu cuenta antes de iniciar sesión.
+          </p>
+          <Link
+            href="/auth/login"
+            className="inline-block bg-[var(--accent)] text-[var(--gray-950)] font-light text-sm py-3 px-8 rounded-full hover:opacity-90 transition-opacity"
+          >
+            Ir al login
+          </Link>
+        </motion.div>
+      </div>
+    )
   }
 
   return (
@@ -245,6 +265,19 @@ export default function RegisterPage() {
                 <p className="text-red-400 text-xs mt-2">Las contrasenas no coinciden</p>
               )}
             </div>
+
+            {emailExists && (
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-[var(--feedback-error)] text-sm font-light text-center"
+              >
+                Este email ya tiene una cuenta.{' '}
+                <Link href="/auth/login" className="underline hover:opacity-80">
+                  Inicia sesión aquí
+                </Link>
+              </motion.p>
+            )}
 
             {error && (
               <motion.p

@@ -3,9 +3,16 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Envelope, Lock, SpinnerGap, ArrowLeft, CheckCircle, XCircle } from '@phosphor-icons/react'
+import { Envelope, Lock, SpinnerGap, ArrowLeft, CheckCircle, XCircle, Check, X } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
+
+const passwordRequirements = [
+  { label: 'Al menos 8 caracteres', test: (p: string) => p.length >= 8 },
+  { label: 'Una letra mayúscula', test: (p: string) => /[A-Z]/.test(p) },
+  { label: 'Una letra minúscula', test: (p: string) => /[a-z]/.test(p) },
+  { label: 'Un número', test: (p: string) => /[0-9]/.test(p) },
+]
 
 function ResetPasswordContent() {
   const searchParams = useSearchParams()
@@ -61,7 +68,7 @@ function ResetPasswordContent() {
         setError(data.error || 'Error al enviar el email')
       }
     } catch {
-      setError('Error de conexion. Intenta de nuevo.')
+      setError('Error de conexión. Intenta de nuevo.')
     } finally {
       setIsLoading(false)
     }
@@ -72,7 +79,13 @@ function ResetPasswordContent() {
     setError('')
 
     if (password !== confirmPassword) {
-      setError('Las contrasenas no coinciden')
+      setError('Las contraseñas no coinciden')
+      return
+    }
+
+    const allMet = passwordRequirements.every(r => r.test(password))
+    if (!allMet) {
+      setError('La contraseña no cumple los requisitos')
       return
     }
 
@@ -96,7 +109,7 @@ function ResetPasswordContent() {
         setError(data.error || 'Error al restablecer la contrasena')
       }
     } catch {
-      setError('Error de conexion. Intenta de nuevo.')
+      setError('Error de conexión. Intenta de nuevo.')
     } finally {
       setIsLoading(false)
     }
@@ -240,13 +253,26 @@ function ResetPasswordContent() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     required
-                    minLength={8}
                     className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                   />
                 </div>
-                <p className="text-[10px] text-[var(--content-muted)] mt-2 ml-4">
-                  Min. 8 caracteres, 1 mayuscula, 1 minuscula, 1 numero
-                </p>
+                {password.length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    className="mt-3 space-y-1"
+                  >
+                    {passwordRequirements.map((req, i) => {
+                      const passed = req.test(password)
+                      return (
+                        <div key={i} className={`flex items-center gap-2 text-xs ${passed ? 'text-green-400' : 'text-[var(--content-muted)]'}`}>
+                          {passed ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
+                          {req.label}
+                        </div>
+                      )
+                    })}
+                  </motion.div>
+                )}
               </div>
 
               <div>

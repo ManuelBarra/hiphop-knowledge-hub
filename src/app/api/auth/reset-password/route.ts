@@ -1,8 +1,13 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  const identifier = getClientIdentifier(request)
+  const rl = await rateLimiters.auth.check(`reset-password:${identifier}`)
+  if (!rl.success) return rateLimitResponse(rl)
+
   try {
     const { token, password } = await request.json()
 
