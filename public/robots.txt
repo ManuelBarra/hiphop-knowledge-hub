@@ -8,4 +8,4 @@ Disallow: /profile/
 Disallow: /certificate/verify
 Disallow: /_next/
 
-Sitemap: https://hiphop-knowledge-hub.vercel.app/sitemap.xml
+Sitemap: https://hiphop-for-life.com/sitemap.xml
