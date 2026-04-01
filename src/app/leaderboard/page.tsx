@@ -4,10 +4,11 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Crown, Medal, Flame, User } from '@phosphor-icons/react'
+import { Crown, Medal, Flame, User } from '@phosphor-icons/react'
 import { BRANCHES } from '@/data/hiphop-data'
 import { calculateRank } from '@/types/ranks'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 interface LeaderboardEntry {
   rank: number
@@ -54,38 +55,13 @@ export default function LeaderboardPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-10 sm:pt-12 lg:pt-16 pb-16 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8"
-          >
-            <ArrowLeft size={16} />
-            <span className="text-[11px] uppercase tracking-[0.1em]">Inicio</span>
-          </Link>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              El Ranking
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              Leaderboard
-            </h1>
-            <div className="mt-6">
-              <p className="text-[var(--content-secondary)] font-light">
-                Cada XP cuenta. Cada lección suma. Aquí se ve quién trabaja de verdad.
-              </p>
-            </div>
-          </motion.div>
-
-          <div className="h-px bg-[var(--border-default)] mt-16" />
-        </div>
-      </section>
+      <PageHeader
+        backHref="/"
+        backLabel="Inicio"
+        overline="El Ranking"
+        title="Leaderboard"
+        description="Cada XP cuenta. Cada lección suma. Aquí se ve quién trabaja de verdad."
+      />
 
       {/* Tabs */}
       <section className="px-6 lg:px-12 pb-12">
@@ -97,7 +73,7 @@ export default function LeaderboardPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light whitespace-nowrap transition-all duration-400 ${
                   activeTab === tab.id
-                    ? 'bg-white text-[var(--content-inverse)]'
+                    ? 'bg-[var(--accent)] text-[var(--gray-950)] border border-[var(--accent)]'
                     : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
                 }`}
               >
@@ -164,7 +140,7 @@ export default function LeaderboardPage() {
 
                     {/* Avatar */}
                     <div className="col-span-1">
-                      <div className="w-10 h-10 rounded-full bg-[var(--surface-overlay)] border border-[var(--border-subtle)] flex items-center justify-center text-sm font-light text-[var(--content-primary)] overflow-hidden">
+                      <div className="relative w-10 h-10 rounded-full bg-[var(--surface-overlay)] border border-[var(--border-subtle)] flex items-center justify-center text-sm font-light text-[var(--content-primary)] overflow-hidden">
                         {entry.image ? (
                           <Image src={entry.image} alt={entry.name} fill sizes="40px" className="object-cover" />
                         ) : (

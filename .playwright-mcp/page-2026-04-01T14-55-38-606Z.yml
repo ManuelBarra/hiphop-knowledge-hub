@@ -1,0 +1,73 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e14]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e16]:
+          - text: Descubre
+          - img [ref=e17]
+        - button "Comunidad" [ref=e20]:
+          - text: Comunidad
+          - img [ref=e21]
+      - button "Cambiar a modo claro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - link "Inicio" [ref=e36]:
+        - /url: /
+        - img [ref=e37]
+        - generic [ref=e39]: Inicio
+      - main [ref=e40]:
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - img "Freestyle Training" [ref=e44]
+            - generic [ref=e46]:
+              - paragraph [ref=e47]: Freestyle Training
+              - heading "Entrena tu flow" [level=1] [ref=e48]
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - heading "Solo o con alguien" [level=2] [ref=e56]
+              - paragraph [ref=e57]: Define el contexto antes de encender el mic
+            - generic [ref=e58]:
+              - button "Solo Sin presión. Solo tú y el beat." [ref=e59]:
+                - img [ref=e60]
+                - paragraph [ref=e62]: Solo
+                - paragraph [ref=e63]: Sin presión. Solo tú y el beat.
+              - button "Versus Turnos. Quien tire mejor, gana." [ref=e64]:
+                - img [ref=e65]
+                - paragraph [ref=e67]: Versus
+                - paragraph [ref=e68]: Turnos. Quien tire mejor, gana.
+          - generic [ref=e69]:
+            - button "Anterior" [disabled] [ref=e70]:
+              - img [ref=e71]
+              - text: Anterior
+            - button "Siguiente" [ref=e73]:
+              - text: Siguiente
+              - img [ref=e74]
+  - contentinfo [ref=e76]:
+    - generic [ref=e78]:
+      - generic [ref=e79]:
+        - paragraph [ref=e80]: Hip Hop for Life
+        - paragraph [ref=e81]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e82]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e83]:
+        - link "Terminos" [ref=e84]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e85]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e86]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e92] [cursor=pointer]:
+    - img [ref=e93]
+  - alert [ref=e96]

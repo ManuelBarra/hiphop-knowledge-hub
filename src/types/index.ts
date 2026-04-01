@@ -89,6 +89,8 @@ export type ContentType =
   | 'warning'
   // Nuevos tipos:
   | 'video_embed'
+  | 'local_video'
+  | 'ppt_embed'
   | 'audio_example'
   | 'diagram'
   | 'comparison'
@@ -124,6 +126,8 @@ export interface LessonContent {
   items?: string[]
   // Campos extendidos:
   videoId?: string
+  videoSrc?: string
+  pptSrc?: string
   imageUrl?: string
   tableData?: TableData
   timelineEvents?: TimelineEvent[]

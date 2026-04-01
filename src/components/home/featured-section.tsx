@@ -3,60 +3,131 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { jomorEase } from '@/lib/motion';
-import { elements } from '@/components/home/data';
-import type { HipHopElement } from '@/components/home/data';
 
-function FeaturedElementCard({
-  element,
-  index,
-}: {
-  element: HipHopElement;
-  index: number;
-}) {
+interface Branch {
+  id: string;
+  name: string;
+  tagline: string;
+  lessonCount: number;
+  color: string;
+}
+
+const branches: Branch[] = [
+  {
+    id: 'mcing',
+    name: 'MCing',
+    tagline: 'La Palabra Como Arma',
+    lessonCount: 27,
+    color: '#ef4444',
+  },
+  {
+    id: 'djing',
+    name: 'DJing',
+    tagline: 'La Arquitectura del Ritmo',
+    lessonCount: 20,
+    color: '#3b82f6',
+  },
+  {
+    id: 'breaking',
+    name: 'Breaking',
+    tagline: 'El Cuerpo Como Instrumento',
+    lessonCount: 15,
+    color: '#22c55e',
+  },
+  {
+    id: 'graffiti',
+    name: 'Graffiti',
+    tagline: 'Conquistar la Ciudad',
+    lessonCount: 15,
+    color: '#a855f7',
+  },
+  {
+    id: 'knowledge',
+    name: 'Conocimiento',
+    tagline: 'El Quinto Elemento',
+    lessonCount: 14,
+    color: '#d4a853',
+  },
+  {
+    id: 'production',
+    name: 'Producción',
+    tagline: 'Crear Desde Cero',
+    lessonCount: 22,
+    color: '#737373',
+  },
+];
+
+const LEVELS = ['Toy', 'Writer', 'King', 'Legend'];
+
+function BranchCard({ branch, index }: { branch: Branch; index: number }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-10%' });
+  const isInView = useInView(ref, { once: true, margin: '-8%' });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, ease: jomorEase, delay: index * 0.1 }}
+      transition={{ duration: 0.7, ease: jomorEase, delay: index * 0.07 }}
     >
       <Link
-        href={`/doforlove/${element.id}`}
-        className="group block"
+        href={`/doforlove/${branch.id}`}
+        className="group block p-6 sm:p-7 lg:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)]/30 hover:border-[var(--border-strong)] hover:bg-[var(--surface-raised)]/60 transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)]"
+        aria-label={`${branch.name} — ${branch.tagline}. ${branch.lessonCount} lecciones`}
       >
-        <div className="relative py-6 sm:py-8 lg:py-12 border-t border-[var(--border-subtle)] group-hover:border-[var(--border-strong)] transition-colors duration-700">
-          {/* Top row: number + name */}
-          <div className="flex items-start justify-between mb-4 sm:mb-6 lg:mb-8">
-            <div className="flex items-baseline gap-3 sm:gap-4 lg:gap-6">
-              <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] font-light tracking-[0.12em] sm:tracking-[0.15em] uppercase">
-                {element.number}/{element.total}
-              </span>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-[var(--content-primary)] font-extralight tracking-tight group-hover:text-[var(--accent)] transition-colors duration-700">
-                {element.name}
-              </h3>
-            </div>
-            <motion.div
-              className="mt-1 sm:mt-2 lg:mt-3 opacity-0 group-hover:opacity-100 transition-all duration-700"
-              whileHover={{ x: 4 }}
-            >
-              <ArrowUpRight size={16} className="sm:hidden text-[var(--accent)]" /><ArrowUpRight size={20} className="hidden sm:block text-[var(--accent)]" />
-            </motion.div>
-          </div>
+        {/* Color accent line */}
+        <div
+          className="h-[2px] w-10 rounded-full mb-5 sm:mb-6 transition-all duration-500 group-hover:w-16"
+          style={{ backgroundColor: branch.color }}
+          aria-hidden="true"
+        />
 
-          {/* Bottom row: tagline + description */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-3 lg:gap-4">
-            <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.12em] sm:tracking-[0.15em] font-light">
-              {element.tagline}
+        {/* Name */}
+        <h3
+          className="text-xl sm:text-2xl lg:text-3xl text-[var(--content-primary)] font-extralight tracking-tight mb-1 sm:mb-2 transition-colors duration-300"
+          style={{ color: undefined }}
+        >
+          {branch.name}
+        </h3>
+
+        {/* Tagline */}
+        <p className="text-[10px] sm:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.12em] font-light mb-5 sm:mb-6">
+          {branch.tagline}
+        </p>
+
+        {/* Level progression */}
+        <div className="flex items-center gap-1 mb-4 sm:mb-5" aria-label="Progresión de niveles">
+          {LEVELS.map((level, i) => (
+            <span key={level} className="flex items-center gap-1">
+              <span
+                className="text-[9px] sm:text-[10px] font-light tracking-wide transition-colors duration-300"
+                style={{ color: i === 0 ? branch.color : 'var(--content-muted)', opacity: i === 0 ? 1 : 0.5 + i * 0.15 }}
+              >
+                {level}
+              </span>
+              {i < LEVELS.length - 1 && (
+                <span className="text-[var(--content-muted)] opacity-30 text-[9px]" aria-hidden="true">
+                  →
+                </span>
+              )}
             </span>
-            <p className="text-[var(--content-secondary)] text-xs sm:text-sm font-light max-w-sm leading-relaxed">
-              {element.description}
-            </p>
-          </div>
+          ))}
+        </div>
+
+        {/* Footer: lesson count + CTA */}
+        <div className="flex items-center justify-between">
+          <span className="text-xs sm:text-sm text-[var(--content-muted)] font-light">
+            {branch.lessonCount} lecciones
+          </span>
+          <span
+            className="flex items-center gap-1.5 text-xs font-light opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0.5"
+            style={{ color: branch.color }}
+          >
+            Empezar
+            <ArrowRight size={12} />
+          </span>
         </div>
       </Link>
     </motion.div>
@@ -68,7 +139,10 @@ export function FeaturedSection() {
   const isInView = useInView(ref, { once: true, margin: '-5%' });
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12">
+    <section
+      aria-labelledby="featured-heading"
+      className="py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-12 border-t border-[var(--border-subtle)]"
+    >
       <div className="max-w-[90rem] mx-auto">
         {/* Section header */}
         <motion.div
@@ -76,27 +150,27 @@ export function FeaturedSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: jomorEase }}
-          className="mb-10 sm:mb-14 lg:mb-20"
+          className="mb-6 sm:mb-8 lg:mb-10"
         >
           <span className="text-[9px] sm:text-[10px] lg:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-light">
-            Los Caminos
+            El Camino
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[var(--content-primary)] font-extralight mt-3 sm:mt-4 tracking-tight">
-            Seis Elementos del Conocimiento
+          <h2
+            id="featured-heading"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[var(--content-primary)] font-extralight mt-3 sm:mt-4 tracking-tight"
+          >
+            6 ramas. Todo el Hip Hop.
           </h2>
+          <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-3 sm:mt-4 max-w-xl leading-relaxed">
+            Elige tu camino o recórrelos todos. Cada rama tiene su propio currículo, a tu ritmo.
+          </p>
         </motion.div>
 
-        {/* Element cards */}
-        <div>
-          {elements.map((element, index) => (
-            <FeaturedElementCard
-              key={element.id}
-              element={element}
-              index={index}
-            />
+        {/* Branch cards grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+          {branches.map((branch, index) => (
+            <BranchCard key={branch.id} branch={branch} index={index} />
           ))}
-          {/* Bottom border for last card */}
-          <div className="border-t border-[var(--border-subtle)]" />
         </div>
       </div>
     </section>

@@ -23,6 +23,7 @@ import {
 import { jomorEase } from '@/lib/motion'
 import { FEATURED_ARTISTS, BRANCH_LABELS, getArtistsByBranch } from '@/data/artists'
 import type { Artist } from '@/types'
+import PageHeader from '@/components/PageHeader'
 
 // ────────────────────────────────────────────────────
 // CONSTANTS
@@ -424,34 +425,11 @@ export default function HipHopHeadsPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-16 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              Comunidad
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              Hip Hop{' '}
-              <span className="italic text-[var(--accent)]">Heads</span>
-            </h1>
-            <p className="mt-6 text-[var(--content-secondary)] font-light leading-relaxed text-lg max-w-2xl">
-              MCers, DJs, writers, breakers y productores. La escena real documentada desde dentro, sin pasar por medios convencionales. Con foco en Latinoamérica.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-12 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        overline="Comunidad"
+        title={<>Hip Hop <span className="italic text-[var(--accent)]">Heads</span></>}
+        description="MCers, DJs, writers, breakers y productores. La escena real documentada desde dentro, sin pasar por medios convencionales. Con foco en Latinoamérica."
+      />
 
       {/* Filters */}
       <section className="px-6 lg:px-12 pb-8">

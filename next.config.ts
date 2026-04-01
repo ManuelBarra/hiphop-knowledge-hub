@@ -14,6 +14,28 @@ const nextConfig: NextConfig = {
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-XSS-Protection', value: '1; mode=block' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+        {
+          key: 'Content-Security-Policy',
+          value: [
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' https://fonts.gstatic.com",
+            "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://lh3.googleusercontent.com https://images.unsplash.com https://*.supabase.co",
+            "media-src 'self' blob:",
+            "frame-src 'self' https://www.youtube-nocookie.com",
+            "connect-src 'self' https://*.supabase.co https://api.stripe.com wss://*.supabase.co",
+            "worker-src 'self' blob:",
+          ].join('; '),
+        },
+      ],
+    },
+    // Allow PDF/media files in curriculum to be embedded (iframes same-origin)
+    {
+      source: '/curriculum/:path*',
+      headers: [
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       ],
     },
   ],

@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e13]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e15]:
+          - text: Descubre
+          - img [ref=e16]
+        - button "Comunidad" [ref=e19]:
+          - text: Comunidad
+          - img [ref=e20]
+      - button "Cambiar a modo claro" [ref=e23]:
+        - img [ref=e25]
+  - main [ref=e28]:
+    - generic [ref=e30]:
+      - generic [ref=e32]:
+        - link "Do It For Love" [ref=e33]:
+          - /url: /doforlove
+          - img [ref=e34]
+          - generic [ref=e36]: Do It For Love
+        - generic [ref=e37]:
+          - generic [ref=e38]: Acceso Premium
+          - heading "Premium anual. €10 al año." [level=1] [ref=e39]:
+            - text: Premium anual.
+            - text: €10 al año.
+          - paragraph [ref=e41]: Acceso completo a todo el contenido King y Legend. Se renueva automáticamente cada año — cancela cuando quieras.
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: Incluye
+            - list [ref=e48]:
+              - listitem [ref=e49]:
+                - img [ref=e50]
+                - generic [ref=e52]: Lecciones nivel King y Legend
+              - listitem [ref=e53]:
+                - img [ref=e54]
+                - generic [ref=e56]: Todo el contenido premium
+              - listitem [ref=e57]:
+                - img [ref=e58]
+                - generic [ref=e60]: Certificados avanzados de todas las ramas
+              - listitem [ref=e61]:
+                - img [ref=e62]
+                - generic [ref=e64]: Acceso ilimitado — renueva cada año
+              - listitem [ref=e65]:
+                - img [ref=e66]
+                - generic [ref=e68]: Graffiti Wall sin límite de piezas
+              - listitem [ref=e69]:
+                - img [ref=e70]
+                - generic [ref=e72]: Quizzes desbloqueados en todos los niveles y ramas
+          - generic [ref=e74]:
+            - img [ref=e75]
+            - paragraph [ref=e79]: Toy y Writer son gratuitos para siempre. Premium desbloquea King y Legend — el nivel donde está la técnica real.
+        - img [ref=e82]
+  - contentinfo [ref=e84]:
+    - generic [ref=e86]:
+      - generic [ref=e87]:
+        - paragraph [ref=e88]: Hip Hop for Life
+        - paragraph [ref=e89]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e90]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e91]:
+        - link "Terminos" [ref=e92]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e93]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e94]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e100] [cursor=pointer]:
+    - img [ref=e101]
+  - alert [ref=e104]

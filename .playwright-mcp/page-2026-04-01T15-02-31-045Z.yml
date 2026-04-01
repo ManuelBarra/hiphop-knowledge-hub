@@ -1,0 +1,105 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e13]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e16]:
+          - text: Descubre
+          - img [ref=e17]
+        - button "Comunidad" [ref=e20]:
+          - text: Comunidad
+          - img [ref=e21]
+      - button "Cambiar a modo claro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e34]:
+        - generic [ref=e35]: Graffiti Wall
+        - heading "Deja tu Marca" [level=1] [ref=e36]
+        - paragraph [ref=e38]: El muro digital de la comunidad. Canvas con física de spray real, caps profesionales y fondos de spots de todo el mundo. Pinta, compártela y que la escena decida.
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Piezas totales
+          - paragraph [ref=e44]: —
+        - generic [ref=e45]:
+          - generic [ref=e46]: Esta semana
+          - paragraph [ref=e47]: —
+        - generic [ref=e48]:
+          - generic [ref=e49]: Piezas HOT
+          - paragraph [ref=e50]: —
+        - link "Crear Pieza" [ref=e52]:
+          - /url: /graffiti/create
+          - img [ref=e53]
+          - text: Crear Pieza
+      - generic [ref=e57]:
+        - button "Todas" [pressed] [ref=e58]
+        - button "Tags" [ref=e59]
+        - button "Throw-ups" [ref=e60]
+        - button "Piezas" [ref=e61]
+        - button "Wildstyle" [ref=e62]
+        - button "Characters" [ref=e63]
+      - generic [ref=e66]:
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - heading "Hall of Fame" [level=2] [ref=e69]
+            - paragraph [ref=e70]: Las mejores piezas de la comunidad
+          - generic [ref=e71]:
+            - button "Mas recientes" [pressed] [ref=e72]
+            - button "Mas votadas" [ref=e73]
+        - img [ref=e75]
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - text: Reto Semanal
+          - 'heading "Tema: “Underground”" [level=2] [ref=e81]'
+          - paragraph [ref=e82]: Crea una pieza que represente el espíritu underground del Hip Hop. Las 3 mejores piezas ganarán insignias especiales y XP bonus.
+          - generic [ref=e83]:
+            - generic [ref=e84]: 500 XP + Oro
+            - generic [ref=e85]: 300 XP + Plata
+            - generic [ref=e86]: 150 XP + Bronce
+        - link "Participar en el Reto" [ref=e88]:
+          - /url: /graffiti/create?challenge=underground
+          - text: Participar en el Reto
+          - img [ref=e89]
+      - generic [ref=e93]:
+        - generic [ref=e94]:
+          - generic [ref=e95]: "01"
+          - generic [ref=e96]:
+            - heading "Canvas con física real" [level=3] [ref=e97]
+            - paragraph [ref=e98]: "Elige cap, color y presión. El spray simula el comportamiento real: chorreones, degradados, transparencias. Practica técnica antes de ir al muro."
+        - generic [ref=e99]:
+          - generic [ref=e100]: "02"
+          - generic [ref=e101]:
+            - heading "La comunidad puntúa" [level=3] [ref=e102]
+            - paragraph [ref=e103]: Cada like suma XP a tu rama Graffiti. Las piezas con más votos suben al top semanal. El respeto lo da la calidad, no el tiempo en la plataforma.
+        - generic [ref=e104]:
+          - generic [ref=e105]: "03"
+          - generic [ref=e106]:
+            - heading "Hall of Fame" [level=3] [ref=e107]
+            - paragraph [ref=e108]: Las piezas más votadas de cada semana entran al Hall of Fame permanente. Tu firma en el historial de la escena.
+  - contentinfo [ref=e109]:
+    - generic [ref=e111]:
+      - generic [ref=e112]:
+        - paragraph [ref=e113]: Hip Hop for Life
+        - paragraph [ref=e114]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e115]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e116]:
+        - link "Terminos" [ref=e117]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e118]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e119]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e125] [cursor=pointer]:
+    - img [ref=e126]
+  - alert [ref=e129]

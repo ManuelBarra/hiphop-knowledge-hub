@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 interface SelloTrack {
   id: string
@@ -184,44 +185,13 @@ export default function SelloPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              Comunidad
-            </span>
-            <div className="flex items-center gap-3 mb-4">
-              <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-                Sello{' '}
-                <span className="italic text-[var(--accent)]">Underground</span>
-              </h1>
-              {!loading && tracks.length === 0 && (
-                <span className="self-start mt-3 text-[10px] px-2.5 py-1 rounded-full border border-[var(--accent)]/40 text-[var(--accent)] font-light uppercase tracking-wider">
-                  Próximamente
-                </span>
-              )}
-            </div>
-            <div className="mt-8 max-w-xl">
-              <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                Musica exclusiva de artistas de la comunidad.
-                Beats, instrumentales y tracks que mantienen viva la cultura.
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-16 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        backHref="/"
+        backLabel="Inicio"
+        overline="Comunidad"
+        title={<>Sello <span className="italic text-[var(--accent)]">Underground</span></>}
+        description="Musica exclusiva de artistas de la comunidad. Beats, instrumentales y tracks que mantienen viva la cultura."
+      />
 
       {/* Now Playing + Stats */}
       <section className="px-6 lg:px-12 pb-24">

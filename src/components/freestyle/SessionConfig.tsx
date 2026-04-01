@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Users, User, ArrowRight, ArrowLeft, Microphone, Play } from '@phosphor-icons/react'
 import type { Beat, RoundType } from '@/types'
@@ -72,12 +73,31 @@ export function SessionConfig({ onStart, previewingBeatId, isPreviewLoading, onP
   }
 
   const prevStep = () => {
+    onStopPreview()
     const prev = steps[currentStepIndex - 1]
     if (prev) setStep(prev)
   }
 
   return (
     <div className="max-w-2xl mx-auto">
+      {/* Hero image */}
+      <div className="relative w-full h-48 sm:h-64 rounded-2xl overflow-hidden mb-8">
+        <Image
+          src="/freestyle-trainning.jpg"
+          alt="Freestyle Training"
+          fill
+          className="object-cover object-top"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-base)] via-[var(--surface-base)]/30 to-transparent" />
+        <div className="absolute bottom-4 left-5">
+          <p className="text-xs uppercase tracking-widest text-[var(--accent)] font-medium mb-1">Freestyle Training</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--content-primary)] leading-tight">
+            Entrena tu flow
+          </h1>
+        </div>
+      </div>
+
       {/* Step indicator */}
       <div className="flex items-center justify-center gap-2 mb-8">
         {steps.map((s, i) => (

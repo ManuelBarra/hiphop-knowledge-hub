@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import {
   Quote,
   List,
@@ -6,8 +9,92 @@ import {
   Dumbbell,
   Target,
   Timer,
+  Download,
+  Presentation,
+  Maximize2,
+  X,
 } from 'lucide-react'
 import type { LessonContent } from '@/types'
+
+function PptEmbedBlock({ content }: { content: LessonContent }) {
+  const [open, setOpen] = useState(false)
+  if (!content.pptSrc) return null
+  const pdfSrc = content.pptSrc.replace(/\.pptx$/, '.pdf')
+
+  return (
+    <>
+      {/* Card trigger */}
+      <div className="my-5 rounded-lg border border-[var(--border-subtle)] overflow-hidden">
+        <div className="px-5 py-5 bg-[var(--surface-raised)] flex items-start gap-4">
+          <div className="w-10 h-10 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center shrink-0">
+            <Presentation className="w-5 h-5 text-[var(--accent)]" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] uppercase tracking-[0.12em] text-[var(--content-muted)] mb-1">Presentación</p>
+            <p className="text-[var(--content-primary)] text-sm font-light leading-snug">{content.content}</p>
+          </div>
+        </div>
+        <div className="px-5 pb-5 bg-[var(--surface-raised)] flex items-center gap-3">
+          <button
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-2 text-xs font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-4 py-2 hover:opacity-90 transition-opacity"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+            Ver presentación
+          </button>
+          <a
+            href={content.pptSrc}
+            download
+            className="inline-flex items-center gap-1.5 text-xs font-light text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            .pptx
+          </a>
+        </div>
+      </div>
+
+      {/* Full-screen modal */}
+      {open && (
+        <div
+          className="fixed inset-0 z-[200] bg-black/90 flex flex-col"
+          onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
+        >
+          {/* Modal header */}
+          <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 shrink-0">
+            <div className="flex items-center gap-2">
+              <Presentation className="w-4 h-4 text-[var(--accent)]" />
+              <span className="text-white/70 text-sm font-light">{content.content}</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <a
+                href={content.pptSrc}
+                download
+                className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/40 hover:text-white/80 transition-colors font-light"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Descargar
+              </a>
+              <button
+                onClick={() => setOpen(false)}
+                className="text-white/40 hover:text-white transition-colors"
+                aria-label="Cerrar"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* PDF viewer */}
+          <iframe
+            src={pdfSrc}
+            title={content.content}
+            className="flex-1 w-full"
+          />
+        </div>
+      )}
+    </>
+  )
+}
 
 interface LessonContentBlockProps {
   content: LessonContent
@@ -294,6 +381,28 @@ export function LessonContentBlock({ content }: LessonContentBlockProps) {
           )}
         </div>
       ) : null
+
+    case 'local_video':
+      return content.videoSrc ? (
+        <div className="my-5 rounded-lg overflow-hidden border border-[var(--border-subtle)]">
+          <video
+            src={content.videoSrc}
+            title={content.content}
+            controls
+            preload="metadata"
+            className="w-full"
+            style={{ maxHeight: '480px' }}
+          />
+          {content.content && (
+            <div className="px-4 py-2 bg-[var(--surface-raised)] border-t border-[var(--border-subtle)]">
+              <p className="text-[var(--content-muted)] text-xs font-light">{content.content}</p>
+            </div>
+          )}
+        </div>
+      ) : null
+
+    case 'ppt_embed':
+      return <PptEmbedBlock content={content} />
 
     default:
       return null

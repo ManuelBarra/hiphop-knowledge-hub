@@ -20,6 +20,7 @@ import { GLOSSARY, getGlossaryByCategory, searchGlossary, getAllCategories } fro
 import { BIBLIOGRAPHY } from '@/data/resources/bibliography'
 import { BRANCHES } from '@/data/hiphop-data'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 type Tab = 'tools' | 'documentaries' | 'glossary' | 'bibliography'
 
@@ -38,36 +39,13 @@ export default function ResourcesPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-16 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              La Biblioteca
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              Recursos{' '}
-              <span className="italic text-[var(--accent)]">Esenciales</span>
-            </h1>
-            <div className="mt-8 max-w-xl">
-              <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                Documentales, herramientas, glosario y bibliografia. Todo lo que necesitas para profundizar.
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-16 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        backHref="/doforlove"
+        backLabel="Do for Love"
+        overline="La Biblioteca"
+        title={<>Recursos <span className="italic text-[var(--accent)]">Esenciales</span></>}
+        description="Documentales, herramientas, glosario y bibliografia. Todo lo que necesitas para profundizar."
+      />
 
       {/* Tabs */}
       <section className="px-6 lg:px-12 sticky top-0 z-20 bg-[var(--surface-base)]/80 backdrop-blur-xl border-b border-[var(--border-subtle)]">
@@ -141,7 +119,7 @@ function ToolsSection({ selectedBranch, onBranchChange }: { selectedBranch: stri
               onClick={() => onBranchChange(option.id)}
               className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
                 selectedBranch === option.id
-                  ? 'bg-white text-[var(--content-inverse)]'
+                  ? 'bg-[var(--accent)] text-[var(--gray-950)] border border-[var(--accent)]'
                   : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
               }`}
             >
@@ -212,7 +190,7 @@ function DocumentariesSection({ selectedBranch, onBranchChange }: { selectedBran
               onClick={() => onBranchChange(option.id)}
               className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
                 selectedBranch === option.id
-                  ? 'bg-white text-[var(--content-inverse)]'
+                  ? 'bg-[var(--accent)] text-[var(--gray-950)] border border-[var(--accent)]'
                   : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
               }`}
             >

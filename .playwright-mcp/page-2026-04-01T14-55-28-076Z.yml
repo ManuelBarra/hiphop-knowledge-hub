@@ -1,0 +1,63 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e14]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e16]:
+          - text: Descubre
+          - img [ref=e17]
+        - button "Comunidad" [ref=e20]:
+          - text: Comunidad
+          - img [ref=e21]
+      - button "Cambiar a modo claro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - heading "Cereal Bars" [level=1] [ref=e35]
+          - paragraph [ref=e36]: Separador de sílabas + detector de rimas para rap en español
+        - generic [ref=e37] [cursor=pointer]:
+          - generic [ref=e38]: Sinalefa
+          - switch "Sinalefa" [checked] [ref=e39]
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Texto / Letra
+          - textbox "Texto / Letra" [ref=e44]:
+            - /placeholder: "Vengo de la calle sin miedo\nla verdad relativa del fuego\n\nla mentira bonita y su suelo\nsin temores perdón o remedio"
+          - generic [ref=e45]:
+            - generic [ref=e46]: ⌘↵ para analizar
+            - button "Analizar" [disabled] [ref=e47]
+        - generic [ref=e49]:
+          - paragraph [ref=e50]: ✍️
+          - paragraph [ref=e51]: Pega tu letra y pulsa Analizar para ver las sílabas y rimas
+          - paragraph [ref=e52]:
+            - text: La última palabra de cada verso se colorea según su grupo de rima.
+            - text: El símbolo ⌣ indica sinalefa.
+  - contentinfo [ref=e53]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - paragraph [ref=e57]: Hip Hop for Life
+        - paragraph [ref=e58]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e59]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e60]:
+        - link "Terminos" [ref=e61]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e62]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e63]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e69] [cursor=pointer]:
+    - img [ref=e70]
+  - alert [ref=e73]

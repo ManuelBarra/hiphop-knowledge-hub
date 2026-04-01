@@ -131,7 +131,7 @@ export default function VideoReference({ videos, className = '' }: VideoReferenc
                       {isPlaying && videoId ? (
                         <div className="relative aspect-video rounded-lg overflow-hidden bg-black">
                           <iframe
-                            src={`https://www.youtube.com/embed/${videoId}?autoplay=1${video.timestamp ? `&start=${parseTimestamp(video.timestamp)}` : ''}`}
+                            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1${video.timestamp ? `&start=${parseTimestamp(video.timestamp)}` : ''}`}
                             title={video.title}
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen

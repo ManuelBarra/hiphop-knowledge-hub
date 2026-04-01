@@ -1,0 +1,352 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e13]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e15]:
+          - text: Descubre
+          - img [ref=e16]
+        - button "Comunidad" [ref=e20]:
+          - text: Comunidad
+          - img [ref=e21]
+      - button "Cambiar a modo claro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e34]:
+        - generic [ref=e35]: Comunidad
+        - heading "Hip Hop Heads" [level=1] [ref=e36]
+        - paragraph [ref=e38]: MCers, DJs, writers, breakers y productores. La escena real documentada desde dentro, sin pasar por medios convencionales. Con foco en Latinoamérica.
+      - generic [ref=e41]:
+        - button "Todos" [ref=e42]:
+          - img [ref=e43]
+          - text: Todos
+        - button "MCing" [ref=e45]:
+          - img [ref=e46]
+          - text: MCing
+        - button "DJing" [ref=e48]:
+          - img [ref=e49]
+          - text: DJing
+        - button "Breaking" [ref=e51]:
+          - img [ref=e52]
+          - text: Breaking
+        - button "Graffiti" [ref=e54]:
+          - img [ref=e55]
+          - text: Graffiti
+        - button "Knowledge" [ref=e57]:
+          - img [ref=e58]
+          - text: Knowledge
+        - button "Producción" [ref=e60]:
+          - img [ref=e61]
+          - text: Producción
+      - generic [ref=e65]:
+        - button "Canserbero Verificado MCing Knowledge Canserbero Caracas, Venezuela Uno de los MCs más influyentes de Latinoamérica. Sus letras combinan filosofía, conciencia social y técnica depurada. Referente indiscutido del Hip Hop venezolano y continental. 2 tracks" [ref=e66]:
+          - generic [ref=e67]:
+            - img "Canserbero" [ref=e68]
+            - generic [ref=e70]:
+              - img [ref=e71]
+              - generic [ref=e73]: Verificado
+            - generic [ref=e74]:
+              - generic [ref=e75]: MCing
+              - generic [ref=e76]: Knowledge
+          - generic [ref=e77]:
+            - generic [ref=e78]:
+              - heading "Canserbero" [level=3] [ref=e79]
+              - img [ref=e80]
+            - paragraph [ref=e82]:
+              - img [ref=e83]
+              - text: Caracas, Venezuela
+            - paragraph [ref=e85]: Uno de los MCs más influyentes de Latinoamérica. Sus letras combinan filosofía, conciencia social y técnica depurada. Referente indiscutido del Hip Hop venezolano y continental.
+            - generic [ref=e86]:
+              - link [ref=e87]:
+                - /url: https://instagram.com/canserberooficial
+                - img [ref=e88]
+              - link [ref=e90]:
+                - /url: https://youtube.com/@UCcanserbero
+                - img [ref=e91]
+              - generic [ref=e93]: 2 tracks
+        - button "R Verificado MCing Knowledge Residente San Juan, Puerto Rico René Pérez Joglar. Exlíder de Calle 13. Compositor y activista puertorriqueño. 28 Grammys Latinos. Fusiona Hip Hop con folklore latinoamericano y crítica social de alto vuelo. 1 track" [ref=e94]:
+          - generic [ref=e95]:
+            - generic [ref=e97]: R
+            - generic [ref=e99]:
+              - img [ref=e100]
+              - generic [ref=e102]: Verificado
+            - generic [ref=e103]:
+              - generic [ref=e104]: MCing
+              - generic [ref=e105]: Knowledge
+          - generic [ref=e106]:
+            - generic [ref=e107]:
+              - heading "Residente" [level=3] [ref=e108]
+              - img [ref=e109]
+            - paragraph [ref=e111]:
+              - img [ref=e112]
+              - text: San Juan, Puerto Rico
+            - paragraph [ref=e114]: René Pérez Joglar. Exlíder de Calle 13. Compositor y activista puertorriqueño. 28 Grammys Latinos. Fusiona Hip Hop con folklore latinoamericano y crítica social de alto vuelo.
+            - generic [ref=e115]:
+              - link [ref=e116]:
+                - /url: https://instagram.com/residente
+                - img [ref=e117]
+              - link [ref=e119]:
+                - /url: https://youtube.com/@residenteresidente
+                - img [ref=e120]
+              - generic [ref=e122]: 1 track
+        - button "B Verificado Producción DJing Bizarrap Buenos Aires, Argentina Productor y DJ argentino. Creador de las BZRP Music Sessions, el formato de freestyle que revolucionó la música latina global. Con más de 30M de oyentes mensuales. 1 track" [ref=e123]:
+          - generic [ref=e124]:
+            - generic [ref=e126]: B
+            - generic [ref=e128]:
+              - img [ref=e129]
+              - generic [ref=e131]: Verificado
+            - generic [ref=e132]:
+              - generic [ref=e133]: Producción
+              - generic [ref=e134]: DJing
+          - generic [ref=e135]:
+            - generic [ref=e136]:
+              - heading "Bizarrap" [level=3] [ref=e137]
+              - img [ref=e138]
+            - paragraph [ref=e140]:
+              - img [ref=e141]
+              - text: Buenos Aires, Argentina
+            - paragraph [ref=e143]: Productor y DJ argentino. Creador de las BZRP Music Sessions, el formato de freestyle que revolucionó la música latina global. Con más de 30M de oyentes mensuales.
+            - generic [ref=e144]:
+              - link [ref=e145]:
+                - /url: https://instagram.com/bizarrap
+                - img [ref=e146]
+              - link [ref=e148]:
+                - /url: https://youtube.com/@bizarrap
+                - img [ref=e149]
+              - link [ref=e151]:
+                - /url: https://soundcloud.com/bizarrap
+                - img [ref=e152]
+              - generic [ref=e154]: 1 track
+        - button "D Verificado DJing Producción DJ Premier Houston / Nueva York, USA Christopher Martin. Mitad de Gang Starr. El arquitecto del boom bap neoyorquino. Productor y DJ de referencia absoluta. Sus sampleos y scratches definen el sonido del Hip Hop clásico. 1 track" [ref=e155]:
+          - generic [ref=e156]:
+            - generic [ref=e158]: D
+            - generic [ref=e160]:
+              - img [ref=e161]
+              - generic [ref=e163]: Verificado
+            - generic [ref=e164]:
+              - generic [ref=e165]: DJing
+              - generic [ref=e166]: Producción
+          - generic [ref=e167]:
+            - generic [ref=e168]:
+              - heading "DJ Premier" [level=3] [ref=e169]
+              - img [ref=e170]
+            - paragraph [ref=e172]:
+              - img [ref=e173]
+              - text: Houston / Nueva York, USA
+            - paragraph [ref=e175]: Christopher Martin. Mitad de Gang Starr. El arquitecto del boom bap neoyorquino. Productor y DJ de referencia absoluta. Sus sampleos y scratches definen el sonido del Hip Hop clásico.
+            - generic [ref=e176]:
+              - link [ref=e177]:
+                - /url: https://instagram.com/djpremier
+                - img [ref=e178]
+              - link [ref=e180]:
+                - /url: https://soundcloud.com/djpremier
+                - img [ref=e181]
+              - generic [ref=e183]: 1 track
+        - button "V Verificado MCing Knowledge Vico C San Juan, Puerto Rico Luis Armando Lozada Cruz. El pionero del rap en español. Rapero puertorriqueño que abrió el camino al Hip Hop hispano en los 80s. Letras de contenido social y espiritualidad. 1 track" [ref=e184]:
+          - generic [ref=e185]:
+            - generic [ref=e187]: V
+            - generic [ref=e189]:
+              - img [ref=e190]
+              - generic [ref=e192]: Verificado
+            - generic [ref=e193]:
+              - generic [ref=e194]: MCing
+              - generic [ref=e195]: Knowledge
+          - generic [ref=e196]:
+            - generic [ref=e197]:
+              - heading "Vico C" [level=3] [ref=e198]
+              - img [ref=e199]
+            - paragraph [ref=e201]:
+              - img [ref=e202]
+              - text: San Juan, Puerto Rico
+            - paragraph [ref=e204]: Luis Armando Lozada Cruz. El pionero del rap en español. Rapero puertorriqueño que abrió el camino al Hip Hop hispano en los 80s. Letras de contenido social y espiritualidad.
+            - generic [ref=e205]:
+              - link [ref=e206]:
+                - /url: https://instagram.com/vicoc_oficial
+                - img [ref=e207]
+              - link [ref=e209]:
+                - /url: https://youtube.com/@vicoc
+                - img [ref=e210]
+              - generic [ref=e212]: 1 track
+        - button "B Verificado Breaking B-Boy Junior Seúl, Corea del Sur Hong Suk-wook. Considerado uno de los mejores b-boys de todos los tiempos. Campeón mundial múltiple. Movimientos fluidos combinados con power moves explosivos." [ref=e213]:
+          - generic [ref=e214]:
+            - generic [ref=e216]: B
+            - generic [ref=e218]:
+              - img [ref=e219]
+              - generic [ref=e221]: Verificado
+            - generic [ref=e223]: Breaking
+          - generic [ref=e224]:
+            - generic [ref=e225]:
+              - heading "B-Boy Junior" [level=3] [ref=e226]
+              - img [ref=e227]
+            - paragraph [ref=e229]:
+              - img [ref=e230]
+              - text: Seúl, Corea del Sur
+            - paragraph [ref=e232]: Hong Suk-wook. Considerado uno de los mejores b-boys de todos los tiempos. Campeón mundial múltiple. Movimientos fluidos combinados con power moves explosivos.
+            - generic [ref=e233]:
+              - link [ref=e234]:
+                - /url: https://instagram.com/bboyjunior
+                - img [ref=e235]
+              - link [ref=e237]:
+                - /url: https://youtube.com/@bboyjunior
+                - img [ref=e238]
+        - button "E Verificado Graffiti Entes & Pésimo Lima, Perú Dúo de graffiteros peruanos reconocidos internacionalmente. Sus murales gigantes fusionan iconografía andina con letras de wildstyle. Referentes del graffiti latinoamericano." [ref=e240]:
+          - generic [ref=e241]:
+            - generic [ref=e243]: E
+            - generic [ref=e245]:
+              - img [ref=e246]
+              - generic [ref=e248]: Verificado
+            - generic [ref=e250]: Graffiti
+          - generic [ref=e251]:
+            - generic [ref=e252]:
+              - heading "Entes & Pésimo" [level=3] [ref=e253]
+              - img [ref=e254]
+            - paragraph [ref=e256]:
+              - img [ref=e257]
+              - text: Lima, Perú
+            - paragraph [ref=e259]: Dúo de graffiteros peruanos reconocidos internacionalmente. Sus murales gigantes fusionan iconografía andina con letras de wildstyle. Referentes del graffiti latinoamericano.
+            - link [ref=e261]:
+              - /url: https://instagram.com/entes.pesimo
+              - img [ref=e262]
+        - button "D Verificado DJing Producción DJ Blass San Juan, Puerto Rico DJ y productor puertorriqueño. Uno de los creadores del reggaetón y la música urbana latina. Mezcla Hip Hop clásico con ritmos caribeños." [ref=e264]:
+          - generic [ref=e265]:
+            - generic [ref=e267]: D
+            - generic [ref=e269]:
+              - img [ref=e270]
+              - generic [ref=e272]: Verificado
+            - generic [ref=e273]:
+              - generic [ref=e274]: DJing
+              - generic [ref=e275]: Producción
+          - generic [ref=e276]:
+            - generic [ref=e277]:
+              - heading "DJ Blass" [level=3] [ref=e278]
+              - img [ref=e279]
+            - paragraph [ref=e281]:
+              - img [ref=e282]
+              - text: San Juan, Puerto Rico
+            - paragraph [ref=e284]: DJ y productor puertorriqueño. Uno de los creadores del reggaetón y la música urbana latina. Mezcla Hip Hop clásico con ritmos caribeños.
+            - generic [ref=e285]:
+              - link [ref=e286]:
+                - /url: https://instagram.com/djblass
+                - img [ref=e287]
+              - link [ref=e289]:
+                - /url: https://soundcloud.com/djblass
+                - img [ref=e290]
+        - button "N Verificado MCing Nitro Madrid, España Beatriz Luengo bajo su alias Nitro. Pionera del rap femenino español. Activista, compositora y MC con décadas de trayectoria en la escena underground española." [ref=e292]:
+          - generic [ref=e293]:
+            - generic [ref=e295]: "N"
+            - generic [ref=e297]:
+              - img [ref=e298]
+              - generic [ref=e300]: Verificado
+            - generic [ref=e302]: MCing
+          - generic [ref=e303]:
+            - generic [ref=e304]:
+              - heading "Nitro" [level=3] [ref=e305]
+              - img [ref=e306]
+            - paragraph [ref=e308]:
+              - img [ref=e309]
+              - text: Madrid, España
+            - paragraph [ref=e311]: Beatriz Luengo bajo su alias Nitro. Pionera del rap femenino español. Activista, compositora y MC con décadas de trayectoria en la escena underground española.
+            - link [ref=e313]:
+              - /url: https://instagram.com/nitro_oficial
+              - img [ref=e314]
+        - button "M Verificado Producción Madlib Oxnard, California, USA Otis Jackson Jr. Productor y MC. Conocido por sus samples psicodélicos y capas de jazz. Mitad de Jaylib y Madvillain. Una de las mentes más creativas del Hip Hop. 1 track" [ref=e316]:
+          - generic [ref=e317]:
+            - generic [ref=e319]: M
+            - generic [ref=e321]:
+              - img [ref=e322]
+              - generic [ref=e324]: Verificado
+            - generic [ref=e326]: Producción
+          - generic [ref=e327]:
+            - generic [ref=e328]:
+              - heading "Madlib" [level=3] [ref=e329]
+              - img [ref=e330]
+            - paragraph [ref=e332]:
+              - img [ref=e333]
+              - text: Oxnard, California, USA
+            - paragraph [ref=e335]: Otis Jackson Jr. Productor y MC. Conocido por sus samples psicodélicos y capas de jazz. Mitad de Jaylib y Madvillain. Una de las mentes más creativas del Hip Hop.
+            - generic [ref=e336]:
+              - link [ref=e337]:
+                - /url: https://instagram.com/madlib
+                - img [ref=e338]
+              - link [ref=e340]:
+                - /url: https://soundcloud.com/madlib
+                - img [ref=e341]
+              - generic [ref=e343]: 1 track
+        - button "T Verificado MCing Trueno Buenos Aires, Argentina Mateo Palacios Corazzina. El MC argentino que conquistó al mundo desde el freestyle. Campeón de batallas, artista discográfico y símbolo de la nueva generación del rap en español. 1 track" [ref=e344]:
+          - generic [ref=e345]:
+            - generic [ref=e347]: T
+            - generic [ref=e349]:
+              - img [ref=e350]
+              - generic [ref=e352]: Verificado
+            - generic [ref=e354]: MCing
+          - generic [ref=e355]:
+            - generic [ref=e356]:
+              - heading "Trueno" [level=3] [ref=e357]
+              - img [ref=e358]
+            - paragraph [ref=e360]:
+              - img [ref=e361]
+              - text: Buenos Aires, Argentina
+            - paragraph [ref=e363]: Mateo Palacios Corazzina. El MC argentino que conquistó al mundo desde el freestyle. Campeón de batallas, artista discográfico y símbolo de la nueva generación del rap en español.
+            - generic [ref=e364]:
+              - link [ref=e365]:
+                - /url: https://instagram.com/truenoooo
+                - img [ref=e366]
+              - link [ref=e368]:
+                - /url: https://youtube.com/@trueno
+                - img [ref=e369]
+              - link [ref=e371]:
+                - /url: https://open.spotify.com/artist/trueno
+                - img [ref=e372]
+              - generic [ref=e374]: 1 track
+        - button "B MCing Bichote Malo Ciudad de México, México Lil B Malo. MC mexicano del underground que representa la nueva ola del rap consciente en LATAM. Letras callejeras con profundidad filosófica." [ref=e375]:
+          - generic [ref=e376]:
+            - generic [ref=e378]: B
+            - generic [ref=e381]: MCing
+          - generic [ref=e382]:
+            - generic [ref=e383]:
+              - heading "Bichote Malo" [level=3] [ref=e384]
+              - img [ref=e385]
+            - paragraph [ref=e387]:
+              - img [ref=e388]
+              - text: Ciudad de México, México
+            - paragraph [ref=e390]: Lil B Malo. MC mexicano del underground que representa la nueva ola del rap consciente en LATAM. Letras callejeras con profundidad filosófica.
+            - link [ref=e392]:
+              - /url: https://instagram.com/bichotemalo
+              - img [ref=e393]
+      - generic [ref=e397]:
+        - generic [ref=e398]:
+          - paragraph [ref=e399]: ¿Eres parte de la escena?
+          - heading "Agrega tu perfil" [level=2] [ref=e400]
+          - paragraph [ref=e401]: Si haces MCing, DJing, Breaking, Graffiti, Conocimiento o Producción y quieres un perfil verificado en la plataforma, escríbenos. Sin filtros de fama.
+        - link "Quiero mi perfil" [ref=e402]:
+          - /url: mailto:hola@hiphopknowledgehub.com
+          - img [ref=e403]
+          - text: Quiero mi perfil
+  - contentinfo [ref=e405]:
+    - generic [ref=e407]:
+      - generic [ref=e408]:
+        - paragraph [ref=e409]: Hip Hop for Life
+        - paragraph [ref=e410]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e411]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e412]:
+        - link "Terminos" [ref=e413]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e414]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e415]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e421] [cursor=pointer]:
+    - img [ref=e422]
+  - alert [ref=e425]

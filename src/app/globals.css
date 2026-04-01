@@ -31,8 +31,11 @@ body {
   color: var(--content-primary);
   overflow-x: hidden;
   min-height: 100vh;
-  line-height: 1.6;
+  /* Raised from 1.6 → 1.7 for better reading comfort across all body text */
+  line-height: 1.7;
   font-family: var(--font-body);
+  /* Subtle letter-spacing helps extralight weights breathe on screen */
+  letter-spacing: 0.01em;
 }
 
 /* Hide default cursor when custom cursor is active */
@@ -95,7 +98,9 @@ h6 {
 /* Paragraph defaults */
 p {
   font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  /* 1.75 instead of 1.625 (--leading-relaxed): more editorial, less compressed */
+  line-height: 1.75;
+  text-wrap: pretty;
 }
 
 /* ── Display Typography Classes ─────────────────────────────── */
@@ -146,29 +151,33 @@ p {
 .text-lead {
   font-size: var(--text-xl);
   font-weight: 300;
-  line-height: var(--leading-relaxed);
+  line-height: 1.7;
   color: var(--content-secondary);
+  /* Soft measure cap keeps lead text readable at any viewport */
+  max-width: 65ch;
 }
 
 /* Body large */
 .text-body-lg {
   font-size: var(--text-lg);
   font-weight: 400;
-  line-height: var(--leading-relaxed);
+  line-height: 1.75;
 }
 
 /* Body default */
 .text-body {
   font-size: var(--text-base);
   font-weight: 400;
-  line-height: var(--leading-normal);
+  /* Upgraded from --leading-normal (1.5) to 1.7 for easier reading */
+  line-height: 1.7;
 }
 
 /* Body small */
 .text-body-sm {
   font-size: var(--text-sm);
   font-weight: 400;
-  line-height: var(--leading-normal);
+  /* Small text needs proportionally more line-height */
+  line-height: 1.65;
 }
 
 /* ── Label & Caption Classes ────────────────────────────────── */
@@ -450,23 +459,162 @@ p {
   color: var(--content-primary);
 }
 
+/*
+  Editorial underline — background-image technique.
+  Grows from left on hover. Works on both light/dark themes
+  because it inherits currentColor.
+
+  Usage: add class="link-underline" to any inline text link
+  that lives in body copy (not buttons, not nav, not chips).
+*/
 .link-underline {
-  position: relative;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition:
+    background-size 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color var(--duration-normal) var(--ease-jomor);
 }
 
-.link-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--white);
-  transition: width var(--duration-normal) var(--ease-jomor);
+.link-underline:hover {
+  background-size: 100% 1px;
 }
 
-.link-underline:hover::after {
-  width: 100%;
+/*
+  .link-underline-reverse — starts full, collapses to the right on hover.
+  Useful for nav items that should feel "deselected" on hover.
+*/
+.link-underline-reverse {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  transition: background-size 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.link-underline-reverse:hover {
+  background-size: 0% 1px;
+  background-position: left bottom;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROSE — Long-form reading content
+   Blog articles, lesson bodies, resource pages.
+   Constrains measure to ~68ch, adds vertical rhythm.
+   ═══════════════════════════════════════════════════════════════ */
+
+.prose {
+  /* Optimal measure for reading: 55–75ch */
+  max-width: 68ch;
+  color: var(--content-secondary);
+  font-weight: 300;
+}
+
+.prose p {
+  font-size: clamp(1rem, 1.5vw, 1.0625rem);
+  line-height: 1.85;
+  margin-bottom: var(--space-6);
+  text-wrap: pretty;
+  color: var(--content-secondary);
+}
+
+.prose h2 {
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--content-primary);
+  margin-top: var(--space-16);
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+}
+
+.prose h3 {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--content-primary);
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-6);
+  margin: var(--space-10) 0;
+  color: var(--content-secondary);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.75;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.prose li {
+  line-height: 1.8;
+  margin-bottom: var(--space-2);
+  color: var(--content-secondary);
+  font-weight: 300;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+/* Editorial inline links within prose */
+.prose a {
+  color: var(--content-primary);
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition:
+    background-size 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color var(--duration-normal) var(--ease-jomor);
+}
+
+.prose a:hover {
+  background-size: 100% 1px;
+}
+
+.prose strong {
+  font-weight: 500;
+  color: var(--content-primary);
+}
+
+.prose em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--space-12) 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION RHYTHM — breathing space between content blocks
+   ═══════════════════════════════════════════════════════════════ */
+
+/*
+  Consistent vertical rhythm for section separators.
+  Headings that follow a section need more top space
+  to signal a clear hierarchy shift.
+*/
+.section-heading + p,
+.section-heading + .text-lead {
+  margin-top: var(--space-6);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -557,4 +705,52 @@ p {
 
 [data-theme="light"] ::-webkit-scrollbar-thumb {
   background: var(--gray-300);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOCUS STYLES — Accessible, never hidden
+   ═══════════════════════════════════════════════════════════════ */
+
+/*
+  Remove the default browser outline and replace with a
+  custom one that matches the design system.
+  Only visible on keyboard navigation (:focus-visible).
+*/
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Inputs keep their own focus ring */
+.input:focus-visible {
+  outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY — Heading spacing rhythm
+   ═══════════════════════════════════════════════════════════════ */
+
+/*
+  Headings that immediately follow another heading get less margin.
+  Headings that follow paragraphs/content get more space to breathe.
+  This creates proper visual hierarchy without layout class noise.
+*/
+h1 + h2,
+h2 + h3,
+h3 + h4 {
+  margin-top: var(--space-4);
+}
+
+p + h2,
+ul + h2,
+ol + h2,
+blockquote + h2 {
+  margin-top: var(--space-16);
+}
+
+p + h3,
+ul + h3,
+ol + h3 {
+  margin-top: var(--space-12);
 }

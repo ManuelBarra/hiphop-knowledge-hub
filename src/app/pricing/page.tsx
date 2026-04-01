@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Crown, Check, ArrowUpRight, Zap, Lock, Loader2, X } from 'lucide-react'
 import Link from 'next/link'
+import PageHeader from '@/components/PageHeader'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
 import { PREMIUM_PLAN } from '@/lib/stripe'
 import { jomorEase } from '@/lib/motion'
@@ -88,36 +89,13 @@ function PricingContent() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-10 sm:pt-12 lg:pt-16 pb-16 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <Link
-            href="/doforlove"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8"
-          >
-            <span className="text-[11px] uppercase tracking-[0.1em]">← Do for Love</span>
-          </Link>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
-              Acceso Premium
-            </span>
-            <h1 className="text-[clamp(2rem,5vw,5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight mb-6">
-              Premium anual.<br />
-              <span className="text-[var(--accent)]">€10 al año.</span>
-            </h1>
-            <p className="text-[var(--content-secondary)] font-light text-lg max-w-xl leading-relaxed">
-              Acceso completo a todo el contenido King y Legend. Se renueva automáticamente cada año — cancela cuando quieras.
-            </p>
-          </motion.div>
-
-          <div className="h-px bg-[var(--border-default)] mt-12" />
-        </div>
-      </section>
+      <PageHeader
+        backHref="/doforlove"
+        backLabel="Do It For Love"
+        overline="Acceso Premium"
+        title={<>Premium anual.<br /><span className="text-[var(--accent)]">€10 al año.</span></>}
+        description="Acceso completo a todo el contenido King y Legend. Se renueva automáticamente cada año — cancela cuando quieras."
+      />
 
       {/* Canceled notice */}
       {canceled && (

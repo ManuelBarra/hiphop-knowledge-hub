@@ -1,0 +1,452 @@
+- generic [active] [ref=e1]:
+  - link "Saltar al contenido principal" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - main [ref=e3]:
+    - region "Hero" [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - img "Genomcore" [ref=e7]
+          - heading "Implementando la medicina de precisión en el mundo real" [level=1] [ref=e8]
+          - paragraph [ref=e9]: Más de 10 años transformando la salud a través de los datos.
+        - link "Reservar Demo" [ref=e11] [cursor=pointer]:
+          - /url: /es/reservar-demo
+          - img [ref=e13]
+          - generic [ref=e15]: Reservar Demo
+    - generic [ref=e16]:
+      - generic [ref=e18]:
+        - link "Genomcore — Inicio" [ref=e19] [cursor=pointer]:
+          - /url: /es
+          - img "Genomcore" [ref=e20]
+        - navigation "Main navigation" [ref=e21]:
+          - generic [ref=e22]:
+            - button "Plataforma" [ref=e23]:
+              - text: Plataforma
+              - img [ref=e24]
+            - region:
+              - generic:
+                - generic:
+                  - paragraph: Módulos de Plataforma
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - img "Genomcore BIMS"
+                        - paragraph: Una plataforma modular en la nube diseñada para interactuar con conjuntos de datos distribuidos y centros de datos locales.
+                      - link "Términos y Condiciones de Servicios":
+                        - /url: /es/terminos-condiciones
+                    - list:
+                      - listitem:
+                        - link "Biomed Núcleo Biomédico Seguro":
+                          - /url: /es/biomed
+                          - generic:
+                            - img
+                          - generic:
+                            - generic: Biomed
+                            - generic: Núcleo Biomédico Seguro
+                      - listitem:
+                        - link "Genomics Ciclo de Vida Genómico Completo":
+                          - /url: /es/genomics
+                          - generic:
+                            - img
+                          - generic:
+                            - generic: Genomics
+                            - generic: Ciclo de Vida Genómico Completo
+                      - listitem:
+                        - link "Portales Interfaz de Salud Personalizada":
+                          - /url: /es/portals
+                          - generic:
+                            - img
+                          - generic:
+                            - generic: Portales
+                            - generic: Interfaz de Salud Personalizada
+                - generic:
+                  - paragraph: Unidades Tecnológicas
+                  - list:
+                    - listitem:
+                      - link "UMD Almacenamiento y recuperación de datos biomédicos multiespecialidad.":
+                        - /url: /es/unified-multimodal-datastore
+                        - generic:
+                          - generic: UMD
+                          - generic: Almacenamiento y recuperación de datos biomédicos multiespecialidad.
+                    - listitem:
+                      - link "App Platform Desde computación de alto rendimiento de grandes datasets hasta insights impulsados por IA.":
+                        - /url: /es/app-platform-marketplace
+                        - generic:
+                          - generic: App Platform
+                          - generic: Desde computación de alto rendimiento de grandes datasets hasta insights impulsados por IA.
+                    - listitem:
+                      - link "FrontDesk Solución inteligente de recepción y gestión de citas.":
+                        - /url: /es/frontdesk
+                        - generic:
+                          - generic: FrontDesk
+                          - generic: Solución inteligente de recepción y gestión de citas.
+          - generic [ref=e26]:
+            - button "Soluciones" [ref=e27]:
+              - text: Soluciones
+              - img [ref=e28]
+            - region:
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Plataforma de Medicina de Precisión
+                    - heading "Cumplimiento y Seguridad" [level=4]
+                    - list:
+                      - listitem:
+                        - img
+                        - text: Gobernanza de Datos Simplificada
+                      - listitem:
+                        - img
+                        - text: Control Total de Datos Personales
+                      - listitem:
+                        - img
+                        - text: Soporte de Certificación para DIV y Dispositivos Médicos
+                  - link "Saber más — Cumplimiento y Seguridad":
+                    - /url: /es/cumplimiento-seguridad
+                    - text: Saber más
+                    - img
+                - generic:
+                  - generic:
+                    - paragraph: Casos de Uso
+                    - generic:
+                      - img "Genomcore BIMS"
+                    - paragraph:
+                      - text: Descubre cómo organizaciones de todos los tamaños usan
+                      - strong: Genomcore.
+                  - link "Explorar todos los Casos de Uso":
+                    - /url: /es/casos-de-uso
+                    - text: Explorar todos los Casos de Uso
+                    - img
+          - generic [ref=e30]:
+            - button "Sobre Nosotros" [ref=e31]:
+              - text: Sobre Nosotros
+              - img [ref=e32]
+            - region:
+              - generic:
+                - link "Por qué Genomcore Nuestra historia, misión y el equipo detrás de la tecnología":
+                  - /url: /es/por-que-nosotros
+                  - generic:
+                    - img
+                  - generic:
+                    - generic: Por qué Genomcore
+                    - generic: Nuestra historia, misión y el equipo detrás de la tecnología
+                - link "Noticias Últimas actualizaciones, notas de prensa y cobertura mediática":
+                  - /url: /es/noticias
+                  - generic:
+                    - img
+                  - generic:
+                    - generic: Noticias
+                    - generic: Últimas actualizaciones, notas de prensa y cobertura mediática
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - button "Change language" [ref=e36]:
+              - img [ref=e37]
+              - text: es
+            - listbox:
+              - option: English
+          - link "Reservar Demo" [ref=e40] [cursor=pointer]:
+            - /url: /es/reservar-demo
+      - region "La confianza de las principales instituciones de salud" [ref=e41]:
+        - paragraph [ref=e42]: La confianza de las principales instituciones de salud
+        - list "Client logos" [ref=e43]:
+          - generic [ref=e44]:
+            - listitem [ref=e45]:
+              - img "MOG" [ref=e46]
+            - listitem [ref=e47]:
+              - img "SNS" [ref=e48]
+            - listitem [ref=e49]:
+              - img "Girostudi" [ref=e50]
+            - listitem [ref=e51]:
+              - img "Dipcan" [ref=e52]
+            - listitem [ref=e53]:
+              - img "Sacyl" [ref=e54]
+            - listitem [ref=e55]:
+              - img "Generalitat Valenciana" [ref=e56]
+            - listitem [ref=e57]:
+              - img "Salud Madrid" [ref=e58]
+            - listitem [ref=e59]:
+              - img "Synlab" [ref=e60]
+            - listitem [ref=e61]:
+              - img "Servizo Galego de Saúde" [ref=e62]
+            - listitem [ref=e63]:
+              - img "Servei Català de la Salut" [ref=e64]
+            - listitem [ref=e65]:
+              - img "ICS" [ref=e66]
+            - listitem [ref=e67]:
+              - img "Sant Joan de Déu" [ref=e68]
+            - listitem [ref=e69]:
+              - img "Vall d'Hebron" [ref=e70]
+            - listitem [ref=e71]:
+              - img "Hospital Clínic" [ref=e72]
+            - listitem [ref=e73]:
+              - img "Parc Taulí" [ref=e74]
+            - listitem [ref=e75]:
+              - img "Eurofins" [ref=e76]
+            - listitem [ref=e77]:
+              - img "Echevarne" [ref=e78]
+            - listitem [ref=e79]:
+              - img "Xenopat" [ref=e80]
+            - listitem [ref=e81]:
+              - img "BiOS" [ref=e82]
+            - listitem [ref=e83]:
+              - img "Vivo Labs" [ref=e84]
+            - listitem [ref=e85]:
+              - img "SOLTI" [ref=e86]
+            - listitem [ref=e87]:
+              - img "Palex" [ref=e88]
+            - listitem [ref=e89]:
+              - img "Sanitas" [ref=e90]
+            - listitem [ref=e91]:
+              - img "FIATC" [ref=e92]
+            - listitem [ref=e93]:
+              - img "Mapfre" [ref=e94]
+            - listitem [ref=e95]:
+              - img "DKV" [ref=e96]
+            - listitem [ref=e97]:
+              - img "Cigna" [ref=e98]
+            - listitem [ref=e99]:
+              - img "SAAS" [ref=e100]
+            - listitem [ref=e101]:
+              - img "Osakidetza" [ref=e102]
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - heading "Tu plataforma modular para impulsar implementaciones reales de medicina de precisión" [level=2] [ref=e135]
+          - paragraph [ref=e136]: Genomcore BIMS es un Sistema de Gestión de Información Biomédica diseñado para la flexibilidad, escalabilidad y cumplimiento — y totalmente adaptable a tus necesidades y flujos de trabajo específicos.
+        - generic [ref=e137]:
+          - link "Genomcore Biomed Núcleo Biomédico Seguro Gobierna toda tu información biomédica con cumplimiento normativo integrado, controles de acceso granulares y soberanía total de los datos. Saber más" [ref=e138] [cursor=pointer]:
+            - /url: /es/biomed
+            - img [ref=e139]
+            - generic [ref=e140]:
+              - generic [ref=e141]:
+                - img "Genomcore" [ref=e143]
+                - generic [ref=e144]: Biomed
+                - generic [ref=e145]: Núcleo Biomédico Seguro
+              - paragraph [ref=e148]: Gobierna toda tu información biomédica con cumplimiento normativo integrado, controles de acceso granulares y soberanía total de los datos.
+            - generic [ref=e150]:
+              - text: Saber más
+              - img [ref=e152]
+          - link "Genomcore Genomics Ciclo Completo de Genómica Soporta todo tipo de flujos de trabajo genómicos — desde la solicitud pre-analítica hasta el informe post-analítico — incluyendo NGS, PCR, arrays y citogenética. Saber más" [ref=e154] [cursor=pointer]:
+            - /url: /es/genomics
+            - img [ref=e155]
+            - generic [ref=e156]:
+              - generic [ref=e157]:
+                - img "Genomcore" [ref=e159]
+                - generic [ref=e160]: Genomics
+                - generic [ref=e161]: Ciclo Completo de Genómica
+              - paragraph [ref=e164]: Soporta todo tipo de flujos de trabajo genómicos — desde la solicitud pre-analítica hasta el informe post-analítico — incluyendo NGS, PCR, arrays y citogenética.
+            - generic [ref=e166]:
+              - text: Saber más
+              - img [ref=e168]
+          - link "Genomcore Portales Interfaces de Salud Personalizadas Diseña aplicaciones web y móviles adaptadas a pacientes, clínicos o investigadores — totalmente integradas con tus flujos de datos y diseñadas para una experiencia de usuario óptima. Saber más" [ref=e170] [cursor=pointer]:
+            - /url: /es/portals
+            - img [ref=e171]
+            - generic [ref=e172]:
+              - generic [ref=e173]:
+                - img "Genomcore" [ref=e175]
+                - generic [ref=e176]: Portales
+                - generic [ref=e177]: Interfaces de Salud Personalizadas
+              - paragraph [ref=e180]: Diseña aplicaciones web y móviles adaptadas a pacientes, clínicos o investigadores — totalmente integradas con tus flujos de datos y diseñadas para una experiencia de usuario óptima.
+            - generic [ref=e182]:
+              - text: Saber más
+              - img [ref=e184]
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - heading "Simplifica la complejidad Escala la precisión" [level=2] [ref=e190]:
+            - text: Simplifica la complejidad
+            - text: Escala la precisión
+          - paragraph [ref=e192]: Descubre cómo Genomcore resuelve los desafíos clave de la salud digital con un enfoque único
+        - generic [ref=e193]:
+          - generic [ref=e195]:
+            - generic [ref=e196]:
+              - generic [ref=e197]: soluciones de cumplimiento y seguridad
+              - heading "Confianza integrada para datos sensibles" [level=3] [ref=e198]
+              - paragraph [ref=e199]: Nuestra plataforma con triple certificación ISO soporta RGPD, HIPAA, MDR/IVDR, ENS y más, ayudándote a cumplir los requisitos regulatorios más exigentes sin esfuerzo.
+              - link "Explora nuestros estándares de cumplimiento" [ref=e200] [cursor=pointer]:
+                - /url: /es/cumplimiento-seguridad
+                - text: Explora nuestros estándares de cumplimiento
+                - img [ref=e202]
+            - img "Panel de cumplimiento y seguridad" [ref=e205]
+          - generic [ref=e207]:
+            - generic [ref=e208]:
+              - generic [ref=e209]: Unified Multimodal Datastore
+              - heading "Una única fuente de verdad para todos tus datos" [level=3] [ref=e210]
+              - paragraph [ref=e211]: Integra y consulta datos genómicos, clínicos, de imagen y de sensores en un entorno estructurado, interoperable y escalable.
+              - link "Explora nuestro UMD" [ref=e212] [cursor=pointer]:
+                - /url: /es/unified-multimodal-datastore
+                - text: Explora nuestro UMD
+                - img [ref=e214]
+            - img "Interfaz del almacén de datos multimodal unificado" [ref=e217]
+          - generic [ref=e219]:
+            - generic [ref=e220]:
+              - generic [ref=e221]: App Platform & Marketplace
+              - heading "Despliega inteligencia a escala" [level=3] [ref=e222]
+              - paragraph [ref=e223]: Accede a herramientas preconstruidas o crea tus propios pipelines, modelos AI/ML, ETLs o apps de análisis—sin configurar infraestructura.
+              - link "Explora la App Platform" [ref=e224] [cursor=pointer]:
+                - /url: /es/app-platform-marketplace
+                - text: Explora la App Platform
+                - img [ref=e226]
+            - img "Vista de la plataforma de apps y marketplace" [ref=e229]
+          - generic [ref=e231]:
+            - generic [ref=e232]:
+              - generic [ref=e233]: FrontDesk
+              - heading "Crea experiencias atractivas en clics" [level=3] [ref=e234]
+              - paragraph [ref=e235]: Diseña y publica portales de pacientes personalizados y apps móviles—recoge datos del mundo real, entrega informes y mejora el engagement del paciente con configuración sin código.
+              - link "Descubre FrontDesk" [ref=e236] [cursor=pointer]:
+                - /url: /es/frontdesk
+                - text: Descubre FrontDesk
+                - img [ref=e238]
+            - img "Constructor de portales FrontDesk" [ref=e241]
+      - generic [ref=e242]:
+        - generic [ref=e245]:
+          - img [ref=e246]
+          - generic [ref=e248]:
+            - heading "¿Te interesa Genomcore?" [level=2] [ref=e249]:
+              - text: ¿Te interesa
+              - strong [ref=e250]: Genomcore?
+            - paragraph [ref=e251]: Cuéntanos sobre tu proyecto
+            - link "Reservar Demo" [ref=e253] [cursor=pointer]:
+              - /url: /es/reservar-demo
+              - img [ref=e255]
+              - generic [ref=e257]: Reservar Demo
+        - region "Featured use cases" [ref=e258]:
+          - generic [ref=e260]:
+            - generic [ref=e261]:
+              - heading "Hagamos que los datos sean accionables" [level=2] [ref=e262]
+              - link "Explorar todos los casos de uso" [ref=e263] [cursor=pointer]:
+                - /url: /es/casos-de-uso
+                - text: Explorar todos los casos de uso
+                - img [ref=e265]
+            - generic [ref=e267]:
+              - article [ref=e268]:
+                - generic [ref=e269]:
+                  - img "Hospital Esperanza de Salud" [ref=e270]
+                  - img "Hospital Esperanza de Salud logo" [ref=e272]
+                - generic [ref=e273]:
+                  - generic [ref=e274]: Diagnóstico e IA
+                  - heading "OMIQ-HES, una plataforma de análisis genómico de alto rendimiento" [level=3] [ref=e275]
+                  - link "Saber más OMIQ-HES, una plataforma de análisis genómico de alto rendimiento" [ref=e276] [cursor=pointer]:
+                    - /url: /es/casos-de-uso/omiq-hes
+                    - generic [ref=e277]:
+                      - text: Saber más
+                      - generic [ref=e278]: OMIQ-HES, una plataforma de análisis genómico de alto rendimiento
+                    - img [ref=e280]
+              - article [ref=e282]:
+                - generic [ref=e283]:
+                  - img "SiGenES" [ref=e284]
+                  - img "SiGenES logo" [ref=e286]
+                - generic [ref=e287]:
+                  - generic [ref=e288]: Genómica
+                  - heading "SiGenES, una biblioteca de información genética para el Sistema Nacional de Salud" [level=3] [ref=e289]
+                  - link "Saber más SiGenES, una biblioteca de información genética para el Sistema Nacional de Salud" [ref=e290] [cursor=pointer]:
+                    - /url: /es/casos-de-uso/sigenes
+                    - generic [ref=e291]:
+                      - text: Saber más
+                      - generic [ref=e292]: SiGenES, una biblioteca de información genética para el Sistema Nacional de Salud
+                    - img [ref=e294]
+              - article [ref=e296]:
+                - generic [ref=e297]:
+                  - img "Girostudi" [ref=e298]
+                  - img "Girostudi logo" [ref=e300]
+                - generic [ref=e301]:
+                  - generic [ref=e302]: Investigación Clínica
+                  - heading "Girostudi, un estudio de cohorte pionero en Europa" [level=3] [ref=e303]
+                  - link "Saber más Girostudi, un estudio de cohorte pionero en Europa" [ref=e304] [cursor=pointer]:
+                    - /url: /es/casos-de-uso/girostudi
+                    - generic [ref=e305]:
+                      - text: Saber más
+                      - generic [ref=e306]: Girostudi, un estudio de cohorte pionero en Europa
+                    - img [ref=e308]
+  - contentinfo [ref=e310]:
+    - generic [ref=e311]:
+      - generic [ref=e312]:
+        - generic:
+          - link "Genomcore — Go to homepage":
+            - /url: /es
+            - img "Genomcore"
+        - list "Síguenos" [ref=e313]:
+          - listitem [ref=e314]:
+            - link "Genomcore on X (Twitter)" [ref=e315] [cursor=pointer]:
+              - /url: https://x.com/genomcore
+          - listitem [ref=e316]:
+            - link "Genomcore on LinkedIn" [ref=e317] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/genomcore/posts/?feedView=all
+      - navigation "Footer navigation" [ref=e319]:
+        - list [ref=e321]:
+          - listitem [ref=e322]:
+            - paragraph [ref=e323]: Módulos de Plataforma
+          - listitem [ref=e324]:
+            - link "Biomed" [ref=e325] [cursor=pointer]:
+              - /url: /es/biomed
+          - listitem [ref=e326]:
+            - link "Genomics" [ref=e327] [cursor=pointer]:
+              - /url: /es/genomics
+          - listitem [ref=e328]:
+            - link "Portales" [ref=e329] [cursor=pointer]:
+              - /url: /es/portals
+        - list [ref=e331]:
+          - listitem [ref=e332]:
+            - paragraph [ref=e333]: Unidades Tecnológicas
+          - listitem [ref=e334]:
+            - link "Unified Multimodal Datastore" [ref=e335] [cursor=pointer]:
+              - /url: /es/unified-multimodal-datastore
+          - listitem [ref=e336]:
+            - link "App Platform & Marketplace" [ref=e337] [cursor=pointer]:
+              - /url: /es/app-platform-marketplace
+          - listitem [ref=e338]:
+            - link "FrontDesk" [ref=e339] [cursor=pointer]:
+              - /url: /es/frontdesk
+        - list [ref=e341]:
+          - listitem [ref=e342]:
+            - paragraph [ref=e343]: Soluciones
+          - listitem [ref=e344]:
+            - link "Seguridad y Cumplimiento" [ref=e345] [cursor=pointer]:
+              - /url: /es/cumplimiento-seguridad
+          - listitem [ref=e346]:
+            - link "Casos de Uso" [ref=e347] [cursor=pointer]:
+              - /url: /es/casos-de-uso
+    - generic [ref=e348]:
+      - paragraph [ref=e349]: "Certificado, respaldado y validado por instituciones líderes:"
+      - generic [ref=e350]:
+        - link "AENOR ISO/IEC 27001 certificate (PDF)" [ref=e351] [cursor=pointer]:
+          - /url: /docs/certifications/iso-27001-certificate.pdf
+          - img "AENOR ISO/IEC 27001" [ref=e352]
+        - link "AENOR ISO/IEC 27017 certificate (PDF)" [ref=e353] [cursor=pointer]:
+          - /url: /docs/certifications/iso-27017-certificate.pdf
+          - img "AENOR ISO/IEC 27017" [ref=e354]
+        - link "AENOR ISO/IEC 27018 certificate (PDF)" [ref=e355] [cursor=pointer]:
+          - /url: /docs/certifications/iso-27018-certificate.pdf
+          - img "AENOR ISO/IEC 27018" [ref=e356]
+      - link "ENS — Esquema Nacional de Seguridad certificate (PDF)" [ref=e358] [cursor=pointer]:
+        - /url: /docs/certifications/ens-certificate.pdf
+        - img "ENS — Esquema Nacional de Seguridad" [ref=e359]
+      - generic [ref=e360]:
+        - img "EU Funded" [ref=e361]
+        - img "PRTR" [ref=e362]
+        - img "CDTI" [ref=e363]
+        - img "red.es" [ref=e364]
+    - generic [ref=e365]:
+      - navigation "Legal navigation" [ref=e366]:
+        - list [ref=e367]:
+          - listitem [ref=e368]:
+            - link "Centro de Soporte" [ref=e369] [cursor=pointer]:
+              - /url: /es/reservar-demo
+          - listitem [ref=e370]:
+            - link "Aviso Legal" [ref=e371] [cursor=pointer]:
+              - /url: /es/aviso-legal
+          - listitem [ref=e372]:
+            - link "Política de Privacidad" [ref=e373] [cursor=pointer]:
+              - /url: /es/politica-privacidad
+          - listitem [ref=e374]:
+            - link "Política de Seguridad" [ref=e375] [cursor=pointer]:
+              - /url: /es/politica-seguridad
+          - listitem [ref=e376]:
+            - link "Política de Cookies" [ref=e377] [cursor=pointer]:
+              - /url: /es/politica-cookies
+          - listitem [ref=e378]:
+            - link "Política de Calidad" [ref=e379] [cursor=pointer]:
+              - /url: /es/politica-calidad
+          - listitem [ref=e380]:
+            - link "Canal de Denuncias" [ref=e381] [cursor=pointer]:
+              - /url: /es/politica-canal-de-denuncias
+      - paragraph [ref=e382]: Genomcore S.L. © Todos los derechos reservados.
+  - button "Open Next.js Dev Tools" [ref=e388] [cursor=pointer]:
+    - img [ref=e389]

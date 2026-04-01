@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import GraffitiWall from '@/components/GraffitiWall'
 import { Plus, ArrowUpRight } from '@phosphor-icons/react'
+import PageHeader from '@/components/PageHeader'
 
 const FILTERS = [
   { label: 'Todas', value: '' },
@@ -43,27 +44,11 @@ export default function GraffitiPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-            Graffiti Wall
-          </span>
-          <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-            Deja tu{' '}
-            <span className="italic text-[var(--accent)]">Marca</span>
-          </h1>
-          <div className="mt-8 max-w-xl">
-            <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-              El muro digital de la comunidad. Canvas con física de spray real,
-              caps profesionales y fondos de spots de todo el mundo. Pinta,
-              compártela y que la escena decida.
-            </p>
-          </div>
-
-          <div className="h-px bg-[var(--border-default)] mt-16" />
-        </div>
-      </section>
+      <PageHeader
+        overline="Graffiti Wall"
+        title={<>Deja tu <span className="italic text-[var(--accent)]">Marca</span></>}
+        description="El muro digital de la comunidad. Canvas con física de spray real, caps profesionales y fondos de spots de todo el mundo. Pinta, compártela y que la escena decida."
+      />
 
       {/* Stats + CTA */}
       <section className="px-6 lg:px-12 pb-16">
@@ -101,7 +86,7 @@ export default function GraffitiPage() {
                 aria-pressed={activeFilter === filter.value}
                 className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-400 ${
                   activeFilter === filter.value
-                    ? 'bg-white text-[var(--content-inverse)]'
+                    ? 'bg-[var(--accent)] text-[var(--gray-950)] border border-[var(--accent)]'
                     : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:text-[var(--content-primary)] hover:border-[var(--border-default)]'
                 }`}
               >

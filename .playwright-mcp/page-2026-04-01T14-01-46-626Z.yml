@@ -1,0 +1,688 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8] [cursor=pointer]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e11]:
+          - text: Set Skills
+          - img [ref=e12]
+        - link "Graffiti" [ref=e14] [cursor=pointer]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e16]:
+          - text: Descubre
+          - img [ref=e17]
+        - button "Comunidad" [ref=e20]:
+          - text: Comunidad
+          - img [ref=e21]
+      - button "Cambiar a modo claro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - link "Volver a DJing" [ref=e34] [cursor=pointer]:
+          - /url: /doforlove/djing
+          - img [ref=e35]
+          - generic [ref=e37]: Volver a DJing
+        - generic [ref=e38]:
+          - generic [ref=e39]: Lecciones
+          - heading "DJing" [level=1] [ref=e40]: 🎧DJing
+          - paragraph [ref=e42]: 27 lecciones · Completa para ganar XP y subir de nivel
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: Nivel
+            - generic [ref=e48]: Toy
+            - generic [ref=e50]: 2 lecciones
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - generic [ref=e53]: "01"
+              - generic [ref=e54]:
+                - generic [ref=e55]:
+                  - heading "El Tocadiscos como Instrumento" [level=3] [ref=e56]
+                  - generic [ref=e57]: fundamentos
+                - paragraph [ref=e58]: Comprension del plato como generador de frecuencias, no como reproductor.
+                - generic [ref=e59]:
+                  - generic [ref=e60]:
+                    - img [ref=e61]
+                    - text: 25 min
+                  - generic [ref=e64]:
+                    - img [ref=e65]
+                    - text: 50 XP
+                  - generic [ref=e67]: 8 secciones
+              - button "Empezar" [ref=e69]:
+                - text: Empezar
+                - img [ref=e70]
+            - generic [ref=e73]:
+              - generic [ref=e74]: "02"
+              - generic [ref=e75]:
+                - generic [ref=e76]:
+                  - heading "Baby Scratch y Memoria Muscular" [level=3] [ref=e77]
+                  - generic [ref=e78]: tecnica
+                  - generic [ref=e79]:
+                    - img [ref=e80]
+                    - text: 1 prerequisito
+                - paragraph [ref=e82]: El primer movimiento tecnico que todo DJ debe dominar.
+                - generic [ref=e83]:
+                  - generic [ref=e84]:
+                    - img [ref=e85]
+                    - text: 30 min
+                  - generic [ref=e88]:
+                    - img [ref=e89]
+                    - text: 55 XP
+                  - generic [ref=e91]: 8 secciones
+                  - generic [ref=e92]:
+                    - img [ref=e93]
+                    - text: 1 ejercicios
+              - button "Empezar" [ref=e100]:
+                - text: Empezar
+                - img [ref=e101]
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - generic [ref=e106]: Nivel
+            - generic [ref=e107]: Writer
+            - generic [ref=e109]: 9 lecciones
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - generic [ref=e112]: "03"
+              - generic [ref=e113]:
+                - generic [ref=e114]:
+                  - heading "Beatmatching Manual" [level=3] [ref=e115]
+                  - generic [ref=e116]: tecnica
+                  - generic [ref=e117]:
+                    - img [ref=e118]
+                    - text: 1 prerequisito
+                - paragraph [ref=e120]: Dominio de la igualacion de BPM sin ayuda de software.
+                - generic [ref=e121]:
+                  - generic [ref=e122]:
+                    - img [ref=e123]
+                    - text: 40 min
+                  - generic [ref=e126]:
+                    - img [ref=e127]
+                    - text: 70 XP
+                  - generic [ref=e129]: 9 secciones
+              - button "Empezar" [ref=e131]:
+                - text: Empezar
+                - img [ref=e132]
+            - generic [ref=e135]:
+              - generic [ref=e136]: "04"
+              - generic [ref=e137]:
+                - generic [ref=e138]:
+                  - heading "Phrasing y Mezcla Armonica" [level=3] [ref=e139]
+                  - generic [ref=e140]: tecnica
+                  - generic [ref=e141]:
+                    - img [ref=e142]
+                    - text: 1 prerequisito
+                - paragraph [ref=e144]: Entender la estructura musical para transiciones invisibles.
+                - generic [ref=e145]:
+                  - generic [ref=e146]:
+                    - img [ref=e147]
+                    - text: 35 min
+                  - generic [ref=e150]:
+                    - img [ref=e151]
+                    - text: 65 XP
+                  - generic [ref=e153]: 9 secciones
+              - button "Empezar" [ref=e155]:
+                - text: Empezar
+                - img [ref=e156]
+            - generic [ref=e159]:
+              - generic [ref=e160]: "05"
+              - generic [ref=e161]:
+                - generic [ref=e162]:
+                  - heading "Stab, Chirp, Transformer" [level=3] [ref=e163]
+                  - generic [ref=e164]: tecnica
+                  - generic [ref=e165]:
+                    - img [ref=e166]
+                    - text: 1 prerequisito
+                - paragraph [ref=e168]: Introduccion del crossfader en las tecnicas de scratch.
+                - generic [ref=e169]:
+                  - generic [ref=e170]:
+                    - img [ref=e171]
+                    - text: 45 min
+                  - generic [ref=e174]:
+                    - img [ref=e175]
+                    - text: 80 XP
+                  - generic [ref=e177]: 7 secciones
+              - button "Empezar" [ref=e179]:
+                - text: Empezar
+                - img [ref=e180]
+            - generic [ref=e183]:
+              - generic [ref=e184]: "06"
+              - generic [ref=e185]:
+                - generic [ref=e186]:
+                  - heading "Flare y Scratches Avanzados" [level=3] [ref=e187]
+                  - generic [ref=e188]: tecnica
+                  - generic [ref=e189]:
+                    - img [ref=e190]
+                    - text: 1 prerequisito
+                - paragraph [ref=e192]: Tecnicas que definen al turntablista profesional.
+                - generic [ref=e193]:
+                  - generic [ref=e194]:
+                    - img [ref=e195]
+                    - text: 50 min
+                  - generic [ref=e198]:
+                    - img [ref=e199]
+                    - text: 90 XP
+                  - generic [ref=e201]: 9 secciones
+              - button "Empezar" [ref=e203]:
+                - text: Empezar
+                - img [ref=e204]
+            - generic [ref=e207]:
+              - generic [ref=e208]: "07"
+              - generic [ref=e209]:
+                - generic [ref=e210]:
+                  - 'heading "Neurología de la Ambidestreza: 2-Bar Q&A Drill" [level=3] [ref=e211]'
+                  - generic [ref=e212]: tecnica
+                  - generic [ref=e213]:
+                    - img [ref=e214]
+                    - text: 1 prerequisito
+                - paragraph [ref=e216]: Comprende la lateralidad DJ y entrena la ambidestreza neuromotora con el ejercicio más efectivo del turntablismo.
+                - generic [ref=e217]:
+                  - generic [ref=e218]:
+                    - img [ref=e219]
+                    - text: 35 min
+                  - generic [ref=e222]:
+                    - img [ref=e223]
+                    - text: 75 XP
+                  - generic [ref=e225]: 11 secciones
+              - button "Empezar" [ref=e227]:
+                - text: Empezar
+                - img [ref=e228]
+            - generic [ref=e231]:
+              - generic [ref=e232]: "08"
+              - generic [ref=e233]:
+                - generic [ref=e234]:
+                  - 'heading "Certificación Académica: Berklee, DJP y los Estándares Globales" [level=3] [ref=e235]'
+                  - generic [ref=e236]: profesional
+                - paragraph [ref=e237]: "Panorama de los programas académicos que definen el estándar profesional del DJ en 2026: Berklee College, DJP Music School, Point Blank y el DJ Test."
+                - generic [ref=e238]:
+                  - generic [ref=e239]:
+                    - img [ref=e240]
+                    - text: 30 min
+                  - generic [ref=e243]:
+                    - img [ref=e244]
+                    - text: 70 XP
+                  - generic [ref=e246]: 14 secciones
+              - button "Empezar" [ref=e248]:
+                - text: Empezar
+                - img [ref=e249]
+            - generic [ref=e252]:
+              - generic [ref=e253]: "09"
+              - generic [ref=e254]:
+                - generic [ref=e255]:
+                  - 'heading "Ecosistema de Hardware Profesional: CDJ-3000, Mezcladores y Platos Híbridos" [level=3] [ref=e256]'
+                  - generic [ref=e257]: tecnica
+                  - generic [ref=e258]:
+                    - img [ref=e259]
+                    - text: 1 prerequisito
+                - paragraph [ref=e261]: "Guía técnica completa del hardware de cabina profesional en 2026: especificaciones del CDJ-3000, mezcladores de gama alta, rotarios de boutique y la revolución de los platos híbridos."
+                - generic [ref=e262]:
+                  - generic [ref=e263]:
+                    - img [ref=e264]
+                    - text: 50 min
+                  - generic [ref=e267]:
+                    - img [ref=e268]
+                    - text: 85 XP
+                  - generic [ref=e270]: 17 secciones
+              - button "Empezar" [ref=e272]:
+                - text: Empezar
+                - img [ref=e273]
+            - generic [ref=e276]:
+              - generic [ref=e277]: "10"
+              - generic [ref=e278]:
+                - generic [ref=e279]:
+                  - heading "Record Pools y Curaduría Musical Profesional" [level=3] [ref=e280]
+                  - generic [ref=e281]: profesional
+                  - generic [ref=e282]:
+                    - img [ref=e283]
+                    - text: 1 prerequisito
+                - paragraph [ref=e285]: "Sistema profesional de adquisición y gestión de música: plataformas de record pools, arquitecturas de clasificación y la construcción de una biblioteca fonográfica de élite."
+                - generic [ref=e286]:
+                  - generic [ref=e287]:
+                    - img [ref=e288]
+                    - text: 35 min
+                  - generic [ref=e291]:
+                    - img [ref=e292]
+                    - text: 75 XP
+                  - generic [ref=e294]: 14 secciones
+              - button "Empezar" [ref=e296]:
+                - text: Empezar
+                - img [ref=e297]
+            - generic [ref=e300]:
+              - generic [ref=e301]: "11"
+              - generic [ref=e302]:
+                - generic [ref=e303]:
+                  - 'heading "Génesis del Turntablismo: Del Sound System al Instrumento" [level=3] [ref=e304]'
+                  - generic [ref=e305]: historia
+                  - generic [ref=e306]:
+                    - img [ref=e307]
+                    - text: 1 prerequisito
+                - paragraph [ref=e309]: "Historia documentada de la evolución técnica del DJ: desde los sound systems jamaicanos hasta el turntablismo como disciplina instrumental virtuosa."
+                - generic [ref=e310]:
+                  - generic [ref=e311]:
+                    - img [ref=e312]
+                    - text: 35 min
+                  - generic [ref=e315]:
+                    - img [ref=e316]
+                    - text: 75 XP
+                  - generic [ref=e318]: 14 secciones
+              - button "Empezar" [ref=e320]:
+                - text: Empezar
+                - img [ref=e321]
+        - generic [ref=e324]:
+          - generic [ref=e325]:
+            - generic [ref=e326]: Nivel
+            - generic [ref=e327]: King
+            - generic [ref=e329]: 9 lecciones
+          - generic [ref=e330]:
+            - generic [ref=e331]:
+              - generic [ref=e332]: "12"
+              - generic [ref=e333]:
+                - generic [ref=e334]:
+                  - 'heading "Los Pioneros: Herc, Flash, Theodore" [level=3] [ref=e335]'
+                  - generic [ref=e336]: historia
+                  - generic [ref=e337]:
+                    - img [ref=e338]
+                    - text: 1 prerequisito
+                - paragraph [ref=e340]: Conocimiento obligatorio de los arquitectos que inventaron las tecnicas.
+                - generic [ref=e341]:
+                  - generic [ref=e342]:
+                    - img [ref=e343]
+                    - text: 30 min
+                  - generic [ref=e346]:
+                    - img [ref=e347]
+                    - text: 70 XP
+                  - generic [ref=e349]: 10 secciones
+              - button "Premium" [ref=e351]:
+                - img [ref=e352]
+                - text: Premium
+            - generic [ref=e354]:
+              - generic [ref=e355]: "13"
+              - generic [ref=e356]:
+                - generic [ref=e357]:
+                  - heading "Beat Making y Sampling" [level=3] [ref=e358]
+                  - generic [ref=e359]: practica
+                - paragraph [ref=e360]: Crear beats originales usando samples.
+                - generic [ref=e361]:
+                  - generic [ref=e362]:
+                    - img [ref=e363]
+                    - text: 45 min
+                  - generic [ref=e366]:
+                    - img [ref=e367]
+                    - text: 85 XP
+                  - generic [ref=e369]: 9 secciones
+              - button "Premium" [ref=e371]:
+                - img [ref=e372]
+                - text: Premium
+            - generic [ref=e374]:
+              - generic [ref=e375]: "14"
+              - generic [ref=e376]:
+                - generic [ref=e377]:
+                  - 'heading "Flare y Crab: Biomecánica del Scratch Avanzado" [level=3] [ref=e378]'
+                  - generic [ref=e379]: tecnica
+                  - generic [ref=e380]:
+                    - img [ref=e381]
+                    - text: 1 prerequisito
+                - paragraph [ref=e383]: "Domina los scratches más técnicos: la física del phantom click, la ingeniería tensional del Crab y los combos Boomerang y Autobahn."
+                - generic [ref=e384]:
+                  - generic [ref=e385]:
+                    - img [ref=e386]
+                    - text: 50 min
+                  - generic [ref=e389]:
+                    - img [ref=e390]
+                    - text: 100 XP
+                  - generic [ref=e392]: 14 secciones
+              - button "Premium" [ref=e394]:
+                - img [ref=e395]
+                - text: Premium
+            - generic [ref=e397]:
+              - generic [ref=e398]: "15"
+              - generic [ref=e399]:
+                - generic [ref=e400]:
+                  - 'heading "Beat Juggling: Recomposición Estructural" [level=3] [ref=e401]'
+                  - generic [ref=e402]: tecnica
+                  - generic [ref=e403]:
+                    - img [ref=e404]
+                    - text: 1 prerequisito
+                - paragraph [ref=e406]: "Aprende a descomponer y reensamblar ritmos en tiempo real con dos platos: el arte del malabarismo temporal."
+                - generic [ref=e407]:
+                  - generic [ref=e408]:
+                    - img [ref=e409]
+                    - text: 55 min
+                  - generic [ref=e412]:
+                    - img [ref=e413]
+                    - text: 100 XP
+                  - generic [ref=e415]: 9 secciones
+              - button "Premium" [ref=e417]:
+                - img [ref=e418]
+                - text: Premium
+            - generic [ref=e420]:
+              - generic [ref=e421]: "16"
+              - generic [ref=e422]:
+                - generic [ref=e423]:
+                  - heading "Psicoacústica y Arquitectura Musical del DJ Profesional" [level=3] [ref=e424]
+                  - generic [ref=e425]: teoria
+                  - generic [ref=e426]:
+                    - img [ref=e427]
+                    - text: 2 prerequisitos
+                - paragraph [ref=e429]: "Fundamentos científicos de la mezcla: phrasing matemático, Memory Cues en Rekordbox, Rueda de Camelot avanzada y equilibrio frecuencial multibanda para transiciones de calidad de masterización."
+                - generic [ref=e430]:
+                  - generic [ref=e431]:
+                    - img [ref=e432]
+                    - text: 45 min
+                  - generic [ref=e435]:
+                    - img [ref=e436]
+                    - text: 90 XP
+                  - generic [ref=e438]: 16 secciones
+              - button "Premium" [ref=e440]:
+                - img [ref=e441]
+                - text: Premium
+            - generic [ref=e443]:
+              - generic [ref=e444]: "17"
+              - generic [ref=e445]:
+                - generic [ref=e446]:
+                  - 'heading "Reading the Crowd: Neuropsicología del Entretenimiento en Vivo" [level=3] [ref=e447]'
+                  - generic [ref=e448]: profesional
+                  - generic [ref=e449]:
+                    - img [ref=e450]
+                    - text: 2 prerequisitos
+                - paragraph [ref=e452]: "La habilidad más valiosa e intangible del DJ: leer y manipular emocionalmente la pista de baile. Señales cinésicas, empatía cognitiva vs. asertividad temática y la carpeta de crossovers como sonda de reconocimiento."
+                - generic [ref=e453]:
+                  - generic [ref=e454]:
+                    - img [ref=e455]
+                    - text: 40 min
+                  - generic [ref=e458]:
+                    - img [ref=e459]
+                    - text: 90 XP
+                  - generic [ref=e461]: 18 secciones
+              - button "Premium" [ref=e463]:
+                - img [ref=e464]
+                - text: Premium
+            - generic [ref=e466]:
+              - generic [ref=e467]: "18"
+              - generic [ref=e468]:
+                - generic [ref=e469]:
+                  - heading "Kinestesia y Neuromotricidad del Turntablista" [level=3] [ref=e470]
+                  - generic [ref=e471]: tecnica
+                  - generic [ref=e472]:
+                    - img [ref=e473]
+                    - text: 2 prerequisitos
+                - paragraph [ref=e475]: "Neurología del movimiento y biomecánica aplicada al turntablismo: cómo el cerebro aprende movimientos complejos y cómo acelerar ese proceso."
+                - generic [ref=e476]:
+                  - generic [ref=e477]:
+                    - img [ref=e478]
+                    - text: 40 min
+                  - generic [ref=e481]:
+                    - img [ref=e482]
+                    - text: 100 XP
+                  - generic [ref=e484]: 15 secciones
+              - button "Premium" [ref=e486]:
+                - img [ref=e487]
+                - text: Premium
+            - generic [ref=e489]:
+              - generic [ref=e490]: "19"
+              - generic [ref=e491]:
+                - generic [ref=e492]:
+                  - 'heading "Beat Juggling Avanzado: Recomposición Estructural" [level=3] [ref=e493]'
+                  - generic [ref=e494]: tecnica
+                  - generic [ref=e495]:
+                    - img [ref=e496]
+                    - text: 1 prerequisito
+                - paragraph [ref=e498]: "Más allá del loop básico: strobing, phase shift, pausing y pushing para recomponer estructuras rítmicas completas en tiempo real."
+                - generic [ref=e499]:
+                  - generic [ref=e500]:
+                    - img [ref=e501]
+                    - text: 55 min
+                  - generic [ref=e504]:
+                    - img [ref=e505]
+                    - text: 120 XP
+                  - generic [ref=e507]: 14 secciones
+              - button "Premium" [ref=e509]:
+                - img [ref=e510]
+                - text: Premium
+            - generic [ref=e512]:
+              - generic [ref=e513]: "20"
+              - generic [ref=e514]:
+                - generic [ref=e515]:
+                  - heading "Sound Design y EQ Creativo para DJ" [level=3] [ref=e516]
+                  - generic [ref=e517]: tecnica
+                  - generic [ref=e518]:
+                    - img [ref=e519]
+                    - text: 2 prerequisitos
+                - paragraph [ref=e521]: "El EQ no es solo un corrector de audio: es un instrumento expresivo. Domina kill switches, frequency sweeps, filtros resonantes y el espacio sonoro como herramienta creativa."
+                - generic [ref=e522]:
+                  - generic [ref=e523]:
+                    - img [ref=e524]
+                    - text: 45 min
+                  - generic [ref=e527]:
+                    - img [ref=e528]
+                    - text: 90 XP
+                  - generic [ref=e530]: 16 secciones
+              - button "Premium" [ref=e532]:
+                - img [ref=e533]
+                - text: Premium
+        - generic [ref=e535]:
+          - generic [ref=e536]:
+            - generic [ref=e537]: Nivel
+            - generic [ref=e538]: Legend
+            - generic [ref=e540]: 7 lecciones
+          - generic [ref=e541]:
+            - generic [ref=e542]:
+              - generic [ref=e543]: "21"
+              - generic [ref=e544]:
+                - generic [ref=e545]:
+                  - heading "Beat Juggling de Elite" [level=3] [ref=e546]
+                  - generic [ref=e547]: tecnica
+                  - generic [ref=e548]:
+                    - img [ref=e549]
+                    - text: 1 prerequisito
+                - paragraph [ref=e551]: La tecnica que separa al DJ de club del Turntablist profesional.
+                - generic [ref=e552]:
+                  - generic [ref=e553]:
+                    - img [ref=e554]
+                    - text: 50 min
+                  - generic [ref=e557]:
+                    - img [ref=e558]
+                    - text: 120 XP
+                  - generic [ref=e560]: 8 secciones
+              - button "Premium" [ref=e562]:
+                - img [ref=e563]
+                - text: Premium
+            - generic [ref=e565]:
+              - generic [ref=e566]: "22"
+              - generic [ref=e567]:
+                - generic [ref=e568]:
+                  - heading "Notacion TTM Profesional" [level=3] [ref=e569]
+                  - generic [ref=e570]: profesional
+                  - generic [ref=e571]:
+                    - img [ref=e572]
+                    - text: 1 prerequisito
+                - paragraph [ref=e574]: El sistema de notacion universal para turntablism.
+                - generic [ref=e575]:
+                  - generic [ref=e576]:
+                    - img [ref=e577]
+                    - text: 45 min
+                  - generic [ref=e580]:
+                    - img [ref=e581]
+                    - text: 100 XP
+                  - generic [ref=e583]: 8 secciones
+              - button "Premium" [ref=e585]:
+                - img [ref=e586]
+                - text: Premium
+            - generic [ref=e588]:
+              - generic [ref=e589]: "23"
+              - generic [ref=e590]:
+                - generic [ref=e591]:
+                  - heading "Harmonic Mixing y Sistema Camelot" [level=3] [ref=e592]
+                  - generic [ref=e593]: teoria
+                  - generic [ref=e594]:
+                    - img [ref=e595]
+                    - text: 1 prerequisito
+                - paragraph [ref=e597]: "Mezcla en clave: comprende la rueda de Camelot y cómo las transiciones armónicas crean sets fluidos e impactantes."
+                - generic [ref=e598]:
+                  - generic [ref=e599]:
+                    - img [ref=e600]
+                    - text: 40 min
+                  - generic [ref=e603]:
+                    - img [ref=e604]
+                    - text: 75 XP
+                  - generic [ref=e606]: 10 secciones
+              - button "Premium" [ref=e608]:
+                - img [ref=e609]
+                - text: Premium
+            - generic [ref=e611]:
+              - generic [ref=e612]: "24"
+              - generic [ref=e613]:
+                - generic [ref=e614]:
+                  - 'heading "IA y el DJ en 2026: El Exoesqueleto Creativo" [level=3] [ref=e615]'
+                  - generic [ref=e616]: profesional
+                  - generic [ref=e617]:
+                    - img [ref=e618]
+                    - text: 1 prerequisito
+                - paragraph [ref=e620]: "Cómo la Inteligencia Artificial está transformando el DJing moderno: stems en tiempo real, biometría de audiencias y el debate humano vs. máquina."
+                - generic [ref=e621]:
+                  - generic [ref=e622]:
+                    - img [ref=e623]
+                    - text: 35 min
+                  - generic [ref=e626]:
+                    - img [ref=e627]
+                    - text: 85 XP
+                  - generic [ref=e629]: 17 secciones
+              - button "Premium" [ref=e631]:
+                - img [ref=e632]
+                - text: Premium
+            - generic [ref=e634]:
+              - generic [ref=e635]: "25"
+              - generic [ref=e636]:
+                - generic [ref=e637]:
+                  - heading "Construcción de Marca, Ghost Production y Ecosistema Comercial" [level=3] [ref=e638]
+                  - generic [ref=e639]: profesional
+                  - generic [ref=e640]:
+                    - img [ref=e641]
+                    - text: 1 prerequisito
+                - paragraph [ref=e643]: "De técnico a empresario: producción original, la realidad del ghost production en la industria, marketing omnicanal, EPK profesional y el modelo de booking en España."
+                - generic [ref=e644]:
+                  - generic [ref=e645]:
+                    - img [ref=e646]
+                    - text: 45 min
+                  - generic [ref=e649]:
+                    - img [ref=e650]
+                    - text: 100 XP
+                  - generic [ref=e652]: 16 secciones
+              - button "Premium" [ref=e654]:
+                - img [ref=e655]
+                - text: Premium
+            - generic [ref=e657]:
+              - generic [ref=e658]: "26"
+              - generic [ref=e659]:
+                - generic [ref=e660]:
+                  - heading "Rider Técnico, SGAE y el Marco Legal del DJ en 2026" [level=3] [ref=e661]
+                  - generic [ref=e662]: profesional
+                  - generic [ref=e663]:
+                    - img [ref=e664]
+                    - text: 1 prerequisito
+                - paragraph [ref=e666]: "Derechos de autor, contratos profesionales, rider técnico detallado y la nueva jurisprudencia de la IA musical: navegando el marco legal del DJ contemporáneo."
+                - generic [ref=e667]:
+                  - generic [ref=e668]:
+                    - img [ref=e669]
+                    - text: 50 min
+                  - generic [ref=e672]:
+                    - img [ref=e673]
+                    - text: 110 XP
+                  - generic [ref=e675]: 19 secciones
+              - button "Premium" [ref=e677]:
+                - img [ref=e678]
+                - text: Premium
+            - generic [ref=e680]:
+              - generic [ref=e681]: "27"
+              - generic [ref=e682]:
+                - generic [ref=e683]:
+                  - 'heading "Circuitos Competitivos: DMC, IDA y la Cultura del Battle" [level=3] [ref=e684]'
+                  - generic [ref=e685]: profesional
+                  - generic [ref=e686]:
+                    - img [ref=e687]
+                    - text: 2 prerequisitos
+                - paragraph [ref=e689]: Historia y criterios de evaluación de los campeonatos mundiales de DJing. Cómo prepararse para competir y qué separa a los campeones del resto.
+                - generic [ref=e690]:
+                  - generic [ref=e691]:
+                    - img [ref=e692]
+                    - text: 50 min
+                  - generic [ref=e695]:
+                    - img [ref=e696]
+                    - text: 150 XP
+                  - generic [ref=e698]: 18 secciones
+              - button "Premium" [ref=e700]:
+                - img [ref=e701]
+                - text: Premium
+      - generic [ref=e704]:
+        - generic [ref=e705]:
+          - generic [ref=e706]: Filmografía obligatoria
+          - generic [ref=e708]: 0 / 2
+        - generic [ref=e709]:
+          - generic [ref=e711]:
+            - generic [ref=e712]:
+              - generic [ref=e713]:
+                - heading "Scratch" [level=3] [ref=e714]
+                - generic [ref=e715]:
+                  - generic [ref=e716]:
+                    - img [ref=e717]
+                    - text: "2001"
+                  - generic [ref=e719]:
+                    - img [ref=e720]
+                    - text: 92 min
+              - generic [ref=e722]: King
+            - paragraph [ref=e723]: Documental definitivo sobre el turntablism. Presenta a los mejores DJs del mundo explicando sus tecnicas.
+            - generic [ref=e725]: djing
+            - link "Ver documental" [ref=e727] [cursor=pointer]:
+              - /url: https://archive.org/details/Scratch77DocMus2001DougPray.HiphopSpanish
+              - img [ref=e728]
+              - text: Ver documental
+              - img [ref=e730]
+          - generic [ref=e733]:
+            - generic [ref=e734]:
+              - generic [ref=e735]:
+                - heading "DMC World DJ Championships" [level=3] [ref=e736]
+                - generic [ref=e737]:
+                  - generic [ref=e738]:
+                    - img [ref=e739]
+                    - text: "2019"
+                  - generic [ref=e741]:
+                    - img [ref=e742]
+                    - text: 60 min
+              - generic [ref=e744]: Legend
+            - paragraph [ref=e745]: Historia del campeonato mundial de DJs y la evolucion del turntablism competitivo. Accede desde la web oficial del DMC.
+            - generic [ref=e747]: djing
+            - link "Ver documental" [ref=e749] [cursor=pointer]:
+              - /url: https://www.dmcdjchamps.com/
+              - img [ref=e750]
+              - text: Ver documental
+              - img [ref=e752]
+      - generic [ref=e755]:
+        - generic [ref=e756]: Evaluación
+        - heading "¿Listo para el quiz?" [level=2] [ref=e757]
+        - paragraph [ref=e758]: Pon a prueba tu conocimiento y gana más XP
+        - link "Hacer Quiz" [ref=e759] [cursor=pointer]:
+          - /url: /doforlove/djing/quiz
+          - text: Hacer Quiz
+          - img [ref=e760]
+  - contentinfo [ref=e763]:
+    - generic [ref=e765]:
+      - generic [ref=e766]:
+        - paragraph [ref=e767]: Hip Hop for Life
+        - paragraph [ref=e768]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e769]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e770]:
+        - link "Terminos" [ref=e771] [cursor=pointer]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e772] [cursor=pointer]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e773] [cursor=pointer]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e779] [cursor=pointer]:
+    - img [ref=e780]
+  - alert [ref=e783]

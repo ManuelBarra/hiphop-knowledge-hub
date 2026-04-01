@@ -14,7 +14,7 @@ interface UseAudioPlayerReturn {
   stop: () => void
   fadeTo: (vol: number, duration?: number) => void
   setVolume: (vol: number) => void
-  preview: (url: string) => void
+  preview: (url: string, onEnded?: () => void) => void
   clearPreviewTimer: () => void
 }
 
@@ -68,15 +68,20 @@ export function useAudioPlayer(): UseAudioPlayerReturn {
     setVolumeState(vol)
   }, [])
 
-  const preview = useCallback((url: string) => {
+  const preview = useCallback((url: string, onEnded?: () => void) => {
     const engine = getAudioEngine()
     setIsLoading(true)
 
-    engine.preview(url).then(() => {
+    engine.preview(url, () => {
+      // Auto-stop after 15s: update React state
+      setIsPlaying(false)
+      onEnded?.()
+    }).then(() => {
       setIsLoading(false)
       setIsPlaying(true)
     }).catch(() => {
       setIsLoading(false)
+      setIsPlaying(false)
     })
   }, [])
 

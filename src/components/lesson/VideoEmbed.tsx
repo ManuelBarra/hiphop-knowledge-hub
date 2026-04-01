@@ -82,7 +82,7 @@ export function VideoEmbed({ videoId, url, title }: VideoEmbedProps) {
   return (
     <div className="relative aspect-video rounded-lg overflow-hidden">
       <iframe
-        src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`}
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
         title={title || 'Video'}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen

@@ -6,7 +6,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession } from 'next-auth/react'
 import {
-  ArrowLeft,
   CheckCircle,
   XCircle,
   Trophy,
@@ -16,6 +15,7 @@ import {
   HelpCircle,
   Loader2,
 } from 'lucide-react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { BRANCHES } from '@/data/hiphop-data'
 import { getBranchLessons } from '@/data/lessons-data'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
@@ -122,9 +122,9 @@ export default function QuizPage() {
         <div className="max-w-3xl mx-auto">
           <Link
             href={`/doforlove/${branchId}`}
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8 group"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
             <span className="text-[11px] uppercase tracking-[0.1em]">Volver a {branch.title}</span>
           </Link>
 
@@ -146,7 +146,12 @@ export default function QuizPage() {
             </p>
           </motion.div>
 
-          <div className="h-px bg-[var(--border-default)] mt-12" />
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
+            className="h-px bg-[var(--border-default)] mt-12 origin-left"
+          />
         </div>
       </section>
 

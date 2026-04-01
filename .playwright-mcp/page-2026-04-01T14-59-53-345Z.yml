@@ -1,0 +1,60 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e13]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e15]:
+          - text: Descubre
+          - img [ref=e16]
+        - button "Comunidad" [ref=e19]:
+          - text: Comunidad
+          - img [ref=e20]
+      - button "Cambiar a modo claro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - link "Inicio" [ref=e34]:
+          - /url: /
+          - img [ref=e35]
+          - generic [ref=e37]: Inicio
+        - generic [ref=e38]:
+          - generic [ref=e39]: El Ranking
+          - heading "Leaderboard" [level=1] [ref=e40]
+          - paragraph [ref=e42]: Cada XP cuenta. Cada lección suma. Aquí se ve quién trabaja de verdad.
+      - generic [ref=e45]:
+        - button "Global" [ref=e46]
+        - button "🎤 MCing" [ref=e47]
+        - button "🎧 DJing" [ref=e48]
+        - button "🕺 Breaking" [ref=e49]
+        - button "🎨 Graffiti" [ref=e50]
+        - button "📚 Conocimiento" [ref=e51]
+        - button "🎹 Produccion" [ref=e52]
+      - paragraph [ref=e87]: Completa lecciones · aprueba quizzes · pinta en el muro · sube al ranking
+  - contentinfo [ref=e88]:
+    - generic [ref=e90]:
+      - generic [ref=e91]:
+        - paragraph [ref=e92]: Hip Hop for Life
+        - paragraph [ref=e93]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e94]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e95]:
+        - link "Terminos" [ref=e96]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e97]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e98]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e104] [cursor=pointer]:
+    - img [ref=e105]
+  - alert [ref=e108]

@@ -1,0 +1,301 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - button "Do It For Love" [ref=e9]:
+          - text: Do It For Love
+          - img [ref=e10]
+        - button "Set Skills" [ref=e13]:
+          - text: Set Skills
+          - img [ref=e14]
+        - link "Graffiti" [ref=e16] [cursor=pointer]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e18]:
+          - text: Descubre
+          - img [ref=e19]
+        - button "Comunidad" [ref=e22]:
+          - text: Comunidad
+          - img [ref=e23]
+      - button "Cambiar a modo claro" [ref=e26]:
+        - img [ref=e28]
+  - main [ref=e31]:
+    - generic [ref=e32]:
+      - link "Saltar al contenido principal" [ref=e33] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e34]:
+        - banner "Aprende Hip Hop. Aquí está el camino." [ref=e35]:
+          - generic [ref=e44]:
+            - generic [ref=e46]: La academia de Hip Hop en español
+            - heading "Aprende Hip Hop. Aquí está el camino." [level=1] [ref=e47]:
+              - text: Aprende Hip Hop.
+              - text: Aquí está el camino.
+            - paragraph [ref=e48]: 6 ramas del Hip Hop. Lecciones interactivas, herramientas de práctica y un sistema de niveles. Gratis para empezar.
+            - generic [ref=e49]:
+              - link "Empieza gratis" [ref=e50] [cursor=pointer]:
+                - /url: /auth/register
+                - text: Empieza gratis
+                - img [ref=e51]
+              - link "Ver el programa" [ref=e53] [cursor=pointer]:
+                - /url: /doforlove
+            - generic "Características de la plataforma" [ref=e54]:
+              - generic [ref=e55]: 6 ramas
+              - generic [ref=e56]: +200 lecciones
+              - generic [ref=e58]: Freestyle Trainer
+              - generic [ref=e60]: Graffiti Canvas
+        - region "¿Llevas tiempo buscando aprender Hip Hop de verdad?" [ref=e62]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - text: Esto es para ti si...
+              - heading "¿Llevas tiempo buscando aprender Hip Hop de verdad?" [level=2] [ref=e65]
+            - generic [ref=e66]:
+              - generic [ref=e67]:
+                - img [ref=e69]
+                - heading "MC / Rapper" [level=3] [ref=e72]
+                - paragraph [ref=e73]: Quieres entender la técnica detrás de las rimas, el flow y la métrica. No solo improvisar, sino dominar el arte.
+                - link "Ver currículo" [ref=e75] [cursor=pointer]:
+                  - /url: /doforlove/mcing
+                  - text: Ver currículo
+                  - img [ref=e76]
+              - generic [ref=e78]:
+                - img [ref=e80]
+                - heading "DJ / Productor" [level=3] [ref=e83]
+                - paragraph [ref=e84]: "Necesitas una base sólida: teoría del scratch, historia del sampleo, o cómo construir un beat desde cero."
+                - link "Ver currículo" [ref=e86] [cursor=pointer]:
+                  - /url: /doforlove/djing
+                  - text: Ver currículo
+                  - img [ref=e87]
+              - generic [ref=e89]:
+                - img [ref=e91]
+                - heading "Breaker / Dancer" [level=3] [ref=e94]
+                - paragraph [ref=e95]: El breaking ya es deporte olímpico. Aprende su historia, fundamentos y evolución desde el Bronx.
+                - link "Ver currículo" [ref=e97] [cursor=pointer]:
+                  - /url: /doforlove/breaking
+                  - text: Ver currículo
+                  - img [ref=e98]
+              - generic [ref=e100]:
+                - img [ref=e102]
+                - heading "Curioso / Fan" [level=3] [ref=e105]
+                - paragraph [ref=e106]: Escuchas Hip Hop desde siempre pero quieres entender la cultura de verdad — no solo la música.
+                - link "Ver currículo" [ref=e108] [cursor=pointer]:
+                  - /url: /doforlove/knowledge
+                  - text: Ver currículo
+                  - img [ref=e109]
+        - region "6 ramas. Todo el Hip Hop." [ref=e111]:
+          - generic [ref=e112]:
+            - generic [ref=e113]:
+              - text: El Camino
+              - heading "6 ramas. Todo el Hip Hop." [level=2] [ref=e114]
+              - paragraph [ref=e115]: Elige tu camino o recórrelos todos. Cada rama tiene su propio currículo, a tu ritmo.
+            - generic [ref=e116]:
+              - link "MCing — La Palabra Como Arma. 27 lecciones" [ref=e118] [cursor=pointer]:
+                - /url: /doforlove/mcing
+                - heading "MCing" [level=3] [ref=e120]
+                - paragraph [ref=e121]: La Palabra Como Arma
+                - generic "Progresión de niveles" [ref=e122]:
+                  - generic [ref=e123]:
+                    - generic [ref=e124]: Toy
+                    - generic [ref=e125]: →
+                  - generic [ref=e126]:
+                    - generic [ref=e127]: Writer
+                    - generic [ref=e128]: →
+                  - generic [ref=e129]:
+                    - generic [ref=e130]: King
+                    - generic [ref=e131]: →
+                  - generic [ref=e133]: Legend
+                - generic [ref=e134]:
+                  - generic [ref=e135]: 27 lecciones
+                  - generic [ref=e136]:
+                    - text: Empezar
+                    - img [ref=e137]
+              - link "DJing — La Arquitectura del Ritmo. 20 lecciones" [ref=e140] [cursor=pointer]:
+                - /url: /doforlove/djing
+                - heading "DJing" [level=3] [ref=e142]
+                - paragraph [ref=e143]: La Arquitectura del Ritmo
+                - generic "Progresión de niveles" [ref=e144]:
+                  - generic [ref=e145]:
+                    - generic [ref=e146]: Toy
+                    - generic [ref=e147]: →
+                  - generic [ref=e148]:
+                    - generic [ref=e149]: Writer
+                    - generic [ref=e150]: →
+                  - generic [ref=e151]:
+                    - generic [ref=e152]: King
+                    - generic [ref=e153]: →
+                  - generic [ref=e155]: Legend
+                - generic [ref=e156]:
+                  - generic [ref=e157]: 20 lecciones
+                  - generic [ref=e158]:
+                    - text: Empezar
+                    - img [ref=e159]
+              - link "Breaking — El Cuerpo Como Instrumento. 15 lecciones" [ref=e162] [cursor=pointer]:
+                - /url: /doforlove/breaking
+                - heading "Breaking" [level=3] [ref=e164]
+                - paragraph [ref=e165]: El Cuerpo Como Instrumento
+                - generic "Progresión de niveles" [ref=e166]:
+                  - generic [ref=e167]:
+                    - generic [ref=e168]: Toy
+                    - generic [ref=e169]: →
+                  - generic [ref=e170]:
+                    - generic [ref=e171]: Writer
+                    - generic [ref=e172]: →
+                  - generic [ref=e173]:
+                    - generic [ref=e174]: King
+                    - generic [ref=e175]: →
+                  - generic [ref=e177]: Legend
+                - generic [ref=e178]:
+                  - generic [ref=e179]: 15 lecciones
+                  - generic [ref=e180]:
+                    - text: Empezar
+                    - img [ref=e181]
+              - link "Graffiti — Conquistar la Ciudad. 15 lecciones" [ref=e184] [cursor=pointer]:
+                - /url: /doforlove/graffiti
+                - heading "Graffiti" [level=3] [ref=e186]
+                - paragraph [ref=e187]: Conquistar la Ciudad
+                - generic "Progresión de niveles" [ref=e188]:
+                  - generic [ref=e189]:
+                    - generic [ref=e190]: Toy
+                    - generic [ref=e191]: →
+                  - generic [ref=e192]:
+                    - generic [ref=e193]: Writer
+                    - generic [ref=e194]: →
+                  - generic [ref=e195]:
+                    - generic [ref=e196]: King
+                    - generic [ref=e197]: →
+                  - generic [ref=e199]: Legend
+                - generic [ref=e200]:
+                  - generic [ref=e201]: 15 lecciones
+                  - generic [ref=e202]:
+                    - text: Empezar
+                    - img [ref=e203]
+              - link "Conocimiento — El Quinto Elemento. 14 lecciones" [ref=e206] [cursor=pointer]:
+                - /url: /doforlove/knowledge
+                - heading "Conocimiento" [level=3] [ref=e208]
+                - paragraph [ref=e209]: El Quinto Elemento
+                - generic "Progresión de niveles" [ref=e210]:
+                  - generic [ref=e211]:
+                    - generic [ref=e212]: Toy
+                    - generic [ref=e213]: →
+                  - generic [ref=e214]:
+                    - generic [ref=e215]: Writer
+                    - generic [ref=e216]: →
+                  - generic [ref=e217]:
+                    - generic [ref=e218]: King
+                    - generic [ref=e219]: →
+                  - generic [ref=e221]: Legend
+                - generic [ref=e222]:
+                  - generic [ref=e223]: 14 lecciones
+                  - generic [ref=e224]:
+                    - text: Empezar
+                    - img [ref=e225]
+              - link "Producción — Crear Desde Cero. 22 lecciones" [ref=e228] [cursor=pointer]:
+                - /url: /doforlove/production
+                - heading "Producción" [level=3] [ref=e230]
+                - paragraph [ref=e231]: Crear Desde Cero
+                - generic "Progresión de niveles" [ref=e232]:
+                  - generic [ref=e233]:
+                    - generic [ref=e234]: Toy
+                    - generic [ref=e235]: →
+                  - generic [ref=e236]:
+                    - generic [ref=e237]: Writer
+                    - generic [ref=e238]: →
+                  - generic [ref=e239]:
+                    - generic [ref=e240]: King
+                    - generic [ref=e241]: →
+                  - generic [ref=e243]: Legend
+                - generic [ref=e244]:
+                  - generic [ref=e245]: 22 lecciones
+                  - generic [ref=e246]:
+                    - text: Empezar
+                    - img [ref=e247]
+        - region "¿Cómo funciona? Sin complicaciones." [ref=e249]:
+          - generic [ref=e250]:
+            - generic [ref=e251]:
+              - text: Cómo funciona
+              - heading "¿Cómo funciona? Sin complicaciones." [level=2] [ref=e252]
+            - generic [ref=e253]:
+              - generic [ref=e254]:
+                - generic [ref=e255]: "01"
+                - generic [ref=e256]:
+                  - img [ref=e258]
+                  - heading "Elige tu rama" [level=3] [ref=e261]
+                  - paragraph [ref=e262]: MCing, DJing, Breaking, Graffiti, Conocimiento o Producción. O todas. Tú mandas.
+              - generic [ref=e263]:
+                - generic [ref=e264]: "02"
+                - generic [ref=e265]:
+                  - img [ref=e267]
+                  - heading "Aprende a tu ritmo" [level=3] [ref=e270]
+                  - paragraph [ref=e271]: Lecciones en texto, vídeos, ejercicios prácticos y quizzes. A tu ritmo, sin presión.
+              - generic [ref=e272]:
+                - generic [ref=e273]: "03"
+                - generic [ref=e274]:
+                  - img [ref=e276]
+                  - heading "Sube de nivel" [level=3] [ref=e279]
+                  - paragraph [ref=e280]: Toy → Writer → King → Legend. Cada lección suma XP. Cada nivel demuestra lo que sabes.
+            - link "Empezar ahora gratis" [ref=e282] [cursor=pointer]:
+              - /url: /auth/register
+              - text: Empezar ahora gratis
+              - img [ref=e283]
+        - region "Más que lecciones." [ref=e285]:
+          - generic [ref=e286]:
+            - generic [ref=e287]:
+              - text: Práctica real
+              - heading "Más que lecciones." [level=2] [ref=e288]
+              - paragraph [ref=e289]: Herramientas interactivas para practicar lo que aprendes.
+            - generic [ref=e290]:
+              - 'link "Cereal Bars: Pega tu letra y en segundos tienes el análisis completo: sílabas por verso, esquema de rima, dónde flojea el flow y cómo arreglarlo. La herramienta técnica del MC." [ref=e292] [cursor=pointer]':
+                - /url: /tools/bar-counter
+                - generic [ref=e293]:
+                  - generic [ref=e294]:
+                    - generic [ref=e295]: MCing
+                    - generic [ref=e296]: Herramienta técnica
+                  - img [ref=e298]
+                - heading "Cereal Bars" [level=3] [ref=e301]
+                - paragraph [ref=e302]: "Pega tu letra y en segundos tienes el análisis completo: sílabas por verso, esquema de rima, dónde flojea el flow y cómo arreglarlo. La herramienta técnica del MC."
+                - generic [ref=e303]:
+                  - generic [ref=e304]: Sílabas
+                  - generic [ref=e305]: Esquema de rima
+                  - generic [ref=e306]: Análisis de flow
+              - generic [ref=e307]:
+                - 'link "Freestyle Trainer: Beats reales, palabras aleatorias y temporizador. Practica cuando quieras." [ref=e309] [cursor=pointer]':
+                  - /url: /tools/freestyle
+                  - generic [ref=e310]:
+                    - generic [ref=e311]: MCing
+                    - img [ref=e313]
+                  - heading "Freestyle Trainer" [level=3] [ref=e316]
+                  - paragraph [ref=e317]: Beats reales, palabras aleatorias y temporizador. Practica cuando quieras.
+                - 'link "Graffiti Canvas: Canvas de spray 3D. Elige fondo, caps y estilo. Guarda y comparte tu pieza." [ref=e319] [cursor=pointer]':
+                  - /url: /graffiti
+                  - generic [ref=e320]:
+                    - generic [ref=e321]: Graffiti
+                    - img [ref=e323]
+                  - heading "Graffiti Canvas" [level=3] [ref=e326]
+                  - paragraph [ref=e327]: Canvas de spray 3D. Elige fondo, caps y estilo. Guarda y comparte tu pieza.
+        - region "Empieza hoy. Es gratis." [ref=e328]:
+          - generic [ref=e330]:
+            - heading "Empieza hoy. Es gratis." [level=2] [ref=e331]
+            - paragraph [ref=e332]: Sin tarjeta de crédito. Sin compromiso. Solo Hip Hop.
+            - link "Crear cuenta gratis" [ref=e334] [cursor=pointer]:
+              - /url: /auth/register
+              - text: Crear cuenta gratis
+              - img [ref=e335]
+            - paragraph [ref=e337]: "Ya dentro: accede a todas las lecciones, el Graffiti Canvas y el Freestyle Trainer."
+  - contentinfo [ref=e338]:
+    - generic [ref=e340]:
+      - generic [ref=e341]:
+        - paragraph [ref=e342]: Hip Hop for Life
+        - paragraph [ref=e343]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e344]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e345]:
+        - link "Terminos" [ref=e346] [cursor=pointer]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e347] [cursor=pointer]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e348] [cursor=pointer]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e354] [cursor=pointer]:
+    - img [ref=e355]
+  - alert [ref=e358]

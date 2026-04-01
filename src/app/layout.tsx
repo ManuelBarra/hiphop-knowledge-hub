@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/ui/CustomCursor";
@@ -12,11 +13,15 @@ import { ToastProvider } from "@/components/ui/Toast";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500"],
+  weight: ["300", "400", "500"],
+  display: "optional",
 });
 
 export const metadata: Metadata = {
-  title: "Hip Hop for Life - Tu Guia en la Cultura",
+  title: {
+    default: "Hip Hop for Life",
+    template: "%s | Hip Hop for Life",
+  },
   description: "La mejor guia para aprender y vivir la cultura Hip Hop. Desde el Bronx hasta tu barrio: MCing, DJing, Breaking, Graffiti, Conocimiento y Produccion.",
   keywords: ["hip hop", "guia hip hop", "aprender hip hop", "MCing", "DJing", "breaking", "graffiti", "cultura urbana", "produccion musical", "do for love"],
   manifest: "/manifest.json",
@@ -63,14 +68,7 @@ export default function RootLayout({
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').then(
-                    function(registration) {
-                      console.log('SW registered:', registration.scope);
-                    },
-                    function(err) {
-                      console.log('SW registration failed:', err);
-                    }
-                  );
+                  navigator.serviceWorker.register('/sw.js');
                 });
               }
             `,
@@ -80,6 +78,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} antialiased`}
         style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}
+        suppressHydrationWarning
       >
         <SessionProvider>
           <ThemeProvider defaultTheme="dark">
@@ -120,15 +119,15 @@ export default function RootLayout({
 
                   {/* Links */}
                   <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 order-3">
-                    <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500 cursor-pointer">
+                    <Link href="/terminos" className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500">
                       Terminos
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500 cursor-pointer">
+                    </Link>
+                    <Link href="/privacidad" className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500">
                       Privacidad
-                    </span>
-                    <span className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500 cursor-pointer">
+                    </Link>
+                    <Link href="/contacto" className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500">
                       Contacto
-                    </span>
+                    </Link>
                   </div>
                 </div>
               </div>

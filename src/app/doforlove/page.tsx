@@ -8,6 +8,7 @@ import { RANKS } from '@/types/ranks'
 import { ArrowUpRight, ArrowRight } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 export default function DoForLovePage() {
   const { data: session } = useSession()
@@ -22,39 +23,11 @@ export default function DoForLovePage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              El Mapa Completo
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              Do For{' '}
-              <span className="italic text-[var(--accent)]">Love</span>
-            </h1>
-            <div className="mt-8 max-w-xl">
-              <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                Seis elementos. Un solo mapa. Lecciones de Toy a Legend, documentales
-                esenciales, ejercicios prácticos y quizzes. Tu progreso, tu ritmo —
-                pero siempre hacia adelante.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Divider */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-16 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        overline="El Mapa Completo"
+        title={<>Do For <span className="italic text-[var(--accent)]">Love</span></>}
+        description="Seis elementos. Un solo mapa. Lecciones de Toy a Legend, documentales esenciales, ejercicios prácticos y quizzes. Tu progreso, tu ritmo — pero siempre hacia adelante."
+      />
 
       {/* Login prompt */}
       {!isAuthenticated && (
@@ -83,7 +56,8 @@ export default function DoForLovePage() {
         </section>
       )}
 
-      {/* Stats Row */}
+      {/* Stats Row — only for authenticated users */}
+      {isAuthenticated && (
       <section className="px-6 lg:px-12 pb-24">
         <div className="max-w-[90rem] mx-auto">
           <motion.div
@@ -134,6 +108,7 @@ export default function DoForLovePage() {
           </motion.div>
         </div>
       </section>
+      )}
 
       {/* Rank System */}
       <section className="px-6 lg:px-12 pb-12">
@@ -191,56 +166,77 @@ export default function DoForLovePage() {
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ duration: 0.5, ease: jomorEase, delay: index * 0.05 }}
                 >
-                  <Link href={`/doforlove/${branch.id}`}>
-                    <div className="group grid grid-cols-12 items-center gap-4 py-8 md:py-10 cursor-pointer">
-                      {/* Number */}
-                      <div className="col-span-2 md:col-span-1">
-                        <span className="text-sm text-[var(--content-muted)] font-light">
-                          {num}
+                  {/*
+                    Patrón "stretched link":
+                    - El <Link> absoluto cubre toda la fila → va al roadmap de la rama
+                    - El chip "Lecciones →" tiene z-10 → va directo al contenido
+                    Sin HTML inválido (no links anidados)
+                  */}
+                  <div className="group relative grid grid-cols-12 items-center gap-4 py-8 md:py-10">
+
+                    {/* Link invisible que cubre toda la fila → roadmap */}
+                    <Link
+                      href={`/doforlove/${branch.id}`}
+                      className="absolute inset-0 z-0"
+                      aria-label={`Ver roadmap de ${branch.title}`}
+                    />
+
+                    {/* Number */}
+                    <div className="col-span-1 relative z-10">
+                      <span className="text-sm text-[var(--content-muted)] font-light">
+                        {num}
+                      </span>
+                    </div>
+
+                    {/* Emoji */}
+                    <div className="col-span-1 relative z-10">
+                      <span className="text-3xl">{branch.emoji}</span>
+                    </div>
+
+                    {/* Title & Description */}
+                    <div className="col-span-6 md:col-span-5 relative z-10">
+                      <h3 className="text-xl md:text-2xl font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
+                        {branch.title}
+                      </h3>
+                      <p className="text-sm text-[var(--content-muted)] font-light mt-1 line-clamp-1 hidden md:block">
+                        {branch.description}
+                      </p>
+                    </div>
+
+                    {/* Sub-branches */}
+                    <div className="hidden md:flex col-span-3 gap-2 flex-wrap relative z-10">
+                      {branch.subBranches.slice(0, 2).map((sub) => (
+                        <span
+                          key={sub}
+                          className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light"
+                        >
+                          {sub}
                         </span>
-                      </div>
+                      ))}
+                      {branch.subBranches.length > 2 && (
+                        <span className="text-[10px] text-[var(--content-muted)]">
+                          +{branch.subBranches.length - 2}
+                        </span>
+                      )}
+                    </div>
 
-                      {/* Emoji */}
-                      <div className="col-span-2 md:col-span-1">
-                        <span className="text-3xl">{branch.emoji}</span>
-                      </div>
-
-                      {/* Title & Description */}
-                      <div className="col-span-8 md:col-span-5">
-                        <h3 className="text-xl md:text-2xl font-light text-[var(--content-primary)] group-hover:text-[var(--accent)] transition-colors duration-500 tracking-tight">
-                          {branch.title}
-                        </h3>
-                        <p className="text-sm text-[var(--content-muted)] font-light mt-1 line-clamp-1 hidden md:block">
-                          {branch.description}
-                        </p>
-                      </div>
-
-                      {/* Sub-branches */}
-                      <div className="hidden md:flex col-span-3 gap-2 flex-wrap">
-                        {branch.subBranches.slice(0, 2).map((sub) => (
-                          <span
-                            key={sub}
-                            className="text-[10px] px-2.5 py-1 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light"
-                          >
-                            {sub}
-                          </span>
-                        ))}
-                        {branch.subBranches.length > 2 && (
-                          <span className="text-[10px] text-[var(--content-muted)]">
-                            +{branch.subBranches.length - 2}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* XP & Arrow */}
-                      <div className="hidden md:flex col-span-2 items-center justify-end gap-4">
-                        <span className="text-xs text-[var(--content-muted)] font-light">
+                    {/* Acceso directo a Lecciones */}
+                    <div className="col-span-4 md:col-span-2 flex items-center justify-end gap-3 relative z-10">
+                      {branchPoints > 0 && (
+                        <span className="hidden lg:block text-xs text-[var(--content-muted)] font-light">
                           {branchPoints} XP
                         </span>
-                        <ArrowUpRight size={20} className="text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </div>
+                      )}
+                      <Link
+                        href={`/doforlove/${branch.id}/lessons`}
+                        className="flex items-center gap-1.5 text-[10px] px-3 py-1.5 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-300 whitespace-nowrap"
+                      >
+                        <span className="hidden sm:inline">Lecciones</span>
+                        <ArrowUpRight size={11} />
+                      </Link>
                     </div>
-                  </Link>
+
+                  </div>
                 </motion.div>
               )
             })}

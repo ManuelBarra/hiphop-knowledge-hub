@@ -8,18 +8,16 @@ import { BRANCHES } from '@/data/hiphop-data'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
 import { getBranchSpecificTitle } from '@/types/ranks'
 import {
-  ArrowLeft,
   CheckCircle2,
   Circle,
   Lock,
   ArrowUpRight,
   Star,
-  BookOpen,
   Gamepad2,
-  Trophy,
   Crown,
   Medal,
 } from 'lucide-react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { canAccessLevel } from '@/lib/stripe'
 import { jomorEase } from '@/lib/motion'
 
@@ -73,12 +71,6 @@ export default function BranchRoadmapPage() {
     }
   }
 
-  const quickActions = [
-    { href: `/doforlove/${branchId}/lessons`, icon: BookOpen, label: 'Lecciones', sub: 'Aprende los fundamentos' },
-    { href: `/doforlove/${branchId}/quiz`, icon: Gamepad2, label: 'Quiz', sub: 'Pon a prueba tu conocimiento' },
-    { href: '/leaderboard', icon: Trophy, label: 'Ranking', sub: 'Compara tu progreso' },
-  ]
-
   return (
     <div className="min-h-screen">
       {/* Header */}
@@ -86,10 +78,10 @@ export default function BranchRoadmapPage() {
         <div className="max-w-[90rem] mx-auto">
           <Link
             href="/doforlove"
-            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8"
+            className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-8 group"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="text-[11px] uppercase tracking-[0.1em]">Do for Love</span>
+            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+            <span className="text-[11px] uppercase tracking-[0.1em]">Do It For Love</span>
           </Link>
 
           <motion.div
@@ -177,37 +169,43 @@ export default function BranchRoadmapPage() {
         </div>
       </section>
 
-      {/* Quick Actions - jomor grid */}
+      {/* Primary CTA */}
       <section className="px-6 lg:px-12 pb-24">
         <div className="max-w-[90rem] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)]">
-            {quickActions.map((action, i) => (
-              <motion.div
-                key={action.href}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + i * 0.1, duration: 0.5, ease: jomorEase }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.5, ease: jomorEase }}
+            className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 py-10 border-b border-[var(--border-subtle)]"
+          >
+            <div>
+              <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-2">
+                Contenido
+              </span>
+              <p className="text-[var(--content-primary)] font-light text-lg">
+                {branch.title} — lecciones completas
+              </p>
+              <p className="text-sm text-[var(--content-muted)] font-light mt-1">
+                Teoría, ejercicios prácticos y vídeos de referencia.
+              </p>
+            </div>
+            <div className="flex items-center gap-4 flex-shrink-0">
+              <Link
+                href={`/doforlove/${branchId}/quiz`}
+                className="inline-flex items-center gap-1.5 text-[11px] px-4 py-2 border border-[var(--border-subtle)] text-[var(--content-muted)] rounded-full uppercase tracking-wider font-light hover:border-[var(--border-default)] hover:text-[var(--content-primary)] transition-all duration-300"
               >
-                <Link
-                  href={action.href}
-                  className="group flex items-center justify-between py-8 md:px-10 first:md:pl-0 last:md:pr-0"
-                >
-                  <div className="flex items-center gap-5">
-                    <action.icon className="w-5 h-5 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-colors duration-500" />
-                    <div>
-                      <p className="text-[var(--content-primary)] font-light group-hover:text-[var(--accent)] transition-colors duration-500">
-                        {action.label}
-                      </p>
-                      <p className="text-[11px] text-[var(--content-muted)] font-light mt-0.5">
-                        {action.sub}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--content-muted)] group-hover:text-[var(--accent)] transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+                <Gamepad2 className="w-3.5 h-3.5" />
+                Quiz
+              </Link>
+              <Link
+                href={`/doforlove/${branchId}/lessons`}
+                className="inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-7 py-3 hover:opacity-90 transition-opacity duration-400"
+              >
+                Ir a lecciones
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -319,15 +317,6 @@ export default function BranchRoadmapPage() {
                           </div>
                         </div>
 
-                        {isCurrent && !isLocked && canAccessLevel(isPremium, level.rank) && (
-                          <Link
-                            href={`/doforlove/${branchId}/lessons`}
-                            className="mt-8 inline-flex items-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-2.5 hover:opacity-90 transition-opacity duration-400"
-                          >
-                            Continuar aprendiendo
-                            <ArrowUpRight className="w-4 h-4" />
-                          </Link>
-                        )}
                         {!canAccessLevel(isPremium, level.rank) && !isLocked && (
                           <a
                             href="/pricing"

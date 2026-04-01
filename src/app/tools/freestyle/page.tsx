@@ -85,11 +85,21 @@ export default function FreestyleTrainerPage() {
 
   // ── Session controls ──
 
+  // Stop any playing preview
+  const handleStopPreview = useCallback(() => {
+    if (previewingBeatIdRef.current) {
+      audio.stop()
+      previewingBeatIdRef.current = null
+    }
+  }, [audio])
+
   const handleStart = useCallback(() => {
+    // Stop any active preview before starting session
+    handleStopPreview()
     // Start beat from user gesture to unlock AudioContext
     startBeatFromGesture()
     startCountdown()
-  }, [startBeatFromGesture, startCountdown])
+  }, [handleStopPreview, startBeatFromGesture, startCountdown])
 
   const handleCountdownComplete = useCallback(() => {
     startPlaying()
@@ -124,24 +134,18 @@ export default function FreestyleTrainerPage() {
   const handleNewSession = useCallback(() => {
     timer.stop()
     audio.stop()
+    previewingBeatIdRef.current = null
     reset()
   }, [timer, audio, reset])
 
   const handleReplay = useCallback(() => {
     timer.stop()
     audio.stop()
+    previewingBeatIdRef.current = null
     // Keep same config, restart — preload beat again (user gesture)
     startBeatFromGesture()
     startCountdown()
   }, [timer, audio, startBeatFromGesture, startCountdown])
-
-  // Stop any playing preview
-  const handleStopPreview = useCallback(() => {
-    if (previewingBeatIdRef.current) {
-      audio.stop()
-      previewingBeatIdRef.current = null
-    }
-  }, [audio])
 
   // Beat preview for config screen — toggle: tap again to stop
   const handlePreview = useCallback((beat: Beat) => {
@@ -150,7 +154,10 @@ export default function FreestyleTrainerPage() {
       return
     }
     previewingBeatIdRef.current = beat.id
-    audio.preview(beat.audioUrl)
+    audio.preview(beat.audioUrl, () => {
+      // Preview auto-stopped after 15s — clear the ref
+      previewingBeatIdRef.current = null
+    })
   }, [audio, handleStopPreview])
 
   // ── Keyboard shortcuts ──

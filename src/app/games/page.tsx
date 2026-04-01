@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from '@phosphor-icons/react'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 const games = [
   {
@@ -39,37 +40,11 @@ const games = [
 export default function GamesPage() {
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              Having Fun
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              For{' '}
-              <span className="italic text-[var(--accent)]">Fun</span>
-            </h1>
-            <div className="mt-8 max-w-xl">
-              <p className="text-[var(--content-secondary)] font-light leading-relaxed">
-                El conocimiento no siempre se aprende estudiando. A veces
-                se aprende compitiendo. Pon a prueba lo que sabes.
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-16 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        overline="Having Fun"
+        title={<>For <span className="italic text-[var(--accent)]">Fun</span></>}
+        description="El conocimiento no siempre se aprende estudiando. A veces se aprende compitiendo. Pon a prueba lo que sabes."
+      />
 
       {/* Game List */}
       <section className="px-6 lg:px-12 pb-32">

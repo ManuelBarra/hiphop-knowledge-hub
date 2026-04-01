@@ -17,6 +17,7 @@
     "db:seed": "prisma db seed"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0",
     "@auth/prisma-adapter": "^2.11.1",
     "@phosphor-icons/react": "^2.1.10",
     "@prisma/client": "^5.22.0",

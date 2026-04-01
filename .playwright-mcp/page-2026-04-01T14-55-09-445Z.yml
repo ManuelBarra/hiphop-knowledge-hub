@@ -1,0 +1,192 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e11]:
+          - text: Set Skills
+          - img [ref=e12]
+        - link "Graffiti" [ref=e14]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e16]:
+          - text: Descubre
+          - img [ref=e17]
+        - button "Comunidad" [ref=e20]:
+          - text: Comunidad
+          - img [ref=e21]
+      - button "Cambiar a modo oscuro" [ref=e24]:
+        - img [ref=e26]
+  - main [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - link "Do It For Love" [ref=e34]:
+          - /url: /doforlove
+          - img [ref=e35]
+          - generic [ref=e37]: Do It For Love
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: 🎧
+            - generic [ref=e41]:
+              - heading "DJing" [level=1] [ref=e42]
+              - paragraph [ref=e43]: Todo empezo con dos platos y un mixer. Descubre como el DJ construye el paisaje sonoro sobre el que todo existe.
+          - generic [ref=e44]:
+            - generic [ref=e45]: Scratch
+            - generic [ref=e46]: Beatjuggling
+            - generic [ref=e47]: Mixing
+            - generic [ref=e48]: Beat Making
+            - generic [ref=e49]: Sampling
+            - generic [ref=e50]: Controllerism
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e56]: Tu progreso en DJing
+          - generic [ref=e57]: 0 XP
+        - generic [ref=e59]:
+          - generic [ref=e60]: Toy (0)
+          - generic [ref=e61]: Writer (500)
+          - generic [ref=e62]: King (2000)
+          - generic [ref=e63]: Legend (5000)
+      - generic [ref=e66]:
+        - generic [ref=e67]:
+          - generic [ref=e68]: Contenido
+          - paragraph [ref=e69]: DJing — lecciones completas
+          - paragraph [ref=e70]: Teoría, ejercicios prácticos y vídeos de referencia.
+        - generic [ref=e71]:
+          - link "Quiz" [ref=e72]:
+            - /url: /doforlove/djing/quiz
+            - img [ref=e73]
+            - text: Quiz
+          - link "Ir a lecciones" [ref=e75]:
+            - /url: /doforlove/djing/lessons
+            - text: Ir a lecciones
+            - img [ref=e76]
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - generic [ref=e82]: Roadmap
+          - heading "Tu camino" [level=2] [ref=e83]
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - img [ref=e89]
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - generic [ref=e93]:
+                  - generic [ref=e94]: "01"
+                  - heading "Toy" [level=3] [ref=e95]
+                  - generic [ref=e96]: Nivel actual
+                - paragraph [ref=e97]: Conoces los equipos basicos
+                - generic [ref=e98]:
+                  - generic [ref=e99]: Habilidades
+                  - generic [ref=e100]:
+                    - generic [ref=e101]:
+                      - img [ref=e102]
+                      - text: Identificar partes del setup
+                    - generic [ref=e104]:
+                      - img [ref=e105]
+                      - text: Primer contacto con vinilos
+                    - generic [ref=e107]:
+                      - img [ref=e108]
+                      - text: Entender BPM
+                    - generic [ref=e110]:
+                      - img [ref=e111]
+                      - text: Baby scratch
+              - generic [ref=e113]: 0 XP
+          - generic [ref=e114]:
+            - img [ref=e116]
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]:
+                  - generic [ref=e121]: "02"
+                  - heading "Writer" [level=3] [ref=e122]
+                  - generic [ref=e123]: Nivel actual
+                - paragraph [ref=e124]: El scratch es tu lenguaje
+                - generic [ref=e125]:
+                  - generic [ref=e126]: Habilidades
+                  - generic [ref=e127]:
+                    - generic [ref=e128]:
+                      - img [ref=e129]
+                      - text: Beatmatching manual
+                    - generic [ref=e131]:
+                      - img [ref=e132]
+                      - text: Scratches intermedios
+                    - generic [ref=e134]:
+                      - img [ref=e135]
+                      - text: Transiciones limpias
+                    - generic [ref=e137]:
+                      - img [ref=e138]
+                      - text: Leer a la multitud
+              - generic [ref=e140]: 500 XP
+          - generic [ref=e141]:
+            - img [ref=e143]
+            - generic [ref=e146]:
+              - generic [ref=e147]:
+                - generic [ref=e148]:
+                  - generic [ref=e149]: "03"
+                  - heading "King" [level=3] [ref=e150]
+                - paragraph [ref=e151]: Dominas el arte del vinilo
+                - generic [ref=e152]:
+                  - generic [ref=e153]: Habilidades
+                  - generic [ref=e154]:
+                    - generic [ref=e155]:
+                      - img [ref=e156]
+                      - text: Beatjuggling
+                    - generic [ref=e158]:
+                      - img [ref=e159]
+                      - text: Crab scratch
+                    - generic [ref=e161]:
+                      - img [ref=e162]
+                      - text: Crear routines
+                    - generic [ref=e164]:
+                      - img [ref=e165]
+                      - text: Notacion de scratch
+              - generic [ref=e167]: 2000 XP
+          - generic [ref=e168]:
+            - img [ref=e170]
+            - generic [ref=e173]:
+              - generic [ref=e174]:
+                - generic [ref=e175]:
+                  - generic [ref=e176]: "04"
+                  - heading "Legend" [level=3] [ref=e177]
+                - paragraph [ref=e178]: Eres un virtuoso de los platos
+                - generic [ref=e179]:
+                  - generic [ref=e180]: Habilidades
+                  - generic [ref=e181]:
+                    - generic [ref=e182]:
+                      - img [ref=e183]
+                      - text: Turntablism avanzado
+                    - generic [ref=e185]:
+                      - img [ref=e186]
+                      - text: Creacion de sets conceptuales
+                    - generic [ref=e188]:
+                      - img [ref=e189]
+                      - text: Innovacion tecnica
+                    - generic [ref=e191]:
+                      - img [ref=e192]
+                      - text: Mentoria
+              - generic [ref=e194]: 5000 XP
+      - generic [ref=e197]:
+        - paragraph [ref=e198]: Inicia sesion para guardar tu progreso y desbloquear niveles
+        - link "Entrar ahora" [ref=e199]:
+          - /url: /auth/login
+          - text: Entrar ahora
+          - img [ref=e200]
+  - contentinfo [ref=e203]:
+    - generic [ref=e205]:
+      - generic [ref=e206]:
+        - paragraph [ref=e207]: Hip Hop for Life
+        - paragraph [ref=e208]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e209]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e210]:
+        - link "Terminos" [ref=e211]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e212]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e213]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e219] [cursor=pointer]:
+    - img [ref=e220]
+  - alert [ref=e223]

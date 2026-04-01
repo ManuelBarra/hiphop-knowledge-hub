@@ -1,6 +1,6 @@
 'use client'
 
-import { useParams, notFound } from 'next/navigation'
+import { useParams, notFound, useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { BRANCHES } from '@/data/hiphop-data'
@@ -23,6 +23,7 @@ const LEVEL_ORDER = ['Toy', 'Writer', 'King', 'Legend'] as const
 
 export default function LessonsPage() {
   const params = useParams()
+  const router = useRouter()
   const branchId = params.branchId as string
   const { data: session } = useSession()
   const { isPremium, refetch } = useUserProgress()
@@ -30,6 +31,7 @@ export default function LessonsPage() {
   const branch = BRANCHES.find((b) => b.id === branchId)
   const lessons = getLessonsByBranch(branchId)
   const branchDocumentaries = getDocumentariesByBranch(branchId)
+  const lessonsOrdered = LEVEL_ORDER.flatMap((level) => lessons.filter((l) => l.level === level))
 
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
   const [currentStep, setCurrentStep] = useState(0)
@@ -98,7 +100,7 @@ export default function LessonsPage() {
         setUpgradePromoError(data.error || 'Código no válido')
       } else {
         setShowUpgradeModal(false)
-        window.location.reload()
+        router.refresh()
       }
     } catch {
       setUpgradePromoError('Error de conexión. Intenta de nuevo.')
@@ -199,11 +201,22 @@ export default function LessonsPage() {
     {} as Record<string, Lesson[]>
   )
 
+  const totalXP = lessons.reduce((sum, l) => sum + l.xpReward, 0)
+  const estimatedHours = Math.round(lessons.reduce((sum, l) => {
+    const match = l.duration.match(/(\d+)/)
+    return sum + (match ? parseInt(match[1]) : 0)
+  }, 0) / 60)
+
   return (
     <div className="min-h-screen">
       <XPPopup show={showXPPopup} xp={earnedXP} />
 
-      <LessonsHeader branch={branch} lessonCount={lessons.length} />
+      <LessonsHeader
+        branch={branch}
+        lessonCount={lessons.length}
+        totalXP={totalXP}
+        estimatedHours={estimatedHours || undefined}
+      />
 
       {/* Lessons by Level */}
       <section className="px-6 lg:px-12 pb-24">
@@ -217,7 +230,7 @@ export default function LessonsPage() {
                 key={level}
                 level={level}
                 lessons={levelLessons}
-                allLessons={lessons}
+                allLessons={lessonsOrdered}
                 completedLessons={completedLessons}
                 isPremium={isPremium}
                 onStartLesson={handleStartLesson}

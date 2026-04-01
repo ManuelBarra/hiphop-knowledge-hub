@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /profile/
+Disallow: /certificate/verify
+Disallow: /_next/
+
+Sitemap: https://hiphop-knowledge-hub.vercel.app/sitemap.xml

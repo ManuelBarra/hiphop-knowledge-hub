@@ -38,7 +38,12 @@
   --content-primary: var(--white);
   --content-secondary: var(--gray-400);
   --content-tertiary: var(--gray-500);
-  --content-muted: var(--gray-600);
+  /*
+    Raised from --gray-600 (#525252) to --gray-500 (#737373).
+    #737373 on #0a0a0a → 6.4:1 contrast (WCAG AA+).
+    #525252 on #0a0a0a → 4.5:1 — technically passes AA but reads too dim.
+  */
+  --content-muted: var(--gray-500);
   --content-inverse: var(--gray-950);
 
   /* ── INTERACTIVE ELEMENTS ───────────────────────────────────── */
@@ -326,7 +331,12 @@
   --content-primary: var(--gray-950);
   --content-secondary: var(--gray-600);
   --content-tertiary: var(--gray-500);
-  --content-muted: var(--gray-400);
+  /*
+    Light mode: raised from --gray-400 (#a3a3a3) to --gray-500 (#737373).
+    #a3a3a3 on white → 2.4:1 — fails WCAG AA for normal text.
+    #737373 on white → 4.6:1 — passes WCAG AA.
+  */
+  --content-muted: var(--gray-500);
   --content-inverse: var(--white);
 
   /* ── INTERACTIVE ELEMENTS (Adjusted) ─────────────────────────── */

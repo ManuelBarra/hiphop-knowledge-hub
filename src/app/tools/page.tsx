@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { TextAa, SpeakerHigh, Microphone, Trophy, ArrowRight } from '@phosphor-icons/react'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 const TOOLS = [
   {
@@ -47,33 +48,11 @@ const TOOLS = [
 export default function SetSkillsPage() {
   return (
     <div className="min-h-screen">
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-16 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              Set Skills
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              Set{' '}
-              <span className="italic text-[var(--accent)]">Skills</span>
-            </h1>
-            <p className="mt-6 text-[var(--content-secondary)] font-light leading-relaxed text-lg max-w-xl">
-              El conocimiento sin práctica no va a ningún lado. Aquí están las herramientas para que lo que aprendes en Do It For Love lo ejecutes de verdad.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-12 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        overline="Set Skills"
+        title={<>Set <span className="italic text-[var(--accent)]">Skills</span></>}
+        description="El conocimiento sin práctica no va a ningún lado. Aquí están las herramientas para que lo que aprendes en Do It For Love lo ejecutes de verdad."
+      />
 
       <section className="px-6 lg:px-12 pb-24">
         <div className="max-w-[90rem] mx-auto">

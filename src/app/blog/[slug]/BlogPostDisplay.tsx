@@ -123,7 +123,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
   return (
     <div className="min-h-screen">
       {/* Hero Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-16 px-6 lg:px-12">
+      <section className="pt-10 sm:pt-12 lg:pt-16 pb-16 px-6 lg:px-12">
         <div className="max-w-[90rem] mx-auto">
           {/* Back link */}
           <motion.div
@@ -133,10 +133,10 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-12 text-sm font-light"
+              className="inline-flex items-center gap-2 text-[var(--content-muted)] hover:text-[var(--content-primary)] transition-colors duration-500 mb-12 group"
             >
-              <ArrowLeft size={16} />
-              Volver al blog
+              <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+              <span className="text-[11px] uppercase tracking-[0.1em]">Volver al blog</span>
             </Link>
           </motion.div>
 
@@ -255,7 +255,7 @@ export default function BlogPostDisplay({ post, category, relatedPosts }: BlogPo
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: jomorEase, delay: 0.4 }}
-                className="max-w-none"
+                className="prose"
               >
                 {renderContent(post.content)}
               </motion.div>

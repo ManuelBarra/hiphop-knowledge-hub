@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { ArrowLeft, Pause, Play, X } from '@phosphor-icons/react'
 import { useFreestyleStore } from '@/stores/freestyle-store'
-import { RoundTimer } from './RoundTimer'
 
 interface FreestyleHeaderProps {
   timeRemaining: number
@@ -14,8 +13,6 @@ interface FreestyleHeaderProps {
 }
 
 export function FreestyleHeader({
-  timeRemaining,
-  isTimerRunning,
   onPause,
   onResume,
   onExit,
@@ -59,19 +56,6 @@ export function FreestyleHeader({
               </div>
             )}
           </div>
-
-          {/* Center: title or timer */}
-          {isActive ? (
-            <RoundTimer
-              timeRemaining={timeRemaining}
-              totalDuration={currentRound?.durationSeconds ?? 60}
-              size="sm"
-            />
-          ) : (
-            <h1 className="text-sm font-medium text-[var(--content-primary)]">
-              Freestyle Trainer
-            </h1>
-          )}
 
           {/* Right: controls */}
           <div className="flex items-center gap-2">

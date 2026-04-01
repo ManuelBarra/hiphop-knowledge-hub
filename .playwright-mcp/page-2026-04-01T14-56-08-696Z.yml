@@ -1,0 +1,65 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Hip Hop for Life" [ref=e5]:
+        - /url: /
+        - generic [ref=e6]: Hip Hop for Life
+      - generic [ref=e7]:
+        - link "Do It For Love" [ref=e8]:
+          - /url: /doforlove
+          - text: Do It For Love
+        - button "Set Skills" [ref=e10]:
+          - text: Set Skills
+          - img [ref=e11]
+        - link "Graffiti" [ref=e13]:
+          - /url: /graffiti
+          - text: Graffiti
+        - button "Descubre" [ref=e15]:
+          - text: Descubre
+          - img [ref=e16]
+        - button "Comunidad" [ref=e19]:
+          - text: Comunidad
+          - img [ref=e20]
+      - generic [ref=e23]:
+        - button "Cambiar a modo oscuro" [ref=e24]:
+          - img [ref=e26]
+        - link "Iniciar Sesion" [ref=e28]:
+          - /url: /auth/login
+          - text: Iniciar Sesion
+          - img [ref=e29]
+  - main [ref=e31]:
+    - generic [ref=e33]:
+      - generic [ref=e35]:
+        - link "Inicio" [ref=e36]:
+          - /url: /
+          - img [ref=e37]
+          - generic [ref=e39]: Inicio
+        - generic [ref=e40]:
+          - generic [ref=e41]: El Ranking
+          - heading "Leaderboard" [level=1] [ref=e42]
+          - paragraph [ref=e44]: Cada XP cuenta. Cada lección suma. Aquí se ve quién trabaja de verdad.
+      - generic [ref=e47]:
+        - button "Global" [ref=e48]
+        - button "🎤 MCing" [ref=e49]
+        - button "🎧 DJing" [ref=e50]
+        - button "🕺 Breaking" [ref=e51]
+        - button "🎨 Graffiti" [ref=e52]
+        - button "📚 Conocimiento" [ref=e53]
+        - button "🎹 Produccion" [ref=e54]
+      - paragraph [ref=e89]: Completa lecciones · aprueba quizzes · pinta en el muro · sube al ranking
+  - contentinfo [ref=e90]:
+    - generic [ref=e92]:
+      - generic [ref=e93]:
+        - paragraph [ref=e94]: Hip Hop for Life
+        - paragraph [ref=e95]: Peace. Love. Unity. Having Fun.
+      - paragraph [ref=e96]: Preservando la cultura. Guiando el futuro.
+      - generic [ref=e97]:
+        - link "Terminos" [ref=e98]:
+          - /url: /terminos
+        - link "Privacidad" [ref=e99]:
+          - /url: /privacidad
+        - link "Contacto" [ref=e100]:
+          - /url: /contacto
+  - button "Open Next.js Dev Tools" [ref=e106] [cursor=pointer]:
+    - img [ref=e107]
+  - alert [ref=e110]

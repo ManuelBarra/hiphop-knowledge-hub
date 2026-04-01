@@ -15,6 +15,8 @@ class AudioEngine {
   private _isPlaying = false
   private _volume = 0.8
   private previewTimer: ReturnType<typeof setTimeout> | null = null
+  private previewFadeTimer: ReturnType<typeof setTimeout> | null = null
+  private previewEndCallback: (() => void) | null = null
 
   get isLoading() { return this._isLoading }
   get isPlaying() { return this._isPlaying }
@@ -112,26 +114,32 @@ class AudioEngine {
 
   /**
    * Preview a beat: load, play for 15s, then fade out.
-   * Clears any previous preview timer.
+   * Clears any previous preview timer. Calls onEnded when auto-stop completes.
    */
-  async preview(url: string): Promise<void> {
+  async preview(url: string, onEnded?: () => void): Promise<void> {
     this.clearPreviewTimer()
+    this.previewEndCallback = onEnded ?? null
     await this.load(url)
 
     this.setVolume(this._volume)
     this.play()
 
     this.previewTimer = setTimeout(() => {
+      this.previewTimer = null
       this.fadeTo(0, 500)
-      setTimeout(() => {
+      this.previewFadeTimer = setTimeout(() => {
+        this.previewFadeTimer = null
         this.pause()
         this.setVolume(this._volume) // restore volume for next play
+        const cb = this.previewEndCallback
+        this.previewEndCallback = null
+        cb?.()
       }, 550)
     }, 15000)
   }
 
   /**
-   * Cancel any pending preview fadeout.
+   * Cancel any pending preview fadeout (both timers).
    * Must be called before starting a session so the preview timer doesn't kill playback.
    */
   clearPreviewTimer(): void {
@@ -139,6 +147,11 @@ class AudioEngine {
       clearTimeout(this.previewTimer)
       this.previewTimer = null
     }
+    if (this.previewFadeTimer) {
+      clearTimeout(this.previewFadeTimer)
+      this.previewFadeTimer = null
+    }
+    this.previewEndCallback = null
   }
 
   getDuration(): number {

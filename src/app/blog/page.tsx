@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { Calendar, Eye, Tag, ArrowUpRight, MagnifyingGlass } from '@phosphor-icons/react'
 import { getPublishedPosts, getFeaturedPosts, CATEGORIES, BlogPost } from '@/data/blog-posts'
 import { jomorEase } from '@/lib/motion'
+import PageHeader from '@/components/PageHeader'
 
 export default function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
@@ -33,36 +34,11 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Header */}
-      <section className="pt-16 sm:pt-20 lg:pt-24 pb-16 px-6 lg:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: jomorEase }}
-          >
-            <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-              Archivo Cultural
-            </span>
-            <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight">
-              El <span className="italic text-[var(--accent)]">Blog</span>
-            </h1>
-            <div className="mt-8 max-w-xl">
-              <p className="text-[var(--content-secondary)] font-light leading-relaxed text-lg">
-                Historia, tecnica, cultura y todo lo que necesitas saber sobre el Hip Hop.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Divider */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, ease: jomorEase, delay: 0.3 }}
-            className="h-px bg-[var(--border-default)] mt-16 origin-left"
-          />
-        </div>
-      </section>
+      <PageHeader
+        overline="Archivo Cultural"
+        title={<>El <span className="italic text-[var(--accent)]">Blog</span></>}
+        description="Historia, tecnica, cultura y todo lo que necesitas saber sobre el Hip Hop."
+      />
 
       {/* Search & Filters */}
       <section className="px-6 lg:px-12 pb-12">
@@ -91,7 +67,7 @@ export default function BlogPage() {
                 onClick={() => setSelectedCategory(null)}
                 className={`px-4 py-2 rounded-full text-xs font-light uppercase tracking-wider transition-all duration-500 ${
                   !selectedCategory
-                    ? 'bg-white text-[var(--content-inverse)]'
+                    ? 'bg-[var(--accent)] text-[var(--gray-950)] border border-[var(--accent)]'
                     : 'border border-[var(--border-subtle)] text-[var(--content-muted)] hover:border-[var(--border-default)] hover:text-[var(--content-primary)]'
                 }`}
               >
