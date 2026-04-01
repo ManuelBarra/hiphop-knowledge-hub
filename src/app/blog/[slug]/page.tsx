@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: `${post.title} | HHKH Blog`,
+    title: `${post.title} | HHFL Blog`,
     description: post.excerpt,
     openGraph: {
       title: post.title,

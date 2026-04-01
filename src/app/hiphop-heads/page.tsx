@@ -491,7 +491,7 @@ export default function HipHopHeadsPage() {
               </p>
             </div>
             <a
-              href="mailto:hola@hiphopknowledgehub.com"
+              href="mailto:hola@hiphop-for-life.com"
               className="flex-shrink-0 inline-flex items-center gap-3 text-sm font-light text-[var(--content-inverse)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity"
             >
               <MicrophoneStage size={16} />

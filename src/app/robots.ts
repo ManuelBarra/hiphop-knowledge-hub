@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/', '/auth/'],
     },
-    sitemap: 'https://hiphop-knowledge-hub.vercel.app/sitemap.xml',
+    sitemap: 'https://hiphop-for-life.com/sitemap.xml',
   }
 }

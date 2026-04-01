@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Do It For Love — El Programa de Hip Hop',
     description: 'El programa completo de Hip Hop. 6 ramas, más de 200 lecciones. Empieza gratis.',
-    url: 'https://hiphop-knowledge-hub.vercel.app/doforlove',
+    url: 'https://hiphop-for-life.com/doforlove',
     type: 'website',
   },
 }

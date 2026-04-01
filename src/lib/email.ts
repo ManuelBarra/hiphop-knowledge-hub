@@ -1,4 +1,4 @@
-// Email configuration - Hip Hop Knowledge Hub
+// Email configuration - Hip Hop for Life
 import { Resend } from 'resend'
 
 // Lazy initialization to avoid build-time errors
@@ -14,8 +14,8 @@ function getResendClient(): Resend {
   return resend
 }
 
-const FROM_EMAIL = process.env.EMAIL_FROM || 'Hip Hop Knowledge Hub <noreply@hiphopknowledgehub.com>'
-const APP_URL = process.env.NEXTAUTH_URL || 'http://localhost:3000'
+const FROM_EMAIL = process.env.EMAIL_FROM || 'Hip Hop for Life <noreply@hiphop-for-life.com>'
+const APP_URL = process.env.NEXTAUTH_URL || 'https://hiphop-for-life.com'
 
 export async function sendVerificationEmail(email: string, token: string, name?: string) {
   const verifyUrl = `${APP_URL}/auth/verify?token=${token}`
@@ -24,7 +24,7 @@ export async function sendVerificationEmail(email: string, token: string, name?:
     await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
-      subject: 'Verifica tu cuenta - Hip Hop Knowledge Hub',
+      subject: 'Verifica tu cuenta - Hip Hop for Life',
       html: `
         <!DOCTYPE html>
         <html>
@@ -47,7 +47,7 @@ export async function sendVerificationEmail(email: string, token: string, name?:
               </h2>
 
               <p style="color: #d4d4d8; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
-                Gracias por registrarte en Hip Hop Knowledge Hub. Para completar tu registro y comenzar tu journey en la cultura Hip Hop, verifica tu correo electronico haciendo clic en el boton de abajo.
+                Gracias por registrarte en Hip Hop for Life. Para completar tu registro y comenzar tu journey en la cultura Hip Hop, verifica tu correo electronico haciendo clic en el boton de abajo.
               </p>
 
               <a href="${verifyUrl}" style="display: inline-block; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
@@ -64,7 +64,7 @@ export async function sendVerificationEmail(email: string, token: string, name?:
             </div>
 
             <p style="color: #52525b; font-size: 12px; text-align: center; margin: 24px 0 0 0;">
-              Hip Hop Knowledge Hub - Educacion Hip Hop para el mundo
+              Hip Hop for Life - Educacion Hip Hop para el mundo
             </p>
           </div>
         </body>
@@ -86,7 +86,7 @@ export async function sendPasswordResetEmail(email: string, token: string, name?
     await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
-      subject: 'Restablecer contraseña - Hip Hop Knowledge Hub',
+      subject: 'Restablecer contraseña - Hip Hop for Life',
       html: `
         <!DOCTYPE html>
         <html>
@@ -139,7 +139,7 @@ export async function sendWelcomeEmail(email: string, name?: string) {
     await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
-      subject: 'Bienvenido a Hip Hop Knowledge Hub!',
+      subject: 'Bienvenido a Hip Hop for Life!',
       html: `
         <!DOCTYPE html>
         <html>
@@ -155,7 +155,7 @@ export async function sendWelcomeEmail(email: string, name?: string) {
               </h1>
 
               <p style="color: #d4d4d8; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
-                ${name ? `Hola ${name}!` : 'Hola!'} Tu cuenta ha sido verificada exitosamente. Ya eres parte de la comunidad Hip Hop Knowledge Hub.
+                ${name ? `Hola ${name}!` : 'Hola!'} Tu cuenta ha sido verificada exitosamente. Ya eres parte de la comunidad Hip Hop for Life.
               </p>
 
               <h3 style="color: #ffffff; font-size: 18px; margin: 0 0 16px 0;">

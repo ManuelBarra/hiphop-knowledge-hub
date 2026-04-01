@@ -81,6 +81,7 @@ providers.push(
         name: user.name,
         image: user.image,
         role: user.role,
+        isPremium: user.isPremium,
       }
     },
   })
@@ -103,13 +104,30 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (user) {
         token.id = user.id ?? ''
         token.role = (user as { role?: string }).role ?? 'user'
+        token.isPremium = (user as { isPremium?: boolean }).isPremium ?? false
+        token.premiumCheckedAt = Date.now()
       }
+
+      // Refresh isPremium from DB every 15 minutes so Stripe webhooks propagate
+      const FIFTEEN_MINUTES = 15 * 60 * 1000
+      if (token.id && Date.now() - (token.premiumCheckedAt ?? 0) > FIFTEEN_MINUTES) {
+        const dbUser = await prisma.user.findUnique({
+          where: { id: token.id },
+          select: { isPremium: true },
+        })
+        if (dbUser) {
+          token.isPremium = dbUser.isPremium
+          token.premiumCheckedAt = Date.now()
+        }
+      }
+
       return token
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id as string
-        session.user.role = (token.role as string) ?? 'user'
+        session.user.id = token.id
+        session.user.role = token.role ?? 'user'
+        session.user.isPremium = token.isPremium ?? false
       }
       return session
     },

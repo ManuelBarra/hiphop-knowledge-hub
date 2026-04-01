@@ -17,7 +17,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branchId } = await params
   const branch = BRANCHES.find((b) => b.id === branchId)
-  const name = branch?.name ?? branchId
+  const name = branch?.title ?? branchId
   const description = BRANCH_DESCRIPTIONS[branchId] ?? `Lecciones de ${name} en Hip Hop for Life.`
 
   return {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${name} — Hip Hop for Life`,
       description,
-      url: `https://hiphop-knowledge-hub.vercel.app/doforlove/${branchId}`,
+      url: `https://hiphop-for-life.com/doforlove/${branchId}`,
       type: 'website',
     },
   }

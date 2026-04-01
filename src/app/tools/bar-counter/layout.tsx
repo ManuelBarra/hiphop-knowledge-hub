@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Cereal Bars — Analizador de Barras',
     description: 'Analiza tus barras de rap: sílabas, rimas y estructura técnica.',
-    url: 'https://hiphop-knowledge-hub.vercel.app/tools/bar-counter',
+    url: 'https://hiphop-for-life.com/tools/bar-counter',
     type: 'website',
   },
 }

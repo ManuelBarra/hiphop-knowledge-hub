@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const BASE_URL = 'https://hiphop-knowledge-hub.vercel.app'
+const BASE_URL = 'https://hiphop-for-life.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

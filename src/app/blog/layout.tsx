@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Blog — Hip Hop for Life',
     description: 'Artículos, análisis y cultura Hip Hop.',
-    url: 'https://hiphop-knowledge-hub.vercel.app/blog',
+    url: 'https://hiphop-for-life.com/blog',
     type: 'website',
   },
 }
