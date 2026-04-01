@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition, useRef } from 'react'
+import { useState, useTransition, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession } from 'next-auth/react'
 import type { AnalysisOutput, AnalyzerSettings } from '@/lib/bar-analyzer/types'
@@ -44,8 +44,8 @@ function renderMarkdown(text: string) {
 }
 
 export default function BarCounterPage() {
-  const { data: session } = useSession()
-  const isPremium = (session?.user as { isPremium?: boolean })?.isPremium ?? false
+  const { data: session, status: sessionStatus } = useSession()
+  const isPremium = session?.user?.isPremium ?? false
 
   const [text, setText] = useState('')
   const [result, setResult] = useState<AnalysisOutput | null>(null)
@@ -58,6 +58,24 @@ export default function BarCounterPage() {
   const [aiError, setAiError] = useState('')
   const [showAi, setShowAi] = useState(false)
   const abortRef = useRef<AbortController | null>(null)
+
+  // Remaining free uses (null = premium/unlimited, number = free quota)
+  const [remainingUses, setRemainingUses] = useState<number | null>(null)
+
+  // Fetch quota on mount when session is available
+  useEffect(() => {
+    if (sessionStatus !== 'authenticated') return
+    fetch('/api/tools/ai-feedback')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.isPremium) {
+          setRemainingUses(null) // unlimited
+        } else {
+          setRemainingUses(data.remaining ?? 3)
+        }
+      })
+      .catch(() => {/* ignore */})
+  }, [sessionStatus])
 
   const settings: AnalyzerSettings = { ...DEFAULT_SETTINGS, sinalefaStrict: !sinalefa }
 
@@ -100,7 +118,15 @@ export default function BarCounterPage() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
+        // If daily limit hit, update counter to 0
+        if (res.status === 429 && !isPremium) setRemainingUses(0)
         throw new Error(data.error || `Error ${res.status}`)
+      }
+
+      // Update remaining counter from response header (free users)
+      const rlHeader = res.headers.get('X-RateLimit-Remaining')
+      if (rlHeader !== null && !isPremium) {
+        setRemainingUses(Number(rlHeader))
       }
 
       const reader = res.body?.getReader()
@@ -214,40 +240,64 @@ export default function BarCounterPage() {
                 exit={{ opacity: 0 }}
                 className="mt-4 pt-4 border-t border-[var(--border-subtle)]"
               >
-                {isPremium ? (
-                  <button
-                    type="button"
-                    onClick={handleAiFeedback}
-                    disabled={aiLoading}
-                    className={[
-                      'w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2',
-                      'border border-[var(--border-default)] bg-[var(--surface-raised)]',
-                      'text-[var(--content-primary)] hover:border-[var(--accent-primary,#f59e0b)]',
-                      'hover:bg-[var(--surface-elevated,#1a1a1a)] active:scale-98',
-                      'disabled:opacity-50 disabled:cursor-not-allowed',
-                    ].join(' ')}
-                  >
-                    {aiLoading ? (
-                      <>
-                        <span className="w-3.5 h-3.5 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
-                        Analizando con IA…
-                      </>
-                    ) : (
-                      <>
-                        <span className="text-base">✦</span>
-                        Feedback IA
-                      </>
-                    )}
-                  </button>
-                ) : (
+                {/* No session */}
+                {sessionStatus !== 'authenticated' ? (
                   <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--surface-raised)] border border-[var(--border-subtle)]">
                     <span className="text-sm">✦</span>
                     <div>
-                      <p className="text-xs font-medium text-[var(--content-secondary)]">Feedback IA — Exclusivo Premium</p>
+                      <p className="text-xs font-medium text-[var(--content-secondary)]">Feedback IA</p>
                       <p className="text-[11px] text-[var(--content-tertiary)] mt-0.5">
-                        Análisis lírico con IA, sugerencias y detección de recursos literarios.
+                        <a href="/auth/signin" className="underline hover:text-[var(--accent-primary,#f59e0b)]">Inicia sesión</a> para obtener 3 análisis gratuitos al día.
                       </p>
                     </div>
+                  </div>
+
+                /* Free user — limit reached */
+                ) : !isPremium && remainingUses === 0 ? (
+                  <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--surface-raised)] border border-[var(--border-subtle)]">
+                    <span className="text-sm">✦</span>
+                    <div>
+                      <p className="text-xs font-medium text-[var(--content-secondary)]">Límite diario alcanzado</p>
+                      <p className="text-[11px] text-[var(--content-tertiary)] mt-0.5">
+                        Has usado tus 3 análisis de hoy.{' '}
+                        <a href="/pricing" className="underline hover:text-[var(--accent-primary,#f59e0b)]">Hazte Premium</a> para acceso ilimitado.
+                      </p>
+                    </div>
+                  </div>
+
+                /* Active button (premium or free with uses left) */
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleAiFeedback}
+                      disabled={aiLoading}
+                      className={[
+                        'flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2',
+                        'border border-[var(--border-default)] bg-[var(--surface-raised)]',
+                        'text-[var(--content-primary)] hover:border-[var(--accent-primary,#f59e0b)]',
+                        'hover:bg-[var(--surface-elevated,#1a1a1a)] active:scale-98',
+                        'disabled:opacity-50 disabled:cursor-not-allowed',
+                      ].join(' ')}
+                    >
+                      {aiLoading ? (
+                        <>
+                          <span className="w-3.5 h-3.5 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
+                          Analizando con IA…
+                        </>
+                      ) : (
+                        <>
+                          <span className="text-base">✦</span>
+                          Feedback IA
+                        </>
+                      )}
+                    </button>
+                    {/* Badge: only for free users with remaining > 0 */}
+                    {!isPremium && remainingUses !== null && (
+                      <span className="shrink-0 text-[10px] font-medium px-2 py-1 rounded-md bg-[var(--surface-elevated,#1a1a1a)] border border-[var(--border-subtle)] text-[var(--content-tertiary)] whitespace-nowrap">
+                        {remainingUses} de 3 hoy
+                      </span>
+                    )}
                   </div>
                 )}
               </motion.div>

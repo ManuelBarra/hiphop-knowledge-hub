@@ -1,8 +1,9 @@
 /**
  * Rate Limiter con Supabase/PostgreSQL
- * Hip Hop Knowledge Hub
+ * Hip Hop for Life
  *
  * Usa la tabla RateLimit en Supabase para persistir los tokens.
+ * Fallback in-memory cuando la BD no está disponible.
  * Funciona correctamente en Vercel serverless.
  */
 
@@ -11,6 +12,29 @@ import { prisma } from './prisma'
 interface RateLimitConfig {
   interval: number    // Ventana de tiempo en ms
   limit: number       // Requests permitidos en la ventana
+}
+
+// In-memory fallback: used only when DB is unavailable
+const memoryStore = new Map<string, { tokens: number; lastRefill: number }>()
+
+function memoryCheck(identifier: string, limit: number, interval: number, nowMs: number): RateLimitResult {
+  const bucket = memoryStore.get(identifier)
+
+  if (!bucket) {
+    memoryStore.set(identifier, { tokens: limit - 1, lastRefill: nowMs })
+    return { success: true, limit, remaining: limit - 1, reset: nowMs + interval }
+  }
+
+  const tokensToAdd = Math.floor(((nowMs - bucket.lastRefill) / interval) * limit)
+  const newTokens = tokensToAdd > 0 ? Math.min(limit, bucket.tokens + tokensToAdd) : bucket.tokens
+  const newLastRefill = tokensToAdd > 0 ? nowMs : bucket.lastRefill
+
+  if (newTokens > 0) {
+    memoryStore.set(identifier, { tokens: newTokens - 1, lastRefill: newLastRefill })
+    return { success: true, limit, remaining: newTokens - 1, reset: nowMs + interval }
+  }
+
+  return { success: false, limit, remaining: 0, reset: bucket.lastRefill + interval }
 }
 
 interface RateLimitResult {
@@ -91,14 +115,9 @@ export function rateLimit(config: RateLimitConfig) {
           reset: bucket.lastRefill.getTime() + interval,
         }
       } catch (error) {
-        // En caso de error de BD, permitir el request (fail open)
-        console.error('Rate limit error:', error)
-        return {
-          success: true,
-          limit,
-          remaining: limit,
-          reset: nowMs + interval,
-        }
+        // DB unavailable: fall back to in-memory rate limiting
+        console.error('Rate limit DB error, using memory fallback:', error)
+        return memoryCheck(identifier, limit, interval, nowMs)
       }
     },
   }
@@ -120,6 +139,9 @@ export const rateLimiters = {
 
   // Likes - 60 por minuto
   likes: rateLimit({ interval: 60_000, limit: 60 }),
+
+  // AI Feedback (free users) - 3 análisis cada 24 h
+  aiFeedbackFree: rateLimit({ interval: 24 * 60 * 60 * 1000, limit: 3 }),
 }
 
 // Helper para identificador
