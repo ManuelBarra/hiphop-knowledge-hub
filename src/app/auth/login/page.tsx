@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, Suspense } from 'react'
-import { signIn } from 'next-auth/react'
+import { useState, useEffect, Suspense } from 'react'
+import { signIn, useSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Envelope, Lock, SpinnerGap, ArrowLeft } from '@phosphor-icons/react'
@@ -9,9 +9,17 @@ import Link from 'next/link'
 import { jomorEase } from '@/lib/motion'
 
 function LoginForm() {
+  const { status } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get('callbackUrl') ?? '/doforlove'
+
+  // Redirect already-authenticated users (e.g. after Google OAuth)
+  useEffect(() => {
+    if (status === 'authenticated') {
+      router.replace(callbackUrl)
+    }
+  }, [status, router, callbackUrl])
   const urlError = searchParams.get('error')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

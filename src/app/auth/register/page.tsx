@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { signIn } from 'next-auth/react'
+import { useState, useEffect } from 'react'
+import { signIn, useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Envelope, Lock, User, SpinnerGap, ArrowLeft, Check, X, CheckCircle } from '@phosphor-icons/react'
 import Link from 'next/link'
@@ -20,6 +21,16 @@ const passwordRequirements: PasswordRequirement[] = [
 ]
 
 export default function RegisterPage() {
+  const { status } = useSession()
+  const router = useRouter()
+
+  // Redirect already-authenticated users (e.g. after Google OAuth)
+  useEffect(() => {
+    if (status === 'authenticated') {
+      router.replace('/doforlove')
+    }
+  }, [status, router])
+
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
