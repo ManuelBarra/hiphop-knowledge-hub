@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 export async function POST(
   req: NextRequest,
@@ -14,6 +15,10 @@ export async function POST(
 
     const { crewId } = await params
     const userId = session.user.id
+
+    const identifier = getClientIdentifier(req, userId)
+    const rl = await rateLimiters.crews.check(`crews:leave:${identifier}`)
+    if (!rl.success) return rateLimitResponse(rl)
 
     // Check if user is in this crew
     const membership = await prisma.crewMember.findUnique({

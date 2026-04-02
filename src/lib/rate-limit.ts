@@ -146,6 +146,9 @@ export const rateLimiters = {
   // Leaderboard - 30 por minuto (anti-scraping)
   leaderboard: rateLimit({ interval: 60_000, limit: 30 }),
 
+  // Crews - 15 por minuto
+  crews: rateLimit({ interval: 60_000, limit: 15 }),
+
   // AI Feedback (free users) - 3 análisis cada 24 h
   aiFeedbackFree: rateLimit({ interval: 24 * 60 * 60 * 1000, limit: 3 }),
 }

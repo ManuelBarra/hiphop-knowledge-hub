@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 export async function POST(
   req: NextRequest,
@@ -11,6 +12,10 @@ export async function POST(
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
+
+    const identifier = getClientIdentifier(req, session.user.id)
+    const rl = await rateLimiters.crews.check(`crews:join:${identifier}`)
+    if (!rl.success) return rateLimitResponse(rl)
 
     const { crewId } = await params
 

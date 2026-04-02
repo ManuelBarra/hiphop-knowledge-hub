@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 import { z } from 'zod'
 
 const createCrewSchema = z.object({
@@ -14,6 +15,10 @@ export async function POST(req: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
     }
+
+    const identifier = getClientIdentifier(req, session.user.id)
+    const rl = await rateLimiters.crews.check(`crews:create:${identifier}`)
+    if (!rl.success) return rateLimitResponse(rl)
 
     const body = await req.json()
     const { name, description } = createCrewSchema.parse(body)
@@ -74,6 +79,10 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url)
     const limit = parseInt(searchParams.get('limit') || '20', 10)
+
+    const identifier = getClientIdentifier(req)
+    const rl = await rateLimiters.crews.check(`crews:get:${identifier}`)
+    if (!rl.success) return rateLimitResponse(rl)
 
     // Return crews ordered by points (Crew Leaderboard basically)
     const crews = await prisma.crew.findMany({
