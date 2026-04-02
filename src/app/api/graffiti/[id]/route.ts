@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { deleteGraffitiImage } from '@/lib/supabase-storage'
 
 // GET - Get single graffiti piece with full image
 export async function GET(
@@ -70,7 +71,8 @@ export async function GET(
     return NextResponse.json({
       id: piece.id,
       title: piece.title,
-      imageData: piece.imageData,
+      imageUrl: piece.imageUrl,
+      thumbnailUrl: piece.thumbnailUrl,
       style: piece.style,
       challenge: piece.challenge,
       isHot: piece.isHot,
@@ -133,6 +135,12 @@ export async function DELETE(
         { status: 403 }
       )
     }
+
+    // Delete from Supabase Storage (best-effort — don't fail if storage deletion fails)
+    await Promise.allSettled([
+      piece.imageUrl ? deleteGraffitiImage(piece.imageUrl) : Promise.resolve(),
+      piece.thumbnailUrl ? deleteGraffitiImage(piece.thumbnailUrl) : Promise.resolve(),
+    ])
 
     await prisma.graffitiPiece.delete({
       where: { id },

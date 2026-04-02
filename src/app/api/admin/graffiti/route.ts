@@ -53,7 +53,7 @@ export async function GET(req: Request) {
         commentsCount: true,
         isHot: true,
         createdAt: true,
-        thumbnail: true,
+        thumbnailUrl: true,
         user: { select: { name: true, email: true } },
       },
     }),

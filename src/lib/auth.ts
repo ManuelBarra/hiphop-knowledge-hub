@@ -65,14 +65,16 @@ providers.push(
 
       // If user exists but has no password (e.g., signed up via OAuth)
       if (!user.password) {
-        return null
+        throw new Error('use_google')
       }
 
       // Verify password
       const isValid = await verifyPassword(password, user.password)
+      if (!isValid) return null
 
-      if (!isValid) {
-        return null
+      // Block unverified accounts
+      if (!user.emailVerified) {
+        throw new Error('email_not_verified')
       }
 
       const artistProfile = await prisma.artist.findUnique({
@@ -101,11 +103,25 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
   pages: {
     signIn: '/auth/login',
-    newUser: '/auth/register',
   },
   // Trust the host header from Vercel
   trustHost: true,
   callbacks: {
+    async signIn({ account, profile }) {
+      // When signing in with Google, check if the email already has a credentials account.
+      // PrismaAdapter would throw OAuthAccountNotLinked — catch it early with a clear redirect.
+      if (account?.provider === 'google' && profile?.email) {
+        const existing = await prisma.user.findUnique({
+          where: { email: profile.email },
+          select: { password: true },
+        })
+        if (existing?.password) {
+          // Has credentials account — block Google sign-in and redirect with error
+          return `/auth/login?error=use_credentials`
+        }
+      }
+      return true
+    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id ?? ''
@@ -145,6 +161,40 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.isArtist = token.isArtist ?? false
       }
       return session
+    },
+  },
+  events: {
+    // Fires when NextAuth/PrismaAdapter creates a new user (OAuth flows only).
+    // Credentials users are created in /api/auth/register which handles initialization.
+    // upsert makes this safe for both paths.
+    async createUser({ user }) {
+      if (!user.id) return
+
+      await prisma.$transaction([
+        prisma.user.update({
+          where: { id: user.id },
+          data: { trialEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) },
+        }),
+        prisma.userProgress.upsert({
+          where: { userId: user.id },
+          create: {
+            userId: user.id,
+            totalPoints: 0,
+            currentStreak: 0,
+            branches: {
+              create: [
+                { branchId: 'mcing', points: 0 },
+                { branchId: 'djing', points: 0 },
+                { branchId: 'breaking', points: 0 },
+                { branchId: 'graffiti', points: 0 },
+                { branchId: 'knowledge', points: 0 },
+                { branchId: 'production', points: 0 },
+              ],
+            },
+          },
+          update: {},
+        }),
+      ])
     },
   },
 })

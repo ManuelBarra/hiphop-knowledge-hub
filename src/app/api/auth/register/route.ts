@@ -65,11 +65,27 @@ export async function POST(request: NextRequest) {
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
       where: { email: email.toLowerCase() },
+      select: { id: true, password: true, emailVerified: true },
     })
 
     if (existingUser) {
+      // Account exists but was created via Google (no password)
+      if (!existingUser.password) {
+        return NextResponse.json(
+          { error: 'Esta cuenta fue creada con Google. Usa el botón "Continuar con Google" para entrar.', code: 'oauth_account' },
+          { status: 409 }
+        )
+      }
+      // Account exists but email not verified yet
+      if (!existingUser.emailVerified) {
+        return NextResponse.json(
+          { error: 'Ya existe una cuenta pero no está verificada. ¿Quieres que te reenviemos el email?', code: 'unverified' },
+          { status: 409 }
+        )
+      }
+      // Normal account already exists
       return NextResponse.json(
-        { error: 'Ya existe una cuenta con este email' },
+        { error: 'Ya existe una cuenta con este email.', code: 'exists' },
         { status: 409 }
       )
     }

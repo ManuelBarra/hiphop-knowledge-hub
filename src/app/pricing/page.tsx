@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, Suspense } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Crown, Check, ArrowUpRight, Zap, Lock, Loader2, X } from 'lucide-react'
@@ -23,6 +23,12 @@ function PricingContent() {
   const [checkoutError, setCheckoutError] = useState('')
 
   const canceled = searchParams.get('canceled')
+
+  // Auto-fill promo code from ?code= URL param (e.g. from QR codes)
+  useEffect(() => {
+    const codeParam = searchParams.get('code')
+    if (codeParam) setPromoCode(codeParam.toUpperCase())
+  }, [searchParams])
 
   const handleCheckout = async () => {
     if (!isAuthenticated) {

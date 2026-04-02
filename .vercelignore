@@ -1,0 +1,5 @@
+# Large video files — served from Supabase Storage CDN, not from Vercel
+public/curriculum/**/*.mp4
+public/curriculum/**/*.webm
+public/videos/**/*.mp4
+public/videos/**/*.webm

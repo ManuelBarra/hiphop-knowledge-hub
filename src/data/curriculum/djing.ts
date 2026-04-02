@@ -16,7 +16,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Cambio de Mentalidad' },
       { type: 'diagram', content: 'Cómo funciona un tocadiscos: pastilla fonocaptora y tipos de agujas', imageUrl: '' },
       { type: 'text', content: 'El plato NO es un reproductor de musica. Es un INSTRUMENTO que genera frecuencias y te permite manipular el tiempo y el sonido en formas que ningun otro instrumento puede.' },
-      { type: 'local_video', content: 'El Tocadiscos: De Reproductor a Instrumento', videoSrc: '/videos/djing/tocadiscos.mp4' },
+      { type: 'local_video', content: 'El Tocadiscos: De Reproductor a Instrumento', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/tocadiscos.mp4' },
       { type: 'heading', content: 'La Cadena de Audio' },
       { type: 'list', content: 'Setup basico:', items: [
         'Platos (tornamesas) o controladores: La fuente de audio.',
@@ -100,7 +100,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Por Que Manual?' },
       { type: 'diagram', content: 'Beatmatching manual: sincronización de BPM sin software', imageUrl: '' },
       { type: 'text', content: 'El software hace sync automatico, pero un DJ de verdad debe dominar el beatmatching manual. Es como saber conducir con cambios manuales: te da control TOTAL y te prepara para situaciones donde la tecnologia falle.' },
-      { type: 'local_video', content: 'El Arte del Beatmatching', videoSrc: '/videos/djing/beatmatching.mp4' },
+      { type: 'local_video', content: 'El Arte del Beatmatching', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/beatmatching.mp4' },
       { type: 'heading', content: 'El Proceso' },
       { type: 'list', content: 'Pasos del beatmatching:', items: [
         '1. Identifica el BPM de ambos tracks (usa el oido o el contador del software como referencia inicial).',
@@ -164,7 +164,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Nivel Intermedio: El Crossfader' },
       { type: 'diagram', content: 'Stab, Chirp, Transformer: introducción del crossfader en el scratch', imageUrl: '' },
       { type: 'text', content: 'Ahora introduces el crossfader para cortar el sonido. Cada tecnica tiene un patron especifico de movimiento de disco + movimiento de fader.' },
-      { type: 'local_video', content: 'El Arte del Scratch', videoSrc: '/videos/djing/arte-scratch.mp4' },
+      { type: 'local_video', content: 'El Arte del Scratch', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/arte-scratch.mp4' },
       { type: 'glossary', content: 'Scratches intermedios', glossaryTerms: [
         { term: 'Stab', definition: 'Empuje adelante con fader cerrado, abrir al inicio del sonido, cerrar antes de retroceder. Resultado: solo escuchas el forward.' },
         { term: 'Chirp', definition: 'Similar al stab pero cerrando MAS rapido para un sonido "cortado", como un pajaro.' },
@@ -197,7 +197,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'El Flare' },
       { type: 'diagram', content: 'Flare y Crab: técnicas que definen al turntablista profesional', imageUrl: '' },
       { type: 'text', content: 'A diferencia del transformer, el flare comienza con el fader ABIERTO. Cierras brevemente para crear el corte, luego abres de nuevo. El disco se mueve continuamente.' },
-      { type: 'local_video', content: 'Deconstruyendo el Scratch', videoSrc: '/videos/djing/deconstruyendo-scratch.mp4' },
+      { type: 'local_video', content: 'Deconstruyendo el Scratch', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/deconstruyendo-scratch.mp4' },
       { type: 'list', content: 'Tipos de flare:', items: [
         'Flare simple: Un clic por movimiento (2 sonidos por ciclo)',
         'Flare doble: Dos clics por movimiento (4 sonidos por ciclo)',
@@ -228,7 +228,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'DJ Kool Herc y el Merry-Go-Round (1973)' },
       { type: 'diagram', content: 'Los pioneros del Hip Hop: DJ Kool Herc, Grandmaster Flash y Afrika Bambaataa', imageUrl: '' },
       { type: 'text', content: 'En 1520 Sedgwick Avenue, Kool Herc descubrio que podia extender el "break" (interludio percusivo) indefinidamente usando dos copias del mismo disco de funk. Esta tecnica, llamada Merry-Go-Round, es el NACIMIENTO del breakbeat y, por ende, del Hip Hop.' },
-      { type: 'local_video', content: 'Del Accidente al Arte', videoSrc: '/videos/djing/accidente-arte.mp4' },
+      { type: 'local_video', content: 'Del Accidente al Arte', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/accidente-arte.mp4' },
       { type: 'heading', content: 'Los Tres Pilares' },
       { type: 'list', content: '', items: [
         'DJ Kool Herc: Inventor del Backspin y el Merry-Go-Round. Padre del Hip Hop.',
@@ -263,7 +263,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'El Arte del Sampling' },
       { type: 'diagram', content: 'Cómo hacer tu primer beat en FL Studio: producción de Hip Hop', imageUrl: '' },
       { type: 'text', content: 'El sampling es tomar fragmentos de canciones existentes y transformarlos en algo nuevo. Es la base de la produccion Hip Hop desde sus origenes.' },
-      { type: 'local_video', content: 'El Arte del Beat', videoSrc: '/videos/djing/arte-beat.mp4' },
+      { type: 'local_video', content: 'El Arte del Beat', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/arte-beat.mp4' },
       { type: 'list', content: 'Proceso basico:', items: [
         '1. Crate digging: Buscar discos con buenos breaks/melodias',
         '2. Identificar el fragmento a samplear',
@@ -303,7 +303,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Que es Beat Juggling?' },
       { type: 'diagram', content: 'Beat Juggling de élite: la técnica que separa al DJ de club del turntablista', imageUrl: '' },
       { type: 'text', content: 'Beat Juggling consiste en crear ritmos TOTALMENTE NUEVOS utilizando dos vinilos (generalmente iguales). Deconstruyes una cancion y la recompones EN VIVO, creando sincopas y patrones que desafian el pulso original.' },
-      { type: 'local_video', content: 'Beat Juggling: El DJ Compositor', videoSrc: '/videos/djing/beat-juggling-compositor.mp4' },
+      { type: 'local_video', content: 'Beat Juggling: El DJ Compositor', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/beat-juggling-compositor.mp4' },
       { type: 'heading', content: 'Tecnicas de Beat Juggling' },
       { type: 'list', content: 'Patrones basicos:', items: [
         'Echo: Repetir el mismo fragmento alternando entre platos',
@@ -332,7 +332,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Turntablist Transcription Method' },
       { type: 'diagram', content: 'Cómo hacer el Chirp Scratch: técnica de scratching para DJ', imageUrl: '' },
       { type: 'text', content: 'El TTM es un sistema de notacion grafica donde el eje vertical representa el movimiento del disco y el horizontal el tiempo. Permite "leer" y "escribir" solos de scratch como partituras.' },
-      { type: 'local_video', content: 'La Academia del Turntablism', videoSrc: '/videos/djing/academia-turntablism.mp4' },
+      { type: 'local_video', content: 'La Academia del Turntablism', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/academia-turntablism.mp4' },
       { type: 'list', content: 'Elementos del TTM:', items: [
         'Linea horizontal: Tiempo, dividido en pulsos',
         'Curva ascendente: Disco hacia adelante (forward)',
@@ -506,7 +506,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Por Qué las Claves Importan' },
       { type: 'diagram', content: 'Harmonic Mixing y sistema Camelot: mezcla en clave para transiciones perfectas', imageUrl: '' },
       { type: 'text', content: 'Mezclar en clave significa que dos canciones están en tonalidades musicalmente compatibles. Cuando las claves chocan, el resultado es disonancia: algo "suena mal" aunque los BPM estén perfectos. El Harmonic Mixing elimina ese problema.' },
-      { type: 'local_video', content: 'El Arte de la Mezcla Armónica', videoSrc: '/videos/djing/mezcla-armonica.mp4' },
+      { type: 'local_video', content: 'El Arte de la Mezcla Armónica', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/mezcla-armonica.mp4' },
       { type: 'text', content: 'El sistema Camelot asigna un número (1-12) y una letra (A = menor, B = mayor) a cada tonalidad musical. Las tonalidades compatibles para mezclar son: misma clave, ±1 número (vecinos), y misma letra diferente número (relativas).' },
       { type: 'comparison', content: 'Movimientos compatibles en el sistema Camelot', tableData: {
         header: ['Movimiento', 'Ejemplo', 'Resultado auditivo', 'Dificultad'],
@@ -553,7 +553,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'El Nuevo Paradigma: La IA como Exoesqueleto' },
       { type: 'diagram', content: 'Algoriddim djay Pro AI: separación de stems y mezcla asistida por IA en tiempo real', imageUrl: '' },
       { type: 'text', content: 'En 2026, la Inteligencia Artificial en el DJing trasciende la simple sincronización de ritmos (sync). Los asistentes de mezcla de nueva generación emplean algoritmos de aprendizaje automático capaces de analizar la microestructura de las composiciones sonoras y decodificar el impacto emocional intrínseco de cada pista. La IA no sustituye al DJ: actúa como exoesqueleto creativo que libera al profesional de la carga técnica mecánica.' },
-      { type: 'local_video', content: 'El DJ y la IA: Remasterizando el Futuro', videoSrc: '/videos/djing/dj-ia.mp4' },
+      { type: 'local_video', content: 'El DJ y la IA: Remasterizando el Futuro', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/dj-ia.mp4' },
       { type: 'heading', content: 'Separación de Stems en Tiempo Real' },
       { type: 'text', content: 'La tecnología de separación de stems en tiempo real es la innovación más disruptiva para la cabina desde el CDJ. Herramientas como el ecosistema Algoriddim djay Pro permiten aislar instantáneamente las frecuencias vocales, los arreglos instrumentales y la percusión de una pista estéreo pregrabada, facilitando la creación de mashups y remezclas exclusivas directamente en directo.' },
       { type: 'list', content: 'Capacidades de stems en tiempo real (2026):', items: [
@@ -601,7 +601,7 @@ export const DJING_LESSONS: Lesson[] = [
     category: 'profesional',
     content: [
       { type: 'heading', content: 'La Profesionalización del Sector' },
-      { type: 'local_video', content: 'El Manual del DJ Profesional', videoSrc: '/videos/djing/manual-dj-profesional.mp4' },
+      { type: 'local_video', content: 'El Manual del DJ Profesional', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/manual-dj-profesional.mp4' },
       { type: 'diagram', content: 'Berklee College of Music: programa de DJ profesional con Traktor Pro de Native Instruments', imageUrl: 'https://img.youtube.com/vi/WBhLLHbxLDk/maxresdefault.jpg' },
       { type: 'text', content: 'La profesionalización definitiva del sector ha impulsado la creación de infraestructuras pedagógicas rigurosas y estandarizadas. La obtención de una certificación como DJ profesional exige la superación de módulos que integran destreza biomecánica, teoría musical, ingeniería de audio y estrategias de negocio en la industria musical.' },
       { type: 'heading', content: 'Berklee College of Music: El Estándar Internacional' },
@@ -658,7 +658,7 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-phrasing', 'djing-harmonic-mixing'],
     content: [
       { type: 'heading', content: 'El Phrasing como Competencia Base de la Pirámide' },
-      { type: 'local_video', content: 'La Ciencia de la Mezcla', videoSrc: '/videos/djing/ciencia-mezcla.mp4' },
+      { type: 'local_video', content: 'La Ciencia de la Mezcla', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/ciencia-mezcla.mp4' },
       { type: 'diagram', content: 'Phrasing y arquitectura musical: Memory Cues en Rekordbox y estructura de frases musicales', imageUrl: 'https://img.youtube.com/vi/Kn_1BSsz4Vw/maxresdefault.jpg' },
       { type: 'text', content: 'La unidad de medida crítica para el DJ profesional no es el compás individual, sino la "frase" musical. La inmensa mayoría de las pistas diseñadas para la pista de baile están estructuradas rítmicamente en macro-bloques de 8 o 16 compases. Cualquier evento significativo — introducción de un instrumento, entrada del vocal principal, el drop — ocurre matemáticamente al inicio de una nueva frase.' },
       { type: 'text', content: 'Si un DJ superpone los ritmos de dos canciones pero ignora la alineación de sus frases estructurales, la energía de ambas pistas colisionará de manera disonante, interrumpiendo la biomecánica del baile. Los tutores avanzados enfatizan que el phrasing debe ser la competencia base en la pirámide de habilidades, antecediendo a cualquier intento de aplicar ecualización o efectos.' },
@@ -720,7 +720,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'El Estándar Industrial: Pioneer CDJ-3000' },
       { type: 'diagram', content: 'Pioneer CDJ-3000: el reproductor profesional estándar de la industria en clubs y festivales', imageUrl: '' },
       { type: 'text', content: 'El ecosistema dominante en la infraestructura global de clubs de alta gama, grandes festivales y productoras de eventos recae sobre la arquitectura de Pioneer DJ (AlphaTheta). El reproductor insignia es el Pioneer CDJ-3000, considerado el pilar no negociable en los Riders Técnicos de los artistas top mundiales. Su supremacía se basa en unas especificaciones de ingeniería acústica de grado audiófilo y procesadores multinúcleo que garantizan cero latencia bajo estrés térmico.' },
-      { type: 'local_video', content: 'El Arsenal del DJ Moderno', videoSrc: '/videos/djing/arsenal-dj.mp4' },
+      { type: 'local_video', content: 'El Arsenal del DJ Moderno', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/arsenal-dj.mp4' },
       { type: 'comparison', content: 'Especificaciones técnicas del Pioneer CDJ-3000', tableData: {
         header: ['Métrica', 'Especificación'],
         rows: [
@@ -781,7 +781,7 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-fundamentos'],
     content: [
       { type: 'heading', content: 'La Espina Dorsal del DJ: Su Biblioteca Musical' },
-      { type: 'local_video', content: 'Anatomía de la Mezcla', videoSrc: '/videos/djing/anatomia-mezcla.mp4' },
+      { type: 'local_video', content: 'Anatomía de la Mezcla', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/anatomia-mezcla.mp4' },
       { type: 'diagram', content: 'Record Pools profesionales: BPM Supreme, DJcity y gestión de biblioteca musical para DJs', imageUrl: 'https://img.youtube.com/vi/KjUn5JFp2HQ/maxresdefault.jpg' },
       { type: 'text', content: 'La capacidad de poseer el archivo fonográfico adecuado, en la calidad audiófila requerida y de manera lícita, es el prerrequisito ineludible del éxito. La dependencia exclusiva de plataformas de streaming es incompatible con el trabajo profesional de cabina: la latencia de red, los límites de tarifa plana y la ausencia de versiones editadas específicamente para DJs convierten al streaming en una herramienta de escucha, no de trabajo.' },
       { type: 'heading', content: '¿Qué es un DJ Record Pool?' },
@@ -836,7 +836,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'La Habilidad que No Enseña el Software' },
       { type: 'diagram', content: 'Reading the crowd: neuropsicología del entretenimiento y lectura de la pista de baile', imageUrl: '' },
       { type: 'text', content: 'Un dominio algorítmico del tempo y un conocimiento enciclopédico de la discografía son atributos vacíos si no están subordinados a la habilidad más valiosa del repertorio de un DJ: la capacidad para leer y manipular emocionalmente la pista de baile. A nivel sociológico, la multitud en un club se comporta como una entidad biológica unificada cuyas reacciones están mediadas por fluctuaciones en el espectro sónico.' },
-      { type: 'local_video', content: 'La Ciencia de la Sesión de DJ', videoSrc: '/videos/djing/ciencia-sesion.mp4' },
+      { type: 'local_video', content: 'La Ciencia de la Sesión de DJ', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/ciencia-sesion.mp4' },
       { type: 'heading', content: 'La Metodología del Scan Visual Continuo' },
       { type: 'text', content: 'La metodología empírica descarta la permanencia del campo visual del DJ anclado en las ondas espectrales del monitor digital. Para procesar la retroalimentación biorrítmica de la audiencia, el profesional debe operar el hardware basándose puramente en la memoria táctil del controlador o el vinilo, permitiendo que sus ojos escaneen constantemente el entorno físico de la pista.' },
       { type: 'list', content: 'Indicadores primarios de conexión con la pista (antes de la explosión cinética):', items: [
@@ -884,7 +884,7 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-competencias'],
     content: [
       { type: 'heading', content: 'El DJ como Emprendedor' },
-      { type: 'local_video', content: 'El DJ en 2026: De la Cabina al Algoritmo', videoSrc: '/videos/djing/dj-2026.mp4' },
+      { type: 'local_video', content: 'El DJ en 2026: De la Cabina al Algoritmo', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/dj-2026.mp4' },
       { type: 'diagram', content: 'Construcción de marca para DJ: redes sociales, EPK, Spotify for Artists y ecosistema de booking', imageUrl: 'https://img.youtube.com/vi/_3byEqeS9FU/maxresdefault.jpg' },
       { type: 'text', content: 'La maestría acústica debe conjugarse con el espíritu empresarial para consolidar la viabilidad financiera en el competitivo mercado global de 2026. La figura del DJ ha trascendido el mero acto de reproducción musical para erigirse en el de un emprendedor, director de marketing y curador de su propia identidad corporativa.' },
       { type: 'heading', content: 'La Producción Original como Vector de Autoridad' },
@@ -946,7 +946,7 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-marca-booking'],
     content: [
       { type: 'heading', content: 'El DJ Opera Sobre el Tejido Legal' },
-      { type: 'local_video', content: 'Guía de Supervivencia DJ 2026', videoSrc: '/videos/djing/guia-supervivencia.mp4' },
+      { type: 'local_video', content: 'Guía de Supervivencia DJ 2026', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/guia-supervivencia.mp4' },
       { type: 'diagram', content: 'Contratos DJ, rider técnico y derechos de autor: marco legal del artista de música electrónica', imageUrl: 'https://img.youtube.com/vi/JGqx0hq48xs/maxresdefault.jpg' },
       { type: 'text', content: 'La inmersión en la élite comercial del DJ no escapa a la rigidez de las estructuras legales. Un artista moderno opera invariablemente sobre el tejido de la Propiedad Intelectual, los contratos mercantiles y la inminente frontera regulatoria de los modelos de IA generativa musical en 2026.' },
       { type: 'heading', content: 'El Contrato de Actuación: Anatomía Profesional' },
@@ -1016,7 +1016,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'La Raíz Jamaicana: Los Sound Systems' },
       { type: 'diagram', content: 'Génesis del turntablismo: del sound system jamaicano al instrumento musical', imageUrl: '' },
       { type: 'text', content: 'El turntablismo moderno no nació en el Bronx: nació en Jamaica. A finales de los años 50, los sound systems jamaicanos eran competiciones de audio en espacios abiertos donde operadores rivalizaban por tener el equipo más potente, los discos más exclusivos y la presentación más cautivadora. DJ Kool Herc —nacido en Kingston, Jamaica— trajo esta cultura al Bronx cuando su familia emigró en 1967. Sin los sound systems jamaicanos, no existe el Hip Hop.' },
-      { type: 'local_video', content: 'Ritmo a la Revolución', videoSrc: '/videos/djing/ritmo-revolucion.mp4' },
+      { type: 'local_video', content: 'Ritmo a la Revolución', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/ritmo-revolucion.mp4' },
       { type: 'heading', content: 'La Técnica Merry-Go-Round (1973)' },
       { type: 'text', content: 'El 11 de agosto de 1973, en 1520 Sedgwick Avenue, Bronx, Kool Herc celebró una fiesta de regreso a clases donde ejecutó por primera vez la técnica que cambiaría la música para siempre. Herc observó que los bailarines enloquecían durante los "breaks" instrumentales de los discos de funk —los momentos donde la batería y la percusión dominaban sin voces ni melodía. Usando dos copias idénticas del mismo disco, extendió ese break indefinidamente alternando entre los dos platos mediante backspins. Esto se llamó el Merry-Go-Round.' },
       { type: 'list', content: 'Los tres descubrimientos fundacionales de 1973-1977:', items: [
@@ -1061,7 +1061,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'La Neurología del Movimiento Complejo' },
       { type: 'diagram', content: 'Kinestesia y neuromotricidad: biomécanica de la mano del disco y el fader', imageUrl: '' },
       { type: 'text', content: 'Cada técnica de scratch que dominas no es solo "destreza manual": es una red neuronal codificada en tu corteza motora. El cerebro aprende movimientos complejos mediante un proceso en tres fases: fase cognitiva (pensar en cada movimiento conscientemente), fase asociativa (reducir errores, automatizar partes) y fase autónoma (ejecución sin pensamiento consciente, memoria muscular real). El objetivo de toda práctica es mover los movimientos de la fase cognitiva a la autónoma.' },
-      { type: 'local_video', content: 'La Kinestesia del Plato', videoSrc: '/videos/djing/kinestesia-plato.mp4' },
+      { type: 'local_video', content: 'La Kinestesia del Plato', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/kinestesia-plato.mp4' },
       { type: 'heading', content: 'Biomecánica de la Mano del Disco' },
       { type: 'text', content: 'El error pedagógico más común en el turntablismo es usar las articulaciones grandes (hombro, codo) para mover el disco. La investigación biomecánica indica que casi toda la rotación controlada debe originarse en las falanges de los dedos y la articulación de la muñeca. Esto reduce la latencia inercial del peso del brazo y permite respuesta acústica inmediata y quirúrgica.' },
       { type: 'list', content: 'Configuración óptima de la mano del disco:', items: [
@@ -1169,7 +1169,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'El EQ como Instrumento, No como Corrector' },
       { type: 'diagram', content: 'Sound Design y EQ creativo: kill switches, sweeps y espacio sonoro', imageUrl: '' },
       { type: 'text', content: 'La mayoría de los DJs usan el EQ para corregir problemas de mezcla: bajar los bajos del track entrante para evitar conflictos. Eso es corrección. El turntablista avanzado usa el EQ de forma opuesta: como herramienta expresiva activa que esculpe el espacio sonoro en tiempo real, crea tensión dramática antes de drops y transforma la textura de dos canciones en algo que ninguna de las dos tiene por separado.' },
-      { type: 'local_video', content: 'El Arma Secreta del DJ: EQ', videoSrc: '/videos/djing/eq-arma-secreta.mp4' },
+      { type: 'local_video', content: 'El Arma Secreta del DJ: EQ', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/eq-arma-secreta.mp4' },
       { type: 'heading', content: 'Anatomía del EQ en la Mezcladora de Battle' },
       { type: 'list', content: 'Las tres bandas fundamentales y su función expresiva:', items: [
         'HIGH (Altos / Agudos, 5-20 kHz): Platillos, hi-hats, presencia vocal, brillo. Killing los altos: el track suena "debajo del agua". Abrir los altos bruscamente en el drop: explosión de brillo.',

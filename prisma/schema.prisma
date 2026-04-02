@@ -238,8 +238,8 @@ model GraffitiPiece {
   userId       String
   user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   title        String
-  imageData    String          // Base64 encoded image data
-  thumbnail    String?         // Smaller base64 for gallery view
+  imageUrl     String?         // Supabase Storage public URL (full resolution)
+  thumbnailUrl String?         // Supabase Storage public URL (400px thumbnail)
   style        String          @default("piece") // tag, throwup, piece, wildstyle, character
   challenge    String?         // Challenge ID if part of weekly challenge
   likes        GraffitiLike[]

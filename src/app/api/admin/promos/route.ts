@@ -56,6 +56,7 @@ export async function POST(req: Request) {
   const body = await req.json()
   const count = typeof body.count === 'number' ? body.count : 10
   const batch = typeof body.batch === 'string' && body.batch.trim() ? body.batch.trim() : 'manual'
+  const isArtist = body.isArtist === true
 
   if (!Number.isInteger(count) || count < PROMO_COUNT_MIN || count > PROMO_COUNT_MAX) {
     return NextResponse.json(
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
     )
   }
 
-  const codes = Array.from({ length: count }, () => ({ code: generateCode(), batch }))
+  const codes = Array.from({ length: count }, () => ({ code: generateCode(), batch, isArtist }))
 
   const created = await prisma.promoCode.createMany({ data: codes, skipDuplicates: true })
 

@@ -15,6 +15,7 @@ jest.mock('@/lib/prisma', () => ({
     user: { findUnique: jest.fn() },
     userProgress: { create: jest.fn(), update: jest.fn() },
     exerciseCompletion: { findUnique: jest.fn(), create: jest.fn(), update: jest.fn() },
+    rateLimit: { findUnique: jest.fn(), upsert: jest.fn() },
   },
 }))
 

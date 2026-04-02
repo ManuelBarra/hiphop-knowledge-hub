@@ -24,7 +24,6 @@ import {
   DISTANCE_STEP,
 } from '@/lib/spray-engine';
 import type { GraffitiBackground } from '@/types';
-import { GraffitiAudio } from '@/lib/graffiti-audio';
 
 type GraffitiStyle = 'tag' | 'throwup' | 'piece' | 'wildstyle' | 'character';
 type Step = 'select-background' | 'draw';
@@ -65,15 +64,8 @@ function GraffitiCreateContent() {
   // Gradient state
   const [gradientColor, setGradientColor] = useState<string | undefined>(undefined);
 
-  // Drip + audio state
+  // Drip state
   const [dripEnabled, setDripEnabled] = useState(false);
-  const [audioMuted, setAudioMuted] = useState(false);
-  const audioRef = useRef<GraffitiAudio | null>(null);
-
-  const ensureAudio = useCallback((): GraffitiAudio => {
-    if (!audioRef.current) audioRef.current = new GraffitiAudio();
-    return audioRef.current;
-  }, []);
 
   // UI state
   const [canUndo, setCanUndo] = useState(false);
@@ -213,16 +205,6 @@ function GraffitiCreateContent() {
         return;
       }
 
-      if (key === 'm' && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        setAudioMuted(prev => {
-          const next = !prev;
-          audioRef.current?.setMuted(next);
-          return next;
-        });
-        return;
-      }
-
       if (key === '?' || (e.shiftKey && key === '/')) {
         e.preventDefault();
         setShowShortcuts(true);
@@ -339,30 +321,37 @@ function GraffitiCreateContent() {
     setSaveError(null);
 
     try {
-      // Generar thumbnail comprimido (400px wide, JPEG ~70%)
+      // 1. Generar thumbnail comprimido (400px wide, JPEG 70%)
       const thumbnail = await generateThumbnail(imageData);
 
+      // 2. Subir imágenes a Supabase Storage
+      const uploadRes = await fetch('/api/graffiti/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageData, thumbnail }),
+      });
+
+      const uploadData = await uploadRes.json();
+      if (!uploadRes.ok) throw new Error(uploadData.error || 'Error al subir la imagen');
+
+      // 3. Guardar pieza con las URLs de Storage
       const response = await fetch('/api/graffiti', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: pieceTitle.trim(),
-          imageData,
-          thumbnail,
+          imageUrl: uploadData.imageUrl,
+          thumbnailUrl: uploadData.thumbnailUrl,
           style: pieceStyle,
           challenge: challenge || null,
         }),
       });
 
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Error al guardar');
-      }
+      if (!response.ok) throw new Error(data.error || 'Error al guardar');
 
       setSaveSuccess(true);
 
-      // Redirect to gallery after short delay
       setTimeout(() => {
         router.push('/graffiti');
       }, 1500);
@@ -467,12 +456,6 @@ function GraffitiCreateContent() {
         onBlendModeChange={setBlendMode}
         dripEnabled={dripEnabled}
         onToggleDrip={() => setDripEnabled(prev => !prev)}
-        audioMuted={audioMuted}
-        onToggleAudio={() => {
-          const next = !audioMuted;
-          setAudioMuted(next);
-          audioRef.current?.setMuted(next);
-        }}
       />
 
       {/* Error Toast */}
@@ -532,12 +515,6 @@ function GraffitiCreateContent() {
               onColorPicked={(hex) => {
                 setSelectedColor(hex);
                 setActiveTool('spray');
-              }}
-              onDrawStart={() => {
-                if (!audioMuted) ensureAudio().startSpray(distance);
-              }}
-              onDrawEnd={() => {
-                audioRef.current?.stopSpray();
               }}
             />
           </div>

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs";
 
 const nextConfig: NextConfig = {
   // Optimize for production
@@ -23,7 +24,7 @@ const nextConfig: NextConfig = {
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' https://fonts.gstatic.com",
             "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://lh3.googleusercontent.com https://images.unsplash.com https://*.supabase.co",
-            "media-src 'self' blob:",
+            "media-src 'self' blob: https://*.supabase.co",
             "frame-src 'self' https://www.youtube-nocookie.com https://js.stripe.com https://hooks.stripe.com",
             "connect-src 'self' https://*.supabase.co https://api.stripe.com https://js.stripe.com wss://*.supabase.co",
             "worker-src 'self' blob:",
@@ -76,4 +77,25 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  // Sentry organization and project (set in Sentry dashboard)
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+
+  // Auth token for source map upload (CI only)
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+
+  // Upload source maps to Sentry in production builds
+  silent: true,
+
+  // Skip source map upload in local dev (only upload in CI/production)
+  sourcemaps: {
+    disable: process.env.NODE_ENV !== 'production',
+  },
+
+  // Tree-shake Sentry logger statements and annotate React components
+  webpack: {
+    treeshake: { removeDebugLogging: true },
+    reactComponentAnnotation: { enabled: true },
+  },
+});

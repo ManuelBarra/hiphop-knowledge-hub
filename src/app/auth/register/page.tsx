@@ -26,7 +26,9 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
-  const [emailExists, setEmailExists] = useState(false)
+  const [conflictCode, setConflictCode] = useState<'exists' | 'unverified' | 'oauth_account' | null>(null)
+  const [resendLoading, setResendLoading] = useState(false)
+  const [resendSent, setResendSent] = useState(false)
   const [registered, setRegistered] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
 
@@ -48,7 +50,7 @@ export default function RegisterPage() {
     }
 
     setIsLoading(true)
-    setEmailExists(false)
+    setConflictCode(null)
 
     try {
       const response = await fetch('/api/auth/register', {
@@ -61,7 +63,7 @@ export default function RegisterPage() {
 
       if (!response.ok) {
         if (response.status === 409) {
-          setEmailExists(true)
+          setConflictCode(data.code ?? 'exists')
           return
         }
         throw new Error(data.error || 'Error al crear la cuenta')
@@ -72,6 +74,20 @@ export default function RegisterPage() {
       setError(err instanceof Error ? err.message : 'Ocurrió un error. Inténtalo de nuevo.')
     } finally {
       setIsLoading(false)
+    }
+  }
+
+  const handleResendVerification = async () => {
+    setResendLoading(true)
+    try {
+      await fetch('/api/auth/resend-verification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      setResendSent(true)
+    } finally {
+      setResendLoading(false)
     }
   }
 
@@ -266,17 +282,44 @@ export default function RegisterPage() {
               )}
             </div>
 
-            {emailExists && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-[var(--feedback-error)] text-sm font-light text-center"
-              >
+            {conflictCode === 'exists' && (
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[var(--feedback-error)] text-sm font-light text-center">
                 Este email ya tiene una cuenta.{' '}
-                <Link href="/auth/login" className="underline hover:opacity-80">
-                  Inicia sesión aquí
-                </Link>
+                <Link href="/auth/login" className="underline hover:opacity-80">Inicia sesión aquí</Link>
               </motion.p>
+            )}
+
+            {conflictCode === 'oauth_account' && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-light text-center space-y-2">
+                <p className="text-[var(--feedback-error)]">Esta cuenta fue creada con Google.</p>
+                <button
+                  type="button"
+                  onClick={handleGoogleRegister}
+                  className="text-[var(--accent)] underline hover:opacity-80"
+                >
+                  Continuar con Google
+                </button>
+              </motion.div>
+            )}
+
+            {conflictCode === 'unverified' && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-light text-center space-y-2">
+                {resendSent ? (
+                  <p className="text-green-400">Email de verificación reenviado. Revisa tu bandeja.</p>
+                ) : (
+                  <>
+                    <p className="text-[var(--feedback-error)]">Esta cuenta aún no está verificada.</p>
+                    <button
+                      type="button"
+                      onClick={handleResendVerification}
+                      disabled={resendLoading}
+                      className="text-[var(--accent)] underline hover:opacity-80 disabled:opacity-50"
+                    >
+                      {resendLoading ? 'Enviando...' : 'Reenviar email de verificación'}
+                    </button>
+                  </>
+                )}
+              </motion.div>
             )}
 
             {error && (

@@ -12,10 +12,17 @@ function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get('callbackUrl') ?? '/doforlove'
+  const urlError = searchParams.get('error')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(
+    urlError === 'use_credentials'
+      ? 'Esta cuenta usa email y contraseña. Inicia sesión con tus datos.'
+      : urlError === 'OAuthAccountNotLinked'
+      ? 'Este email ya tiene una cuenta. Inicia sesión con tu contraseña.'
+      : ''
+  )
 
   const handleCredentialsLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -30,13 +37,26 @@ function LoginForm() {
       })
 
       if (result?.error) {
-        setError('Error al iniciar sesion. Verifica tus credenciales.')
+        if (result.error === 'email_not_verified') {
+          setError('Debes verificar tu email antes de entrar. Revisa tu bandeja de entrada.')
+        } else if (result.error === 'use_google') {
+          setError('Esta cuenta fue creada con Google. Usa el botón "Continuar con Google".')
+        } else {
+          setError('Email o contraseña incorrectos.')
+        }
       } else {
         router.push(callbackUrl)
         router.refresh()
       }
-    } catch {
-      setError('Ocurrio un error. Intenta de nuevo.')
+    } catch (err) {
+      const message = err instanceof Error ? err.message : ''
+      if (message.includes('email_not_verified')) {
+        setError('Debes verificar tu email antes de entrar. Revisa tu bandeja de entrada.')
+      } else if (message.includes('use_google')) {
+        setError('Esta cuenta fue creada con Google. Usa el botón "Continuar con Google".')
+      } else {
+        setError('Ocurrió un error. Intenta de nuevo.')
+      }
     } finally {
       setIsLoading(false)
     }

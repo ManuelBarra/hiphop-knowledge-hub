@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
     const formattedPieces = pieces.map(piece => ({
       id: piece.id,
       title: piece.title,
-      thumbnail: piece.thumbnail || piece.imageData,
+      thumbnail: piece.thumbnailUrl || piece.imageUrl,
       style: piece.style,
       isHot: piece.isHot,
       likesCount: piece._count.likes,
@@ -121,49 +121,31 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { title, imageData, thumbnail: clientThumbnail, style, challenge } = body
+    const { title, imageUrl, thumbnailUrl, style, challenge } = body
 
-    if (!title || !imageData) {
+    if (!title || !imageUrl) {
       return NextResponse.json(
         { error: 'Titulo e imagen son requeridos' },
         { status: 400 }
       )
     }
 
-    // Validate image data (should be base64)
-    if (!imageData.startsWith('data:image/')) {
-      return NextResponse.json(
-        { error: 'Formato de imagen invalido' },
-        { status: 400 }
-      )
+    // Validate URLs (must be from our Supabase project)
+    const supabaseHost = process.env.SUPABASE_URL
+      ? new URL(process.env.SUPABASE_URL).hostname
+      : null
+
+    if (supabaseHost && !imageUrl.includes(supabaseHost)) {
+      return NextResponse.json({ error: 'URL de imagen inválida' }, { status: 400 })
     }
-
-    // Validate image size (max 5MB)
-    const MAX_SIZE_MB = 5
-    const MAX_SIZE_BYTES = MAX_SIZE_MB * 1024 * 1024
-    const base64Data = imageData.split(',')[1] || ''
-    const sizeInBytes = Math.ceil((base64Data.length * 3) / 4)
-
-    if (sizeInBytes > MAX_SIZE_BYTES) {
-      return NextResponse.json(
-        { error: `La imagen es demasiado grande. Maximo ${MAX_SIZE_MB}MB` },
-        { status: 400 }
-      )
-    }
-
-    // Usar el thumbnail comprimido generado en cliente (400px JPEG ~90% menor)
-    // Si no viene del cliente, fallback a la imagen completa
-    const thumbnail = (
-      typeof clientThumbnail === 'string' && clientThumbnail.startsWith('data:image/')
-    ) ? clientThumbnail : imageData
 
     // Create the piece
     const piece = await prisma.graffitiPiece.create({
       data: {
         userId: session.user.id,
         title,
-        imageData,
-        thumbnail,
+        imageUrl,
+        thumbnailUrl: thumbnailUrl || null,
         style: style || 'piece',
         challenge: challenge || null,
       },

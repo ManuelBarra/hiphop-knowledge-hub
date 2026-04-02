@@ -17,8 +17,6 @@ import {
   Drop,
   Minus,
   Eyedropper,
-  SpeakerSimpleHigh,
-  SpeakerSimpleSlash,
 } from '@phosphor-icons/react';
 import type { ToolType } from '@/components/graffiti/SprayCanvas';
 
@@ -58,8 +56,6 @@ interface CanvasToolbarProps {
   onBlendModeChange: (mode: GlobalCompositeOperation) => void;
   dripEnabled: boolean;
   onToggleDrip: () => void;
-  audioMuted: boolean;
-  onToggleAudio: () => void;
   className?: string;
 }
 
@@ -89,8 +85,6 @@ export default function CanvasToolbar({
   onBlendModeChange,
   dripEnabled,
   onToggleDrip,
-  audioMuted,
-  onToggleAudio,
   className = '',
 }: CanvasToolbarProps) {
   return (
@@ -189,12 +183,6 @@ export default function CanvasToolbar({
 
         <ToolButton icon={GridFour} onClick={onToggleGrid} active={showGrid} tooltip="Cuadricula (G)" />
         <ToolButton icon={Keyboard} onClick={onShowShortcuts} tooltip="Atajos" />
-        <ToolButton
-          icon={audioMuted ? SpeakerSimpleSlash : SpeakerSimpleHigh}
-          onClick={onToggleAudio}
-          active={!audioMuted}
-          tooltip={audioMuted ? 'Activar audio (M)' : 'Silenciar (M)'}
-        />
 
         <div className="w-px h-6 bg-[var(--surface-elevated)] mx-1" aria-hidden="true" />
 
@@ -290,7 +278,6 @@ export function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps) {
     { key: 'L',          action: 'Línea recta' },
     { key: 'I',          action: 'Cuentagotas' },
     { key: 'D',          action: 'Toggle goteo' },
-    { key: 'M',          action: 'Toggle audio' },
     { key: 'A',          action: 'Acercar (zoom in)' },
     { key: 'Z',          action: 'Alejar (zoom out)' },
     { key: 'Ctrl+Scroll', action: 'Zoom al cursor' },
