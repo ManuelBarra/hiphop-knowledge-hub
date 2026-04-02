@@ -5,6 +5,7 @@ import Credentials from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
 import { rateLimiters, getClientIdentifier } from './rate-limit'
+import { authConfig } from '@/auth.config'
 import type { Provider } from 'next-auth/providers'
 
 const SALT_ROUNDS = 12
@@ -96,13 +97,11 @@ providers.push(
 )
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  ...authConfig,
   adapter: PrismaAdapter(prisma),
   providers,
   session: {
     strategy: 'jwt',
-  },
-  pages: {
-    signIn: '/auth/login',
   },
   // Trust the host header from Vercel
   trustHost: true,
