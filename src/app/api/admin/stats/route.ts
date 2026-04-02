@@ -77,8 +77,8 @@ export async function GET() {
         totalUsers,
         verifiedUsers,
         verificationRate: totalUsers > 0 ? Math.round((verifiedUsers / totalUsers) * 100) : 0,
-        activePremiumUsers,
-        estimatedRevenue: estimatedRevenue.toFixed(2)
+        activeSubscriptions: activePremiumUsers,
+        monthlyRevenue: estimatedRevenue.toFixed(2)
       },
       growth: {
         today: newUsersToday,

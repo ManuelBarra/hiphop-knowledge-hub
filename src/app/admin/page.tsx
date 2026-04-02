@@ -70,9 +70,13 @@ export default function AdminOverview() {
     try {
       const res = await fetch('/api/admin/stats')
       const data = await res.json()
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Failed to load stats')
+      }
       setStats(data)
     } catch (error) {
       console.error('Error loading stats:', error)
+      setStats(null) // Ensures the UI shows "Error cargando datos" instead of crashing
     } finally {
       setLoading(false)
     }
