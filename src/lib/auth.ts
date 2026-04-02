@@ -75,6 +75,11 @@ providers.push(
         return null
       }
 
+      const artistProfile = await prisma.artist.findUnique({
+        where: { userId: user.id },
+        select: { id: true },
+      })
+
       return {
         id: user.id,
         email: user.email,
@@ -82,6 +87,7 @@ providers.push(
         image: user.image,
         role: user.role,
         isPremium: user.isPremium,
+        isArtist: !!artistProfile,
       }
     },
   })
@@ -105,18 +111,26 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.id = user.id ?? ''
         token.role = (user as { role?: string }).role ?? 'user'
         token.isPremium = (user as { isPremium?: boolean }).isPremium ?? false
+        token.isArtist = (user as { isArtist?: boolean }).isArtist ?? false
         token.premiumCheckedAt = Date.now()
       }
 
-      // Refresh isPremium from DB every 15 minutes so Stripe webhooks propagate
+      // Refresh isPremium and isArtist from DB every 15 minutes
       const FIFTEEN_MINUTES = 15 * 60 * 1000
       if (token.id && Date.now() - (token.premiumCheckedAt ?? 0) > FIFTEEN_MINUTES) {
-        const dbUser = await prisma.user.findUnique({
-          where: { id: token.id },
-          select: { isPremium: true },
-        })
+        const [dbUser, artistProfile] = await Promise.all([
+          prisma.user.findUnique({
+            where: { id: token.id },
+            select: { isPremium: true },
+          }),
+          prisma.artist.findUnique({
+            where: { userId: token.id },
+            select: { id: true },
+          }),
+        ])
         if (dbUser) {
           token.isPremium = dbUser.isPremium
+          token.isArtist = !!artistProfile
           token.premiumCheckedAt = Date.now()
         }
       }
@@ -128,6 +142,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.id = token.id
         session.user.role = token.role ?? 'user'
         session.user.isPremium = token.isPremium ?? false
+        session.user.isArtist = token.isArtist ?? false
       }
       return session
     },

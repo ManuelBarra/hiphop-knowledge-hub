@@ -3,7 +3,9 @@
  */
 
 /** Calculates new global streak based on last activity date */
-export function calcNewStreak(currentStreak: number, lastActivity: Date): number {
+export function calcNewStreak(currentStreak: number, lastActivity: Date | null): number {
+  if (!lastActivity) return 1 // first activity ever
+
   const now = new Date()
   const diffMs = now.getTime() - lastActivity.getTime()
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))

@@ -9,6 +9,7 @@ import TrialBanner from "@/components/ui/TrialBanner";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
+import CookieConsent from "@/components/ui/CookieConsent";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -132,6 +133,7 @@ export default function RootLayout({
                 </div>
               </div>
             </footer>
+              <CookieConsent />
             </ToastProvider>
           </ThemeProvider>
         </SessionProvider>

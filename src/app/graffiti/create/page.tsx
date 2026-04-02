@@ -303,6 +303,26 @@ function GraffitiCreateContent() {
     setSaveError(null);
   };
 
+  /** Genera un thumbnail comprimido (400px wide, JPEG 70%) a partir de un data URL */
+  const generateThumbnail = (dataUrl: string, maxWidth = 400): Promise<string> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const ratio = maxWidth / img.width;
+        const thumbW = maxWidth;
+        const thumbH = Math.round(img.height * ratio);
+        const canvas = document.createElement('canvas');
+        canvas.width = thumbW;
+        canvas.height = thumbH;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0, thumbW, thumbH);
+        resolve(canvas.toDataURL('image/jpeg', 0.7));
+      };
+      img.onerror = () => resolve(dataUrl); // fallback a la imagen original
+      img.src = dataUrl;
+    });
+  };
+
   const handleSaveToGallery = async () => {
     if (!pieceTitle.trim()) {
       setSaveError('Ingresa un titulo para tu pieza');
@@ -319,12 +339,16 @@ function GraffitiCreateContent() {
     setSaveError(null);
 
     try {
+      // Generar thumbnail comprimido (400px wide, JPEG ~70%)
+      const thumbnail = await generateThumbnail(imageData);
+
       const response = await fetch('/api/graffiti', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: pieceTitle.trim(),
           imageData,
+          thumbnail,
           style: pieceStyle,
           challenge: challenge || null,
         }),

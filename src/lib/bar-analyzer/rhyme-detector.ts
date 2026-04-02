@@ -1,9 +1,17 @@
 // ════════════════════════════════════════════════════════════════
 // Rhyme Detector — 4-level graduated classifier
 // Detects: consonante, asonante, atenuada, simulada
+// Hip hop specialization: multi-syllable + internal rhymes on ALL lines
 // ════════════════════════════════════════════════════════════════
 
-import type { RhymeMatch, RhymeQuality, RhymeScheme, AnalyzerSettings, VerseAnalysis } from './types'
+import type {
+  RhymeMatch,
+  RhymeQuality,
+  RhymeScheme,
+  AnalyzerSettings,
+  VerseAnalysis,
+  InternalRhyme,
+} from './types'
 import { analyzeSyllables } from './syllable-engine'
 import { extractPhonemePattern, comparePatterns } from './phonetic-engine'
 
@@ -18,8 +26,26 @@ function getLineRhymeWord(line: string): string {
 }
 
 /**
- * Detect all rhyme matches across verses
- * Uses a sliding window of size K to compare each verse against previous ones
+ * Score how many phonetic characters match as suffix between two patterns.
+ * More matching suffix chars = more syllables rhyme (multi-syllable).
+ */
+function calcMultiSyllableScore(patternA: string, patternB: string): number {
+  if (!patternA || !patternB) return 0
+  const a = patternA.toLowerCase()
+  const b = patternB.toLowerCase()
+  if (a === b) return Math.max(a.length, 1)
+  let count = 0
+  const maxLen = Math.min(a.length, b.length)
+  for (let i = 0; i < maxLen; i++) {
+    if (a[a.length - 1 - i] === b[b.length - 1 - i]) count++
+    else break
+  }
+  return count
+}
+
+/**
+ * Detect all rhyme matches across verses.
+ * Uses a sliding window of size K to compare each verse against previous ones.
  */
 export function detectRhymes(
   verses: VerseAnalysis[],
@@ -48,9 +74,8 @@ export function detectRhymes(
     const current = patterns[i]
     if (!current) continue
 
-    let bestMatch: { quality: RhymeQuality; j: number } | null = null
+    let bestMatch: { quality: RhymeQuality; j: number; multiScore: number } | null = null
 
-    // Look back K verses
     const start = Math.max(0, i - K)
     for (let j = start; j < i; j++) {
       const prev = patterns[j]
@@ -58,9 +83,16 @@ export function detectRhymes(
 
       const quality = comparePatterns(current.pattern, prev.pattern)
       if (quality) {
-        // Prefer higher quality matches
-        if (!bestMatch || qualityRank(quality) > qualityRank(bestMatch.quality)) {
-          bestMatch = { quality, j }
+        const multiScore = calcMultiSyllableScore(
+          current.pattern.consonant,
+          prev.pattern.consonant,
+        )
+        if (
+          !bestMatch ||
+          qualityRank(quality) > qualityRank(bestMatch.quality) ||
+          (qualityRank(quality) === qualityRank(bestMatch.quality) && multiScore > bestMatch.multiScore)
+        ) {
+          bestMatch = { quality, j, multiScore }
         }
       }
     }
@@ -68,7 +100,6 @@ export function detectRhymes(
     if (bestMatch) {
       const prevPattern = patterns[bestMatch.j]!
 
-      // Determine cluster: use existing cluster of matched line, or create new
       let clusterId = lineToCluster.get(bestMatch.j)
       if (!clusterId) {
         clusterId = `cluster_${clusterCounter++}`
@@ -93,26 +124,7 @@ export function detectRhymes(
           prevPattern.pattern.assonant.length,
         ),
         clusterId,
-      })
-    }
-  }
-
-  // Also detect internal rhymes within each verse
-  for (let i = 0; i < verses.length; i++) {
-    if (lineToCluster.has(i)) continue // already has end-rhyme
-    const internalMatch = detectInternalRhyme(verses[i].text, settings)
-    if (internalMatch) {
-      const clusterId = `internal_${clusterCounter++}`
-      clusters.set(clusterId, [i])
-      lineToCluster.set(i, clusterId)
-      matches.push({
-        quality: internalMatch.quality,
-        lineA: i,
-        lineB: i,
-        endA: internalMatch.wordA,
-        endB: internalMatch.wordB,
-        syllableLength: 1,
-        clusterId,
+        multiSyllableScore: bestMatch.multiScore,
       })
     }
   }
@@ -129,34 +141,68 @@ function qualityRank(q: RhymeQuality): number {
   }
 }
 
+// Common Spanish function words to skip for internal rhyme detection
+const STOP_WORDS = new Set([
+  'de', 'la', 'el', 'en', 'un', 'y', 'a', 'o', 'los', 'las', 'lo',
+  'me', 'te', 'se', 'su', 'mi', 'tu', 'le', 'nos', 'por', 'para',
+  'con', 'sin', 'pero', 'que', 'del', 'al',
+])
+
 /**
- * Detect internal rhymes within a single verse
+ * Detect internal rhymes within a single verse.
+ * Hip hop specialization: runs on ALL lines, detects mid-verse rhymes,
+ * and flags multi-syllable internal rhymes (isMulti: true when ≥2 chars match).
  */
-function detectInternalRhyme(
+export function detectInternalRhymes(
   text: string,
   settings: AnalyzerSettings,
-): { quality: RhymeQuality; wordA: string; wordB: string } | null {
-  const words = text.trim().split(/\s+/).filter(Boolean)
-  if (words.length < 4) return null
+): InternalRhyme[] {
+  const rawWords = text.trim().split(/\s+/).filter(Boolean)
+  if (rawWords.length < 4) return []
 
-  const cleanWords = words.map((w) => w.toLowerCase().replace(/[^a-záéíóúüñ]/g, '')).filter(Boolean)
+  const cleanWords = rawWords.map((w) =>
+    w.toLowerCase().replace(/[^a-záéíóúüñ]/g, ''),
+  )
+
+  const isCandidate = (w: string) => w.length >= 3 && !STOP_WORDS.has(w)
+
+  const results: InternalRhyme[] = []
+  const usedIndices = new Set<number>()
 
   for (let a = 0; a < cleanWords.length - 2; a++) {
+    if (!isCandidate(cleanWords[a])) continue
+    if (usedIndices.has(a)) continue
+
     const infoA = analyzeSyllables(cleanWords[a])
     const patternA = extractPhonemePattern(cleanWords[a], infoA.tonicVowelIndex, settings)
 
     for (let b = a + 2; b < cleanWords.length; b++) {
+      if (!isCandidate(cleanWords[b])) continue
+      if (cleanWords[a] === cleanWords[b]) continue
+      if (usedIndices.has(b)) continue
+
       const infoB = analyzeSyllables(cleanWords[b])
       const patternB = extractPhonemePattern(cleanWords[b], infoB.tonicVowelIndex, settings)
 
       const quality = comparePatterns(patternA, patternB)
-      if (quality && (quality === 'consonante' || quality === 'asonante')) {
-        return { quality, wordA: cleanWords[a], wordB: cleanWords[b] }
+      if (quality && quality !== 'simulada') {
+        const multiScore = calcMultiSyllableScore(patternA.consonant, patternB.consonant)
+        results.push({
+          wordIndexA: a,
+          wordIndexB: b,
+          wordA: cleanWords[a],
+          wordB: cleanWords[b],
+          quality,
+          isMulti: multiScore >= 2,
+        })
+        usedIndices.add(a)
+        usedIndices.add(b)
+        break
       }
     }
   }
 
-  return null
+  return results
 }
 
 /**
@@ -176,7 +222,6 @@ export function determineScheme(
     }
   }
 
-  // Assign letter labels
   const clusterToLetter = new Map<string, string>()
   let nextLetter = 'A'
 
@@ -190,7 +235,6 @@ export function determineScheme(
     labels[i] = clusterToLetter.get(cid)!
   }
 
-  // Detect pattern from first 4 lines
   const n = Math.min(4, verses.length)
   const pattern = labels.slice(0, n).join('')
 
@@ -200,7 +244,6 @@ export function determineScheme(
   else if (pattern === 'ABBA') scheme = 'ABBA'
   else if (/^A{3,4}$/.test(pattern)) scheme = 'AAAA'
   else {
-    // Count unique rhyming groups
     const rhymingLines = [...lineToCluster.keys()].length
     if (rhymingLines > verses.length * 0.4) scheme = 'mixed'
   }

@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 // GET - Obtener leaderboard
 export async function GET(request: NextRequest) {
   try {
+    // Rate limiting - 30 por minuto (anti-scraping)
+    const identifier = getClientIdentifier(request)
+    const rl = await rateLimiters.leaderboard.check(`leaderboard:${identifier}`)
+    if (!rl.success) {
+      return rateLimitResponse(rl)
+    }
+
     const { searchParams } = new URL(request.url)
     const branchId = searchParams.get('branch')
     const limit = parseInt(searchParams.get('limit') || '10')
@@ -88,6 +96,9 @@ export async function GET(request: NextRequest) {
     )
   } catch (error) {
     console.error('Error fetching leaderboard:', error)
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'No se pudo cargar el leaderboard. Intenta de nuevo.', code: 'LEADERBOARD_FETCH_FAILED' },
+      { status: 500 }
+    )
   }
 }

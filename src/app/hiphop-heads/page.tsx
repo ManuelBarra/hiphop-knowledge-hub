@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -19,9 +19,10 @@ import {
   X,
   CaretRight,
   MapPin,
+  SpinnerGap,
 } from '@phosphor-icons/react'
 import { jomorEase } from '@/lib/motion'
-import { FEATURED_ARTISTS, BRANCH_LABELS, getArtistsByBranch } from '@/data/artists'
+import { FEATURED_ARTISTS, BRANCH_LABELS } from '@/data/artists'
 import type { Artist } from '@/types'
 import PageHeader from '@/components/PageHeader'
 
@@ -205,8 +206,8 @@ function ArtistCard({ artist, index, onClick }: {
 // ARTIST MODAL
 // ────────────────────────────────────────────────────
 
-function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void }) {
-  const gradient = AVATAR_GRADIENTS[FEATURED_ARTISTS.indexOf(artist) % AVATAR_GRADIENTS.length]
+function ArtistModal({ artist, index, onClose }: { artist: Artist; index: number; onClose: () => void }) {
+  const gradient = AVATAR_GRADIENTS[index % AVATAR_GRADIENTS.length]
   const initial = artist.stageName[0].toUpperCase()
 
   return (
@@ -241,7 +242,6 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
             <X size={16} />
           </button>
 
-          {/* Avatar initials if no image */}
           {!artist.avatarUrl && (
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-7xl font-extralight text-[var(--content-primary)]/60">{initial}</span>
@@ -250,7 +250,6 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
         </div>
 
         <div className="p-6 -mt-6 relative">
-          {/* Name + verified */}
           <div className="flex items-start justify-between mb-1">
             <h2 className="text-3xl font-extralight text-[var(--content-primary)]">{artist.stageName}</h2>
             {artist.isVerified && (
@@ -268,7 +267,6 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
             </p>
           )}
 
-          {/* Branches */}
           <div className="flex flex-wrap gap-2 mb-6">
             {artist.branches.map((branch) => (
               <span
@@ -280,61 +278,34 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
             ))}
           </div>
 
-          {/* Bio */}
           {artist.bio && (
             <p className="text-sm text-[var(--content-primary)] font-light leading-relaxed mb-6">{artist.bio}</p>
           )}
 
-          {/* Social links */}
           <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[var(--border-default)]">
             {artist.instagram && (
-              <a
-                href={`https://instagram.com/${artist.instagram}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-pink-400 transition-colors"
-              >
+              <a href={`https://instagram.com/${artist.instagram}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-pink-400 transition-colors">
                 <InstagramLogo size={18} />
                 <span className="text-xs">@{artist.instagram}</span>
               </a>
             )}
             {artist.youtube && (
-              <a
-                href={`https://youtube.com/@${artist.youtube}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-red-400 transition-colors"
-              >
+              <a href={`https://youtube.com/@${artist.youtube}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-red-400 transition-colors">
                 <YoutubeLogo size={18} />
               </a>
             )}
             {artist.soundcloud && (
-              <a
-                href={`https://soundcloud.com/${artist.soundcloud}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-orange-400 transition-colors"
-              >
+              <a href={`https://soundcloud.com/${artist.soundcloud}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-orange-400 transition-colors">
                 <SoundcloudLogo size={18} />
               </a>
             )}
             {artist.spotify && (
-              <a
-                href={`https://open.spotify.com/artist/${artist.spotify}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-green-400 transition-colors"
-              >
+              <a href={`https://open.spotify.com/artist/${artist.spotify}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-green-400 transition-colors">
                 <SpotifyLogo size={18} />
               </a>
             )}
             {artist.website && (
-              <a
-                href={artist.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors"
-              >
+              <a href={artist.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors">
                 <Globe size={18} />
               </a>
             )}
@@ -376,9 +347,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                     <div className="flex items-start justify-between">
                       <div>
                         <p className="text-sm text-[var(--content-primary)] font-light">{event.title}</p>
-                        {event.venue && (
-                          <p className="text-xs text-[var(--content-secondary)]">{event.venue}</p>
-                        )}
+                        {event.venue && <p className="text-xs text-[var(--content-secondary)]">{event.venue}</p>}
                         <p className="text-xs text-[var(--content-secondary)]">
                           <MapPin size={10} className="inline mr-1" weight="fill" />
                           {event.city}, {event.country}
@@ -393,12 +362,7 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
                       </span>
                     </div>
                     {event.ticketUrl && (
-                      <a
-                        href={event.ticketUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-block text-xs text-amber-400 hover:text-amber-300 transition-colors"
-                      >
+                      <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-amber-400 hover:text-amber-300 transition-colors">
                         Conseguir entradas →
                       </a>
                     )}
@@ -419,9 +383,28 @@ function ArtistModal({ artist, onClose }: { artist: Artist; onClose: () => void 
 
 export default function HipHopHeadsPage() {
   const [activeFilter, setActiveFilter] = useState('all')
-  const [selectedArtist, setSelectedArtist] = useState<Artist | null>(null)
+  const [selectedArtist, setSelectedArtist] = useState<{ artist: Artist; index: number } | null>(null)
+  const [allArtists, setAllArtists] = useState<Artist[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const artists = getArtistsByBranch(activeFilter)
+  // Fetch from DB, fallback to static data if empty
+  useEffect(() => {
+    fetch('/api/hiphop-heads')
+      .then((r) => r.json())
+      .then((data: Artist[]) => {
+        setAllArtists(data.length > 0 ? data : FEATURED_ARTISTS)
+        setLoading(false)
+      })
+      .catch(() => {
+        setAllArtists(FEATURED_ARTISTS)
+        setLoading(false)
+      })
+  }, [])
+
+  const artists =
+    activeFilter === 'all'
+      ? allArtists
+      : allArtists.filter((a) => a.branches.includes(activeFilter as never))
 
   return (
     <div className="min-h-screen">
@@ -456,20 +439,26 @@ export default function HipHopHeadsPage() {
       {/* Artists Grid */}
       <section className="px-6 lg:px-12 pb-24">
         <div className="max-w-[90rem] mx-auto">
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            <AnimatePresence mode="popLayout">
-              {artists.map((artist, i) => (
-                <ArtistCard
-                  key={artist.id}
-                  artist={artist}
-                  index={i}
-                  onClick={() => setSelectedArtist(artist)}
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          {loading ? (
+            <div className="flex justify-center py-24">
+              <SpinnerGap size={32} className="animate-spin text-[var(--accent)]" />
+            </div>
+          ) : (
+            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <AnimatePresence mode="popLayout">
+                {artists.map((artist, i) => (
+                  <ArtistCard
+                    key={artist.id}
+                    artist={artist}
+                    index={i}
+                    onClick={() => setSelectedArtist({ artist, index: i })}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          )}
 
-          {artists.length === 0 && (
+          {!loading && artists.length === 0 && (
             <div className="py-24 text-center">
               <p className="text-[var(--content-muted)] font-light">
                 Todavía no hay perfiles en esta rama. La escena está creciendo.
@@ -505,7 +494,8 @@ export default function HipHopHeadsPage() {
       <AnimatePresence>
         {selectedArtist && (
           <ArtistModal
-            artist={selectedArtist}
+            artist={selectedArtist.artist}
+            index={selectedArtist.index}
             onClose={() => setSelectedArtist(null)}
           />
         )}

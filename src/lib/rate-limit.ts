@@ -140,6 +140,12 @@ export const rateLimiters = {
   // Likes - 60 por minuto
   likes: rateLimit({ interval: 60_000, limit: 60 }),
 
+  // Comments - 20 por minuto
+  comments: rateLimit({ interval: 60_000, limit: 20 }),
+
+  // Leaderboard - 30 por minuto (anti-scraping)
+  leaderboard: rateLimit({ interval: 60_000, limit: 30 }),
+
   // AI Feedback (free users) - 3 análisis cada 24 h
   aiFeedbackFree: rateLimit({ interval: 24 * 60 * 60 * 1000, limit: 3 }),
 }

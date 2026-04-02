@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 // POST - Toggle like on a piece
 export async function POST(
@@ -15,6 +16,13 @@ export async function POST(
         { error: 'Debes iniciar sesion para dar like' },
         { status: 401 }
       )
+    }
+
+    // Rate limiting - 60 likes por minuto
+    const identifier = getClientIdentifier(request, session.user.id)
+    const rl = await rateLimiters.likes.check(`likes:${identifier}`)
+    if (!rl.success) {
+      return rateLimitResponse(rl)
     }
 
     const { id: pieceId } = await params

@@ -57,13 +57,9 @@ const NAV: NavEntry[] = [
         { href: '/tools/bar-counter', label: 'Cereal Bars' },
         { href: '/tools/freestyle',   label: 'Freestyle Trainer' },
         { href: '/tools/machines',    label: 'Máquinas' },
+        { href: '/graffiti',          label: 'Graffiti Canvas' },
       ],
     },
-  },
-  {
-    type: 'link',
-    href: '/graffiti',
-    label: 'Graffiti',
   },
   {
     type: 'group',

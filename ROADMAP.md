@@ -15,8 +15,7 @@
 
 
 
-### 2.3 Flow Analyzer (Plan King)
-- **Estado**: Marcado como "proximo" pero sin fecha
+
 
 ### 2.4 Sistema de Crews
 - **Estado**: No implementado
@@ -249,9 +248,8 @@ jobs:
 
 ### Proximas 2 Semanas
 1. Indices de base de datos
-2. Placeholders para Battle Arena/DJ Simulator
-3. Tests para auth y quiz
-4. CI/CD basico
+2. Tests para auth y quiz
+3. CI/CD basico
 
 ### Proximo Mes
 1. Compresion de imagenes
@@ -268,8 +266,7 @@ jobs:
 | Bugs criticos | Baja | 2-4 horas |
 | Rate limiting | Media | 4-6 horas |
 | Tests basicos | Media | 8-12 horas |
-| Battle Arena MVP | Alta | 20-40 horas |
-| DJ Simulator MVP | Alta | 30-50 horas |
+
 | CI/CD completo | Media | 4-8 horas |
 | Optimizacion imagenes | Media | 6-10 horas |
 

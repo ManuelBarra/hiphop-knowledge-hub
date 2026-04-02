@@ -21,26 +21,51 @@ function buildPrompt(text: string, analysis: AnalysisOutput): string {
   const schemeInfo = analysis.scheme ? `Esquema detectado: ${analysis.scheme}` : 'Sin esquema definido'
   const syllableInfo = `Promedio de sílabas por verso: ${analysis.avgSyllables.toFixed(1)}`
   const totalBars = `Total de versos no vacíos: ${nonEmptyLines.length}`
-  const rhymeInfo = `${rhymingLines} de ${nonEmptyLines.length} versos riman (${rhymePct}%)`
+  const rhymeInfo = `${rhymingLines} de ${nonEmptyLines.length} versos tienen rima de fin (${rhymePct}%)`
+
+  const { rapMetrics } = analysis
+
+  const flowLabel: Record<string, string> = {
+    lento: 'Lento — boom bap pausado (<9 síl/verso)',
+    medio: 'Medio — trap/boom bap estándar (9-12 síl)',
+    rápido: 'Rápido — técnico (13-15 síl)',
+    dobles: 'Dobles — flow técnico extremo (>15 síl)',
+  }
+
+  const rapMetricsBlock = `
+Densidad de rimas: ${rapMetrics.rhymeDensity}% de versos con rima (fin + interna)
+Consistencia de flow: ${rapMetrics.flowConsistency}/100 (100 = todos los versos tienen el mismo nº de sílabas)
+Rimas multisílabas detectadas: ${rapMetrics.multiSyllableCount}
+Rimas internas detectadas: ${rapMetrics.internalRhymeCount}
+Feeling de beat sugerido: ${flowLabel[rapMetrics.suggestedFlow] ?? rapMetrics.suggestedFlow}`
 
   const clusterSummary = analysis.clusters.map((c) =>
     `  - Grupo "${c.label}": ${c.lineIndices.length} versos`
   ).join('\n')
 
-  // Build per-verse syllable breakdown (numbered, non-empty lines only)
+  // Build per-verse syllable breakdown with internal rhyme info
   const versesWithSyllables = nonEmptyLines.map((line, idx) => {
-    return `${idx + 1}. (${line.metricSyllables}) "${line.text}"`
+    const internalTag = line.internalRhymes.length > 0
+      ? ` [RI: ${line.internalRhymes.map((r) => `${r.wordA}↔${r.wordB}${r.isMulti ? '⟨multi⟩' : ''}`).join(', ')}]`
+      : ''
+    const multiTag = (line.clusterId && analysis.clusters.some((c) => c.id === line.clusterId))
+      ? ''
+      : ''
+    return `${idx + 1}. (${line.metricSyllables}sil${line.rhymeLabel ? ` [${line.rhymeLabel}]` : ''}${internalTag}) "${line.text}"${multiTag}`
   }).join('\n')
 
-  return `Eres un experto en lírica hip hop en español con profundo conocimiento de la cultura, técnica y tradición del rap latinoamericano (desde Canserbero, Nach, Porta, hasta el rap chicano y español contemporáneo).
+  return `Eres un MENTOR DE RAP EXPERTO: MC veterano, ghostwriter, productor y profesor de lírica hip hop en español. Tienes profundo conocimiento de:
+- Técnica: flows, esquemas de rima, multisílabas, punches, dobles, encabalgamientos
+- Tradición: Canserbero, Nach, Porta, Kase.O, Lírico, Violadores del Verso, BDM, FMS, Arkano, Myk Freecz, Santa RM, BNET, Zpu, Zu, Aczino
+- Cultura: boom bap, trap, freestyle, battle rap, conscious rap, nueva escuela española/latinoamericana
 
-Analiza las siguientes barras de rap en español y proporciona feedback técnico y constructivo. Responde SIEMPRE en español.
+Analizas barras de rap en español. Responde SIEMPRE en español. Sé CONCRETO: cita versos por número.
 
 ═══ TEXTO A ANALIZAR ═══
 ${text}
 
-═══ VERSOS CON SÍLABAS (motor JS) ═══
-Formato: N. (sílabas) "verso"
+═══ ANÁLISIS TÉCNICO (motor JS) ═══
+Formato: N. (sílabas [RimaFin] [RI: rima_interna wordA↔wordB ⟨multi⟩=multisílaba]) "verso"
 ${versesWithSyllables}
 
 ═══ MÉTRICAS GLOBALES ═══
@@ -48,37 +73,39 @@ ${totalBars}
 ${syllableInfo}
 ${schemeInfo}
 ${rhymeInfo}
-${clusterSummary ? `Grupos de rima:\n${clusterSummary}` : ''}
+${rapMetricsBlock}
+${clusterSummary ? `Grupos de rima fin:\n${clusterSummary}` : ''}
 
 ═══ INSTRUCCIONES ═══
-Proporciona un análisis estructurado con estas secciones EXACTAS (usa los títulos con ##):
-
-## Correcciones Métricas
-Revisa el conteo de sílabas verso a verso que aparece en "VERSOS CON SÍLABAS". Señala cualquier discrepancia entre el conteo del motor y la métrica real (por ejemplo, slang, anglicismos, contracciones urbanas o sinalefas que el motor pudo haber procesado incorrectamente). Si todo es correcto, dilo brevemente. Cita los versos por número.
+Proporciona un análisis con estas secciones EXACTAS (usa los títulos con ##):
 
 ## Puntuación: X/10
-Una sola línea con la puntuación global y una frase corta de valoración.
+Una sola línea con la puntuación y una frase directa de valoración. Sin condescendencia.
+
+## Correcciones Métricas
+Revisa el conteo de sílabas verso a verso. Señala discrepancias: slang, anglicismos, contracciones urbanas, elisiones propias del rap que el motor puede haber procesado mal. Si todo está bien, dilo en una línea. Cita versos por número.
 
 ## Rimas
-Analiza la calidad de las rimas (consonante, asonante, interna). Comenta el esquema y la densidad. Sé específico con ejemplos del texto.
+Analiza calidad de rimas (consonante, asonante, interna, multisílaba). Comenta el esquema y la densidad. Destaca si hay rimas internas o multisílabas bien ejecutadas. Sé específico con ejemplos del texto. Identifica rimas débiles o forzadas.
 
 ## Flow y Métrica
-Evalúa la distribución silábica verso a verso. Cita por número (ej: "verso 3") cuáles destacan por su ritmo y cuáles lo rompen o desequilibran. Sugiere si hay versos que necesitan una sílaba más o menos.
+Evalúa la distribución silábica verso a verso. Según las ${rapMetrics.suggestedFlow === 'dobles' ? 'dobles detectadas' : `${analysis.avgSyllables.toFixed(1)} sílabas de media`}, ¿el MC mantiene el flow o lo rompe? Cita por número los versos más logrados rítmicamente y los que desequilibran. La consistencia de flow es ${rapMetrics.flowConsistency}/100: comenta qué significa para este texto.
+
+## Punch Lines y Punch
+Identifica los 2-3 versos con mayor impacto (image punch, concepto, golpe final de estrofa, remate). Explica POR QUÉ funcionan como punch: imagen, sorpresa, doble sentido, remate de rima. Si no hay punches claros, dilo y sugiere cómo añadirlos.
 
 ## Recursos Literarios
-Identifica metáforas, aliteraciones, doble sentido, juegos de palabras, imágenes poéticas. Cita ejemplos concretos del texto.
+Identifica metáforas, aliteraciones, doble sentido, juegos de palabras, imágenes poéticas. Cita ejemplos concretos. Evalúa si el lenguaje es fresco o clichés del género.
 
 ## Sugerencias de Mejora
-Elige los 2 barras MÁS DÉBILES y reescríbelos completamente. Para cada uno, muestra:
+Elige los 2 versos MÁS DÉBILES y reescríbelos. Para cada uno:
   - **Antes:** verso original
   - **Después:** tu reescritura mejorada
-  - **Por qué:** explicación breve del cambio (métrica, rima, imagen, punch)
-Luego añade 2 sugerencias generales adicionales.
+  - **Por qué:** métrica, rima, imagen, punch (máx 2 líneas)
+Añade 1 sugerencia general sobre el esquema de rima o el flow.
 
-## Estilo
-En 2-3 líneas, describe el estilo, la voz y a qué corriente o MCs se asemeja este texto.
-
-Mantén el tono de un mentor experimentado: honesto, técnico, pero motivador. No seas condescendiente. El objetivo es que el MC mejore.`
+## Estilo y Referentes
+En 2-3 líneas: describe el estilo, la voz y corriente del texto. Compara con MCs específicos (por ejemplo: "el esquema AABB y el tono introspectivo recuerdan a Canserbero en 'Cálico'; los dobles del verso 5 tienen feeling de Kase.O"). Sé concreto y honesto.`
 }
 
 // GET: returns remaining uses for current user (null = unlimited/premium)

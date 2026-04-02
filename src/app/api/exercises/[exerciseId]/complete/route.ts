@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { calcNewStreak } from '@/lib/xp'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 export async function POST(
   request: NextRequest,
@@ -12,6 +13,13 @@ export async function POST(
 
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
+    }
+
+    // Rate limiting - 30 completions por minuto
+    const identifier = getClientIdentifier(request, session.user.id)
+    const rl = await rateLimiters.progress.check(`exercise-complete:${identifier}`)
+    if (!rl.success) {
+      return rateLimitResponse(rl)
     }
 
     const { exerciseId } = await params
@@ -130,7 +138,10 @@ export async function POST(
     })
   } catch (error) {
     console.error('Error completing exercise:', error)
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'No se pudo registrar el ejercicio. Intenta de nuevo.', code: 'EXERCISE_COMPLETE_FAILED' },
+      { status: 500 }
+    )
   }
 }
 

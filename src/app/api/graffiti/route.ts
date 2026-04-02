@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { title, imageData, style, challenge } = body
+    const { title, imageData, thumbnail: clientThumbnail, style, challenge } = body
 
     if (!title || !imageData) {
       return NextResponse.json(
@@ -151,9 +151,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Create thumbnail (we'll store the same for now, could resize in production)
-    // For a real app, you'd want to resize this server-side
-    const thumbnail = imageData
+    // Usar el thumbnail comprimido generado en cliente (400px JPEG ~90% menor)
+    // Si no viene del cliente, fallback a la imagen completa
+    const thumbnail = (
+      typeof clientThumbnail === 'string' && clientThumbnail.startsWith('data:image/')
+    ) ? clientThumbnail : imageData
 
     // Create the piece
     const piece = await prisma.graffitiPiece.create({

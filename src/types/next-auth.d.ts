@@ -5,6 +5,7 @@ declare module 'next-auth' {
   interface User {
     role?: string
     isPremium?: boolean
+    isArtist?: boolean
   }
 
   interface Session {
@@ -12,6 +13,7 @@ declare module 'next-auth' {
       id: string
       role: string
       isPremium: boolean
+      isArtist: boolean
       name?: string | null
       email?: string | null
       image?: string | null
@@ -24,6 +26,7 @@ declare module 'next-auth/jwt' {
     id: string
     role: string
     isPremium: boolean
+    isArtist: boolean
     premiumCheckedAt: number
   }
 }

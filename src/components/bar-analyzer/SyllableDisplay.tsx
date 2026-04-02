@@ -1,50 +1,76 @@
 'use client'
 
-import type { AnalysisOutput, LineResult, RhymeCluster, WordDisplay } from '@/lib/bar-analyzer/types'
+import type { AnalysisOutput, LineResult, RhymeCluster, WordDisplay, InternalRhyme } from '@/lib/bar-analyzer/types'
 
-// ─── Helpers ─────────────────────────────────────────────────────
+// ─── Accentuation label ─────────────────────────────────────────
 
-function accentBadge(compensation: number): string | null {
-  if (compensation === 1) return '+1'
-  if (compensation === -1) return '-1'
-  if (compensation === -2) return '-2'
-  return null
+type AccentInfo = { label: string; short: string; color: string }
+
+function accentInfo(compensation: number): AccentInfo {
+  if (compensation === 1)  return { label: 'Aguda',          short: 'ag',  color: '#fbbf24' }
+  if (compensation === -1) return { label: 'Esdrújula',      short: 'ésd', color: '#60a5fa' }
+  if (compensation === -2) return { label: 'Sobreesdrújula', short: 'sesd',color: '#a78bfa' }
+  return                          { label: 'Llana',          short: 'll',  color: 'var(--content-tertiary)' }
 }
+
+// Cycling palette for internal rhyme colors (distinct from end-rhyme cluster colors)
+const INTERNAL_COLORS = ['#a78bfa', '#34d399', '#fb923c', '#f472b6', '#60a5fa', '#fbbf24']
 
 // ─── WordToken ────────────────────────────────────────────────────
 
 interface WordTokenProps {
   word: WordDisplay
+  wordIndex: number
   isLast: boolean
-  color: string | null
+  clusterColor: string | null
+  internalRhymes: InternalRhyme[]
 }
 
-function WordToken({ word, isLast, color }: WordTokenProps) {
+function WordToken({ word, wordIndex, isLast, clusterColor, internalRhymes }: WordTokenProps) {
   const display = word.hyphenated || word.raw
 
+  const internalIdx = internalRhymes.findIndex(
+    (r) => r.wordIndexA === wordIndex || r.wordIndexB === wordIndex,
+  )
+  const internalColor = internalIdx >= 0 ? INTERNAL_COLORS[internalIdx % INTERNAL_COLORS.length] : null
+  const internalRhyme = internalIdx >= 0 ? internalRhymes[internalIdx] : null
+
+  const textStyle = isLast && clusterColor
+    ? { color: clusterColor, fontWeight: 600 }
+    : internalColor
+    ? { color: internalColor }
+    : undefined
+
   return (
-    <>
+    <span className="relative inline-flex flex-col items-center" style={{ paddingBottom: internalColor ? 8 : 0 }}>
       <span
-        style={
-          isLast && color
-            ? { color, fontWeight: 600 }
-            : undefined
-        }
+        style={textStyle}
+        title={internalRhyme
+          ? `Rima interna: ${internalRhyme.wordA} ↔ ${internalRhyme.wordB}${internalRhyme.isMulti ? ' (multi)' : ''}`
+          : undefined}
       >
         {display}
       </span>
-      {word.sinalefaAfter && (
+
+      {/* Dot under word for internal rhyme */}
+      {internalColor && (
         <span
-          aria-label="sinalefa"
-          className="text-[0.65em] text-[var(--content-tertiary)] mx-[1px] select-none"
-        >
-          ⌣
-        </span>
+          aria-label="rima interna"
+          style={{
+            position: 'absolute',
+            bottom: 1,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: internalRhyme?.isMulti ? 6 : 4,
+            height: internalRhyme?.isMulti ? 6 : 4,
+            borderRadius: '50%',
+            backgroundColor: internalColor,
+            display: 'block',
+            flexShrink: 0,
+          }}
+        />
       )}
-      {!word.sinalefaAfter && !isLast && (
-        <span className="inline-block w-[1ch]" />
-      )}
-    </>
+    </span>
   )
 }
 
@@ -52,152 +78,191 @@ function WordToken({ word, isLast, color }: WordTokenProps) {
 
 interface LineRowProps {
   line: LineResult
-  verseNumber: number | null // null for empty lines
+  verseNumber: number | null
 }
 
 function LineRow({ line, verseNumber }: LineRowProps) {
   if (line.isEmpty) {
-    return <div className="h-4" aria-hidden="true" />
+    return <div className="h-3" aria-hidden="true" />
   }
 
-  const accent = accentBadge(line.accentCompensation)
+  const ai = accentInfo(line.accentCompensation)
+  const hasInternal = line.internalRhymes.length > 0
 
   return (
-    <div className="flex items-baseline gap-3 py-[3px] group">
+    <div className={`flex items-start gap-3 group ${hasInternal ? 'mb-1' : ''}`} style={{ paddingBottom: hasInternal ? 4 : 2, paddingTop: 2 }}>
+
       {/* Verse number */}
-      <span className="w-6 shrink-0 text-right text-xs text-[var(--content-tertiary)] tabular-nums select-none">
+      <span className="w-5 shrink-0 text-right text-[10px] text-[var(--content-tertiary)] tabular-nums select-none mt-[3px]">
         {verseNumber}
       </span>
 
       {/* Words */}
-      <span className="flex-1 font-mono text-sm leading-relaxed text-[var(--content-primary)] flex flex-wrap gap-y-[2px]">
+      <span className="flex-1 font-mono text-sm leading-6 text-[var(--content-primary)] flex flex-wrap gap-y-1 items-baseline">
         {line.words.map((word, idx) => (
-          <WordToken
-            key={idx}
-            word={word}
-            isLast={idx === line.words.length - 1}
-            color={line.clusterColor}
-          />
+          <span key={idx} className="inline-flex items-baseline">
+            <WordToken
+              word={word}
+              wordIndex={idx}
+              isLast={idx === line.words.length - 1}
+              clusterColor={line.clusterColor}
+              internalRhymes={line.internalRhymes}
+            />
+            {idx < line.words.length - 1 && !word.sinalefaAfter && (
+              <span className="inline-block w-[4px]" />
+            )}
+            {word.sinalefaAfter && (
+              <span
+                aria-label="sinalefa"
+                className="text-[0.6em] text-[var(--content-tertiary)] mx-px select-none opacity-60"
+              >
+                ⌣
+              </span>
+            )}
+          </span>
         ))}
       </span>
 
-      {/* Metric syllable count */}
-      <span className="shrink-0 text-xs text-[var(--content-tertiary)] tabular-nums w-6 text-right">
-        {line.metricSyllables}
-        {accent && (
-          <span className="text-[0.8em] text-[var(--content-tertiary)] ml-[1px]">
-            {accent}
-          </span>
-        )}
-      </span>
-
-      {/* Rhyme label */}
-      <span className="shrink-0 w-5 text-center">
-        {line.rhymeLabel && (
-          <span
-            className="text-xs font-bold tabular-nums"
-            style={{ color: line.clusterColor ?? undefined }}
-          >
-            {line.rhymeLabel}
-          </span>
-        )}
-      </span>
+      {/* Right side: syllables · accentuation · rhyme label */}
+      <div className="shrink-0 flex items-center gap-2 mt-[2px]">
+        {/* Syllable count */}
+        <span className="text-[11px] text-[var(--content-tertiary)] tabular-nums font-mono w-6 text-right">
+          {line.metricSyllables}
+        </span>
+        {/* Accentuation badge */}
+        <span
+          className="text-[9px] font-semibold tabular-nums w-8 text-center tracking-tight"
+          style={{ color: ai.color }}
+          title={ai.label}
+        >
+          {ai.short}
+        </span>
+        {/* Rhyme label */}
+        <span className="w-4 text-center">
+          {line.rhymeLabel && (
+            <span
+              className="text-[11px] font-bold tabular-nums"
+              style={{ color: line.clusterColor ?? undefined }}
+            >
+              {line.rhymeLabel}
+            </span>
+          )}
+        </span>
+      </div>
     </div>
   )
 }
 
-// ─── RhymeLegend ─────────────────────────────────────────────────
+// ─── Stats strip ─────────────────────────────────────────────────
 
-interface RhymeLegendProps {
-  clusters: RhymeCluster[]
+interface StatsStripProps {
+  result: AnalysisOutput
 }
 
-function RhymeLegend({ clusters }: RhymeLegendProps) {
-  if (clusters.length === 0) return null
+function StatsStrip({ result }: StatsStripProps) {
+  const { rapMetrics, scheme, avgSyllables, totalBars } = result
+
+  const flowColors: Record<string, string> = {
+    lento: '#60a5fa',
+    medio: '#34d399',
+    rápido: '#fbbf24',
+    dobles: '#f472b6',
+  }
+
+  const items = [
+    { label: 'Barras', value: String(totalBars) },
+    { label: 'Síl. ×', value: String(avgSyllables) },
+    scheme ? { label: 'Esquema', value: scheme } : null,
+    { label: 'Densidad', value: `${rapMetrics.rhymeDensity}%` },
+    { label: 'Flow', value: `${rapMetrics.flowConsistency}/100` },
+    {
+      label: 'Beat',
+      value: rapMetrics.suggestedFlow,
+      color: flowColors[rapMetrics.suggestedFlow],
+    },
+    rapMetrics.multiSyllableCount > 0 ? { label: 'Multis', value: String(rapMetrics.multiSyllableCount) } : null,
+    rapMetrics.internalRhymeCount > 0 ? { label: 'Internas', value: String(rapMetrics.internalRhymeCount) } : null,
+  ].filter(Boolean) as { label: string; value: string; color?: string }[]
 
   return (
-    <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-3">
-      {clusters.map((cluster) => (
-        <div key={cluster.id} className="flex items-center gap-1.5">
+    <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-x-5 gap-y-1.5">
+      {items.map((item) => (
+        <span key={item.label} className="text-[11px] text-[var(--content-tertiary)]">
+          {item.label}{' '}
           <span
-            className="w-2.5 h-2.5 rounded-full shrink-0"
-            style={{ backgroundColor: cluster.color }}
-          />
-          <span
-            className="text-xs font-bold"
-            style={{ color: cluster.color }}
+            className="font-semibold"
+            style={{ color: item.color ?? 'var(--content-primary)' }}
           >
-            {cluster.label}
+            {item.value}
           </span>
-          <span className="text-xs text-[var(--content-tertiary)]">
-            ({cluster.lineIndices.length} versos)
-          </span>
-        </div>
+        </span>
       ))}
+    </div>
+  )
+}
+
+// ─── Legend ──────────────────────────────────────────────────────
+
+interface LegendProps {
+  clusters: RhymeCluster[]
+  hasInternalRhymes: boolean
+  hasMulti: boolean
+}
+
+function Legend({ clusters, hasInternalRhymes, hasMulti }: LegendProps) {
+  if (!clusters.length && !hasInternalRhymes) return null
+
+  return (
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 items-center">
+      {clusters.map((c) => (
+        <span key={c.id} className="flex items-center gap-1.5 text-[11px]">
+          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+          <span className="font-bold" style={{ color: c.color }}>{c.label}</span>
+          <span className="text-[var(--content-tertiary)]">({c.lineIndices.length})</span>
+        </span>
+      ))}
+      {hasInternalRhymes && (
+        <span className="flex items-center gap-1.5 text-[11px] text-[var(--content-tertiary)]">
+          <span className="w-2 h-2 rounded-full bg-[#a78bfa] shrink-0" />
+          rima interna{hasMulti && <> · <span className="font-semibold text-[var(--content-primary)]">●</span> multi</>}
+        </span>
+      )}
     </div>
   )
 }
 
 // ─── SyllableDisplay ─────────────────────────────────────────────
 
-interface SyllableDisplayProps {
-  result: AnalysisOutput
-}
-
-export function SyllableDisplay({ result }: SyllableDisplayProps) {
+export function SyllableDisplay({ result }: { result: AnalysisOutput }) {
   let verseCounter = 0
+  const nonEmpty = result.lines.filter((l) => !l.isEmpty)
+  const hasInternal = nonEmpty.some((l) => l.internalRhymes.length > 0)
+  const hasMulti = nonEmpty.some((l) => l.internalRhymes.some((r) => r.isMulti))
 
   return (
     <div>
-      {/* Column headers */}
-      <div className="flex items-baseline gap-3 mb-2 pb-2 border-b border-[var(--border-subtle)]">
-        <span className="w-6 shrink-0" />
-        <span className="flex-1 text-[10px] uppercase tracking-widest text-[var(--content-tertiary)]">
+      {/* Column header */}
+      <div className="flex items-baseline gap-3 mb-3 pb-2 border-b border-[var(--border-subtle)]">
+        <span className="w-5 shrink-0" />
+        <span className="flex-1 text-[9px] uppercase tracking-widest text-[var(--content-tertiary)]">
           Verso
         </span>
-        <span className="shrink-0 w-6 text-right text-[10px] uppercase tracking-widest text-[var(--content-tertiary)]">
-          Síl
-        </span>
-        <span className="shrink-0 w-5 text-center text-[10px] uppercase tracking-widest text-[var(--content-tertiary)]">
-          Rima
-        </span>
+        <div className="shrink-0 flex items-center gap-2">
+          <span className="text-[9px] uppercase tracking-widest text-[var(--content-tertiary)] w-6 text-right">Síl</span>
+          <span className="text-[9px] uppercase tracking-widest text-[var(--content-tertiary)] w-8 text-center">Acent</span>
+          <span className="text-[9px] uppercase tracking-widest text-[var(--content-tertiary)] w-4 text-center">R</span>
+        </div>
       </div>
 
       {/* Lines */}
       {result.lines.map((line, idx) => {
         let num: number | null = null
-        if (!line.isEmpty) {
-          verseCounter++
-          num = verseCounter
-        }
-        return (
-          <LineRow
-            key={idx}
-            line={line}
-            verseNumber={num}
-          />
-        )
+        if (!line.isEmpty) { verseCounter++; num = verseCounter }
+        return <LineRow key={idx} line={line} verseNumber={num} />
       })}
 
-      {/* Stats */}
-      <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap gap-4 text-xs text-[var(--content-secondary)]">
-        <span>
-          <span className="text-[var(--content-tertiary)]">Barras: </span>
-          <span className="font-semibold text-[var(--content-primary)]">{result.totalBars}</span>
-        </span>
-        <span>
-          <span className="text-[var(--content-tertiary)]">Sílabas promedio: </span>
-          <span className="font-semibold text-[var(--content-primary)]">{result.avgSyllables}</span>
-        </span>
-        {result.scheme && (
-          <span>
-            <span className="text-[var(--content-tertiary)]">Esquema: </span>
-            <span className="font-semibold text-[var(--content-primary)]">{result.scheme}</span>
-          </span>
-        )}
-      </div>
-
-      <RhymeLegend clusters={result.clusters} />
+      <StatsStrip result={result} />
+      <Legend clusters={result.clusters} hasInternalRhymes={hasInternal} hasMulti={hasMulti} />
     </div>
   )
 }

@@ -5,14 +5,16 @@
 import type {
   AnalysisOutput,
   AnalyzerSettings,
+  FlowSpeed,
   LineResult,
+  RapMetrics,
   RhymeCluster,
   VerseAnalysis,
   WordDisplay,
 } from './types'
 import { analyzeSyllables, getAccentCompensation } from './syllable-engine'
 import { detectSinalefas, countSinalefaReduction } from './sinalefa'
-import { detectRhymes, determineScheme } from './rhyme-detector'
+import { detectRhymes, detectInternalRhymes, determineScheme } from './rhyme-detector'
 import { assignClusterColors } from './color-cluster'
 
 /**
@@ -51,7 +53,6 @@ function analyzeLineAsVerse(line: string, settings: AnalyzerSettings): VerseAnal
   const accentCompensation = getAccentCompensation(lastWordInfo.accentuation)
   const metricSyllables = Math.max(1, rawTotal - sinalefaReduction + accentCompensation)
 
-  // Extract rhyme ending from tonic vowel
   const lastWord = lastWordInfo.word
   const rhymeEnd = lastWord ? lastWord.slice(lastWordInfo.tonicVowelIndex) : ''
 
@@ -67,12 +68,42 @@ function analyzeLineAsVerse(line: string, settings: AnalyzerSettings): VerseAnal
 }
 
 /**
+ * Calculate flow speed based on average syllables per bar.
+ * - < 9  → lento (boom bap pausado)
+ * - 9–12 → medio (trap / boom bap estándar)
+ * - 13–15→ rápido
+ * - > 15 → dobles (técnico, chopped)
+ */
+function calcFlowSpeed(avgSyl: number): FlowSpeed {
+  if (avgSyl < 9) return 'lento'
+  if (avgSyl <= 12) return 'medio'
+  if (avgSyl <= 15) return 'rápido'
+  return 'dobles'
+}
+
+/**
+ * Calculate flow consistency (0–100).
+ * 100 = all bars have same syllable count.
+ * Uses coefficient of variation: lower CV → higher consistency.
+ */
+function calcFlowConsistency(sylCounts: number[]): number {
+  if (sylCounts.length < 2) return 100
+  const mean = sylCounts.reduce((a, b) => a + b, 0) / sylCounts.length
+  if (mean === 0) return 100
+  const variance = sylCounts.reduce((sum, x) => sum + Math.pow(x - mean, 2), 0) / sylCounts.length
+  const stdDev = Math.sqrt(variance)
+  const cv = stdDev / mean // coefficient of variation
+  // CV = 0 → 100 consistency; CV = 0.5 → ~50; CV >= 1 → 0
+  return Math.round(Math.max(0, Math.min(100, (1 - cv) * 100)))
+}
+
+/**
  * Main entry: analyze text and return display-ready AnalysisOutput.
  */
 export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisOutput {
   const allLines = text.split('\n')
   const nonEmptyLines: string[] = []
-  const nonEmptyIndexMap: number[] = [] // allLine index → nonEmpty index
+  const nonEmptyIndexMap: number[] = []
 
   for (const line of allLines) {
     if (line.trim()) {
@@ -87,7 +118,7 @@ export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisO
   const verses = nonEmptyLines.map((line) => analyzeLineAsVerse(line, settings))
 
   // Phase 2: Detect end-rhymes (only clusters with ≥2 lines)
-  const { clusters: rawClusters } = detectRhymes(verses, settings)
+  const { matches, clusters: rawClusters } = detectRhymes(verses, settings)
   const validClusters = new Map<string, number[]>()
   for (const [id, indices] of rawClusters) {
     if (indices.length >= 2) validClusters.set(id, indices)
@@ -108,7 +139,12 @@ export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisO
     }
   }
 
-  // Phase 6: Build LineResult[] for ALL lines (inc. empty)
+  // Phase 6: Detect internal rhymes for ALL non-empty lines
+  const internalRhymesByLine = nonEmptyLines.map((line) =>
+    detectInternalRhymes(line, settings),
+  )
+
+  // Phase 7: Build LineResult[] for ALL lines (inc. empty)
   const lines: LineResult[] = []
   let nonEmptyIdx = 0
 
@@ -130,6 +166,7 @@ export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisO
         rhymeLabel: null,
         clusterId: null,
         clusterColor: null,
+        internalRhymes: [],
       })
       continue
     }
@@ -155,12 +192,13 @@ export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisO
       rhymeLabel,
       clusterId,
       clusterColor: clusterId ? (colorMap.get(clusterId) ?? null) : null,
+      internalRhymes: internalRhymesByLine[nonEmptyIdx],
     })
 
     nonEmptyIdx++
   }
 
-  // Phase 7: Build RhymeCluster[] with letter labels
+  // Phase 8: Build RhymeCluster[] with letter labels
   const clusterToLetter = new Map<string, string>()
   for (let i = 0; i < nonEmptyLines.length; i++) {
     const cid = lineToCluster.get(i)
@@ -179,9 +217,29 @@ export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisO
     }))
     .sort((a, b) => a.label.localeCompare(b.label))
 
-  // Stats
+  // Phase 9: Compute rap metrics
   const sylCounts = verses.map((v) => v.syllables)
   const avg = sylCounts.length ? sylCounts.reduce((a, b) => a + b, 0) / sylCounts.length : 0
+
+  const multiSyllableCount = matches.filter((m) => m.multiSyllableScore >= 2).length
+  const internalRhymeCount = internalRhymesByLine.reduce((sum, arr) => sum + arr.length, 0)
+
+  // Rhyme density: % of lines that have end-rhyme OR internal rhyme
+  const linesWithEndRhyme = new Set(lineToCluster.keys()).size
+  const linesWithInternalOnly = internalRhymesByLine.reduce((count, arr, i) => {
+    return arr.length > 0 && !lineToCluster.has(i) ? count + 1 : count
+  }, 0)
+  const rhymeDensity = nonEmptyLines.length > 0
+    ? Math.round(((linesWithEndRhyme + linesWithInternalOnly) / nonEmptyLines.length) * 100)
+    : 0
+
+  const rapMetrics: RapMetrics = {
+    rhymeDensity,
+    flowConsistency: calcFlowConsistency(sylCounts),
+    multiSyllableCount,
+    internalRhymeCount,
+    suggestedFlow: calcFlowSpeed(avg),
+  }
 
   return {
     lines,
@@ -189,5 +247,6 @@ export function analyzeText(text: string, settings: AnalyzerSettings): AnalysisO
     clusters,
     totalBars: Math.ceil(nonEmptyLines.length / 2),
     avgSyllables: Math.round(avg * 10) / 10,
+    rapMetrics,
   }
 }

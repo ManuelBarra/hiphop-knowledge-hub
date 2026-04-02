@@ -77,6 +77,9 @@ export async function GET(request: NextRequest) {
     })
   } catch (error) {
     console.error('Error getting progress:', error)
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'No se pudo obtener tu progreso. Intenta de nuevo.', code: 'PROGRESS_FETCH_FAILED' },
+      { status: 500 }
+    )
   }
 }

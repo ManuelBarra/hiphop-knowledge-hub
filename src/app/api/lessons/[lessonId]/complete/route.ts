@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getLessonById } from '@/data/curriculum'
 import { calcNewStreak } from '@/lib/xp'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 export async function POST(
   request: NextRequest,
@@ -13,6 +14,13 @@ export async function POST(
 
     if (!session?.user?.email) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
+    }
+
+    // Rate limiting - 30 completions por minuto
+    const identifier = getClientIdentifier(request, session.user.id)
+    const rl = await rateLimiters.progress.check(`lesson-complete:${identifier}`)
+    if (!rl.success) {
+      return rateLimitResponse(rl)
     }
 
     const { lessonId } = await params
@@ -122,7 +130,10 @@ export async function POST(
     })
   } catch (error) {
     console.error('Error completing lesson:', error)
-    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'No se pudo guardar el progreso de la lección. Intenta de nuevo.', code: 'LESSON_COMPLETE_FAILED' },
+      { status: 500 }
+    )
   }
 }
 

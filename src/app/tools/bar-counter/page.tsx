@@ -8,22 +8,42 @@ import { DEFAULT_SETTINGS } from '@/lib/bar-analyzer/types'
 import { analyzeText } from '@/lib/bar-analyzer/analysis-pipeline'
 import { SyllableDisplay } from '@/components/bar-analyzer/SyllableDisplay'
 
-const PLACEHOLDER = `Vengo de la calle sin miedo
-la verdad relativa del fuego
+const PLACEHOLDER = `Me fabrican un mito de lo que no soy
+la ciudad me da el ritmo yo le doy el flow
 
-la mentira bonita y su suelo
-sin temores perdón o remedio`
+por las noches camino lo que el día perdió
+el silencio me habla aunque nadie me oyó`
 
-// ─── Minimal markdown renderer for AI feedback sections ──────────
+// ─── Markdown renderer ───────────────────────────────────────────
 function renderMarkdown(text: string) {
   const lines = text.split('\n')
   return lines.map((line, i) => {
     if (line.startsWith('## ')) {
       return (
-        <h3 key={i} className="text-sm font-semibold text-[var(--content-primary)] mt-5 mb-1.5 first:mt-0 border-b border-[var(--border-subtle)] pb-1">
+        <h3 key={i} className="text-sm font-semibold text-[var(--content-primary)] mt-6 mb-2 first:mt-0 pb-1 border-b border-[var(--border-subtle)]">
           {line.slice(3)}
         </h3>
       )
+    }
+    if (line.startsWith('**') && line.endsWith('**')) {
+      return (
+        <p key={i} className="text-sm font-semibold text-[var(--content-primary)] mt-2">
+          {line.slice(2, -2)}
+        </p>
+      )
+    }
+    if (line.startsWith('  - **') || line.startsWith('- **')) {
+      // Bold label lines like "- **Antes:**"
+      const content = line.replace(/^(\s*- )/, '')
+      const match = content.match(/^\*\*(.+?)\*\*(.*)/)
+      if (match) {
+        return (
+          <li key={i} className="text-sm text-[var(--content-secondary)] ml-4 leading-relaxed list-none mt-1">
+            <span className="font-semibold text-[var(--content-primary)]">{match[1]}</span>
+            {match[2]}
+          </li>
+        )
+      }
     }
     if (line.startsWith('- ') || line.startsWith('• ')) {
       return (
@@ -33,7 +53,16 @@ function renderMarkdown(text: string) {
       )
     }
     if (line.trim() === '') {
-      return <div key={i} className="h-1.5" />
+      return <div key={i} className="h-2" />
+    }
+    // Inline bold **text**
+    const parts = line.split(/\*\*(.+?)\*\*/)
+    if (parts.length > 1) {
+      return (
+        <p key={i} className="text-sm text-[var(--content-secondary)] leading-relaxed">
+          {parts.map((p, j) => j % 2 === 1 ? <strong key={j} className="text-[var(--content-primary)]">{p}</strong> : p)}
+        </p>
+      )
     }
     return (
       <p key={i} className="text-sm text-[var(--content-secondary)] leading-relaxed">
@@ -59,22 +88,16 @@ export default function BarCounterPage() {
   const [showAi, setShowAi] = useState(false)
   const abortRef = useRef<AbortController | null>(null)
 
-  // Remaining free uses (null = premium/unlimited, number = free quota)
   const [remainingUses, setRemainingUses] = useState<number | null>(null)
 
-  // Fetch quota on mount when session is available
   useEffect(() => {
     if (sessionStatus !== 'authenticated') return
     fetch('/api/tools/ai-feedback')
       .then((r) => r.json())
       .then((data) => {
-        if (data.isPremium) {
-          setRemainingUses(null) // unlimited
-        } else {
-          setRemainingUses(data.remaining ?? 3)
-        }
+        setRemainingUses(data.isPremium ? null : (data.remaining ?? 3))
       })
-      .catch(() => {/* ignore */})
+      .catch(() => {})
   }, [sessionStatus])
 
   const settings: AnalyzerSettings = { ...DEFAULT_SETTINGS, sinalefaStrict: !sinalefa }
@@ -88,6 +111,12 @@ export default function BarCounterPage() {
     startTransition(() => {
       setResult(analyzeText(trimmed, settings))
     })
+  }
+
+  function handleEdit() {
+    setResult(null)
+    setAiFeedback('')
+    setShowAi(false)
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
@@ -118,16 +147,12 @@ export default function BarCounterPage() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
-        // If daily limit hit, update counter to 0
         if (res.status === 429 && !isPremium) setRemainingUses(0)
         throw new Error(data.error || `Error ${res.status}`)
       }
 
-      // Update remaining counter from response header (free users)
       const rlHeader = res.headers.get('X-RateLimit-Remaining')
-      if (rlHeader !== null && !isPremium) {
-        setRemainingUses(Number(rlHeader))
-      }
+      if (rlHeader !== null && !isPremium) setRemainingUses(Number(rlHeader))
 
       const reader = res.body?.getReader()
       const decoder = new TextDecoder()
@@ -146,258 +171,248 @@ export default function BarCounterPage() {
     }
   }
 
+  const ACCENT = 'var(--accent-primary, #f59e0b)'
+
   return (
     <div className="min-h-screen bg-[var(--surface-base)]">
-      {/* Header */}
-      <header className="border-b border-[var(--border-default)] px-4 sm:px-8 py-4">
-        <div className="max-w-6xl mx-auto flex items-baseline justify-between">
+
+      {/* ── Header ── */}
+      <header className="border-b border-[var(--border-default)] px-4 sm:px-8 py-3.5">
+        <div className="max-w-3xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-lg font-semibold text-[var(--content-primary)] tracking-tight">
+            <h1 className="text-base font-semibold text-[var(--content-primary)] tracking-tight leading-none">
               Cereal Bars
             </h1>
-            <p className="text-xs text-[var(--content-tertiary)] mt-0.5">
-              Separador de sílabas + detector de rimas para rap en español
+            <p className="text-[11px] text-[var(--content-tertiary)] mt-0.5">
+              Analizador de rimas y flow para MCs
             </p>
           </div>
 
-          {/* Sinalefa toggle */}
-          <label className="flex items-center gap-2 cursor-pointer select-none">
-            <span className="text-xs text-[var(--content-secondary)]">Sinalefa</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={sinalefa}
-              onClick={() => setSinalefa((v) => !v)}
-              className={[
-                'relative w-9 h-5 rounded-full transition-colors duration-200',
-                sinalefa
-                  ? 'bg-[var(--accent-primary,#f59e0b)]'
-                  : 'bg-[var(--border-default)]',
-              ].join(' ')}
-            >
-              <span
+          {/* Controls row */}
+          <div className="flex items-center gap-4">
+            {/* Sinalefa toggle */}
+            <label className="flex items-center gap-2 cursor-pointer select-none">
+              <span className="text-xs text-[var(--content-secondary)]">Sinalefa</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={sinalefa}
+                onClick={() => setSinalefa((v) => !v)}
                 className={[
-                  'absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform duration-200',
-                  sinalefa ? 'translate-x-4' : 'translate-x-0.5',
+                  'relative w-8 h-[18px] rounded-full transition-colors duration-200',
+                  sinalefa ? 'bg-[var(--accent-primary,#f59e0b)]' : 'bg-[var(--border-default)]',
                 ].join(' ')}
-              />
-            </button>
-          </label>
+              >
+                <span className={[
+                  'absolute top-0.5 w-3.5 h-3.5 rounded-full bg-white shadow transition-transform duration-200',
+                  sinalefa ? 'translate-x-[18px]' : 'translate-x-0.5',
+                ].join(' ')} />
+              </button>
+            </label>
+
+            {/* Edit button (only when viewing result) */}
+            {result && (
+              <button
+                type="button"
+                onClick={handleEdit}
+                className="text-xs text-[var(--content-tertiary)] hover:text-[var(--content-primary)] transition-colors"
+              >
+                ← Editar
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* Body */}
-      <div className="max-w-6xl mx-auto lg:grid lg:grid-cols-2 lg:divide-x lg:divide-[var(--border-subtle)] min-h-[calc(100svh-4rem)]">
+      {/* ── Main content ── */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-4">
 
-        {/* Left: Input */}
-        <div className="flex flex-col p-4 sm:p-6 lg:p-8">
-          <label htmlFor="lyrics" className="text-xs uppercase tracking-widest text-[var(--content-tertiary)] mb-2">
-            Texto / Letra
-          </label>
-          <textarea
-            id="lyrics"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={PLACEHOLDER}
-            spellCheck={false}
-            rows={16}
-            className={[
-              'flex-1 w-full resize-none rounded-lg border border-[var(--border-default)]',
-              'bg-[var(--surface-raised)] text-[var(--content-primary)]',
-              'font-mono text-sm leading-relaxed p-3',
-              'placeholder:text-[var(--content-tertiary)] placeholder:font-sans',
-              'focus:outline-none focus:ring-1 focus:ring-[var(--accent-primary,#f59e0b)]',
-              'transition-colors',
-            ].join(' ')}
-          />
-
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <span className="text-[11px] text-[var(--content-tertiary)]">
-              ⌘↵ para analizar
-            </span>
-            <button
-              type="button"
-              onClick={handleAnalyze}
-              disabled={isPending || !text.trim()}
-              className={[
-                'px-5 py-2 rounded-lg text-sm font-medium transition-all',
-                'bg-[var(--accent-primary,#f59e0b)] text-black',
-                'hover:opacity-90 active:scale-95',
-                'disabled:opacity-40 disabled:cursor-not-allowed',
-              ].join(' ')}
+        {/* ── Text / Analysis area ── */}
+        <AnimatePresence mode="wait">
+          {!result ? (
+            /* ── INPUT MODE ── */
+            <motion.div
+              key="input"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18 }}
             >
-              {isPending ? 'Analizando…' : 'Analizar'}
-            </button>
-          </div>
+              <textarea
+                id="lyrics"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder={PLACEHOLDER}
+                spellCheck={false}
+                rows={14}
+                className={[
+                  'w-full resize-none rounded-xl border border-[var(--border-default)]',
+                  'bg-[var(--surface-raised)] text-[var(--content-primary)]',
+                  'font-mono text-sm leading-7 px-4 py-3.5',
+                  'placeholder:text-[var(--content-tertiary)] placeholder:font-sans placeholder:text-sm',
+                  'focus:outline-none focus:ring-1 focus:ring-[var(--accent-primary,#f59e0b)]',
+                  'transition-colors',
+                ].join(' ')}
+              />
 
-          {/* AI Feedback button — only when there's a result */}
-          <AnimatePresence>
-            {result && (
-              <motion.div
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="mt-4 pt-4 border-t border-[var(--border-subtle)]"
-              >
-                {/* No session */}
+              {/* Analyze button row */}
+              <div className="mt-3 flex items-center justify-between">
+                <span className="text-[11px] text-[var(--content-tertiary)]">⌘↵ analizar</span>
+                <button
+                  type="button"
+                  onClick={handleAnalyze}
+                  disabled={isPending || !text.trim()}
+                  className={[
+                    'px-6 py-2 rounded-lg text-sm font-medium transition-all',
+                    'bg-[var(--accent-primary,#f59e0b)] text-black',
+                    'hover:opacity-90 active:scale-95',
+                    'disabled:opacity-40 disabled:cursor-not-allowed',
+                  ].join(' ')}
+                >
+                  {isPending ? 'Analizando…' : 'Analizar'}
+                </button>
+              </div>
+            </motion.div>
+
+          ) : (
+            /* ── RESULT MODE — same spatial area as the textarea ── */
+            <motion.div
+              key="result"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              {/* Annotated text block — mimics the textarea look */}
+              <div className={[
+                'w-full rounded-xl border border-[var(--border-default)]',
+                'bg-[var(--surface-raised)] px-4 py-4',
+              ].join(' ')}>
+                <SyllableDisplay result={result} />
+              </div>
+
+              {/* Action row */}
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={handleEdit}
+                  className="text-xs text-[var(--content-tertiary)] hover:text-[var(--content-secondary)] transition-colors"
+                >
+                  ← Volver a editar
+                </button>
+
+                {/* AI feedback trigger */}
                 {sessionStatus !== 'authenticated' ? (
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--surface-raised)] border border-[var(--border-subtle)]">
-                    <span className="text-sm">✦</span>
-                    <div>
-                      <p className="text-xs font-medium text-[var(--content-secondary)]">Feedback IA</p>
-                      <p className="text-[11px] text-[var(--content-tertiary)] mt-0.5">
-                        <a href="/auth/signin" className="underline hover:text-[var(--accent-primary,#f59e0b)]">Inicia sesión</a> para obtener 3 análisis gratuitos al día.
-                      </p>
-                    </div>
-                  </div>
-
-                /* Free user — limit reached */
+                  <p className="text-[11px] text-[var(--content-tertiary)]">
+                    <a href="/auth/signin" className="underline hover:text-[var(--content-primary)]">Inicia sesión</a> para análisis IA (3/día gratis)
+                  </p>
                 ) : !isPremium && remainingUses === 0 ? (
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-[var(--surface-raised)] border border-[var(--border-subtle)]">
-                    <span className="text-sm">✦</span>
-                    <div>
-                      <p className="text-xs font-medium text-[var(--content-secondary)]">Límite diario alcanzado</p>
-                      <p className="text-[11px] text-[var(--content-tertiary)] mt-0.5">
-                        Has usado tus 3 análisis de hoy.{' '}
-                        <a href="/pricing" className="underline hover:text-[var(--accent-primary,#f59e0b)]">Hazte Premium</a> para acceso ilimitado.
-                      </p>
-                    </div>
-                  </div>
-
-                /* Active button (premium or free with uses left) */
+                  <p className="text-[11px] text-[var(--content-tertiary)]">
+                    Límite diario alcanzado ·{' '}
+                    <a href="/pricing" className="underline hover:text-[var(--content-primary)]">Premium</a> ilimitado
+                  </p>
                 ) : (
                   <div className="flex items-center gap-2">
+                    {!isPremium && remainingUses !== null && (
+                      <span className="text-[10px] text-[var(--content-tertiary)] tabular-nums">
+                        {remainingUses}/3 hoy
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={handleAiFeedback}
                       disabled={aiLoading}
                       className={[
-                        'flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center justify-center gap-2',
+                        'px-4 py-1.5 rounded-lg text-xs font-medium transition-all',
                         'border border-[var(--border-default)] bg-[var(--surface-raised)]',
                         'text-[var(--content-primary)] hover:border-[var(--accent-primary,#f59e0b)]',
-                        'hover:bg-[var(--surface-elevated,#1a1a1a)] active:scale-98',
                         'disabled:opacity-50 disabled:cursor-not-allowed',
+                        'flex items-center gap-1.5',
                       ].join(' ')}
                     >
                       {aiLoading ? (
                         <>
-                          <span className="w-3.5 h-3.5 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
-                          Analizando con IA…
+                          <span className="w-3 h-3 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
+                          Analizando…
                         </>
                       ) : (
-                        <>
-                          <span className="text-base">✦</span>
-                          Feedback IA
-                        </>
+                        <>✦ Análisis IA</>
                       )}
                     </button>
-                    {/* Badge: only for free users with remaining > 0 */}
-                    {!isPremium && remainingUses !== null && (
-                      <span className="shrink-0 text-[10px] font-medium px-2 py-1 rounded-md bg-[var(--surface-elevated,#1a1a1a)] border border-[var(--border-subtle)] text-[var(--content-tertiary)] whitespace-nowrap">
-                        {remainingUses} de 3 hoy
-                      </span>
-                    )}
                   </div>
                 )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {/* Right: Output */}
-        <div className="p-4 sm:p-6 lg:p-8 overflow-y-auto">
-          <AnimatePresence mode="wait">
-            {result ? (
-              <motion.div
-                key="result"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <SyllableDisplay result={result} />
-
-                {/* AI Feedback panel */}
-                <AnimatePresence>
-                  {showAi && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="mt-6 rounded-lg border border-[var(--border-default)] bg-[var(--surface-raised)] overflow-hidden"
-                    >
-                      {/* Panel header */}
-                      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)]">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm">✦</span>
-                          <span className="text-xs font-semibold text-[var(--content-primary)] uppercase tracking-wider">
-                            Feedback IA
-                          </span>
-                          {aiLoading && (
-                            <span className="w-3 h-3 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            abortRef.current?.abort()
-                            setShowAi(false)
-                          }}
-                          className="text-[var(--content-tertiary)] hover:text-[var(--content-secondary)] text-xs transition-colors"
-                          aria-label="Cerrar feedback"
-                        >
-                          ✕
-                        </button>
-                      </div>
-
-                      {/* Panel body */}
-                      <div className="p-4">
-                        {aiError ? (
-                          <p className="text-sm text-red-400">{aiError}</p>
-                        ) : aiFeedback ? (
-                          <div className="space-y-0.5">
-                            {renderMarkdown(aiFeedback)}
-                            {aiLoading && (
-                              <span className="inline-block w-1.5 h-4 bg-[var(--accent-primary,#f59e0b)] animate-pulse ml-0.5 rounded-sm" />
-                            )}
-                          </div>
-                        ) : (
-                          <div className="flex items-center gap-2 text-sm text-[var(--content-tertiary)]">
-                            <span className="w-3.5 h-3.5 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
-                            Conectando con la IA…
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
+        {/* ── AI Feedback panel — full width below ── */}
+        <AnimatePresence>
+          {showAi && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 4 }}
+              transition={{ duration: 0.22 }}
+              className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-raised)] overflow-hidden"
+            >
+              {/* Panel header */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)]">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-semibold text-[var(--content-primary)] uppercase tracking-widest">
+                    Análisis IA
+                  </span>
+                  {aiLoading && (
+                    <span className="w-2.5 h-2.5 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
                   )}
-                </AnimatePresence>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="empty"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="h-full flex flex-col items-center justify-center text-center py-16 gap-3"
-              >
-                <p className="text-2xl select-none">✍️</p>
-                <p className="text-sm text-[var(--content-tertiary)] max-w-xs">
-                  Pega tu letra y pulsa{' '}
-                  <kbd className="px-1 py-0.5 rounded bg-[var(--surface-raised)] border border-[var(--border-default)] text-[11px] font-mono">
-                    Analizar
-                  </kbd>
-                  {' '}para ver las sílabas y rimas
-                </p>
-                <p className="text-xs text-[var(--content-tertiary)] mt-2">
-                  La última palabra de cada verso se colorea según su grupo de rima.
-                  <br />
-                  El símbolo <span className="font-mono">⌣</span> indica sinalefa.
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    abortRef.current?.abort()
+                    setShowAi(false)
+                  }}
+                  className="text-[var(--content-tertiary)] hover:text-[var(--content-secondary)] text-xs transition-colors leading-none"
+                  aria-label="Cerrar análisis"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Panel body */}
+              <div className="px-5 py-4 max-h-[70vh] overflow-y-auto">
+                {aiError ? (
+                  <p className="text-sm text-red-400">{aiError}</p>
+                ) : aiFeedback ? (
+                  <div>
+                    {renderMarkdown(aiFeedback)}
+                    {aiLoading && (
+                      <span className="inline-block w-1.5 h-4 bg-[var(--accent-primary,#f59e0b)] animate-pulse ml-0.5 rounded-sm align-middle" />
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-sm text-[var(--content-tertiary)] py-2">
+                    <span className="w-3.5 h-3.5 rounded-full border-2 border-[var(--accent-primary,#f59e0b)] border-t-transparent animate-spin" />
+                    Conectando…
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ── Empty state hint (before first analysis) ── */}
+        {!result && !text && (
+          <p className="text-center text-[11px] text-[var(--content-tertiary)] pt-2 space-x-3">
+            <span>Última palabra → grupo de rima</span>
+            <span className="opacity-40">·</span>
+            <span>Puntos bajo palabras → rima interna</span>
+            <span className="opacity-40">·</span>
+            <span><span className="font-mono">⌣</span> sinalefa</span>
+          </p>
+        )}
+
       </div>
     </div>
   )

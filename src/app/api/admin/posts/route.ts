@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { sanitizeSlug, sanitizeText } from '@/lib/sanitize'
 
 // GET /api/admin/posts - List all posts (admin only)
 export async function GET(request: NextRequest) {
@@ -105,9 +106,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Faltan campos requeridos' }, { status: 400 })
     }
 
+    // Sanitizar inputs
+    const sanitizedSlug = sanitizeSlug(slug)
+    const sanitizedTitle = sanitizeText(title, 200)
+    const sanitizedExcerpt = sanitizeText(excerpt, 500)
+
+    if (!sanitizedSlug) {
+      return NextResponse.json({ error: 'El slug no es válido' }, { status: 400 })
+    }
+
     // Check if slug already exists
     const existingPost = await prisma.blogPost.findUnique({
-      where: { slug }
+      where: { slug: sanitizedSlug }
     })
 
     if (existingPost) {
@@ -116,10 +126,10 @@ export async function POST(request: NextRequest) {
 
     const post = await prisma.blogPost.create({
       data: {
-        title,
-        slug,
-        excerpt,
-        content,
+        title: sanitizedTitle,
+        slug: sanitizedSlug,
+        excerpt: sanitizedExcerpt,
+        content, // Admin-only content (markdown) — no escaping para preservar formato
         category,
         tags: tags || [],
         coverImage,
@@ -134,6 +144,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(post, { status: 201 })
   } catch (error) {
     console.error('Error creating post:', error)
-    return NextResponse.json({ error: 'Error al crear post' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'No se pudo crear el post. Intenta de nuevo.', code: 'POST_CREATE_FAILED' },
+      { status: 500 }
+    )
   }
 }
+

@@ -44,6 +44,7 @@ export const env = {
   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY,
   RESEND_API_KEY: process.env.RESEND_API_KEY,
   EMAIL_FROM: process.env.EMAIL_FROM,
+  ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
 
   // Helpers
   isDev: process.env.NODE_ENV === 'development',
