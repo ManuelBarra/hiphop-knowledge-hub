@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { getLessonById } from '@/data/curriculum'
-import { calcNewStreak } from '@/lib/xp'
+import { calcNewStreak, addXPToCrew } from '@/lib/xp'
 import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 export async function POST(
@@ -121,6 +121,11 @@ export async function POST(
         branchId,
         points: lesson.xpReward
       }
+    })
+
+    // Subir XP a la Crew si el usuario pertenece a una
+    await addXPToCrew(user.id, lesson.xpReward).catch(err => {
+      console.error('Error adding XP to crew:', err)
     })
 
     return NextResponse.json({

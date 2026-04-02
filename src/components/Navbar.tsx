@@ -81,6 +81,7 @@ const NAV: NavEntry[] = [
       label: 'Comunidad',
       items: [
         { href: '/leaderboard', label: 'Ranking' },
+        { href: '/crews',       label: 'Crews' },
         { href: '/games',       label: 'Juegos' },
       ],
     },

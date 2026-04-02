@@ -37,6 +37,8 @@ model User {
   artistProfile    Artist?
   freestyleSessions FreestyleSession[]
   barAnalyses      BarAnalysis[]
+  crewMemberships  CrewMember[]
+  ledCrews         Crew[]            @relation("CrewLeader")
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
 }
@@ -512,4 +514,36 @@ model AgentInteraction {
 
   @@index([userId, agentId])
   @@index([createdAt])
+}
+
+// ==================== CREWS ====================
+
+model Crew {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  slug        String       @unique
+  description String?      @db.Text
+  image       String?
+  totalPoints Int          @default(0)
+  leaderId    String
+  leader      User         @relation("CrewLeader", fields: [leaderId], references: [id], onDelete: Cascade)
+  members     CrewMember[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([totalPoints(sort: Desc)])
+}
+
+model CrewMember {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  crewId           String
+  crew             Crew     @relation(fields: [crewId], references: [id], onDelete: Cascade)
+  role             String   @default("MEMBER") // LEAD, ADMIN, MEMBER
+  totalXPContributed Int      @default(0)
+  joinedAt         DateTime @default(now())
+
+  @@unique([userId, crewId])
+  @@index([crewId])
 }

@@ -22,3 +22,28 @@ export function calcFreestyleXP(durationSec: number): number {
   if (durationSec < 300) return 20
   return 35
 }
+
+/** Updates user's crew XP and total crew points */
+export async function addXPToCrew(userId: string, xpAmount: number): Promise<void> {
+  // Can't easily use prisma instance at lib level if not imported correctly.
+  // We'll import prisma and perform the update.
+  const { prisma } = await import('./prisma')
+  
+  const membership = await prisma.crewMember.findFirst({
+    where: { userId },
+    select: { crewId: true }
+  })
+
+  if (!membership) return
+
+  await prisma.$transaction([
+    prisma.crewMember.updateMany({
+      where: { userId },
+      data: { totalXPContributed: { increment: xpAmount } }
+    }),
+    prisma.crew.update({
+      where: { id: membership.crewId },
+      data: { totalPoints: { increment: xpAmount } }
+    })
+  ])
+}

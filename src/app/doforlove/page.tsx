@@ -9,6 +9,10 @@ import { ArrowUpRight, ArrowRight } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { jomorEase } from '@/lib/motion'
 import PageHeader from '@/components/PageHeader'
+import { StreetMentorWidget } from '@/components/agents/StreetMentorWidget'
+import { AgentOfferModal } from '@/components/agents/AgentOfferModal'
+import { useMoneyBrain } from '@/lib/hooks/useAgent'
+import { useEffect } from 'react'
 
 export default function DoForLovePage() {
   const { data: session } = useSession()
@@ -20,6 +24,15 @@ export default function DoForLovePage() {
     currentStreak,
     getBranchPoints,
   } = useUserProgress()
+
+  // Money Brain AI triggers
+  const { offer, checkForOffer, dismissOffer, acceptOffer } = useMoneyBrain()
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      checkForOffer('dashboard_load')
+    }
+  }, [isAuthenticated, checkForOffer])
 
   return (
     <div className="min-h-screen">
@@ -108,6 +121,15 @@ export default function DoForLovePage() {
           </motion.div>
         </div>
       </section>
+      )}
+
+      {/* Street Mentor AI Recommendations */}
+      {isAuthenticated && (
+        <section className="px-6 lg:px-12 pb-16">
+          <div className="max-w-[50rem] mx-auto">
+             <StreetMentorWidget />
+          </div>
+        </section>
       )}
 
       {/* Rank System */}
@@ -293,6 +315,16 @@ export default function DoForLovePage() {
           />
         </div>
       </section>
+
+      {/* Money Brain AI Offer Modal */}
+      <AgentOfferModal
+        offer={offer}
+        onDismiss={dismissOffer}
+        onAccept={() => {
+          acceptOffer()
+          window.location.href = '/pricing'
+        }}
+      />
     </div>
   )
 }
