@@ -947,6 +947,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
             resources: [
                 {
                     type: 'video',
+                    title: ' Protocolo de Control de Aire',
+                    url: '/curriculum/mcing/Protocolo_de_Control_de_Aire.mp4',
+                    description: 'Técnica respiratoria fundamental para MCs.'
+                },
+                {
+                    type: 'video',
                     title: 'Ejercicios de Respiración Diafragmática para Cantantes y MCs',
                     url: 'https://www.youtube.com/results?search_query=respiracion+diafragmatica+raperos',
                     description: 'Tutorial visual de técnica respiratoria aplicada al rap'
@@ -1031,6 +1037,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
                 }
             ],
             resources: [
+                {
+                    type: 'video',
+                    title: 'Ingeniería del Sonido Lírico',
+                    url: '/curriculum/mcing/Ingenieria_del_Sonido_Lirico.mp4',
+                    description: 'Fundamentos estructurales y compasillo explicados.'
+                },
                 {
                     type: 'tool',
                     title: 'RapScript - Entrenador de Freestyle',
@@ -1138,6 +1150,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
                 }
             ],
             resources: [
+                {
+                    type: 'video',
+                    title: 'La anatomía de una canción de rap',
+                    url: '/curriculum/mcing/La_anatomia_de_una_cancion_de_rap.mp4',
+                    description: 'Desglose audiovisual de la arquitectura de la canción.'
+                },
                 {
                     type: 'tool',
                     title: 'Raply - App de Composición',
@@ -1261,6 +1279,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
             ],
             resources: [
                 {
+                    type: 'video',
+                    title: 'La ingeniería del remate',
+                    url: '/curriculum/mcing/La_ingenieria_del_remate.mp4',
+                    description: 'Cómo usar las figuras retóricas para lograr punchlines precisos.'
+                },
+                {
                     type: 'tool',
                     title: 'RapScript - Práctica de Storytelling',
                     url: 'https://rapscript.net/es/',
@@ -1358,6 +1382,18 @@ export const BRANCH_LESSONS: BranchLessons[] = [
                 }
             ],
             resources: [
+                {
+                    type: 'video',
+                    title: 'La Alquimia de la Limitación',
+                    url: '/curriculum/mcing/La_Alquimia_de_la_Limitacion.mp4',
+                    description: 'Entrenar con restricciones para desatar creatividad técnica.'
+                },
+                {
+                    type: 'video',
+                    title: 'La Ingeniería de Rimas de MF DOOM (Parte 1)',
+                    url: '/curriculum/mcing/La_Ingenieria_de_Rimas_de_MF_DOOM.mp4',
+                    description: 'Deconstruyendo el double tempo y rimas encadenadas.'
+                },
                 {
                     type: 'tool',
                     title: 'RapScript - Entrenamiento Cronometrado',
@@ -1494,6 +1530,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
             ],
             resources: [
                 {
+                    type: 'video',
+                    title: 'La Ingeniería de Rimas de MF DOOM (Parte 2)',
+                    url: '/curriculum/mcing/La_Ingenieria_de_Rimas_de_MF_DOOM_1.mp4',
+                    description: 'Aplicación de metaplasmos, esdrújulas y complejidad extrema.'
+                },
+                {
                     type: 'tool',
                     title: 'Doppelreim - Diccionario de Rimas Polisílabas',
                     url: 'https://www.doppelreim.de/',
@@ -1620,6 +1662,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
                 }
             ],
             resources: [
+                {
+                    type: 'video',
+                    title: 'De Toy a Leyenda: El Camino de la Competición',
+                    url: '/curriculum/mcing/De_Toy_a_Leyenda.mp4',
+                    description: 'Análisis de evolución hacia ligas profesionales.'
+                },
                 {
                     type: 'tool',
                     title: 'RapScript - Modos Random y Hard',
@@ -1767,6 +1815,24 @@ export const BRANCH_LESSONS: BranchLessons[] = [
                 }
             ],
             resources: [
+                {
+                    type: 'video',
+                    title: 'El Proceso del MC',
+                    url: '/curriculum/mcing/El_Proceso_del_MC.mp4',
+                    description: 'Desde la escritura hasta el Brand Management.'
+                },
+                {
+                    type: 'video',
+                    title: 'La Evolución del MC',
+                    url: '/curriculum/mcing/La_Evolucion_del_MC.mp4',
+                    description: 'El impacto cultural y trayectoria de la vocería en el Hip Hop.'
+                },
+                {
+                    type: 'video',
+                    title: 'La Evolución del Hip Hop',
+                    url: '/curriculum/mcing/La_Evolucion_del_Hip_Hop.mp4',
+                    description: 'Historia transversal para cerrar el programa Legend.'
+                },
                 {
                     type: 'tool',
                     title: 'BandLab - DAW Gratuito Online',
@@ -1956,6 +2022,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
       ],
       resources: [
         {
+          type: 'video',
+          title: 'Conoce Tu Instrumento: El Tocadiscos',
+          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/tocadiscos.mp4',
+          description: 'Análisis profundo de la anatomía del tocadiscos y su rol como instrumento generador.'
+        },
+        {
           type: 'tool',
           title: 'Mixxx - Software DJ Gratuito',
           url: 'https://mixxx.org/',
@@ -2044,6 +2116,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         }
       ],
       resources: [
+        {
+          type: 'video',
+          title: 'Deconstruyendo el Scratch',
+          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/deconstruyendo-scratch.mp4',
+          description: 'Desglose en cámara lenta del movimiento baby scratch perfecto.'
+        },
         {
           type: 'tool',
           title: 'Looperman - Samples Gratuitos',
@@ -2135,6 +2213,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         }
       ],
       resources: [
+        {
+          type: 'video',
+          title: 'Beatmatching 101',
+          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/beatmatching.mp4',
+          description: 'Ejemplo práctico de beatmatching a oído sin sincronización automática.'
+        },
         {
           type: 'document',
           title: 'Camelot Wheel - Guía Visual',
@@ -2229,6 +2313,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         }
       ],
       resources: [
+        {
+          type: 'video',
+          title: 'El Arte del Scratch con Fader',
+          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/arte-scratch.mp4',
+          description: 'Técnicas esenciales de crossfader: Stab y Chirp demostrados.'
+        },
         {
           type: 'document',
           title: 'TTM en Español - Notación de Scratches',
@@ -2325,6 +2415,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
       ],
       resources: [
         {
+          type: 'video',
+          title: 'Kinestesia en el Plato: Velocidad Extrema',
+          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/kinestesia-plato.mp4',
+          description: 'Entendiendo la memoria muscular y física de los scratches rápidos.'
+        },
+        {
           type: 'document',
           title: 'TTM - Transcripción de Flares y Crabs',
           url: 'https://www.ttm-dj.com/TTM_Castellano.pdf',
@@ -2419,6 +2515,12 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         }
       ],
       resources: [
+        {
+          type: 'video',
+          title: 'Beat Juggling: El DJ como Compositor',
+          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/beat-juggling-compositor.mp4',
+          description: 'Cómo reestructurar bases percusivas en vivo utilizando dos copias.'
+        },
         {
           type: 'tool',
           title: 'BandLab - Grabación Multi-Track',
@@ -2527,6 +2629,18 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         }
       ],
       resources: [
+        {
+          type: 'video',
+          title: 'La Academia del Turntablism',
+          url: '/videos/djing/academia-turntablism.mp4',
+          description: 'Documentando la historia y transcripción gráfica de la disciplina.'
+        },
+        {
+          type: 'video',
+          title: 'De Error a Arte',
+          url: '/videos/djing/accidente-arte.mp4',
+          description: 'La historia del descubrimiento accidental del scratching.'
+        },
         {
           type: 'document',
           title: 'TTM en Español - Manual Completo',
