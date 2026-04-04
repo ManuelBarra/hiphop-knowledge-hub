@@ -2024,7 +2024,7 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         {
           type: 'video',
           title: 'Conoce Tu Instrumento: El Tocadiscos',
-          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/tocadiscos.mp4',
+          url: '${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/curriculum/djing/tocadiscos.mp4',
           description: 'Análisis profundo de la anatomía del tocadiscos y su rol como instrumento generador.'
         },
         {
@@ -2119,7 +2119,7 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         {
           type: 'video',
           title: 'Deconstruyendo el Scratch',
-          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/deconstruyendo-scratch.mp4',
+          url: '${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/curriculum/djing/deconstruyendo-scratch.mp4',
           description: 'Desglose en cámara lenta del movimiento baby scratch perfecto.'
         },
         {
@@ -2216,7 +2216,7 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         {
           type: 'video',
           title: 'Beatmatching 101',
-          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/beatmatching.mp4',
+          url: '${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/curriculum/djing/beatmatching.mp4',
           description: 'Ejemplo práctico de beatmatching a oído sin sincronización automática.'
         },
         {
@@ -2316,7 +2316,7 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         {
           type: 'video',
           title: 'El Arte del Scratch con Fader',
-          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/arte-scratch.mp4',
+          url: '${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/curriculum/djing/arte-scratch.mp4',
           description: 'Técnicas esenciales de crossfader: Stab y Chirp demostrados.'
         },
         {
@@ -2417,7 +2417,7 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         {
           type: 'video',
           title: 'Kinestesia en el Plato: Velocidad Extrema',
-          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/kinestesia-plato.mp4',
+          url: '${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/curriculum/djing/kinestesia-plato.mp4',
           description: 'Entendiendo la memoria muscular y física de los scratches rápidos.'
         },
         {
@@ -2518,7 +2518,7 @@ export const BRANCH_LESSONS: BranchLessons[] = [
         {
           type: 'video',
           title: 'Beat Juggling: El DJ como Compositor',
-          url: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/djing/beat-juggling-compositor.mp4',
+          url: '${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/curriculum/djing/beat-juggling-compositor.mp4',
           description: 'Cómo reestructurar bases percusivas en vivo utilizando dos copias.'
         },
         {
