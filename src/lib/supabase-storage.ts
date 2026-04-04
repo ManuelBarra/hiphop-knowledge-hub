@@ -1,12 +1,20 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-const supabaseUrl = process.env.SUPABASE_URL!
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
+let _client: SupabaseClient | null = null
 
-// Server-side only — uses service role key to bypass RLS
-export const supabaseStorage = createClient(supabaseUrl, supabaseServiceKey, {
-  auth: { persistSession: false },
-})
+function getSupabaseStorage(): SupabaseClient {
+  if (!_client) {
+    const url = process.env.SUPABASE_URL
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+    if (!url || !key) {
+      throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set')
+    }
+    _client = createClient(url, key, {
+      auth: { persistSession: false },
+    })
+  }
+  return _client
+}
 
 export const GRAFFITI_BUCKET = 'graffiti'
 
@@ -24,7 +32,7 @@ export async function uploadGraffitiImage(
   const contentType = mimeMatch ? mimeMatch[1] : 'image/png'
   const buffer = Buffer.from(base64, 'base64')
 
-  const { error } = await supabaseStorage.storage
+  const { error } = await getSupabaseStorage().storage
     .from(GRAFFITI_BUCKET)
     .upload(path, buffer, {
       contentType,
@@ -33,7 +41,7 @@ export async function uploadGraffitiImage(
 
   if (error) throw new Error(`Storage upload failed: ${error.message}`)
 
-  const { data } = supabaseStorage.storage
+  const { data } = getSupabaseStorage().storage
     .from(GRAFFITI_BUCKET)
     .getPublicUrl(path)
 
@@ -49,7 +57,7 @@ export async function deleteGraffitiImage(publicUrl: string): Promise<void> {
   const pathParts = url.pathname.split(`/object/public/${GRAFFITI_BUCKET}/`)
   if (pathParts.length < 2) return
 
-  await supabaseStorage.storage
+  await getSupabaseStorage().storage
     .from(GRAFFITI_BUCKET)
     .remove([decodeURIComponent(pathParts[1])])
 }
