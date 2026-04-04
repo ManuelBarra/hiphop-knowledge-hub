@@ -124,14 +124,15 @@ export function HeroSection() {
         >
           <Link
             href="/auth/register"
-            className="inline-flex items-center gap-2.5 text-sm font-light tracking-wide bg-[var(--accent)] text-[var(--gray-950)] rounded-full px-7 sm:px-8 py-3.5 sm:py-4 hover:opacity-90 transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="group relative inline-flex items-center gap-2.5 text-sm font-light tracking-wide bg-[var(--accent)] text-[var(--gray-950)] rounded-full px-7 sm:px-8 py-3.5 sm:py-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(212,168,83,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] overflow-hidden"
           >
-            Empieza gratis
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
+            <span className="relative z-10">Empieza gratis</span>
+            <ArrowRight size={16} weight="bold" aria-hidden="true" className="relative z-10 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link
             href="/doforlove"
-            className="inline-flex items-center gap-2.5 text-sm font-light tracking-wide text-[var(--content-secondary)] border border-[var(--border-default)] rounded-full px-7 sm:px-8 py-3.5 sm:py-4 hover:border-[var(--border-strong)] hover:text-[var(--content-primary)] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)]"
+            className="inline-flex items-center gap-2.5 text-sm font-light tracking-wide text-[var(--content-secondary)] border border-white/5 bg-white/[0.03] backdrop-blur-md rounded-full px-7 sm:px-8 py-3.5 sm:py-4 hover:border-white/20 hover:text-[var(--content-primary)] hover:bg-white/[0.06] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)]"
           >
             Ver el programa
           </Link>

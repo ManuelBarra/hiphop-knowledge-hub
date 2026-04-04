@@ -54,11 +54,11 @@ export function LessonModal({
           onClick={onClose}
         >
           <motion.div
-            initial={{ scale: 0.97, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.97, opacity: 0 }}
-            transition={{ duration: 0.3, ease: jomorEase }}
-            className="bg-[var(--surface-base)] border border-[var(--border-subtle)] rounded-xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col"
+            initial={{ scale: 0.98, opacity: 0, y: 10 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.98, opacity: 0, y: 10 }}
+            transition={{ duration: 0.4, ease: jomorEase }}
+            className="bg-[var(--surface-base)]/90 backdrop-blur-xl border border-white/10 rounded-2xl w-full max-w-2xl max-h-[85vh] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}

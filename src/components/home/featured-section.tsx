@@ -74,41 +74,48 @@ function BranchCard({ branch, index }: { branch: Branch; index: number }) {
     >
       <Link
         href={`/doforlove/${branch.id}`}
-        className="group block p-6 sm:p-7 lg:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)]/30 hover:border-[var(--border-strong)] hover:bg-[var(--surface-raised)]/60 transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)]"
+        className="group relative block p-6 sm:p-7 lg:p-8 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-sm hover:border-white/10 hover:bg-white/[0.04] transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)] overflow-hidden hover:scale-[1.01]"
         aria-label={`${branch.name} — ${branch.tagline}. ${branch.lessonCount} lecciones`}
       >
+        {/* Hover Gradient Glow */}
+        <div 
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+          style={{
+            background: `radial-gradient(circle at top right, ${branch.color}15 0%, transparent 60%)`
+          }}
+        />
+
         {/* Color accent line */}
         <div
-          className="h-[2px] w-10 rounded-full mb-5 sm:mb-6 transition-all duration-500 group-hover:w-16"
+          className="h-[2px] w-10 rounded-full mb-5 sm:mb-6 transition-all duration-500 group-hover:w-16 group-hover:shadow-[0_0_8px] group-hover:shadow-[inherit]"
           style={{ backgroundColor: branch.color }}
           aria-hidden="true"
         />
 
         {/* Name */}
         <h3
-          className="text-xl sm:text-2xl lg:text-3xl text-[var(--content-primary)] font-extralight tracking-tight mb-1 sm:mb-2 transition-colors duration-300"
-          style={{ color: undefined }}
+          className="relative z-10 text-xl sm:text-2xl lg:text-3xl text-[var(--content-primary)] font-extralight tracking-tight mb-1 sm:mb-2 transition-colors duration-300"
         >
           {branch.name}
         </h3>
 
         {/* Tagline */}
-        <p className="text-[10px] sm:text-[11px] text-[var(--content-muted)] uppercase tracking-[0.12em] font-light mb-5 sm:mb-6">
+        <p className="relative z-10 text-[10px] sm:text-[11px] text-[var(--content-secondary)] uppercase tracking-[0.12em] font-light mb-5 sm:mb-6 group-hover:text-[var(--content-primary)] transition-colors">
           {branch.tagline}
         </p>
 
         {/* Level progression */}
-        <div className="flex items-center gap-1 mb-4 sm:mb-5" aria-label="Progresión de niveles">
+        <div className="relative z-10 flex items-center gap-1 mb-4 sm:mb-5" aria-label="Progresión de niveles">
           {LEVELS.map((level, i) => (
             <span key={level} className="flex items-center gap-1">
               <span
-                className="text-[9px] sm:text-[10px] font-light tracking-wide transition-colors duration-300"
-                style={{ color: i === 0 ? branch.color : 'var(--content-muted)', opacity: i === 0 ? 1 : 0.5 + i * 0.15 }}
+                className="text-[9px] sm:text-[10px] font-light tracking-wide transition-colors duration-500"
+                style={{ color: i === 0 ? branch.color : 'var(--content-muted)', opacity: i === 0 ? 1 : 0.4 }}
               >
                 {level}
               </span>
               {i < LEVELS.length - 1 && (
-                <span className="text-[var(--content-muted)] opacity-30 text-[9px]" aria-hidden="true">
+                <span className="text-[var(--content-muted)] opacity-20 text-[9px]" aria-hidden="true">
                   →
                 </span>
               )}
@@ -117,12 +124,12 @@ function BranchCard({ branch, index }: { branch: Branch; index: number }) {
         </div>
 
         {/* Footer: lesson count + CTA */}
-        <div className="flex items-center justify-between">
+        <div className="relative z-10 flex items-center justify-between mt-auto">
           <span className="text-xs sm:text-sm text-[var(--content-muted)] font-light">
             {branch.lessonCount} lecciones
           </span>
           <span
-            className="flex items-center gap-1.5 text-xs font-light opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0.5"
+            className="flex items-center gap-1.5 text-xs font-light opacity-60 group-hover:opacity-100 transition-all duration-500 group-hover:translate-x-1"
             style={{ color: branch.color }}
           >
             Empezar

@@ -98,64 +98,70 @@ function PricingContent() {
       <PageHeader
         backHref="/doforlove"
         backLabel="Do It For Love"
-        overline="Acceso Premium"
-        title={<>Premium anual.<br /><span className="text-[var(--accent)]">€10 al año.</span></>}
-        description="Acceso completo a todo el contenido King y Legend. Se renueva automáticamente cada año — cancela cuando quieras."
+        title="Acceso Premium"
       />
 
-      {/* Canceled notice */}
-      {canceled && (
-        <section className="px-6 lg:px-12">
-          <div className="max-w-[90rem] mx-auto">
-            <div className="flex items-center gap-3 py-4 px-5 border border-orange-500/30 bg-orange-500/5 rounded-lg text-sm text-orange-400 font-light">
-              <X className="w-4 h-4 shrink-0" />
-              Pago cancelado. Puedes intentarlo de nuevo cuando quieras.
-            </div>
-          </div>
-        </section>
-      )}
+      <section className="px-6 lg:px-12 py-12 sm:py-20 max-w-[90rem] mx-auto">
+        <div className="max-w-5xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: jomorEase }}
+            className="mb-12"
+          >
+            <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extralight text-[var(--content-primary)] leading-[0.9] tracking-tight">
+              Evoluciona tu técnica.
+              <br />
+              <span className="text-[var(--accent)] italic">Hazte Premium.</span>
+            </h2>
+          </motion.div>
 
-      {/* Main Content */}
-      <section className="px-6 lg:px-12 py-16">
-        <div className="max-w-[90rem] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-
-            {/* Features */}
+          <div className="grid lg:grid-cols-[1fr_400px] gap-16 lg:gap-24 items-start">
+            {/* Features panel */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: jomorEase, delay: 0.2 }}
+              className="space-y-12"
             >
-              <div className="mb-8">
-                <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-4">
-                  Incluye
-                </span>
-                <ul className="space-y-4">
-                  {PREMIUM_PLAN.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                      <span className="text-[var(--content-secondary)] font-light">{feature}</span>
-                    </li>
-                  ))}
-                  <li className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                    <span className="text-[var(--content-secondary)] font-light">Graffiti Wall sin límite de piezas</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                    <span className="text-[var(--content-secondary)] font-light">Quizzes desbloqueados en todos los niveles y ramas</span>
-                  </li>
-                </ul>
+              <div className="space-y-8">
+                <div className="flex gap-4">
+                  <Crown className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
+                  <div>
+                    <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">Acceso a King y Legend</h3>
+                    <p className="text-sm text-[var(--content-secondary)] font-light leading-relaxed">
+                      Desbloquea el currículo avanzado de las 6 ramas. Sin límites de tiempo ni de nivel.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <Zap className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
+                  <div>
+                    <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">IA Mentors & Money Brain</h3>
+                    <p className="text-sm text-[var(--content-secondary)] font-light leading-relaxed">
+                      Usa Street Mentor para analizar tus rimas y Money Brain para entender el negocio real.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-4">
+                  <Check className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
+                  <div>
+                    <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">Certificaciones Oficiales</h3>
+                    <p className="text-sm text-[var(--content-secondary)] font-light leading-relaxed">
+                      Genera certificados digitales verificados al completar cada rama del conocimiento.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="py-8 border-t border-[var(--border-subtle)]">
                 <div className="flex items-start gap-3">
                   <Lock className="w-4 h-4 text-[var(--content-muted)] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-[var(--content-secondary)] font-light">
-                      Toy y Writer son gratuitos para siempre. Premium desbloquea King y Legend — el nivel donde está la técnica real.
-                    </p>
-                  </div>
+                  <p className="text-sm text-[var(--content-secondary)] font-light">
+                    Toy y Writer son gratuitos para siempre. Premium desbloquea King y Legend — el nivel donde está la técnica real.
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -165,14 +171,12 @@ function PricingContent() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: jomorEase, delay: 0.3 }}
-              className="space-y-6"
             >
               {isLoading ? (
                 <div className="py-16 flex justify-center">
                   <Loader2 className="w-6 h-6 animate-spin text-[var(--content-muted)]" />
                 </div>
               ) : isPremium ? (
-                /* Already premium */
                 <div className="border border-[var(--feedback-success)]/30 bg-[var(--feedback-success)]/5 rounded-xl p-8 text-center">
                   <Crown className="w-10 h-10 text-[var(--feedback-success)] mx-auto mb-4" />
                   <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Ya eres Premium</h3>
@@ -188,7 +192,7 @@ function PricingContent() {
                   </Link>
                 </div>
               ) : (
-                <>
+                <div className="space-y-8">
                   {/* Payment card */}
                   <div className="border border-[var(--border-default)] rounded-xl p-8">
                     <div className="flex items-baseline gap-2 mb-2">
@@ -231,30 +235,30 @@ function PricingContent() {
                     </button>
                   </div>
 
-                  {/* Promo code */}
-                  <div className="border border-[var(--border-subtle)] rounded-xl p-8">
-                    <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] mb-4">
-                      ¿Tienes un código?
+                  {/* Promo Section - Hip Hop Head Highlight */}
+                  <div className="p-8 rounded-2xl border border-[var(--accent)]/20 bg-gradient-to-br from-[var(--accent)]/[0.03] to-transparent">
+                    <h3 className="text-base font-light text-[var(--accent)] mb-2 flex items-center gap-2">
+                      ¿Tienes un código "Hip Hop Head"?
+                    </h3>
+                    <p className="text-xs text-[var(--content-muted)] font-light mb-5">
+                      Si eres artista invitado, canjea tu invitación vitalicia aquí.
                     </p>
-
-                    <div className="flex gap-3">
+                    
+                    <div className="flex flex-col gap-3">
                       <input
                         type="text"
+                        placeholder="CÓDIGO DE INVITACIÓN"
                         value={promoCode}
-                        onChange={(e) => {
-                          setPromoCode(e.target.value.toUpperCase())
-                          setPromoError('')
-                        }}
-                        placeholder="HHKH-XXXX-XXXX"
-                        className="flex-1 bg-[var(--surface-raised)] border border-[var(--border-subtle)] rounded-full px-5 py-3 text-sm font-light text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono tracking-wider"
+                        onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                        className="w-full bg-[var(--surface-base)] border border-[var(--border-strong)] rounded-full px-5 py-3 text-sm tracking-widest text-[var(--content-primary)] focus:outline-none focus:border-[var(--accent)] transition-all uppercase placeholder:tracking-normal placeholder:text-zinc-700"
                         onKeyDown={(e) => e.key === 'Enter' && handleRedeemCode()}
                       />
                       <button
                         onClick={handleRedeemCode}
                         disabled={isRedeeming || !promoCode.trim()}
-                        className="flex items-center gap-2 text-sm font-light text-[var(--content-primary)] border border-[var(--border-default)] rounded-full px-5 py-3 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="w-full py-3 rounded-full text-xs font-medium border border-[var(--accent)]/40 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--gray-950)] transition-all flex items-center justify-center gap-2"
                       >
-                        {isRedeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Canjear'}
+                        {isRedeeming ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Activar Invitación'}
                       </button>
                     </div>
 
@@ -264,7 +268,7 @@ function PricingContent() {
                           initial={{ opacity: 0, y: -8 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0 }}
-                          className="text-sm text-red-400 font-light mt-3"
+                          className="text-xs text-red-400 font-light mt-3"
                         >
                           {promoError}
                         </motion.p>
@@ -274,15 +278,15 @@ function PricingContent() {
                           initial={{ opacity: 0, y: -8 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0 }}
-                          className="text-sm text-[var(--feedback-success)] font-light mt-3 flex items-center gap-2"
+                          className="text-xs text-[var(--accent)] font-light mt-3 flex items-center gap-2"
                         >
-                          <Check className="w-4 h-4" />
+                          <Check className="w-3 h-3" />
                           ¡Código válido! Activando premium…
                         </motion.p>
                       )}
                     </AnimatePresence>
                   </div>
-                </>
+                </div>
               )}
             </motion.div>
           </div>

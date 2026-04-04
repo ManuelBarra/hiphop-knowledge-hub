@@ -45,7 +45,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
             Graffiti Challenge
           </p>
           <h1 className="text-xl font-light text-[var(--content-primary)] tracking-tight">
-            Elige tu <span className="text-amber-400 italic">textura</span>
+            Elige tu <span className="text-[var(--accent)] italic">textura</span>
           </h1>
         </div>
         <button
@@ -53,7 +53,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
           className="flex items-center gap-2 text-xs text-[var(--content-secondary)] hover:text-[var(--content-primary)] transition-colors duration-300 uppercase tracking-wider"
         >
           <X size={14} />
-          Fondo negro
+          Fondo limpio
         </button>
       </header>
 
@@ -73,7 +73,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
               onClick={() => setActiveFilter(f.value)}
               className={`text-[11px] px-4 py-2 rounded-full uppercase tracking-wider font-light transition-all duration-300 ${
                 activeFilter === f.value
-                  ? 'bg-amber-400 text-[var(--content-inverse)]'
+                  ? 'bg-[var(--accent)] text-[var(--gray-950)]'
                   : 'border border-[var(--border-strong)] text-[var(--content-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--content-primary)]'
               }`}
             >
@@ -103,7 +103,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                 onMouseLeave={() => setHoveredId(null)}
                 className={`relative aspect-[4/3] rounded-xl overflow-hidden border transition-all duration-300 text-left ${
                   selectedId === bg.id
-                    ? 'border-amber-400 ring-2 ring-amber-400/50'
+                    ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/30'
                     : 'border-[var(--border-default)] hover:border-[var(--border-strong)]'
                 }`}
               >
@@ -140,7 +140,7 @@ export default function BackgroundSelector({ onSelect, onSkip }: BackgroundSelec
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      className="absolute top-2 right-2 w-5 h-5 rounded-full bg-amber-400 flex items-center justify-center"
+                      className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[var(--accent)] flex items-center justify-center"
                     >
                       <ArrowRight size={10} className="text-[var(--content-inverse)]" weight="bold" />
                     </motion.div>
