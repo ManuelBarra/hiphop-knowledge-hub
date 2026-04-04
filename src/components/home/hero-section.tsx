@@ -24,8 +24,6 @@ const BLOB_POSITIONS = [
   { left: '40%', top: '80%' },
 ];
 
-const SOCIAL_PROOF = ['6 ramas', '+200 lecciones', 'Freestyle Trainer', 'Graffiti Canvas'];
-
 export function HeroSection() {
   const ref = useRef(null);
   const shouldReduce = useReducedMotion();
@@ -42,9 +40,9 @@ export function HeroSection() {
       ref={ref}
       role="banner"
       aria-labelledby="hero-heading"
-      className="relative flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden"
+      className="relative flex flex-col justify-center px-4 sm:px-6 lg:px-12 pt-28 sm:pt-36 lg:pt-44 pb-20 sm:pb-28 lg:pb-36 overflow-hidden min-h-[85vh]"
     >
-      {/* Ambient background: 6 colored blobs */}
+      {/* Ambient background: colored blobs */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         {BRANCH_COLORS.map((color, i) => (
           <motion.div
@@ -78,16 +76,26 @@ export function HeroSection() {
       {/* Base overlay */}
       <div className="absolute inset-0 bg-[var(--surface-base)]/80" aria-hidden="true" />
 
+      {/* Decorative gold line */}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 1.2, ease: jomorEase, delay: 0.8 }}
+        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/30 to-transparent origin-left"
+        aria-hidden="true"
+      />
+
       <motion.div style={{ opacity, y }} className="relative max-w-[90rem] mx-auto w-full">
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: jomorEase }}
-          className="mb-6 sm:mb-8"
+          className="mb-8 sm:mb-10"
         >
-          <span className="inline-flex items-center text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-[0.18em] uppercase border border-[var(--border-default)] rounded-full px-4 py-1.5">
-            La academia de Hip Hop en español
+          <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] text-[var(--accent)] font-light tracking-[0.2em] uppercase">
+            <span className="w-6 h-px bg-[var(--accent)]" aria-hidden="true" />
+            Hip Hop For Life
           </span>
         </motion.div>
 
@@ -97,11 +105,11 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: jomorEase, delay: 0.1 }}
-          className="text-[clamp(2.8rem,8vw,6.5rem)] text-[var(--content-primary)] font-extralight leading-[0.93] tracking-[-0.03em] max-w-4xl"
+          className="text-[clamp(2.6rem,8vw,7rem)] text-[var(--content-primary)] font-extralight leading-[0.90] tracking-[-0.03em] max-w-5xl"
         >
-          Aprende Hip Hop.
+          La cultura no se explica,
           <br />
-          <span className="text-[var(--accent)] italic">Aquí está el camino.</span>
+          <span className="text-[var(--accent)] italic font-light">se practica.</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -109,10 +117,9 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: jomorEase, delay: 0.25 }}
-          className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light max-w-2xl leading-relaxed mt-6 sm:mt-8"
+          className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light max-w-xl leading-relaxed mt-6 sm:mt-8"
         >
-          6 ramas del Hip Hop. Lecciones interactivas, herramientas de práctica y un sistema de
-          niveles. Gratis para empezar.
+          MCing, DJing, Breaking, Graffiti, Producción y Conocimiento — cada elemento con su propio recorrido. Aprende a tu ritmo. Empieza sin pagar.
         </motion.p>
 
         {/* CTAs */}
@@ -120,46 +127,41 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: jomorEase, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mt-8 sm:mt-10"
+          className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mt-10 sm:mt-12"
         >
           <Link
             href="/auth/register"
-            className="group relative inline-flex items-center gap-2.5 text-sm font-light tracking-wide bg-[var(--accent)] text-[var(--gray-950)] rounded-full px-7 sm:px-8 py-3.5 sm:py-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(212,168,83,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] overflow-hidden"
+            className="group relative inline-flex items-center gap-2.5 text-sm font-light tracking-wide bg-[var(--accent)] text-[var(--gray-950)] rounded-full px-7 sm:px-8 py-3.5 sm:py-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(212,168,83,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] overflow-hidden"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-            <span className="relative z-10">Empieza gratis</span>
+            <span className="relative z-10">Entra gratis</span>
             <ArrowRight size={16} weight="bold" aria-hidden="true" className="relative z-10 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link
             href="/doforlove"
             className="inline-flex items-center gap-2.5 text-sm font-light tracking-wide text-[var(--content-secondary)] border border-white/5 bg-white/[0.03] backdrop-blur-md rounded-full px-7 sm:px-8 py-3.5 sm:py-4 hover:border-white/20 hover:text-[var(--content-primary)] hover:bg-white/[0.06] transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-strong)]"
           >
-            Ver el programa
+            Explorar el programa
           </Link>
         </motion.div>
 
-        {/* Social proof */}
+        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: jomorEase, delay: 0.6 }}
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-8 sm:mt-10"
-          aria-label="Características de la plataforma"
+          transition={{ duration: 0.8, ease: jomorEase, delay: 0.8 }}
+          className="mt-16 sm:mt-20"
         >
-          {SOCIAL_PROOF.map((item, i) => (
-            <span
-              key={item}
-              className="flex items-center gap-2.5 text-[11px] sm:text-xs text-[var(--content-muted)] font-light"
-            >
-              {i > 0 && (
-                <span
-                  className="w-1 h-1 rounded-full bg-[var(--border-strong)]"
-                  aria-hidden="true"
-                />
-              )}
-              {item}
+          <motion.div
+            animate={shouldReduce ? {} : { y: [0, 6, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-start gap-2"
+          >
+            <span className="text-[10px] text-[var(--content-muted)] uppercase tracking-[0.15em] font-light">
+              Scroll
             </span>
-          ))}
+            <div className="w-px h-8 bg-gradient-to-b from-[var(--content-muted)] to-transparent" />
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>
