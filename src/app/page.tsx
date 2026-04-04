@@ -17,8 +17,8 @@ export default function HomePage() {
       </a>
       <div id="main-content">
         <HeroSection />
-        <FeaturedSection />
         <MethodologySection />
+        <FeaturedSection />
         <PlatformFeaturesSection />
         <CTASection />
       </div>
