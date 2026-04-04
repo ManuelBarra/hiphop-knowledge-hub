@@ -54,10 +54,11 @@ const NAV: NavEntry[] = [
       key: 'skills',
       label: 'Set Skills',
       items: [
-        { href: '/tools/bar-counter', label: 'Cereal Bars' },
         { href: '/tools/freestyle',   label: 'Freestyle Trainer' },
-        { href: '/tools/machines',    label: 'Máquinas' },
+        { href: '/tools/bar-counter', label: 'Contador de Barras' },
         { href: '/graffiti',          label: 'Graffiti Canvas' },
+        { href: '/tools/machines',    label: 'Máquinas', dividerAfter: true },
+        { href: '/games',             label: 'Juegos' },
       ],
     },
   },
@@ -67,10 +68,9 @@ const NAV: NavEntry[] = [
       key: 'discover',
       label: 'Descubre',
       items: [
-        { href: '/hiphop-heads', label: 'Hip Hop Heads', badge: '★' },
         { href: '/blog',         label: 'Blog' },
         { href: '/resources',    label: 'Recursos' },
-        { href: '/sello',        label: 'Sello' },
+        { href: '/hiphop-heads', label: 'Hip Hop Heads', badge: '★' },
       ],
     },
   },
@@ -82,7 +82,6 @@ const NAV: NavEntry[] = [
       items: [
         { href: '/leaderboard', label: 'Ranking' },
         { href: '/crews',       label: 'Crews' },
-        { href: '/games',       label: 'Juegos' },
       ],
     },
   },

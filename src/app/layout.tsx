@@ -100,36 +100,71 @@ export default function RootLayout({
               </main>
 
               {/* Footer */}
-              <footer className="relative border-t border-[var(--border-subtle)] py-8 sm:py-10 lg:py-12 mt-0">
+              <footer className="relative border-t border-[var(--border-subtle)] py-12 sm:py-16 lg:py-20 mt-0">
               <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-12">
-                <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between">
-                  {/* Brand */}
-                  <div className="order-1">
-                    <p className="text-[var(--content-primary)] text-xs sm:text-sm font-light tracking-wide mb-1">
-                      Hip Hop for Life
+                {/* Nav columns */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 mb-12 sm:mb-16">
+                  {/* Aprender */}
+                  <div>
+                    <h4 className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light uppercase tracking-[0.15em] mb-4">Aprender</h4>
+                    <ul className="space-y-2.5">
+                      <li><Link href="/doforlove" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Do It For Love</Link></li>
+                      <li><Link href="/doforlove/mcing" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">MCing</Link></li>
+                      <li><Link href="/doforlove/djing" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">DJing</Link></li>
+                      <li><Link href="/doforlove/breaking" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Breaking</Link></li>
+                      <li><Link href="/doforlove/graffiti" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Graffiti</Link></li>
+                      <li><Link href="/pricing" className="text-xs sm:text-sm text-[var(--accent)] font-light hover:opacity-70 transition-opacity duration-300">Premium</Link></li>
+                    </ul>
+                  </div>
+
+                  {/* Practicar */}
+                  <div>
+                    <h4 className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light uppercase tracking-[0.15em] mb-4">Practicar</h4>
+                    <ul className="space-y-2.5">
+                      <li><Link href="/tools/freestyle" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Freestyle Trainer</Link></li>
+                      <li><Link href="/tools/bar-counter" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Contador de Barras</Link></li>
+                      <li><Link href="/graffiti" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Graffiti Canvas</Link></li>
+                      <li><Link href="/tools/machines" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Máquinas</Link></li>
+                      <li><Link href="/games" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Juegos</Link></li>
+                    </ul>
+                  </div>
+
+                  {/* Conectar */}
+                  <div>
+                    <h4 className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light uppercase tracking-[0.15em] mb-4">Conectar</h4>
+                    <ul className="space-y-2.5">
+                      <li><Link href="/blog" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Blog</Link></li>
+                      <li><Link href="/leaderboard" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Ranking</Link></li>
+                      <li><Link href="/crews" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Crews</Link></li>
+                      <li><Link href="/hiphop-heads" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Hip Hop Heads</Link></li>
+                      <li><Link href="/contacto" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Contacto</Link></li>
+                    </ul>
+                  </div>
+
+                  {/* Legal */}
+                  <div>
+                    <h4 className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light uppercase tracking-[0.15em] mb-4">Legal</h4>
+                    <ul className="space-y-2.5">
+                      <li><Link href="/terminos" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Términos</Link></li>
+                      <li><Link href="/privacidad" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Privacidad</Link></li>
+                      <li><Link href="/sello" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Sello</Link></li>
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Bottom bar */}
+                <div className="pt-8 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div>
+                    <p className="text-[var(--content-primary)] text-xs sm:text-sm font-light tracking-wide">
+                      Hip Hop <span className="text-[var(--accent)]">for Life</span>
                     </p>
-                    <p className="text-[var(--content-muted)] text-[10px] sm:text-xs font-light">
+                    <p className="text-[var(--content-muted)] text-[10px] sm:text-xs font-light mt-1">
                       Peace. Love. Unity. Having Fun.
                     </p>
                   </div>
-
-                  {/* Tagline - Hidden on mobile */}
-                  <p className="hidden md:block text-[var(--content-muted)] text-[10px] sm:text-xs font-light order-2 lg:order-2">
-                    Preservando la cultura. Guiando el futuro.
+                  <p className="text-[var(--content-muted)] text-[10px] font-light">
+                    © {new Date().getFullYear()} Hip Hop For Life. Preservando la cultura.
                   </p>
-
-                  {/* Links */}
-                  <div className="flex items-center gap-4 sm:gap-6 lg:gap-8 order-3">
-                    <Link href="/terminos" className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500">
-                      Terminos
-                    </Link>
-                    <Link href="/privacidad" className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500">
-                      Privacidad
-                    </Link>
-                    <Link href="/contacto" className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light tracking-wide uppercase hover:text-[var(--content-primary)] transition-colors duration-500">
-                      Contacto
-                    </Link>
-                  </div>
                 </div>
               </div>
             </footer>
