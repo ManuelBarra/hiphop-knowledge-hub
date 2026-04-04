@@ -49,9 +49,9 @@ export default function SetSkillsPage() {
   return (
     <div className="min-h-screen">
       <PageHeader
-        overline="Set Skills"
+        overline="Practica"
         title={<>Set <span className="italic text-[var(--accent)]">Skills</span></>}
-        description="El conocimiento sin práctica no va a ningún lado. Aquí están las herramientas para que lo que aprendes en Do It For Love lo ejecutes de verdad."
+        description="Saber no es suficiente. Aquí entrenas. Herramientas diseñadas para que lo que aprendes lo conviertas en músculo."
       />
 
       <section className="px-6 lg:px-12 pb-24">

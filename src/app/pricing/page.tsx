@@ -98,7 +98,7 @@ function PricingContent() {
       <PageHeader
         backHref="/doforlove"
         backLabel="Do It For Love"
-        title="Acceso Premium"
+        title="Siguiente nivel"
       />
 
       <section className="px-6 lg:px-12 py-12 sm:py-20 max-w-[90rem] mx-auto">
@@ -110,9 +110,9 @@ function PricingContent() {
             className="mb-12"
           >
             <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extralight text-[var(--content-primary)] leading-[0.9] tracking-tight">
-              Evoluciona tu técnica.
+              Si esto te importa,
               <br />
-              <span className="text-[var(--accent)] italic">Hazte Premium.</span>
+              <span className="text-[var(--accent)] italic">invértete.</span>
             </h2>
           </motion.div>
 

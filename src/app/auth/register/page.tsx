@@ -119,9 +119,9 @@ export default function RegisterPage() {
           <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-green-500/10 flex items-center justify-center">
             <CheckCircle size={32} className="text-green-400" />
           </div>
-          <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-3">¡Cuenta creada!</h2>
+          <h2 className="text-2xl font-extralight text-[var(--content-primary)] mb-3">Ya eres parte</h2>
           <p className="text-[var(--content-muted)] font-light mb-8">
-            Revisa tu email para verificar tu cuenta antes de iniciar sesión.
+            Revisa tu email para verificar tu cuenta. Después, el camino es tuyo.
           </p>
           <Link
             href="/auth/login"
@@ -148,10 +148,10 @@ export default function RegisterPage() {
             Hip Hop for Life
           </span>
           <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-[var(--content-primary)] tracking-tight">
-            Unete al movimiento
+            Entra en el cypher
           </h1>
           <p className="text-[var(--content-muted)] font-light mt-3">
-            Crea tu cuenta y empieza tu camino en la cultura
+            Crea tu cuenta. El primer paso siempre es el más real.
           </p>
         </div>
 
@@ -191,7 +191,7 @@ export default function RegisterPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Tu nombre o tag"
+                  placeholder="Tu nombre o alias"
                   className="w-full bg-transparent border border-[var(--border-subtle)] rounded-full py-3.5 pl-11 pr-4 text-[var(--content-primary)] text-sm font-light placeholder-[var(--content-muted)] focus:outline-none focus:border-[var(--border-default)] transition-colors duration-400"
                 />
               </div>

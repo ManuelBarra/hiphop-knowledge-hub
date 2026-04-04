@@ -49,6 +49,10 @@ function LoginForm() {
           setError('Debes verificar tu email antes de entrar. Revisa tu bandeja de entrada.')
         } else if (result.error === 'use_google') {
           setError('Esta cuenta fue creada con Google. Usa el botón "Continuar con Google".')
+        } else if (result.error.startsWith('account_locked')) {
+          const secs = parseInt(result.error.split(':')[1] ?? '900', 10)
+          const mins = Math.ceil(secs / 60)
+          setError(`Demasiados intentos fallidos. Inténtalo de nuevo en ${mins} minutos.`)
         } else {
           setError('Email o contraseña incorrectos.')
         }
@@ -62,6 +66,10 @@ function LoginForm() {
         setError('Debes verificar tu email antes de entrar. Revisa tu bandeja de entrada.')
       } else if (message.includes('use_google')) {
         setError('Esta cuenta fue creada con Google. Usa el botón "Continuar con Google".')
+      } else if (message.includes('account_locked')) {
+        const match = message.match(/account_locked:(\d+)/)
+        const mins = Math.ceil(parseInt(match?.[1] ?? '900', 10) / 60)
+        setError(`Demasiados intentos fallidos. Inténtalo de nuevo en ${mins} minutos.`)
       } else {
         setError('Ocurrió un error. Intenta de nuevo.')
       }
@@ -88,10 +96,10 @@ function LoginForm() {
             Hip Hop for Life
           </span>
           <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-[var(--content-primary)] tracking-tight">
-            Bienvenido de vuelta
+            Esto sigue aquí
           </h1>
           <p className="text-[var(--content-muted)] font-light mt-3">
-            Continua tu camino en la cultura
+            Continúa tu camino en la cultura
           </p>
         </div>
 

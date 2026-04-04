@@ -37,9 +37,9 @@ export default function DoForLovePage() {
   return (
     <div className="min-h-screen">
       <PageHeader
-        overline="El Mapa Completo"
-        title={<>Do For <span className="italic text-[var(--accent)]">Love</span></>}
-        description="Seis elementos. Un solo mapa. Lecciones de Toy a Legend, documentales esenciales, ejercicios prácticos y quizzes. Tu progreso, tu ritmo — pero siempre hacia adelante."
+        overline="Tu recorrido"
+        title={<>Do It For <span className="italic text-[var(--accent)]">Love</span></>}
+        description="Seis elementos. Un solo mapa. De Toy a Legend, cada nivel te pide más. Lecciones, documentales, ejercicios y quizzes. A tu ritmo — pero sin excusas."
       />
 
       {/* Login prompt */}

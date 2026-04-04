@@ -32,7 +32,7 @@ export function LessonsHeader({ branch, lessonCount, totalXP, estimatedHours }: 
           transition={{ duration: 0.7, ease: jomorEase }}
         >
           <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-5">
-            Currículo
+            Lecciones
           </span>
           <h1 className="text-[clamp(2.5rem,5vw,5.5rem)] font-extralight text-[var(--content-primary)] leading-[1.1] tracking-tight mb-8">
             <span className="mr-3" aria-hidden="true">{branch.emoji}</span>
