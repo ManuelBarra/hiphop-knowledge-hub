@@ -166,10 +166,10 @@ export function FeaturedSection() {
             id="featured-heading"
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[var(--content-primary)] font-extralight mt-3 sm:mt-4 tracking-tight"
           >
-            6 ramas. Todo el Hip Hop.
+            Cada rama, un universo.
           </h2>
           <p className="text-[var(--content-secondary)] text-sm sm:text-base font-light mt-3 sm:mt-4 max-w-xl leading-relaxed">
-            Elige tu camino o recórrelos todos. Cada rama tiene su propio currículo, a tu ritmo.
+            Elige tu camino o recórrelos todos. Cada disciplina tiene su propia historia, sus reglas y su alma.
           </p>
         </motion.div>
 
