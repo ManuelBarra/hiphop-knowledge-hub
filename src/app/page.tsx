@@ -1,6 +1,5 @@
 import {
   HeroSection,
-  ExplainerSection,
   FeaturedSection,
   MethodologySection,
   PlatformFeaturesSection,
@@ -18,7 +17,6 @@ export default function HomePage() {
       </a>
       <div id="main-content">
         <HeroSection />
-        <ExplainerSection />
         <FeaturedSection />
         <MethodologySection />
         <PlatformFeaturesSection />
