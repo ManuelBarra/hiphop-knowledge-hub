@@ -119,7 +119,7 @@ export function HeroSection() {
           transition={{ duration: 0.7, ease: jomorEase, delay: 0.25 }}
           className="text-[var(--content-secondary)] text-base sm:text-lg lg:text-xl font-light max-w-xl leading-relaxed mt-6 sm:mt-8"
         >
-          MCing, DJing, Breaking, Graffiti, Producción y Conocimiento — cada elemento con su propio recorrido. Aprende a tu ritmo. Empieza sin pagar.
+          MCing, DJing, Breaking, Graffiti, Producción y Conocimiento — cada elemento con su propio recorrido. Aprende a tu ritmo.
         </motion.p>
 
         {/* CTAs */}
