@@ -244,7 +244,6 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'video', title: 'DJ Pioneers: Kool Herc, Grandmaster Flash & Afrika Bambaataa', url: 'https://www.youtube.com/watch?v=82h6VTqA0B4', description: 'Historia de los pioneros del DJing y su impacto en el hip hop' },
       { type: 'documentary', title: 'El origen del Hip Hop', url: 'https://www.youtube.com/watch?v=fSbPeOi1xMs', description: 'Minidocumental historico' }
     ]
-    ]
   },
   {
     id: 'djing-produccion',
@@ -303,7 +302,6 @@ export const DJING_LESSONS: Lesson[] = [
     resources: [
       { type: 'video', title: 'Beat Juggling - DMC Champ', url: 'https://www.youtube.com/watch?v=8uLXqNcXn3k', description: 'Tutorial de campeon mundial' },
       { type: 'video', title: 'Beat Juggling Basics - Skratch School', url: 'https://www.youtube.com/watch?v=kkewLEraVm4', description: 'Tutorial básico de beat juggling: backspins, loops y sincronización de dos platos' }
-    ]
     ]
   },
   {

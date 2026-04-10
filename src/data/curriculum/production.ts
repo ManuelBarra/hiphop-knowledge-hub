@@ -1415,6 +1415,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'document', title: 'BeatStars - Plataforma de venta de beats', url: 'https://www.beatstars.com/', description: 'La plataforma de beat leasing más grande del mundo: configura tu tienda y vende licencias' },
       { type: 'document', title: 'Tracklib - Samples con clearance legal', url: 'https://www.tracklib.com/', description: 'Muestreo legal de música real: clearance de master y publishing en un solo paso' },
     ]
+  }
 ]
 
 // ==================== QUIZ QUESTIONS ====================
