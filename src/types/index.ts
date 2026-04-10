@@ -98,6 +98,7 @@ export type ContentType =
   | 'glossary'
   | 'formula'
   | 'practice_routine'
+  | 'table'
 
 export interface TimelineEvent {
   year: number

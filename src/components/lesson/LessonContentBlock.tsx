@@ -211,6 +211,7 @@ export function LessonContentBlock({ content }: LessonContentBlockProps) {
         </div>
       )
 
+    case 'table':
     case 'comparison':
       return (
         <div className="my-5">

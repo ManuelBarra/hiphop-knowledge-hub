@@ -146,14 +146,16 @@ export const MCING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'La Ingeniería de la Canción' },
       { type: 'video_embed', content: 'Anatomía y Estructura de una Canción de Rap', videoId: '90yPgOZq4iw' },
       { type: 'table', content: 'Estructura de una canción de rap',
-        header: ['Seccion', 'Clasica (16 barras)', 'Moderna (Variable)'],
-        rows: [
-          ['Intro', '4-8 barras', '0-4 barras'],
-          ['Verso', '16 barras fijas', '12-20 barras'],
-          ['Hook', '8 barras', '4-8 barras'],
-          ['Bridge', 'Opcional', 'Comun'],
-          ['Outro', '4 barras', 'Fade out']
-        ]
+        tableData: {
+          header: ['Seccion', 'Clasica (16 barras)', 'Moderna (Variable)'],
+          rows: [
+            ['Intro', '4-8 barras', '0-4 barras'],
+            ['Verso', '16 barras fijas', '12-20 barras'],
+            ['Hook', '8 barras', '4-8 barras'],
+            ['Bridge', 'Opcional', 'Comun'],
+            ['Outro', '4 barras', 'Fade out']
+          ]
+        }
       },
       { type: 'heading', content: 'El Arco Narrativo' },
       { type: 'text', content: 'Una cancion de rap no es solo rimas: es una historia o argumento que progresa. Verso 1 plantea, Verso 2 desarrolla, Verso 3 resuelve o intensifica.' },
