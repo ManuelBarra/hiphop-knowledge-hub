@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 import { BRANCHES } from '@/data/hiphop-data'
 import { RANKS } from '@/types/ranks'
 
@@ -20,6 +21,13 @@ export async function POST(request: NextRequest) {
     const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
+    }
+
+    // Rate limiting - 2 por minuto
+    const identifier = getClientIdentifier(request, session.user.id)
+    const rateLimitResult = await rateLimiters.certificates.check(`cert:${identifier}`)
+    if (!rateLimitResult.success) {
+      return rateLimitResponse(rateLimitResult)
     }
 
     const { branchId } = await request.json()

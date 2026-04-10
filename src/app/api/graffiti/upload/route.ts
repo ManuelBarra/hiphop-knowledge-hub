@@ -3,8 +3,10 @@ import { auth } from '@/lib/auth'
 import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 import { uploadGraffitiImage } from '@/lib/supabase-storage'
 
-const MAX_SIZE_MB = 5
+const MAX_SIZE_MB = 4
+const MAX_THUMB_SIZE_KB = 500
 const MAX_SIZE_BYTES = MAX_SIZE_MB * 1024 * 1024
+const MAX_THUMB_SIZE_BYTES = MAX_THUMB_SIZE_KB * 1024
 
 /**
  * POST /api/graffiti/upload
@@ -23,24 +25,34 @@ export async function POST(request: NextRequest) {
   const rateLimitResult = await rateLimiters.graffitiUpload.check(`graffiti-upload:${identifier}`)
   if (!rateLimitResult.success) return rateLimitResponse(rateLimitResult)
 
-  const body = await request.json()
-  const { imageData, thumbnail } = body as { imageData: string; thumbnail: string }
-
-  if (!imageData?.startsWith('data:image/') || !thumbnail?.startsWith('data:image/')) {
-    return NextResponse.json({ error: 'Formato de imagen inválido' }, { status: 400 })
-  }
-
-  // Size check on full image
-  const base64Data = imageData.split(',')[1] ?? ''
-  const sizeInBytes = Math.ceil((base64Data.length * 3) / 4)
-  if (sizeInBytes > MAX_SIZE_BYTES) {
-    return NextResponse.json(
-      { error: `Imagen demasiado grande. Máximo ${MAX_SIZE_MB}MB` },
-      { status: 400 },
-    )
-  }
-
   try {
+    const body = await request.json()
+    const { imageData, thumbnail } = body as { imageData: string; thumbnail: string }
+
+    if (!imageData?.startsWith('data:image/') || !thumbnail?.startsWith('data:image/')) {
+      return NextResponse.json({ error: 'Formato de imagen inválido' }, { status: 400 })
+    }
+
+    // Size check on full image
+    const base64Data = imageData.split(',')[1] ?? ''
+    const sizeInBytes = Math.ceil((base64Data.length * 3) / 4)
+    if (sizeInBytes > MAX_SIZE_BYTES) {
+      return NextResponse.json(
+        { error: `Imagen principal demasiado grande. Máximo ${MAX_SIZE_MB}MB` },
+        { status: 400 },
+      )
+    }
+
+    // Size check on thumbnail
+    const thumbBase64Data = thumbnail.split(',')[1] ?? ''
+    const thumbSizeInBytes = Math.ceil((thumbBase64Data.length * 3) / 4)
+    if (thumbSizeInBytes > MAX_THUMB_SIZE_BYTES) {
+      return NextResponse.json(
+        { error: `Miniatura demasiado grande. Máximo ${MAX_THUMB_SIZE_KB}KB` },
+        { status: 400 },
+      )
+    }
+
     const timestamp = Date.now()
     const userId = session.user.id
 

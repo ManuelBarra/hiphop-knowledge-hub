@@ -151,6 +151,12 @@ export const rateLimiters = {
 
   // AI Feedback (free users) - 3 análisis cada 24 h
   aiFeedbackFree: rateLimit({ interval: 24 * 60 * 60 * 1000, limit: 3 }),
+
+  // Profile updates - 10 por minuto
+  profileUpdate: rateLimit({ interval: 60_000, limit: 10 }),
+
+  // Certificate generation - 2 por minuto
+  certificates: rateLimit({ interval: 60_000, limit: 2 }),
 }
 
 // Helper para identificador
@@ -188,6 +194,88 @@ export function rateLimitResponse(result: RateLimitResult) {
     }
   )
 }
+
+// ─── Email-based login blocking ──────────────────────────────────────────────
+
+const LOCKOUT_WINDOW_MS = 15 * 60 * 1000 // 15 minutes
+const MAX_LOGIN_FAILURES = 10
+
+/**
+ * Returns whether this email is currently locked out due to too many failed logins.
+ * Fails open (returns locked: false) if DB is unavailable.
+ */
+export async function checkEmailLoginLock(
+  email: string
+): Promise<{ locked: boolean; retryAfterSecs?: number }> {
+  const key = `email-lock:${email.toLowerCase()}`
+  const now = Date.now()
+
+  try {
+    const record = await prisma.rateLimit.findUnique({ where: { id: key } })
+    if (!record) return { locked: false }
+
+    const lockExpiry = record.lastRefill.getTime() + LOCKOUT_WINDOW_MS
+    if (now > lockExpiry) {
+      await prisma.rateLimit.delete({ where: { id: key } }).catch(() => {})
+      return { locked: false }
+    }
+
+    if (record.tokens <= 0) {
+      return { locked: true, retryAfterSecs: Math.ceil((lockExpiry - now) / 1000) }
+    }
+
+    return { locked: false }
+  } catch {
+    return { locked: false }
+  }
+}
+
+/** Call on every failed credentials login attempt. */
+export async function recordFailedLogin(email: string): Promise<void> {
+  const key = `email-lock:${email.toLowerCase()}`
+  const now = new Date()
+
+  try {
+    const existing = await prisma.rateLimit.findUnique({ where: { id: key } })
+
+    if (!existing) {
+      await prisma.rateLimit.create({
+        data: { id: key, tokens: MAX_LOGIN_FAILURES - 1, lastRefill: now },
+      })
+      return
+    }
+
+    const lockExpiry = existing.lastRefill.getTime() + LOCKOUT_WINDOW_MS
+    if (Date.now() > lockExpiry) {
+      await prisma.rateLimit.update({
+        where: { id: key },
+        data: { tokens: MAX_LOGIN_FAILURES - 1, lastRefill: now },
+      })
+      return
+    }
+
+    if (existing.tokens > 0) {
+      await prisma.rateLimit.update({
+        where: { id: key },
+        data: { tokens: existing.tokens - 1 },
+      })
+    }
+  } catch {
+    // Ignore — don't break the login flow
+  }
+}
+
+/** Call on successful login to clear the failure counter. */
+export async function resetFailedLogins(email: string): Promise<void> {
+  const key = `email-lock:${email.toLowerCase()}`
+  try {
+    await prisma.rateLimit.delete({ where: { id: key } })
+  } catch {
+    // Doesn't exist — that's fine
+  }
+}
+
+// ─── Cleanup ─────────────────────────────────────────────────────────────────
 
 // Limpiar rate limits viejos (ejecutar con cron job o manualmente)
 export async function cleanupRateLimits() {

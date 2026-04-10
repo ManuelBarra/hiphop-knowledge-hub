@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { rateLimiters, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit'
 
 export async function GET() {
   try {
@@ -68,6 +69,13 @@ export async function PATCH(request: NextRequest) {
     const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
+    }
+
+    // Rate limiting - 10 por minuto
+    const identifier = getClientIdentifier(request, session.user.id)
+    const rateLimitResult = await rateLimiters.profileUpdate.check(`profile:${identifier}`)
+    if (!rateLimitResult.success) {
+      return rateLimitResponse(rateLimitResult)
     }
 
     const body = await request.json()

@@ -77,14 +77,18 @@ export async function POST(request: NextRequest) {
     const result = calculateQuizScore(answeredQuestions, userAnswers)
     const passed = passedQuiz(result.percentage)
 
-    // Preparar respuestas con explicaciones (sin exponer correctAnswer)
-    const results = answeredQuestions.map((q, index) => ({
-      id: q.id,
-      question: q.question,
-      userAnswer: userAnswers[index],
-      correct: userAnswers[index] === q.correctIndex,
-      explanation: q.explanation
-    }))
+    // Preparar respuestas con explicaciones (basado en si pasó o acertó)
+    const results = answeredQuestions.map((q, index) => {
+      const isCorrect = userAnswers[index] === q.correctIndex
+      return {
+        id: q.id,
+        question: q.question,
+        userAnswer: userAnswers[index],
+        correct: isCorrect,
+        // Solo mostrar explicación si acertó o si pasó el quiz completo
+        explanation: (passed || isCorrect) ? q.explanation : 'Revisa el contenido de la lección para encontrar la respuesta correcta.'
+      }
+    })
 
     // Si hay sesion, guardar intento
     if (session?.user?.email) {

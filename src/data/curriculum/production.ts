@@ -14,20 +14,18 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     category: 'fundamentos',
     estimatedPracticeTime: '1 semana',
     content: [
-      { type: 'heading', content: 'Que es un DAW?' },
-      { type: 'diagram', content: 'FL Studio DAW Interface Overview - Workspace and Controls', imageUrl: 'https://img.youtube.com/vi/pDIsEZsalAo/maxresdefault.jpg' },
-      { type: 'text', content: 'DAW significa Digital Audio Workstation (Estacion de Trabajo de Audio Digital). Es el software donde creas, grabas, editas y mezclas musica. Para produccion Hip Hop, los DAWs mas utilizados son FL Studio, Ableton Live, Logic Pro, y MPC Software.' },
-      { type: 'video_embed', content: 'FL Studio Basics - Introducción al DAW', videoId: 'pDIsEZsalAo' },
-      { type: 'list', content: 'DAWs populares en Hip Hop:', items: [
-        'FL Studio - Usado por Metro Boomin, Southside, Murda Beatz',
-        'Ableton Live - Favorito de productores experimentales',
-        'Logic Pro - J Dilla, Dr. Dre (en sus inicios)',
-        'MPC Software - Puente entre hardware y software'
+      { type: 'heading', content: 'Arquitectura del DAW Profesional' },
+      { type: 'video_embed', content: 'Anatomía del DAW: FL Studio y Ableton Live Essentials', videoId: 'pDIsEZsalAo' },
+      { type: 'text', content: 'El DAW (Digital Audio Workstation) es el núcleo de mando de la producción. Más allá de un secuenciador, es un ecosistema de procesamiento en tiempo real. Para el Hip Hop, la elección del DAW suele basarse en el flujo de trabajo: FL Studio destaca por su Step Sequencer y Piano Roll intuitivo, mientras que Ableton Live es el estándar para manipulación avanzada de audio y performance.' },
+      { type: 'list', content: 'Ecosistemas DAW Destacados:', items: [
+        'FL Studio: El estándar de la industria para Trap y Hip Hop melódico. Motor de MIDI imbatible.',
+        'Ableton Live: Preferido para sampling extremo, warping y diseño de sonido complejo.',
+        'Logic Pro X: La suite completa para usuarios de macOS, excelente motor de mezcla.',
+        'Pro Tools: El estándar tradicional para grabación vocal y mezcla final en estudios de élite.'
       ]},
-      { type: 'heading', content: 'Anatomia de un DAW' },
-      { type: 'text', content: 'Todo DAW tiene componentes esenciales que debes dominar: la linea de tiempo (donde organizas tu proyecto), el mezclador (donde ajustas volumenes), el piano roll (donde programas notas MIDI), y el browser (donde accedes a sonidos y samples).' },
-      { type: 'tip', content: 'No gastes tiempo debatiendo cual DAW es "mejor". Elige uno y DOMINALO. El 90% del proceso es igual en todos.' },
-      { type: 'exercise', content: 'EJERCICIO: Descarga la version gratuita de un DAW (Cakewalk, GarageBand, o demo de FL Studio). Explora la interfaz durante 30 minutos sin intentar crear nada. Solo navega y familiarizate.' }
+      { type: 'heading', content: 'Componentes Críticos de la Interfaz' },
+      { type: 'text', content: 'Todo DAW profesional se divide en cuatro áreas funcionales: El Browser (gestión de activos), el Secuenciador/Playlist (línea temporal), el Mixer (procesamiento de señal) y el Editor de MIDI (Piano Roll).' },
+      { type: 'tip', content: 'Ley de la Herramienta: El DAW no hace la música, pero un mal conocimiento del software interrumpe el estado de "flow". Elige uno y domina sus atajos de teclado (Shortcuts) antes de saltar al siguiente.' },
     ],
     resources: [
       { type: 'video', title: 'FL Studio Basics', url: 'https://www.youtube.com/watch?v=pDIsEZsalAo', description: 'Tutorial basico FL Studio' },
@@ -45,22 +43,20 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-intro-daw'],
     estimatedPracticeTime: '3 dias',
     content: [
-      { type: 'heading', content: 'Como tu computadora escucha' },
-      { type: 'diagram', content: 'Audio Digital - Frecuencia de muestreo y profundidad de bits', imageUrl: 'https://img.youtube.com/vi/zC5KFnSUPNo/maxresdefault.jpg' },
-      { type: 'text', content: 'El sonido es una onda. Tu computadora convierte esas ondas en numeros a traves de un proceso llamado muestreo (sampling). La calidad del audio digital depende de dos factores: la frecuencia de muestreo (sample rate) y la profundidad de bits (bit depth).' },
-      { type: 'video_embed', content: 'Digital Audio Fundamentals - Sample Rate y Bit Depth', videoId: 'zC5KFnSUPNo' },
-      { type: 'comparison', content: 'Configuraciones de audio', tableData: {
-        header: ['Configuracion', 'Sample Rate', 'Bit Depth', 'Uso'],
+      { type: 'heading', content: 'Física del Audio Digital' },
+      { type: 'video_embed', content: 'Ingeniería de Audio: Sample Rate, Bit Depth y Teorema de Nyquist', videoId: 'zC5KFnSUPNo' },
+      { type: 'text', content: 'El audio digital es una representación matemática de ondas analógicas. Capturarlo requiere precisión en dos ejes: Tiempo (Sample Rate) y Amplitud (Bit Depth). Entender estos conceptos es crítico para evitar el aliasing y garantizar el rango dinámico necesario para una mezcla profesional.' },
+      { type: 'comparison', content: 'Estándares de la Industria', tableData: {
+        header: ['Configuración', 'Sample Rate', 'Bit Depth', 'Headroom Teórico'],
         rows: [
-          ['CD Quality', '44.1 kHz', '16-bit', 'Distribucion final'],
-          ['Studio Standard', '48 kHz', '24-bit', 'Produccion profesional'],
-          ['High Resolution', '96 kHz', '32-bit', 'Mezcla/Mastering']
+          ['CD / Streaming', '44.1 kHz', '16-bit', '96 dB'],
+          ['Studio Standard', '48 kHz', '24-bit', '144 dB'],
+          ['High Resolution', '96 kHz', '32-bit Float', 'Headroom Virtual Infinito']
         ]
       }},
-      { type: 'heading', content: 'Por que importa?' },
-      { type: 'text', content: '44.1 kHz significa que tu computadora toma 44,100 "fotos" del sonido por segundo. 24-bit significa que cada "foto" puede tener 16 millones de niveles de volumen diferentes. Mas = mejor calidad, pero tambien mas espacio en disco.' },
-      { type: 'warning', content: 'IMPORTANTE: Siempre trabaja en 24-bit minimo. Nunca grabes en 16-bit - perderas calidad que no puedes recuperar.' },
-      { type: 'tip', content: 'Para Hip Hop, 44.1 kHz / 24-bit es mas que suficiente. No necesitas 96 kHz a menos que trabajes para cine.' }
+      { type: 'heading', content: 'El Teorema de Nyquist' },
+      { type: 'text', content: 'La frecuencia de muestreo debe ser al menos el doble de la frecuencia más alta que queremos capturar. Como el oído humano escucha hasta los 20 kHz, un Sample Rate de 44.1 kHz es técnicamente suficiente para cubrir todo el espectro.' },
+      { type: 'warning', content: 'GAUGE DE CALIDAD: Trabaja siempre a 24-bit. El bit depth de 16-bit es el estándar de exportación final, pero durante la producción necesitas los 144 dB de rango dinámico de los 24-bit para tener margen de maniobra (Headroom) sin distorsión digital.' },
     ],
     resources: [
       { type: 'video', title: 'Digital Audio Fundamentals - Sample Rate, Bit Depth and Frequency', url: 'https://www.youtube.com/watch?v=zC5KFnSUPNo', description: 'Fundamentos del audio digital: frecuencia de muestreo, profundidad de bits y Hz' },
@@ -88,21 +84,18 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'La Espina Dorsal: El Patron de Bateria' },
-      { type: 'diagram', content: 'Cómo hacer tu primer beat en FL Studio desde cero', imageUrl: 'https://img.youtube.com/vi/N5_eFmUdh1o/maxresdefault.jpg' },
-      { type: 'text', content: 'Todo beat Hip Hop comienza con los drums. El patron mas basico usa tres elementos: Kick (bombo), Snare (caja), y Hi-Hat (charles). La magia esta en DONDE los colocas.' },
-      { type: 'video_embed', content: 'Cómo hacer tu primer beat en FL Studio desde cero', videoId: 'N5_eFmUdh1o' },
-      { type: 'heading', content: 'El Patron Boom Bap Clasico' },
-      { type: 'text', content: 'En un compas de 4/4 (4 tiempos), el boom bap tradicional coloca el kick en los tiempos 1 y 3, y el snare en los tiempos 2 y 4. El hi-hat llena los espacios, usualmente en cada octavo de nota.' },
-      { type: 'practice_routine', content: 'Rutina para tu primer beat', routineItems: [
-        { step: 'Programa hi-hats en cada octavo (8 por compas)', duration: '5 min', notes: 'Mantelos simples' },
-        { step: 'Anade kick en tiempo 1 y 3', duration: '5 min', notes: 'Bien centrados' },
-        { step: 'Anade snare en tiempo 2 y 4', duration: '5 min', notes: 'El backbeat' },
-        { step: 'Experimenta moviendo UN kick', duration: '10 min', notes: 'Aqui nace el groove' }
+      { type: 'heading', content: 'Ingeniería del Ritmo: El Primer Beat' },
+      { type: 'video_embed', content: 'Construcción de Ritmos: Boom Bap y Trap Foundations', videoId: 'N5_eFmUdh1o' },
+      { type: 'text', content: 'En el Hip Hop, la batería (Drums) no es un acompañamiento, es el motor percusivo dominante. La arquitectura de un beat profesional se basa en la relación entre el Kick (presión subsónica), el Snare (impacto de medios) y el Hi-Hat (fluidez de agudos).' },
+      { type: 'heading', content: 'La Cuadrícula de 4/4 y el Backbeat' },
+      { type: 'text', content: 'Casi todo el Hip Hop se compone en compás de 4/4. El "Backbeat" (el golpe en los tiempos 2 y 4) es lo que incita al movimiento de cuello. Un ritmo equilibrado alterna la tensión del Kick con la resolución del Snare.' },
+      { type: 'practice_routine', content: 'Protocolo de Primer Beat', routineItems: [
+        { step: 'Cargar 16th Note Hi-Hats', duration: '5 min', notes: 'Establece el pulso constante.' },
+        { step: 'Posicionar Snare en tiempos 2 y 4', duration: '5 min', notes: 'Asegura el esqueleto rítmico.' },
+        { step: 'Dibujar Kick en 1 y variaciones del 3', duration: '10 min', notes: 'Define el groove de la canción.' },
+        { step: 'Ajustar Velocity (dinámicas)', duration: '10 min', notes: 'Humaniza los golpes para evitar el sonido robótico.' }
       ]},
-      { type: 'tip', content: 'El secreto del Hip Hop es el SWING. Mueve tus hi-hats ligeramente fuera del grid perfecto. La imperfeccion es lo que suena humano.' },
-      { type: 'quote', content: '"Si tu patron suena como una maquina, estas haciendo electronica. Hip Hop respira." - J Dilla' },
-      { type: 'exercise', content: 'EJERCICIO: Crea 5 variaciones del patron basico. Mueve un solo elemento en cada variacion y escucha como cambia el feel.' }
+      { type: 'tip', content: 'SECRETO DEL GROOVE: Desactiva el "Snap to Grid" ligeramente. Un hi-hat que llega 5ms tarde genera un feeling de "relax" (Atrás del beat), mientras que uno que llega 5ms antes genera urgencia (Adelante del beat).' },
     ],
     resources: [
       { type: 'video', title: 'How to Make Your First Hip Hop Beat - Beginner Tutorial', url: 'https://www.youtube.com/watch?v=N5_eFmUdh1o', description: 'Tutorial paso a paso para crear tu primer beat de hip hop desde cero' },
@@ -122,21 +115,17 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-primer-beat'],
     estimatedPracticeTime: '2 semanas',
     content: [
-      { type: 'heading', content: 'Sampling: El Corazon del Hip Hop' },
-      { type: 'diagram', content: '3 técnicas para samplear en Hip Hop: explicación y ejemplos', imageUrl: 'https://img.youtube.com/vi/9_mmTgYEWy0/maxresdefault.jpg' },
-      { type: 'text', content: 'El sampling es tomar un fragmento de audio existente y transformarlo en algo nuevo. DJ Kool Herc invento el Hip Hop extendiendo los breaks de funk. Pete Rock, DJ Premier, y J Dilla llevaron el sampling a la categoria de arte.' },
-      { type: 'video_embed', content: '3 técnicas para samplear en Hip Hop: explicación y ejemplos', videoId: '9_mmTgYEWy0' },
-      { type: 'warning', content: 'LEGAL: Usar samples sin clearance puede resultar en demandas. Aprende sobre "fair use" y siempre clearance samples para lanzamientos comerciales.' },
-      { type: 'heading', content: 'Tecnicas de Sampling' },
-      { type: 'list', content: 'Metodos principales:', items: [
-        'Chop - Cortar el sample en piezas y rearreglarlas',
-        'Loop - Usar una seccion completa en loop',
-        'Flip - Cambiar pitch, tempo, o textura drasticamente',
-        'Layer - Combinar multiples samples'
+      { type: 'heading', content: 'Recontextualización: El Arte del Sampling' },
+      { type: 'video_embed', content: 'Masterclass de Sampling: De la Excavación al Chop', videoId: '9_mmTgYEWy0' },
+      { type: 'text', content: 'El sampling no es copia, es alquimia sonora. Consiste en tomar fragmentos de registros históricos (vinilo, grabaciones antiguas) y recontextualizarlos mediante procesos de re-afinación (Pitch shifting) y re-fragmentación (Chopping).' },
+      { type: 'heading', content: 'Metodologías de Manipulación' },
+      { type: 'list', content: 'Técnicas de Élite:', items: [
+        'Flip: Reestructurar el orden de los fragmentos en un nuevo patrón rítmico.',
+        'Filtering: Aplicar Low-pass o High-pass para crear el "efecto radio" o limpiar el bajo del sample.',
+        'Pitch Shifting: Cambiar la tonalidad para adaptarlo a tu proyecto o crear texturas sobrenaturales.',
+        'Warping: Ajustar el tempo de una grabación sin cambiar su tono original.'
       ]},
-      { type: 'heading', content: 'Donde Encontrar Samples' },
-      { type: 'text', content: 'Los productores clasicos excavaban en tiendas de discos (crate digging). Hoy tienes Spotify, YouTube, y librerias royalty-free. Pero el vinilo sigue teniendo un sonido unico por su compresion natural.' },
-      { type: 'tip', content: 'Tip de J Dilla: Escucha la introduccion de las canciones. Los primeros segundos antes de que entre la voz suelen tener las mejores partes aisladas.' }
+      { type: 'warning', content: 'AVISO LEGAL: El clearance de samples es obligatorio para lanzamientos comerciales. Si no tienes permiso, considera usar librerías royalty-free (Splice, Tracklib) o recurrir a la técnica del "Replay" (re-grabar la melodía con tus propios instrumentos).' },
     ],
     resources: [
       { type: 'video', title: 'Sampling Basics - How to Sample in Hip Hop Production', url: 'https://www.youtube.com/watch?v=9_mmTgYEWy0', description: 'Introducción al sampling: cómo seleccionar, cortar y usar samples en hip hop' },
@@ -155,19 +144,20 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-primer-beat'],
     estimatedPracticeTime: '2 semanas',
     content: [
-      { type: 'heading', content: 'Mas Alla del Patron Basico' },
-      { type: 'diagram', content: 'Reglas para capas de batería: drum layering en producción', imageUrl: 'https://img.youtube.com/vi/4t69Vr71ZOc/maxresdefault.jpg' },
-      { type: 'text', content: 'Un beat profesional tiene drums que GOLPEAN. Esto requiere layering (apilar sonidos), procesamiento (EQ, compresion, saturacion), y humanizacion (variaciones de velocidad y timing).' },
-      { type: 'video_embed', content: 'Reglas para capas de batería: drum layering en producción', videoId: '4t69Vr71ZOc' },
-      { type: 'heading', content: 'Layering de Kick' },
-      { type: 'list', content: 'Estructura de un kick profesional:', items: [
-        'Sub layer - Frecuencias bajas (60-100 Hz) para el peso',
-        'Punch layer - Frecuencias medias (100-200 Hz) para el ataque',
-        'Click layer - Frecuencias altas (2-5 kHz) para la definicion'
-      ]},
-      { type: 'heading', content: 'Velocidad y Groove' },
-      { type: 'text', content: 'En la vida real, nunca golpeas un drum con la misma fuerza dos veces. Varia la velocidad MIDI de tus hits entre 80-127 para que suene vivo. Los hi-hats especialmente se benefician de variaciones sutiles.' },
-      { type: 'tip', content: 'Truco de Metro Boomin: Satura ligeramente tu bus de drums con un plugin de cinta (tape saturation). Anade cohesion y calor.' }
+      { type: 'heading', content: 'Diseño Percursivo Profesional' },
+      { type: 'video_embed', content: 'Drum Layering Avanzado: Textura, Pegada y Dinámicas', videoId: '4t69Vr71ZOc' },
+      { type: 'text', content: 'Un beat que suena "profesional" se distingue por la densidad de sus baterías. El secreto no es un solo sonido perfecto, sino el Layering (apilamiento) de múltiples fuentes para cubrir todo el espectro de frecuencias.' },
+      { type: 'heading', content: 'Física del Layering de Kick' },
+      { type: 'comparison', content: 'La Anatomía del Kick Híbrido', tableData: {
+        header: ['Capa', 'Rango Frecuencia', 'Función Técnica'],
+        rows: [
+          ['Sub', '30 - 60 Hz', 'Sostén físico, lo que se siente en el pecho.'],
+          ['Body / Thump', '60 - 150 Hz', 'La pegada fundamental del bombo.'],
+          ['Click / Transient', '1 kHz - 5 kHz', 'Define el ataque y permite que el bombo "corte" en móviles.'],
+          ['Texture / Room', 'Varios', 'Añade realismo y aire al golpe.' ]
+        ]
+      }},
+      { type: 'tip', content: 'PROBLEMA DE FASE: Al apilar dos bombos, asegúrate de que sus ondas estén en fase. Si una sube mientras la otra baja, se cancelarán y perderás potencia. Invierte la polaridad para comprobar cuál suena más grueso.' },
     ],
     resources: [
       { type: 'video', title: 'Hip Hop Drum Layering Tutorial - Stack Drums Like A Pro', url: 'https://www.youtube.com/watch?v=4t69Vr71ZOc', description: 'Layering de kick, snare y hi-hat: cómo apilar y procesar drums profesionalmente' }
@@ -184,20 +174,16 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-sampling-basics'],
     estimatedPracticeTime: '3 semanas',
     content: [
-      { type: 'heading', content: 'No Necesitas Ser Pianista' },
-      { type: 'diagram', content: 'Teoría musical para productores: lo que necesitas saber', imageUrl: 'https://img.youtube.com/vi/rqZQzlvTsPw/maxresdefault.jpg' },
-      { type: 'text', content: 'La mayoria de productores de Hip Hop no tienen formacion clasica. Lo que si necesitas es entender escalas basicas y como funcionan los acordes. Esto te permite crear melodias que "suenan bien" sin saber leer partituras.' },
-      { type: 'video_embed', content: 'Teoría musical para productores: lo que necesitas saber', videoId: 'rqZQzlvTsPw' },
-      { type: 'heading', content: 'Escalas Esenciales' },
-      { type: 'list', content: 'Las 3 escalas que debes conocer:', items: [
-        'Escala Menor Natural - El sonido "triste" del Hip Hop (A-B-C-D-E-F-G)',
-        'Escala Pentatonica Menor - 5 notas, imposible sonar mal (A-C-D-E-G)',
-        'Escala Blues - La pentatonica menor + una nota extra para tension'
+      { type: 'heading', content: 'Teoría Musical Aplicada al Beatmaking' },
+      { type: 'video_embed', content: 'Melodías y Armonía: El Mapa de Notas del Hip Hop', videoId: 'rqZQzlvTsPw' },
+      { type: 'text', content: 'No necesitas ser un concertista, pero entender la teoría de intervalos y escalas te permitirá construir melodías que "resuelvan" correctamente. El Hip Hop moderno se basa mayoritariamente en modos menores para evocar tensión y melancolía.' },
+      { type: 'heading', content: 'Escalas de Oro del Productor' },
+      { type: 'list', content: 'Las 3 Estructuras Esenciales:', items: [
+        'Menor Natural: La base del 90% del Trap y Drill. Tensión constante.',
+        'Pentatónica Menor: 5 notas que garantizan armonía. Ideal para solos y hooks.',
+        'Menor Armónica: Añade el 7º grado elevado para ese sonido "oscuro/clásico" del estilo Wu-Tang o Scott Storch.'
       ]},
-      { type: 'heading', content: 'Progresiones de Acordes' },
-      { type: 'text', content: 'Una progresion es una secuencia de acordes. En Hip Hop, las progresiones simples funcionan mejor porque dejan espacio para la voz. i-VI-III-VII (en menor) es una de las mas usadas.' },
-      { type: 'tip', content: 'Hack: Si usas SOLO las teclas negras del piano, estas tocando la escala pentatonica de Gb. No puedes equivocarte.' },
-      { type: 'exercise', content: 'EJERCICIO: Toca una melodia usando SOLO 4 notas de la escala pentatonica menor. Limitarte te obliga a ser creativo con el ritmo.' }
+      { type: 'tip', content: 'HACK DE COMPOSICIÓN: Si te sientes bloqueado, usa una progresión i-VI-III-VII en una escala menor. Es la progresión más exitosa de la historia del rap moderno.' },
     ],
     resources: [
       { type: 'video', title: 'Hip Hop Melodies and Harmony - Music Theory for Producers', url: 'https://www.youtube.com/watch?v=rqZQzlvTsPw', description: 'Teoría musical aplicada al hip hop: melodías, armonía y progresiones de acordes' },
@@ -215,20 +201,17 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-drums-avanzados'],
     estimatedPracticeTime: '2 semanas',
     content: [
-      { type: 'heading', content: 'El Sonido Que Cambio Todo' },
-      { type: 'diagram', content: '808 Mafia: cómo cocinar un beat con el 808 - producción de bajo', imageUrl: 'https://img.youtube.com/vi/ZGx11pdPJmM/maxresdefault.jpg' },
-      { type: 'text', content: 'El Roland TR-808 fue lanzado en 1980 y fue un fracaso comercial. Pero productores de Hip Hop (especialmente en el Sur) descubrieron que su kick podia extenderse para crear un bajo sintetizado unico. Hoy, el "808" es sinonimo de bajo en Hip Hop.' },
-      { type: 'video_embed', content: '808 Mafia: cómo cocinar un beat con el 808 - producción de bajo', videoId: 'ZGx11pdPJmM' },
-      { type: 'heading', content: 'Anatomia de un 808' },
-      { type: 'list', content: 'Elementos clave:', items: [
-        'Transient - El click inicial del kick',
-        'Body - La cola sostenida que funciona como bajo',
-        'Pitch - El 808 se toca como un instrumento melodico',
-        'Glide - El deslizamiento entre notas (portamento)'
+      { type: 'heading', content: 'La Ciencia del Grave: El 808' },
+      { type: 'video_embed', content: 'Mezcla de Sub-Bajos: El Legado de la TR-808', videoId: 'ZGx11pdPJmM' },
+      { type: 'text', content: 'El 808 no es un bombo, es un instrumento tonal. Dominarlo requiere equilibrio entre el golpe inicial (Click) y la cola sub-armónica (Body). Un 808 profesional debe sonar afinado con la melodía para evitar disonancias destructivas.' },
+      { type: 'heading', content: 'Protocolo de Afinación del 808' },
+      { type: 'list', content: 'Pasos Indispensables:', items: [
+        '1. Identificar la tónica del sample (usualmente C o D).',
+        '2. Ajustar el Root Note en el sampler del DAW.',
+        '3. Programar siguiendo la progresión de bajos de la melodía.',
+        '4. Aplicar Sidechain al Kick para evitar colisión de frecuencias.'
       ]},
-      { type: 'heading', content: 'Tecnicas de Programacion' },
-      { type: 'text', content: 'El 808 moderno se programa en el piano roll como un bajo, pero necesita atencion especial a la duracion de las notas. Si las notas se superponen, el sonido se corta abruptamente. Si hay espacio, pierdes el impacto.' },
-      { type: 'tip', content: 'Secreto de Trap: El glide entre notas debe ser MUY rapido (30-50ms). Demasiado lento suena como slide de bajo electronico, no Hip Hop.' }
+      { type: 'tip', content: 'PARA MÓVILES: El oído humano no escucha frecuencias por debajo de 60Hz en altavoces de móvil. Añade saturación (armónicos) en el rango de los 150-300Hz para que el cerebro "crea" que está escuchando el subgrave.' },
     ],
     resources: [
       { type: 'video', title: '808 Bass Complete Guide - Roland TR-808 in Hip Hop Production', url: 'https://www.youtube.com/watch?v=ZGx11pdPJmM', description: 'Guía completa del 808: afinación, glide, programación en piano roll y técnicas de trap' }
@@ -247,20 +230,17 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-808s'],
     estimatedPracticeTime: '1 mes',
     content: [
-      { type: 'heading', content: 'Por Que Crear Tus Propios Sonidos?' },
-      { type: 'diagram', content: 'Sound Design y fundamentos de síntesis para productores', imageUrl: 'https://img.youtube.com/vi/NJLIS2MkFe4/maxresdefault.jpg' },
-      { type: 'text', content: 'Usar presets te hace sonar como todos los demas. El sound design te permite tener una paleta sonora UNICA. Productores como Flying Lotus, Timbaland, y Pharrell son reconocidos por sus sonidos distintivos.' },
-      { type: 'video_embed', content: 'Sound Design y fundamentos de síntesis para productores', videoId: 'NJLIS2MkFe4' },
-      { type: 'heading', content: 'Tipos de Sintesis' },
-      { type: 'list', content: 'Metodos fundamentales:', items: [
-        'Sintesis Sustractiva - Empiezas con un sonido rico y filtras frecuencias (el mas comun)',
-        'Sintesis FM - Frecuencias que modulan otras frecuencias (sonidos metalicos, campanas)',
-        'Sintesis Wavetable - Recorre a traves de formas de onda (sonidos modernos, pads)',
-        'Sampling/Granular - Manipula audio grabado a nivel de grano'
+      { type: 'heading', content: 'Arquitectura Sonora: Sound Design' },
+      { type: 'video_embed', content: 'Síntesis para Beatmakers: Crea tus Propios Instrumentos', videoId: 'NJLIS2MkFe4' },
+      { type: 'text', content: 'Depender de presets limita tu identidad sonora. El diseño de sonido te permite esculpir cada onda para que encaje perfectamente en tu mezcla. Entender el flujo de señal (Oscilador -> Filtro -> Amp) es la base de la síntesis sustractiva.' },
+      { type: 'heading', content: 'La Envolvente ADSR' },
+      { type: 'list', content: 'Control Temporal del Sonido:', items: [
+        'Attack: ¿Qué tan rápido empieza el sonido? (Bajísimo para Kicks, alto para Pads).',
+        'Decay: Tiempo que tarda en caer tras el pico inicial.',
+        'Sustain: El nivel de volumen mientras mantienes pulsada la nota.',
+        'Release: Cuánto tiempo "cola" deja el sonido al soltar la tecla.'
       ]},
-      { type: 'heading', content: 'El Sintetizador Basico' },
-      { type: 'text', content: 'Todo sintetizador tiene: Osciladores (generan la forma de onda), Filtros (esculpen el timbre), Amplificador (controla volumen), y Envolventes (ADSR - controlan como cambia el sonido en el tiempo).' },
-      { type: 'exercise', content: 'EJERCICIO: Crea un 808 desde cero usando un sintetizador. Usa una onda sinusoidal, envolvente larga en el amplificador, y un poco de saturacion.' }
+      { type: 'tip', content: 'CREACIÓN DE 808: Empieza con una onda Senoidal (Sine Wave). Pon un Attack de 0. Pon un Decay medio-largo. Sustain al 0%. Añade un poco de saturación o distorsión. Acabas de crear un bajo industrial desde cero.' },
     ],
     resources: [
       { type: 'video', title: 'Sound Design for Hip Hop Producers - Synths and Synthesis', url: 'https://www.youtube.com/watch?v=NJLIS2MkFe4', description: 'Diseño de sonido para productores de hip hop: síntesis, samplers y efectos' },
@@ -278,31 +258,20 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-melodias'],
     estimatedPracticeTime: '2 semanas',
     content: [
-      { type: 'heading', content: 'El Problema del Loop Eterno' },
-      { type: 'diagram', content: 'Teoría musical fácil para beatmakers y productores en 10 minutos', imageUrl: 'https://img.youtube.com/vi/96vqCBFV2E0/maxresdefault.jpg' },
-      { type: 'text', content: 'Muchos productores quedan atrapados haciendo loops de 8 compases que nunca se convierten en canciones. El arreglo es el arte de crear una narrativa musical que mantenga al oyente enganchado de principio a fin.' },
-      { type: 'video_embed', content: 'Teoría musical fácil para beatmakers y productores en 10 minutos', videoId: '96vqCBFV2E0' },
-      { type: 'heading', content: 'Estructura Tipica de una Cancion Hip Hop' },
-      { type: 'comparison', content: 'Estructura basica', tableData: {
-        header: ['Seccion', 'Duracion', 'Funcion'],
+      { type: 'heading', content: 'Arquitectura de Canción: El Arreglo' },
+      { type: 'video_embed', content: 'De un Loop a un Master: Estructura y Arreglo Profesional', videoId: '96vqCBFV2E0' },
+      { type: 'text', content: 'El mayor obstáculo del productor es el "Loop de 8 compases". El arreglo es el arte de la sustracción y la adición para crear una narrativa musical que soporte la voz del MC.' },
+      { type: 'comparison', content: 'Planimetría del Beat Estándar', tableData: {
+        header: ['Sección', 'Compases', 'Objetivo Dinámico'],
         rows: [
-          ['Intro', '4-8 compases', 'Establece el mood'],
-          ['Verso 1', '16 compases', 'Primera historia'],
-          ['Hook/Coro', '8 compases', 'Parte memorable, repetida'],
-          ['Verso 2', '16 compases', 'Desarrollo'],
-          ['Hook', '8 compases', 'Repeticion'],
-          ['Bridge/Break', '8 compases', 'Contraste, sorpresa'],
-          ['Outro', '4-8 compases', 'Resolucion']
+          ['Intro', '4 - 8', 'Familiarización con el mood y la atmósfera.'],
+          ['Hook (Coro)', '8', 'Punto de máxima energía y recordación.'],
+          ['Verso', '16', 'Espacio técnico para el despliegue del MC.'],
+          ['Bridge (Puente)', '4 - 8', 'Contraste melódico para evitar fatiga auditiva.'],
+          ['Outro', '4 - 8', 'Resolución y salida atmosférica.' ]
         ]
       }},
-      { type: 'heading', content: 'Tecnicas de Variacion' },
-      { type: 'list', content: 'Como mantener interes:', items: [
-        'Suma/resta - Introduce elementos gradualmente, quitalos antes del drop',
-        'Filtros - Abre/cierra el filtro para crear tension',
-        'Silencio - El espacio vacio antes del drop es PODEROSO',
-        'One-shots - Efectos puntuales (risers, impacts, sweeps)'
-      ]},
-      { type: 'tip', content: 'Regla de oro: Si un elemento no cambia en 8 compases, el oyente se aburre. Siempre ten ALGO nuevo cada 4-8 compases.' }
+      { type: 'tip', content: 'REGLA DE LOS 8 COMPASES: Cada 8 compases debe ocurrir un cambio. Puede ser la retirada de un hi-hat, la adición de una textura o un cambio en la velocidad. Si nada cambia, el oyente se desconecta.' },
     ],
     resources: [
       { type: 'video', title: 'How To Arrange a Hip Hop Beat From Loop To Full Song', url: 'https://www.youtube.com/watch?v=96vqCBFV2E0', description: 'Arreglo completo: intro, verso, hook, bridge y técnicas de variación' }
@@ -319,28 +288,16 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-arreglo'],
     estimatedPracticeTime: '1 mes',
     content: [
-      { type: 'heading', content: 'Que es Mezclar?' },
-      { type: 'diagram', content: 'Mezclador del DAW - EQ, Compresión y niveles de canales', imageUrl: 'https://img.youtube.com/vi/3Gmex_4hreQ/maxresdefault.jpg' },
-      { type: 'text', content: 'La mezcla es el proceso de balancear todos los elementos de una cancion para que suenen cohesivos y cada instrumento tenga su espacio. Un beat increible puede sonar terrible si esta mal mezclado.' },
-      { type: 'video_embed', content: 'Hip Hop Mixing Basics - EQ, Compresión y Niveles', videoId: '3Gmex_4hreQ' },
-      { type: 'heading', content: 'Los 3 Ejes del Mixing' },
-      { type: 'list', content: 'Donde vive cada elemento:', items: [
-        'Volumen (arriba/abajo) - Que tan fuerte es cada elemento',
-        'Frecuencia (grave/agudo) - EQ esculpe el timbre',
-        'Espacio (izquierda/derecha/adelante/atras) - Pan y reverb'
+      { type: 'heading', content: 'Fundamentos de la Mezcla Profesional' },
+      { type: 'video_embed', content: 'Mezcla de Hip Hop: Balance, EQ y Rango Dinámico', videoId: '3Gmex_4hreQ' },
+      { type: 'text', content: 'La mezcla no es añadir efectos; es esculpir espacio. El objetivo es que cada instrumento tenga su propio territorio frecuencial y dinámico. En el Hip Hop, la jerarquía es clara: Bombo, Caja y Voz dominan el plano frontal.' },
+      { type: 'heading', content: 'Los 3 Ejes de la Mezcla' },
+      { type: 'list', content: 'Mapa Tridimensional:', items: [
+        'Eje X (Panorama): Ubicación izquierda-derecha. Deja el centro para Kick, Snare, Bajo y Voz Lead.',
+        'Eje Y (Frecuencias): Altura. EQ para separar el bajo del bombo.',
+        'Eje Z (Profundidad): Cercanía-lejanía. Controlada por Reverb, Delay y volumen relativo.'
       ]},
-      { type: 'heading', content: 'Herramientas Esenciales' },
-      { type: 'comparison', content: 'Plugins fundamentales', tableData: {
-        header: ['Herramienta', 'Funcion', 'Uso Tipico'],
-        rows: [
-          ['EQ', 'Ajusta frecuencias', 'Limpiar, esculpir'],
-          ['Compresor', 'Controla dinamica', 'Punch, consistencia'],
-          ['Reverb', 'Crea espacio', 'Profundidad, ambiente'],
-          ['Saturacion', 'Anade armonicos', 'Calidez, presencia']
-        ]
-      }},
-      { type: 'warning', content: 'ERROR COMUN: Mezclar muy fuerte. Si tu master esta pegando 0dB constantemente, no hay dinamica y suena aplastado.' },
-      { type: 'tip', content: 'Mezcla a volumen BAJO. Si suena bien despacio, sonara increible fuerte. Mezclar fuerte cansa tus oidos y te engana.' }
+      { type: 'tip', content: 'GAUGE DE MEZCLA: Empieza mezclando solo con volúmenes (Leveling). Si no suena bien solo ajustando los faders, los plugins no lo arreglarán. Una buena mezcla comienza con un buen balance de niveles inicial.' },
     ],
     resources: [
       { type: 'video', title: 'Hip Hop Mixing Basics for Beginners - EQ, Compression and Levels', url: 'https://www.youtube.com/watch?v=3Gmex_4hreQ', description: 'Introducción al mixing: EQ, compresión, niveles y espacialidad en hip hop' },
@@ -399,27 +356,26 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Las Eras del Sonido' },
       { type: 'diagram', content: 'Los mejores samples de Hip Hop de todos los tiempos', imageUrl: 'https://img.youtube.com/vi/smd-JKFLKxc/maxresdefault.jpg' },
       { type: 'video_embed', content: 'Los mejores samples de Hip Hop de todos los tiempos', videoId: 'smd-JKFLKxc' },
-      { type: 'timeline', content: 'Evolucion de la produccion', timelineEvents: [
-        { year: 1973, event: 'DJ Kool Herc inventa el break - turntables como instrumento' },
-        { year: 1983, event: 'Run-DMC - Minimalismo y drum machines' },
-        { year: 1988, event: 'Sampling era dorada - Public Enemy, Bomb Squad' },
-        { year: 1992, event: 'Dr. Dre - G-Funk, sintetizadores dominan' },
-        { year: 1996, event: 'DJ Premier, Pete Rock - Boom bap en su apogeo' },
-        { year: 2003, event: 'Crunk y primeros 808s modernos - Lil Jon' },
-        { year: 2012, event: 'Trap explota - Lex Luger, Metro Boomin' },
-        { year: 2020, event: 'Era del bedroom producer - Produccion democratizada' }
+      { type: 'heading', content: 'Cronología de la Alquimia Sonora' },
+      { type: 'timeline', content: 'Evolución de la Tecnología de Producción', timelineEvents: [
+        { year: 1973, event: 'Block Parties de Kool Herc: Nacimiento del Loop de Breakbeat.' },
+        { year: 1983, event: 'Run-DMC & Jam Master Jay: El minimalismo de la Roland TR-808 domina el sonido.' },
+        { year: 1988, event: 'Emu SP-1200: La era dorada del sampling (12-bit, 26.04 kHz) comienza.' },
+        { year: 1992, event: 'Dr. Dre / G-Funk: El sintetizador Moog y la instrumentación en vivo elevan la fidelidad.' },
+        { year: 2003, event: 'J Dilla / The Soulquarians: Deconstrucción rítmica y el fin de la cuantización.' },
+        { year: 2012, event: 'Trap Era / DAW Domination: Metro Boomin y Lex Luger definen el sonido del 808 distorsionado.' },
+        { year: 2024, event: 'Neural Production: IA para Stem Separation y diseño de sonido regenerativo.' }
       ]},
-      { type: 'heading', content: 'Productores Que Debes Estudiar' },
-      { type: 'list', content: 'Maestros de cada era:', items: [
-        'Marley Marl - Pionero del sampling de drums',
-        'Dr. Dre - Definidor del sonido West Coast',
-        'J Dilla - El mago del groove y el timing',
-        'Timbaland - Innovacion ritmica constante',
-        'Pharrell/Neptunes - Minimalismo con caracter',
-        'Kanye West - Sampling emocional, soul chops',
-        'Metro Boomin - Definidor del trap moderno'
+      { type: 'heading', content: 'Productores — Arquetipos para Estudiar' },
+      { type: 'list', content: 'Maestros del Oficio:', items: [
+        'Marley Marl: El primer alquimista en chopear drums en la SP-1200.',
+        'DJ Premier: La perfección del Scratch como textura rítmica y el Chop melódico.',
+        'J Dilla: La humanización radical del ordenador y la técnica del "lazy feel".',
+        'Timbaland: La polirritmia experimental y el uso de fuentes no convencionales.',
+        'Kanye West: El maestro del "Soul Chop" y la orquestación emocional.',
+        'Metro Boomin: La ingeniería del grave y la atmósfera cinematográfica del Trap.'
       ]},
-      { type: 'exercise', content: 'EJERCICIO: Elige un productor de cada era y analiza 3 beats suyos. Identifica sus tecnicas caracteristicas.' }
+      { type: 'tip', content: 'HISTORIA VIVA: No escuches el Hip Hop como entretenimiento. Escúchalo como un ingeniero: identifica la máquina (MPC vs DAW), detecta el sample original y analiza la técnica de mezcla de cada era.' },
     ],
     resources: [
       { type: 'video', title: 'The History of Hip Hop Production - From Sampling to Trap', url: 'https://www.youtube.com/watch?v=smd-JKFLKxc', description: 'Historia de la producción de hip hop desde el sampling hasta el trap moderno' },
@@ -437,17 +393,15 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-mixing-intro'],
     estimatedPracticeTime: '1 mes',
     content: [
-      { type: 'heading', content: 'Llevando Tu Mezcla al Siguiente Nivel' },
-      { type: 'diagram', content: '¿Qué es la compresión sidechain? Sonido Hip Hop explicado', imageUrl: 'https://img.youtube.com/vi/jgcORvsOepY/maxresdefault.jpg' },
-      { type: 'text', content: 'Las tecnicas avanzadas de mezcla separan a los productores amateur de los profesionales. No son trucos magicos - son herramientas que resuelven problemas especificos.' },
-      { type: 'video_embed', content: '¿Qué es la compresión sidechain? Sonido Hip Hop explicado', videoId: 'jgcORvsOepY' },
-      { type: 'heading', content: 'Sidechain Compression' },
-      { type: 'text', content: 'El sidechain hace que un elemento "se agache" cuando otro suena. En Hip Hop, tipicamente el bajo o melodia se comprime con el kick como trigger. Esto crea el efecto de "bombeo" y asegura que el kick siempre corte.' },
-      { type: 'heading', content: 'Parallel Compression (NY Compression)' },
-      { type: 'text', content: 'Mezcla una version muy comprimida de un elemento con la original sin comprimir. Obtienes el punch de la compresion pesada sin perder la dinamica natural. Ideal para drums y voces.' },
-      { type: 'heading', content: 'Automation' },
-      { type: 'text', content: 'No todo debe sonar igual de principio a fin. Automatiza volumenes, filtros, y efectos para crear movimiento. El coro debe sentirse mas grande que el verso - la automatizacion logra esto.' },
-      { type: 'tip', content: 'Tecnica de Metro Boomin: Automatiza un high-pass filter en todo el beat EXCEPTO el drop. Cuando el filtro se abre, el impacto es brutal.' }
+      { type: 'heading', content: 'Técnicas de Ingeniería de Élite' },
+      { type: 'video_embed', content: 'Dinámicas Avanzadas: Sidechain y Compresión Paralela', videoId: 'jgcORvsOepY' },
+      { type: 'text', content: 'La mezcla profesional en Hip Hop se decide en la gestión del Rango Dinámico. No basta con subir volúmenes; se trata de controlar la energía para que el beat golpee con fuerza sin perder definición ni "ensuciar" el espectro.' },
+      { type: 'heading', content: 'Sidechain: El Vacío Controlado' },
+      { type: 'text', content: 'El sidechain es la técnica de usar el Kick como detonante (Trigger) para atenuar momentáneamente el Bajo u otros instrumentos. Esto garantiza que el impacto inicial (Transient) del bombo nunca colisione con el sostenido del bajo.' },
+      { type: 'formula', content: 'Configuración Sidechain Profesional', formula: 'ATTACK: 0 ms (Inmediato). RELEASE: 10-30 ms (Sincronizado con la duración del kick). THRESHOLD: Ajustar hasta que ocurra un "ducking" de 3-6 dB en el bajo. RESULTADO: El kick tiene espacio libre para respirar y el bajo rellena el espacio inmediatamente después.' },
+      { type: 'heading', content: 'Compresión Paralela (New York Style)' },
+      { type: 'text', content: 'Consiste en mezclar una señal "seca" (Dry) con una copia extremadamente comprimida (Wet). Esto añade densidad y sustain a los drums sin destruir el ataque natural de los transitorios originales.' },
+      { type: 'tip', content: 'LA REGLA DEL DROP: Automatiza un High-Pass Filter (Corte de graves) en el bus maestro justo antes del Drop (estribillo). Al quitar el bajo durante 1 compás y devolverlo de golpe, el impacto psicoacústico se duplica. El cerebro percibe el bajo como "más grande" por contraste.' },
     ],
     resources: [
       { type: 'video', title: 'Advanced Hip Hop Mixing - Sidechain, Parallel Compression and Automation', url: 'https://www.youtube.com/watch?v=jgcORvsOepY', description: 'Técnicas avanzadas de mezcla: NY Compression, sidechain creativo y automation por secciones' }
@@ -464,28 +418,21 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-voces'],
     estimatedPracticeTime: '1 semana',
     content: [
-      { type: 'heading', content: 'Produccion es Trabajo en Equipo' },
-      { type: 'diagram', content: 'Bizarrap cuenta cómo aprendió a producir: colaboración productor-artista', imageUrl: 'https://img.youtube.com/vi/2E59KEM1pqM/maxresdefault.jpg' },
-      { type: 'text', content: 'Puedes ser el mejor productor del mundo, pero si no sabes comunicarte con artistas y navegar el negocio, tu carrera no despegara. La colaboracion es una habilidad que se practica.' },
-      { type: 'video_embed', content: 'Bizarrap cuenta cómo aprendió a producir: colaboración productor-artista', videoId: '2E59KEM1pqM' },
-      { type: 'heading', content: 'Trabajando con MCs' },
-      { type: 'list', content: 'Mejores practicas:', items: [
-        'Escucha su vision antes de imponer la tuya',
-        'Envia versiones con y sin melodias/hooks para darles opciones',
-        'No te ofendas si piden cambios - es colaboracion',
-        'Guarda SIEMPRE los stems y el proyecto original'
-      ]},
-      { type: 'heading', content: 'El Negocio' },
-      { type: 'comparison', content: 'Tipos de acuerdos', tableData: {
-        header: ['Tipo', 'Descripcion', 'Rango Tipico'],
+      { type: 'heading', content: 'El Ecosistema Profesional y Legal' },
+      { type: 'video_embed', content: 'Protocolo de Colaboración: Del Estudio al Negocio', videoId: '2E59KEM1pqM' },
+      { type: 'text', content: 'Ser productor no termina al exportar el archivo. El 50% del éxito profesional depende de tu capacidad para navegar acuerdos legales, gestionar derechos de autor y colaborar éticamente con artistas.' },
+      { type: 'heading', content: 'Marco Legal del Beatmaking' },
+      { type: 'comparison', content: 'Matriz de Licenciamiento de Beats', tableData: {
+        header: ['Tipo de Licencia', 'Derechos Clave', 'Royalties (Publishing)', 'Ideal para...'],
         rows: [
-          ['Lease', 'El artista alquila el beat, tu retienes derechos', '$20-500'],
-          ['Exclusive', 'Vendes todos los derechos del beat', '$500-10,000+'],
-          ['Royalties', 'Porcentaje de las ganancias de la cancion', '2-5% publishing'],
-          ['Work for Hire', 'Te pagan flat fee, sin derechos', 'Variable']
+          ['Lease (Alquiler)', 'Uso limitado (ej. 50k streams), no exclusivo.', 'Sueles retener el 50%', 'Artistas emergentes, presupuestos bajos.'],
+          ['Exclusive (Exclusiva)', 'Venta total del derecho de uso. Nadie más puede comprarlo.', '50% para ti, 50% para el MC', 'Lanzamientos comerciales serios.'],
+          ['Buyout (Cesión Total)', 'Renuncias a toda propiedad y autoría.', '0%', 'Música para publicidad o "Ghost producing".'],
+          ['Collab Equity', 'Propiedad compartida desde el inicio.', 'Acuerdo mutuo', 'Trabajo en equipo de largo plazo.' ]
         ]
       }},
-      { type: 'warning', content: 'SIEMPRE ten contratos por escrito. Los acuerdos verbales no valen nada cuando una cancion se hace viral.' }
+      { type: 'warning', content: 'GAUGE LEGAL: Nunca envíes un beat sin tags a un artista con el que no tengas un contrato firmado. Los acuerdos verbales no tienen validez en la resolución de disputas de Derechos de Autor (Copyright). Usa herramientas como BeatStars para automatizar contratos.' },
+      { type: 'tip', content: 'ESTÉTICA DE ESTUDIO: Tu rol como productor es ser el psicólogo del MC. Crea una atmósfera que favorezca su confort: iluminación adecuada, temperatura controlada y un workflow invisible que nunca DETENGA el proceso creativo.' },
     ],
     resources: [
       { type: 'video', title: 'Music Collaboration Tips - Producer and Rapper Working Together', url: 'https://www.youtube.com/watch?v=2E59KEM1pqM', description: 'Cómo colaborar efectivamente entre productor y MC en proyectos musicales' },
@@ -503,22 +450,17 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-sampling-basics'],
     estimatedPracticeTime: '1 mes',
     content: [
-      { type: 'heading', content: 'Mas Alla del Loop' },
-      { type: 'diagram', content: 'Cómo chop y flip un sample de melodía en Hip Hop', imageUrl: 'https://img.youtube.com/vi/jXYw7TpwBw0/maxresdefault.jpg' },
-      { type: 'text', content: 'Los mejores samples son los que nadie reconoce. Cuando transformas un fragmento de soul de los 70s en algo completamente nuevo, CREAS arte. Cuando solo loopeas, COPIAS.' },
-      { type: 'video_embed', content: 'Cómo chop y flip un sample de melodía en Hip Hop', videoId: 'jXYw7TpwBw0' },
-      { type: 'heading', content: 'Tecnicas de Transformacion' },
-      { type: 'list', content: 'Herramientas del samplerista avanzado:', items: [
-        'Time-stretching extremo - Estira un sonido 400%+ para crear texturas',
-        'Pitch-shifting - Cambia la tonalidad drasticamente (subir/bajar octavas)',
-        'Reverse - Invierte el audio para crear swells y transiciones',
-        'Granular synthesis - Descompone el audio en "granos" microscopicos',
-        'Chop & rearrange - Corta en pedazos y crea nuevas melodias',
-        'Layer & blend - Combina samples de fuentes completamente diferentes'
+      { type: 'heading', content: 'Manipulación Avanzada: Del Loop a la Textura' },
+      { type: 'video_embed', content: 'Maestría en Sampling: Filtros, Granular y Reversa', videoId: 'jXYw7TpwBw0' },
+      { type: 'text', content: 'El sampling creativo separa a los "looperos" de los productores con firma. Consiste en destruir la estructura original de un sonido para reconstruirla bajo un nuevo contexto emocional y armónico.' },
+      { type: 'list', content: 'Herramientas de Transformación Profesional:', items: [
+        'Time-Stretching "Texture": Estirar el audio sin corregir artefactos para crear un sonido granulado y fantasmagórico.',
+        'Frequency Shifting: Desplazar los parciales armónicos para crear sonidos metálicos e industriales.',
+        'Resampling: Grabar el sample procesado y volverlo a procesar. Las capas de procesamiento añaden una "pátina" única.',
+        'Parallel Reverb Sampling: Aplicar reverb al 100% y grabar solo la cola (Wet) para usarla como un pad melódico.'
       ]},
-      { type: 'heading', content: 'La Tecnica de J Dilla' },
-      { type: 'text', content: 'Dilla era famoso por "detunar" sus samples ligeramente y colocar los chops fuera del grid. El resultado: un groove imperfecto pero increiblemente humano que nadie ha podido replicar exactamente.' },
-      { type: 'exercise', content: 'EJERCICIO: Toma un sample de 4 segundos. Usando SOLO ese sample, crea un beat completo de 16 compases usando todas las tecnicas de transformacion.' }
+      { type: 'tip', content: 'TRUCO DE J DILLA: No busques el sample perfecto, busca el fragmento imperfecto. Un acorde con un pequeño error de afinación o un residuo de vinilo suele tener más "alma" que una grabación digital limpia.' },
+      { type: 'exercise', content: 'EJERCICIO: Toma un sample de una sola nota sostenida. Úsalo como oscilador en un sampler y construye una progresión de acordes completa usando solo ese fragmento. Documenta cómo cambió el timbre comparado con un sintetizador tradicional.' }
     ],
     resources: [
       { type: 'video', title: 'Advanced Sample Flipping Techniques - Creative Sampling Tutorial', url: 'https://www.youtube.com/watch?v=jXYw7TpwBw0', description: 'Técnicas avanzadas de creative sampling: flip de samples y transformación creativa' },
@@ -538,21 +480,26 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     prerequisites: ['production-mixing-pro'],
     estimatedPracticeTime: '1 mes',
     content: [
-      { type: 'heading', content: 'Que es Mastering?' },
-      { type: 'diagram', content: '20 años de consejos de mezcla resumidos en 10 minutos', imageUrl: 'https://img.youtube.com/vi/3gu4tGDrY9w/maxresdefault.jpg' },
-      { type: 'text', content: 'El mastering es el paso final antes de la distribucion. Su objetivo es asegurar que tu musica suene bien en TODOS los sistemas (desde AirPods hasta club systems) y tenga un volumen competitivo con otras canciones del genero.' },
-      { type: 'video_embed', content: '20 años de consejos de mezcla resumidos en 10 minutos', videoId: '3gu4tGDrY9w' },
-      { type: 'warning', content: 'IMPORTANTE: El mastering NO arregla una mala mezcla. Si tu mezcla tiene problemas, el mastering solo los amplificara.' },
-      { type: 'heading', content: 'Cadena de Mastering Tipica' },
-      { type: 'practice_routine', content: 'Orden de plugins', routineItems: [
-        { step: 'EQ correctivo - Ajustes sutiles de balance', duration: '', notes: 'Maximo +/- 2dB' },
-        { step: 'Compresion glue - Une todos los elementos', duration: '', notes: 'Ratio bajo, 1-3dB reduccion' },
-        { step: 'Saturacion/Exciter - Anade brillo y calor', duration: '', notes: 'Muy sutil' },
-        { step: 'Limiter - Maximiza volumen sin clipear', duration: '', notes: '-1dB true peak para streaming' }
+      { type: 'heading', content: 'Mastering: El Final Path' },
+      { type: 'video_embed', content: 'Ingeniería de Mastering: Estándares de Volumen y Dinámica', videoId: '3gu4tGDrY9w' },
+      { type: 'text', content: 'El mastering no es "hacerlo sonar fuerte". Es la optimización técnica final para garantizar que la obra se traduzca correctamente en todos los sistemas de reproducción, desde auriculares de móvil hasta sistemas de club de 100,000 watts.' },
+      { type: 'heading', content: 'La Guerra de los LUFS' },
+      { type: 'comparison', content: 'Estándares de Normalización Digital', tableData: {
+        header: ['Plataforma', 'Objetivo de Volumen (LUFS-I)', 'True Peak Máximo'],
+        rows: [
+          ['Spotify / Tidal', '-14.0 LUFS', '-1.0 dBTP'],
+          ['Apple Music', '-16.0 LUFS', '-1.0 dBTP'],
+          ['YouTube Music', '-13.0 a -14.0 LUFS', '-1.0 dBTP'],
+          ['Club / DJ Use', '-9.0 a -7.0 LUFS', '-0.1 dBTP' ]
+        ]
+      }},
+      { type: 'warning', content: 'PELIGRO DE NORMALIZACIÓN: Si envías un máster a -8 LUFS a Spotify, su algoritmo lo bajará 6 dB, pero si la dinámica ya está destruida por el limitador, tu canción sonará más débil y opaca que una masterizada a -14 LUFS con el mismo volumen final. Mezcla con aire.' },
+      { type: 'practice_routine', content: 'Protocolo de Cadena de Mastering', routineItems: [
+        { step: 'EQ Correctivo Mid/Side', duration: '', notes: 'Limpia resonancias en el centro y gestiona el ancho estéreo.' },
+        { step: 'Compresor de Bus "Glue"', duration: '', notes: 'Ratio 1.5:1, Threshold bajo. Solo 1-2 dB de reducción para unir la mezcla.' },
+        { step: 'Saturación de Clip Fijo (Soft Clipper)', duration: '', notes: 'Doma los picos más agresivos antes de llegar al limitador final.' },
+        { step: 'Limitador "Brickwall"', duration: '', notes: 'Ajuste final para alcanzar el LUFS deseado sin distorsión audible.' }
       ]},
-      { type: 'heading', content: 'LUFS: El Nuevo Estandar' },
-      { type: 'text', content: 'Spotify normaliza a -14 LUFS, Apple Music a -16 LUFS. Si tu master es mas fuerte, lo bajaran. Si es mas suave, lo pueden subir. Apunta a -14 LUFS integrado para streaming, -9 a -11 LUFS para club.' },
-      { type: 'tip', content: 'No compitas en la "loudness war". Un master dinamico a -14 LUFS sonara mejor que uno aplastado a -6 LUFS despues de la normalizacion.' }
     ],
     resources: [
       { type: 'video', title: 'Music Mastering Tutorial for Beginners - Get Loud and Clear Mixes', url: 'https://www.youtube.com/watch?v=3gu4tGDrY9w', description: 'Tutorial de mastering: limiter, EQ y cómo sonar profesional' },
@@ -1216,11 +1163,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'document', title: 'Red Bull Music Academy - Masterclasses de Produccion', url: 'https://www.redbullmusicacademy.com/', description: 'Archivo de masterclasses y documentales de los productores mas influyentes del hip hop' },
     ]
   },
-]
-
-// ==================== LECCIONES AVANZADAS 2026 (del Tratado Integral) ====================
-
-const PRODUCTION_LESSONS_ADVANCED: Lesson[] = [
+  // ==================== LECCIONES AVANZADAS 2026 (del Tratado Integral) ====================
   {
     id: 'production-teoria-armonica-trap',
     title: 'Teoría Armónica Avanzada: Intercambio Modal para Trap',
@@ -1472,10 +1415,7 @@ const PRODUCTION_LESSONS_ADVANCED: Lesson[] = [
       { type: 'document', title: 'BeatStars - Plataforma de venta de beats', url: 'https://www.beatstars.com/', description: 'La plataforma de beat leasing más grande del mundo: configura tu tienda y vende licencias' },
       { type: 'document', title: 'Tracklib - Samples con clearance legal', url: 'https://www.tracklib.com/', description: 'Muestreo legal de música real: clearance de master y publishing en un solo paso' },
     ]
-  },
 ]
-
-const ALL_PRODUCTION_LESSONS: Lesson[] = [...PRODUCTION_LESSONS, ...PRODUCTION_LESSONS_ADVANCED]
 
 // ==================== QUIZ QUESTIONS ====================
 export const PRODUCTION_QUIZ: QuizQuestion[] = [
@@ -1623,11 +1563,11 @@ export const PRODUCTION_QUIZ: QuizQuestion[] = [
 
 // Helper functions
 export function getProductionLessonById(id: string): Lesson | undefined {
-  return ALL_PRODUCTION_LESSONS.find(lesson => lesson.id === id)
+  return PRODUCTION_LESSONS.find(lesson => lesson.id === id)
 }
 
 export function getProductionLessonsByLevel(level: string): Lesson[] {
-  return ALL_PRODUCTION_LESSONS.filter(lesson => lesson.level === level)
+  return PRODUCTION_LESSONS.filter(lesson => lesson.level === level)
 }
 
 export function getProductionQuizByLevel(level: string): QuizQuestion[] {

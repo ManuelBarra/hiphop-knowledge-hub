@@ -34,9 +34,9 @@ export const MCING_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'El Error del 90% de los Aspirantes' },
-      { type: 'ppt_embed', content: 'Vocal Engine Blueprint — Fundamentos del instrumento vocal del MC', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Vocal_Engine_Blueprint.pptx' },
-      { type: 'text', content: 'La mayoria opera bajo una respiracion toracica ineficiente que genera ruido, limita la potencia y fatiga las cuerdas vocales prematuramente. El rap exige una densidad silabica por minuto SUPERIOR al canto melodico.' },
+      { type: 'heading', content: 'El Instrumento Biológico: El Diafragma' },
+      { type: 'video_embed', content: 'Respiración Diafragmática: El Motor del MC', videoId: '3QjzhsbfddI' },
+      { type: 'text', content: 'La mayoría de los aspirantes operan bajo una respiración torácica ineficiente que genera ruido, limita la potencia y fatiga las cuerdas vocales prematuramente. El rap exige una densidad silábica por minuto superior al canto melódico, lo que requiere un control absoluto del flujo de aire.' },
       { type: 'heading', content: 'Respiracion Diafragmatica vs. Clavicular' },
       { type: 'text', content: 'Debes eliminar la respiracion superficial (de pecho/hombros). Al inhalar por la nariz, el abdomen debe expandirse sin que el torax se mueva. Al exhalar con labios fruncidos, el abdomen desciende controladamente.' },
       { type: 'comparison', content: 'Comparacion de tecnicas respiratorias', tableData: {
@@ -77,10 +77,10 @@ export const MCING_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'El Compas de 4/4' },
-      { type: 'ppt_embed', content: 'Neural Rap Mastery — Arquitectura del compás y métrica en rap', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Neural_Rap_Mastery.pptx' },
-      { type: 'text', content: 'El rap se asienta en un compas de 4/4 (compasillo). Cada compas tiene 4 pulsos: el bombo (kick) suele caer en el 1 y 3, la caja (snare) en el 2 y 4. Una BARRA equivale a UN compas.' },
-      { type: 'formula', content: 'BPM y duracion', formula: '1 compas a 90 BPM = 60/90 x 4 = 2.66 segundos' },
+      { type: 'heading', content: 'Arquitectura del Compás: El 4/4' },
+      { type: 'video_embed', content: 'Métrica y Compás 4/4 en el Rap', videoId: 'ybTFo9w11Kc' },
+      { type: 'text', content: 'El rap se asienta en un compás de 4/4 (compasillo). Cada compás tiene 4 pulsos: el bombo (kick) suele caer en el 1 y 3, la caja (snare) en el 2 y 4. Una BARRA equivale a UN compás de 4 tiempos.' },
+      { type: 'formula', content: 'Matemática del Tempo', formula: '1 barra = 4 pulsos | Frecuencia de Caja = Tiempos 2 y 4' },
       { type: 'heading', content: 'La Estructura Estandar' },
       { type: 'list', content: 'Anatomia de una cancion de rap:', items: [
         'Intro: 4-8 barras',
@@ -109,8 +109,8 @@ export const MCING_LESSONS: Lesson[] = [
     level: 'Toy',
     category: 'fundamentos',
     content: [
-      { type: 'heading', content: 'Terminologia Basica' },
-      { type: 'ppt_embed', content: 'MC Vocal Blueprints — Técnicas vocales y recursos del MC', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/MC_Vocal_Blueprints.pptx' },
+      { type: 'heading', content: 'Habla como un MC: Terminología Técnica' },
+      { type: 'video_embed', content: 'Glosario de Términos del MCing', videoId: 'eOTbm-NvLII' },
       { type: 'glossary', content: 'Glosario MC', glossaryTerms: [
         { term: 'Barra', definition: 'Una linea de rap que ocupa un compas (4 pulsos).' },
         { term: 'Flow', definition: 'La cadencia y ritmo con que entregas tus rimas.' },
@@ -143,9 +143,8 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'tecnica',
     prerequisites: ['mcing-metrica'],
     content: [
-      { type: 'heading', content: 'Estructura Clasica vs. Moderna' },
-      { type: 'local_video', content: 'La anatomía de una canción de rap — Estructura profesional: verso, hook y puente', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_anatomia_de_una_cancion_de_rap.mp4' },
-      { type: 'comparison', content: 'Estructuras de cancion', tableData: {
+      { type: 'heading', content: 'La Ingeniería de la Canción' },
+      { type: 'video_embed', content: 'Anatomía y Estructura de una Canción de Rap', videoId: '90yPgOZq4iw' },
         header: ['Seccion', 'Clasica (16 barras)', 'Moderna (Variable)'],
         rows: [
           ['Intro', '4-8 barras', '0-4 barras'],
@@ -183,9 +182,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'tecnica',
     prerequisites: ['mcing-glosario'],
     content: [
-      { type: 'heading', content: 'Mas Alla de la Rima Simple' },
-      { type: 'ppt_embed', content: 'Street Lab Rhythm Engineering — Figuras retóricas y técnicas de rap', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Street_Lab_Rhythm_Engineering.pptx' },
-      { type: 'text', content: 'El rap de elite supera la rima consonante basica (gato/pato) y emplea estructuras complejas que demuestran dominio linguistico.' },
+      { type: 'heading', content: 'Más Allá de la Rima Simple' },
+      { type: 'video_embed', content: 'Retórica y Figuras Literarias Aplicadas al Rap', videoId: '-2DTshAVvAs' },
+      { type: 'text', content: 'El rap de elite supera la rima consonante básica (gato/pato) y emplea estructuras complejas que demuestran dominio lingüístico. Estas figuras literarias no son adornos; son herramientas de ingeniería lírica.' },
       { type: 'heading', content: 'Figuras Esenciales' },
       { type: 'glossary', content: 'Figuras retoricas', glossaryTerms: [
         { term: 'Aliteracion', definition: 'Repeticion de sonidos consonantes para crear musicalidad interna ("Peter Piper picked a peck").' },
@@ -216,9 +215,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'tecnica',
     prerequisites: ['mcing-metrica'],
     content: [
-      { type: 'heading', content: 'El Metodo de Notacion de Rakim' },
-      { type: 'ppt_embed', content: 'Bio-Digital MC Flow — Sistema de notación rítmica y colocación de sílabas', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Bio-Digital_MC_Flow.pptx' },
-      { type: 'text', content: 'Basado en revelaciones del documental "The Art of Rap": visualiza o escribe puntos en una cuadricula de 4/4 (16 puntos por compas) para encajar tus silabas con precision MATEMATICA entre los bombos y las cajas.' },
+      { type: 'heading', content: 'La Matemática del Flow' },
+      { type: 'video_embed', content: 'Análisis de Flow: Ritmo, Entrega y Cadencia', videoId: 'V4c6VASWhQw' },
+      { type: 'text', content: 'Visualiza o escribe puntos en una cuadrícula de 16 casillas por compás (semicorcheas) para encajar tus sílabas con precisión quirúrgica entre los pulsos del beat. Este método, popularizado por leyendas como Rakim, permite deconstruir cualquier cadencia.' },
       { type: 'heading', content: 'Variaciones Ritmicas' },
       { type: 'list', content: 'Estilos de flow que debes dominar:', items: [
         'Tresillo (Triplet Flow): Popular en el Trap, divide el compas en grupos de 3.',
@@ -247,9 +246,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'tecnica',
     prerequisites: ['mcing-retorica'],
     content: [
-      { type: 'heading', content: 'El MC como Narrador' },
-      { type: 'ppt_embed', content: 'Engineering Lyrical Thought — Storytelling: arco narrativo y detalles sensoriales', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Engineering_Lyrical_Thought.pptx' },
-      { type: 'text', content: 'Mas alla de las punchlines y el braggadocio, el storytelling es la prueba maxima de habilidad lirica. Requiere coherencia, desarrollo de personajes y arc narrativo.' },
+      { type: 'heading', content: 'El MC como Narrador: Storytelling' },
+      { type: 'video_embed', content: 'El Arte del Storytelling en el Hip Hop', videoId: 'HjNTu8jdukA' },
+      { type: 'text', content: 'Más allá de las punchlines y el braggadocio, el storytelling es la prueba máxima de habilidad lírica. Requiere coherencia, desarrollo de personajes y un arco narrativo que mantenga la atención del oyente de principio a fin.' },
       { type: 'list', content: 'Elementos del storytelling:', items: [
         'Punto de vista: Primera, segunda o tercera persona',
         'Tiempo verbal: Presente para inmediatez, pasado para reflexion',
@@ -293,10 +292,10 @@ export const MCING_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'La Fisica del Doble Tempo' },
-      { type: 'ppt_embed', content: 'Doble Tempo Architecture — Cálculo de sílabas y entrenamiento progresivo de velocidad', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Doble_Tempo_Architecture.pptx' },
-      { type: 'formula', content: 'Calculo de silabas', formula: 'A 90 BPM: 1 compas = 2.66 seg. Toy: 8-12 silabas/compas. King: 20-24 silabas = 9 silabas/segundo' },
-      { type: 'text', content: 'El doble tempo no es solo rapear rapido: es mantener claridad articulatoria, ritmo preciso y contenido coherente a velocidades extremas.' },
+      { type: 'heading', content: 'La Física del Doble Tempo' },
+      { type: 'video_embed', content: 'Dominando el Doble Tempo: Técnica y Claridad', videoId: 'WsZ14mafQRU' },
+      { type: 'text', content: 'El doble tempo no es sólo rapear rápido: es mantener claridad articulatoria, ritmo preciso y contenido coherente a velocidades extremas. La biomecánica de la lengua y los labios debe optimizarse para el mínimo movimiento necesario.' },
+      { type: 'formula', content: 'Cálculo de Densidad Silábica', formula: '90 BPM Double Time = ~8-9 sílabas por segundo | Límite de inteligibilidad: ~12 síl/seg' },
       { type: 'heading', content: 'Entrenamiento Progresivo' },
       { type: 'practice_routine', content: 'Rutina de velocidad', routineItems: [
         { step: 'Trabalenguas a tempo lento', duration: '5 min', notes: 'Enfasis en articulacion' },
@@ -321,10 +320,10 @@ export const MCING_LESSONS: Lesson[] = [
     level: 'Writer',
     category: 'practica',
     content: [
-      { type: 'heading', content: 'BandLab como Herramienta Pedagogica' },
-      { type: 'ppt_embed', content: 'Sonic Narrative Blueprint — Configuración de estudio, grabación vocal y mezcla', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Sonic_Narrative_Blueprint.pptx' },
-      { type: 'text', content: 'Un MC moderno debe ser capaz de grabarse y producir maquetas de calidad. BandLab es gratuita, multiplataforma y suficiente para nivel profesional.' },
-      { type: 'heading', content: 'Tecnicas de Grabacion Vocal' },
+      { type: 'heading', content: 'El Estudio en Casa: BandLab' },
+      { type: 'video_embed', content: 'Cómo Grabar y Mezclar Vocales de Rap en BandLab', videoId: 'CpkEgFWFdiE' },
+      { type: 'text', content: 'Un MC moderno debe ser capaz de grabarse y producir maquetas de calidad. BandLab es una herramienta gratuita, multiplataforma y suficiente para maquetas de nivel profesional.' },
+      { type: 'heading', content: 'Técnicas de Grabación Vocal' },
       { type: 'list', content: 'Capas vocales esenciales:', items: [
         'Lead Vocal: La toma principal, grabada con maxima claridad.',
         'Ad-libs: Exclamaciones de apoyo ("yeah", "what") situadas en el fondo de la mezcla.',
@@ -358,8 +357,7 @@ export const MCING_LESSONS: Lesson[] = [
     documentaryRequired: ['art-of-rap'],
     content: [
       { type: 'heading', content: 'El MC Antes del Rap' },
-      { type: 'local_video', content: 'La Evolución del Hip Hop — De Sedgwick Ave al mundo', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_Evolucion_del_Hip_Hop.mp4' },
-      { type: 'local_video', content: 'La Evolución del MC — Del South Bronx al presente', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_Evolucion_del_MC.mp4' },
+      { type: 'video_embed', content: 'La Evolución del MC: De Sedgwick Ave a la Actualidad', videoId: '10C-Q3NIlzU' },
       { type: 'text', content: 'El MC (Master of Ceremonies) era el animador de la fiesta, el que hablaba sobre los beats del DJ. De ahi evolucionaron las rimas.' },
       { type: 'timeline', content: 'Evolucion del MCing', timelineEvents: [
         { year: 1973, event: 'DJ Kool Herc y los primeros MCs en el Bronx' },
@@ -410,8 +408,8 @@ export const MCING_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'Criterios de Evaluacion Profesional' },
-      { type: 'local_video', content: 'La Ingeniería del Remate — Técnica del cierre y punchline en el freestyle', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_ingenieria_del_remate.mp4' },
+      { type: 'heading', content: 'Criterios de Evaluación Profesional (FMS)', videoId: '-IjKKlqeuaE' },
+      { type: 'video_embed', content: 'La Ingeniería del Remate: Técnica de Punchline', videoId: '-IjKKlqeuaE' },
       { type: 'text', content: 'En ligas como FMS, los jueces califican en escala del 0 al 10, partiendo de nota base 5. Los criterios son:' },
       { type: 'list', content: 'Criterios FMS:', items: [
         'Contenido: Calidad de rimas, originalidad, coherencia y profundidad argumental.',
@@ -452,8 +450,8 @@ export const MCING_LESSONS: Lesson[] = [
     prerequisites: ['mcing-grabacion'],
     content: [
       { type: 'heading', content: 'El Negocio del Rap' },
-      { type: 'local_video', content: 'De Toy a Leyenda — El recorrido completo del MC', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/De_Toy_a_Leyenda.mp4' },
-      { type: 'text', content: 'El talento no es suficiente. Un MC profesional debe entender distribucion, marketing, contratos y finanzas.' },
+      { type: 'video_embed', content: 'Gestión de Carrera para el MC Independiente', videoId: 'vgxLV40dy_I' },
+      { type: 'text', content: 'El talento no es suficiente. Un MC profesional debe entender distribución, marketing, contratos y finanzas para construir una carrera sostenible.' },
       { type: 'list', content: 'Pilares de la carrera:', items: [
         'Distribucion: Streaming, plataformas, sellos',
         'Marketing: Redes sociales, imagen, branding',
@@ -522,9 +520,9 @@ export const MCING_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'Por Qué los MCs Necesitan Entrenamiento Clínico' },
-      { type: 'local_video', content: 'Protocolo de Control de Aire — Técnica de resistencia vocal del MC', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Protocolo_de_Control_de_Aire.mp4' },
-      { type: 'text', content: 'Los ejercicios que siguen fueron desarrollados en fisioterapia respiratoria y logopedia de alto rendimiento. El MC profesional necesita mantener presión espiratoria constante durante 8-16 barras sin reposicionar el aire. Esto es imposible sin el entrenamiento correcto.' },
+      { type: 'heading', content: 'Protocolo de Resistencia Vocal' },
+      { type: 'video_embed', content: 'Protocolo de Control de Aire y Resistencia Vocal', videoId: 'f48KdSSQgCU' },
+      { type: 'text', content: 'El MC profesional debe mantener una presión espiratoria constante durante 8-16 barras sin reposicionar el aire de forma abrupta. Esto requiere un entrenamiento clínico basado en ejercicios de tracto vocal semi-ocluido (SOVT), fundamentales para evitar lesiones y mejorar la proyección.' },
       { type: 'heading', content: 'Ejercicio 1: Doctor Box / Bottle PEP' },
       { type: 'text', content: 'Técnica de fisioterapia respiratoria adaptada para entrenamiento vocal de alto rendimiento. Desarrolla la musculatura intercostal y enseña al diafragma a mantener presión constante.' },
       { type: 'list', content: 'Materiales necesarios:', items: [
@@ -586,8 +584,8 @@ export const MCING_LESSONS: Lesson[] = [
     prerequisites: ['mcing-flow'],
     content: [
       { type: 'heading', content: 'El Sistema FAID de Evaluación' },
-      { type: 'local_video', content: 'La Alquimia de la Limitación — Creatividad y disciplina en el proceso del MC', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_Alquimia_de_la_Limitacion.mp4' },
-      { type: 'text', content: 'El marco FAID identifica los cuatro ejes críticos en la performance de un MC. Permite analizar con precisión dónde están las debilidades técnicas y diseñar un entrenamiento específico. Úsalo para autoevaluar grabaciones propias y estudiar referentes.' },
+      { type: 'video_embed', content: 'Análisis de Flow: Los 4 Ejes del Framework FAID', videoId: 'V4c6VASWhQw' },
+      { type: 'text', content: 'El marco FAID (Flow, Acento, Intonación, Dinámicas) identifica los cuatro ejes críticos en la performance de un MC. Permite analizar con precisión las debilidades técnicas y diseñar un entrenamiento específico basado en datos, no en intuiciones.' },
       { type: 'comparison', content: 'Los 4 Parámetros del Marco FAID', tableData: {
         header: ['Parámetro', 'Qué Evalúa', 'Indicadores de Alto Nivel'],
         rows: [
@@ -643,9 +641,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'tecnica',
     prerequisites: ['mcing-retorica', 'mcing-storytelling'],
     content: [
-      { type: 'heading', content: 'Por Qué la Escritura Necesita un Proceso' },
-      { type: 'local_video', content: 'El Proceso del MC — Técnica y método de escritura de una letra', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/El_Proceso_del_MC.mp4' },
-      { type: 'text', content: 'La mayoría de los MCs principiantes escriben sin estructura: comienzan por la primera línea y terminan cuando "suena bien". Este método produce inconsistencia. Los MCs de alto nivel tratan la composición como ingeniería: planifican la arquitectura antes de construir.' },
+      { type: 'heading', content: 'Ingeniería del Proceso de Escritura' },
+      { type: 'video_embed', content: 'El Método Sistemático de Escritura para MCs', videoId: 'tKTIzG8_xaE' },
+      { type: 'text', content: 'Escribir una letra de rap profesional es un acto de ingeniería lírica. No se trata de esperar a la "musa", sino de aplicar un método sistemático en 4 fases: Generación, Arquitectura, Escritura Técnica y Refinamiento.' },
       { type: 'heading', content: 'Fase 1: Generación de Material (Word Dump)' },
       { type: 'text', content: 'Antes de escribir una sola barra, generas el material bruto. Esta fase tiene una regla absoluta: no editar durante la generación. Escribe sin juzgar.' },
       { type: 'practice_routine', content: 'Protocolo de Word Dump (10 minutos)', routineItems: [
@@ -712,9 +710,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'profesional',
     prerequisites: ['mcing-faid', 'mcing-protocolo-aire'],
     content: [
-      { type: 'heading', content: 'Por Qué un Protocolo y No "Práctica Libre"' },
-      { type: 'ppt_embed', content: 'Neural Flow Sync — Rutina de entrenamiento rítmico y calentamiento del MC', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Neural_Flow_Sync.pptx' },
-      { type: 'text', content: 'La práctica libre genera placer pero raramente genera progreso. El MC de alto nivel entrena como un atleta: con rutinas periódicas, fases diferenciadas y métricas cuantificables. Esta es la diferencia entre practicar y entrenar.' },
+      { type: 'heading', content: 'Sistemas de Entrenamiento Profesional' },
+      { type: 'video_embed', content: 'Rutina Diaria y Métricas de Progreso para el MC', videoId: 'rgP_zKTvlE8' },
+      { type: 'text', content: 'La práctica libre genera placer pero raramente genera progreso. El MC de alto nivel entrena como un atleta: con rutinas periódicas, fases diferenciadas (calentamiento, técnica, performance) y métricas cuantificables de rendimiento.' },
       { type: 'heading', content: 'Rutina Diaria (45-60 minutos)' },
       { type: 'practice_routine', content: 'Sesión diaria estándar', routineItems: [
         { step: 'Calentamiento vocal', duration: '10 min', notes: 'Straw phonation + lip trills + escalas SOVT + humming' },
@@ -781,10 +779,11 @@ export const MCING_LESSONS: Lesson[] = [
     level: 'Writer',
     category: 'tecnica',
     estimatedPracticeTime: '3 semanas',
+    prerequisites: ['mcing-protocolo-aire'],
     content: [
-      { type: 'heading', content: 'Más Allá del Diafragma: El Aparato Fonador Completo' },
-      { type: 'ppt_embed', content: 'Biomecánica del Flow — Anatomía vocal avanzada para el MC', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Biomecanica_del_Flow.pptx' },
-      { type: 'text', content: 'El MC de nivel Toy aprende a respirar. El MC de nivel Writer aprende a entender cada pieza del instrumento que tiene dentro del cuerpo. El aparato fonador es un sistema de 6 subsistemas interconectados que deben funcionar en perfecta coordinación para producir un sonido de alta calidad sostenido durante performances de 30-60 minutos.' },
+      { type: 'heading', content: 'Fisiología Vocal para Profesionales' },
+      { type: 'video_embed', content: 'Anatomía y Biomecánica del Aparato Fonador del MC', videoId: 'K7NMn5xforw' },
+      { type: 'text', content: 'El MC de nivel Writer debe entender cada pieza del instrumento biológico. El aparato fonador es un sistema de 6 subsistemas interconectados (Respiratorio, Fonador, Resonador, Articulador, Intercostal y Diafragmático) que deben funcionar en sintonía.' },
       { type: 'heading', content: 'Anatomía del Instrumento: Los 6 Subsistemas' },
       { type: 'comparison', content: 'Anatomía funcional del aparato fonador', tableData: {
         header: ['Estructura', 'Función Técnica', 'Impacto Directo en el MC'],
@@ -842,10 +841,11 @@ export const MCING_LESSONS: Lesson[] = [
     level: 'Writer',
     category: 'tecnica',
     estimatedPracticeTime: '4 semanas',
+    prerequisites: ['mcing-retorica'],
     content: [
-      { type: 'heading', content: 'Por Qué el MC Necesita Fonética' },
-      { type: 'local_video', content: 'Ingeniería del Sonido Lírico — IPA y fonética aplicada al diseño de rimas', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Ingenieria_del_Sonido_Lirico.mp4' },
-      { type: 'text', content: 'La mayoría de los MCs trabajan con rimas por intuición: suenan parecido, por tanto riman. El MC técnico de nivel Writer da un paso más y trabaja con la arquitectura sonora real de las palabras. El IPA (Alfabeto Fonético Internacional) es el sistema que permite describir con exactitud absoluta cómo suena cualquier palabra en cualquier idioma, eliminando la ambigüedad de la ortografía.' },
+      { type: 'heading', content: 'IPA: Ingeniería del Sonido Lírico' },
+      { type: 'video_embed', content: 'Fonética Aplicada y Alfabeto IPA en el Rap', videoId: 'xMEFr7ghMTg' },
+      { type: 'text', content: 'El MC técnico trabaja con la arquitectura sonora real de las palabras. El IPA (Alfabeto Fonético Internacional) elimina la ambigüedad de la ortografía y nos permite diseñar rimas con precisión científica, optimizando el impacto percusivo de cada consonante.' },
       { type: 'text', content: 'Esto tiene tres aplicaciones directas en el MCing: 1) Construir rimas por similitud fonética real, no ortográfica. 2) Identificar qué consonantes aportan impacto percusivo y cuáles fluidez. 3) Diagnosticar exactamente qué fonemas se pierden a alta velocidad para corregirlos en entrenamiento.' },
       { type: 'heading', content: 'Las Consonantes: Percusión Natural del Lenguaje' },
       { type: 'text', content: 'Cada tipo de consonante tiene un carácter sonoro propio que afecta directamente a la textura rítmica del flow. El MC que conoce esto puede elegir las palabras no solo por su significado sino por su impacto sónico.' },
@@ -913,10 +913,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'teoria',
     estimatedPracticeTime: '4 semanas',
     content: [
-      { type: 'heading', content: 'El MC como Orador Clásico' },
-      { type: 'ppt_embed', content: 'The MC Blueprint — Sistema completo de dispositivos retóricos', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/The_MC_Blueprint.pptx' },
-      { type: 'text', content: 'La retórica —el arte de persuadir mediante el lenguaje— lleva 2.500 años siendo enseñada como disciplina formal. Aristóteles, Cicerón, Quintiliano: todos codificaron los mismos dispositivos que los mejores MCs de la historia usan instintivamente. El MC de nivel King no los usa por instinto: los usa con plena consciencia y los combina deliberadamente.' },
-      { type: 'text', content: 'Un MC sin retórica es un cronómetro con rima. Un MC con retórica es un arquitecto del lenguaje que puede construir universos completos en 16 barras.' },
+      { type: 'heading', content: 'Retórica de Élite: El Arsenal del MC' },
+      { type: 'video_embed', content: 'Dispositivos Retóricos Avanzados en la Composición', videoId: 'Tf1Q1SRQJ2k' },
+      { type: 'text', content: 'La retórica es el arte de persuadir mediante el lenguaje. El MC de nivel King domina dispositivos como la metáfora extendida, el zeugma o el double entendre para construir niveles de significado paralelos que recompensan al oyente atento.' },
       { type: 'heading', content: 'Los 10 Dispositivos Retóricos Esenciales' },
       { type: 'comparison', content: 'Dispositivos retóricos: definición y aplicación', tableData: {
         header: ['Dispositivo', 'Definición Técnica', 'Ejemplo en Rap', 'Efecto en el Oyente'],
@@ -973,9 +972,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'practica',
     estimatedPracticeTime: '3 semanas',
     content: [
-      { type: 'heading', content: 'El Escenario como Laboratorio de Psicología Aplicada' },
-      { type: 'ppt_embed', content: 'Stage Biomechanics — Psicología del performance y presencia escénica', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/Stage_Biomechanics.pptx' },
-      { type: 'text', content: 'La preparación técnica es condición necesaria pero no suficiente para el performance de alto nivel. El MC que sube al escenario debe gestionar simultáneamente: la ejecución técnica (letra, flow, respiración), la interacción con el público, la respuesta emocional a lo que sucede en tiempo real, y la autogestión del arousal psicológico. Ninguna de estas capacidades se desarrolla practicando en solitario.' },
+      { type: 'heading', content: 'Psicología de la Performance' },
+      { type: 'video_embed', content: 'Control Mental y Estado de Flow en el Escenario', videoId: 'NeM0jUg7T_g' },
+      { type: 'text', content: 'El rendimiento óptimo ocurre en la intersección entre la técnica y la regulación emocional. Aplicando la Ley de Yerkes-Dodson, el MC aprende a gestionar el arousal (activación física) para entrar deliberadamente en el "estado de flow".' },
       { type: 'heading', content: 'La Ley de Yerkes-Dodson: Tu Zona de Rendimiento Óptimo' },
       { type: 'text', content: 'La Ley de Yerkes-Dodson describe la relación entre activación psicológica (arousal) y rendimiento. La curva tiene forma de U invertida: tanto el arousal insuficiente (letargia, indiferencia) como el excesivo (pánico escénico, ansiedad de actuación) degradan el rendimiento. Existe una zona de arousal óptimo —diferente para cada persona— donde el rendimiento alcanza su máximo.' },
       { type: 'comparison', content: 'Niveles de arousal y su efecto en el performance del MC', tableData: {
@@ -1035,9 +1034,9 @@ export const MCING_LESSONS: Lesson[] = [
     prerequisites: ['mcing-grabacion'],
     estimatedPracticeTime: '3 semanas',
     content: [
-      { type: 'heading', content: 'El MC como Ingeniero de Sonido Amateur' },
-      { type: 'ppt_embed', content: 'MC Acoustic Engineering — Técnica de micrófono y acústica en vivo y estudio', pptSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/MC_Acoustic_Engineering.pptx' },
-      { type: 'text', content: 'La mayoría de los MCs delegan el sonido completamente a técnicos externos. El MC de nivel King entiende los principios físicos del sonido lo suficiente para colaborar con el técnico, corregir problemas en el momento y conseguir el mejor resultado en cualquier contexto. Este conocimiento elimina la dependencia total de terceros y convierte cada actuación en una colaboración informada, no en un acto de fe.' },
+      { type: 'heading', content: 'Ingeniería Acústica del MC' },
+      { type: 'video_embed', content: 'Técnica de Micrófono, Acústica y Sound Check', videoId: 'rgP_zKTvlE8' },
+      { type: 'text', content: 'El MC de nivel King entiende los principios físicos del sonido: tipos de micrófono, efecto de proximidad y acústica de sala. Este conocimiento permite colaborar con el técnico y garantizar la máxima fidelidad sonora en cualquier contexto.' },
       { type: 'heading', content: 'Tipos de Micrófono: El Arsenal del MC en Vivo y Estudio' },
       { type: 'comparison', content: 'Micrófonos para el MC: comparativa técnica', tableData: {
         header: ['Tipo', 'Principio Físico', 'Contexto Ideal', 'Modelos de Referencia', 'Por Qué Importa'],
@@ -1107,9 +1106,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'tecnica',
     estimatedPracticeTime: '6 semanas',
     content: [
-      { type: 'heading', content: 'Más Allá de la Rima Final: La Arquitectura Fonética Completa' },
-      { type: 'local_video', content: 'La Ingeniería de Rimas de MF DOOM — Sistema avanzado de rimas multisílaba', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_Ingenieria_de_Rimas_de_MF_DOOM.mp4' },
-      { type: 'text', content: 'El MC de nivel básico rima la última sílaba de cada barra. El MC de nivel King ha interiorizado que la rima puede ocurrir en cualquier posición métrica del compás, que puede abarcar de una a cinco sílabas simultáneamente, y que los mejores sistemas de rima crean una red tridimensional de ecos fonéticos que el oído percibe como coherencia musical aunque no pueda identificar conscientemente por qué.' },
+      { type: 'heading', content: 'Taxonomía Completa de la Rima' },
+      { type: 'video_embed', content: 'Arquitectura de Rimas: Internas, Multisílabas y Fantasma', videoId: 'CX8t6LT8sQU' },
+      { type: 'text', content: 'Rimar es construir una red de ecos fonéticos. El MC avanzado utiliza rimas multisílaba como bloques de construcción y ghost rhymes para crear coherencia subconsciente, elevando la musicalidad a un nivel de sofisticación poética máxima.' },
       { type: 'heading', content: 'Taxonomía Completa de Tipos de Rima' },
       { type: 'comparison', content: 'Clasificación técnica de rimas por complejidad', tableData: {
         header: ['Tipo de Rima', 'Definición Técnica', 'Ejemplo en Castellano', 'Nivel de Dominio'],
@@ -1167,10 +1166,9 @@ export const MCING_LESSONS: Lesson[] = [
     category: 'profesional',
     estimatedPracticeTime: '8 semanas',
     content: [
-      { type: 'heading', content: 'Por Qué Estudiar Referentes es una Práctica de Alto Nivel' },
-      { type: 'local_video', content: 'La Ingeniería de Rimas de MF DOOM (Vol. 2) — Análisis de referentes técnicos', videoSrc: 'https://YOUR_PROJECT_REF.supabase.co/storage/v1/object/public/curriculum/mcing/La_Ingenieria_de_Rimas_de_MF_DOOM_1.mp4' },
-      { type: 'text', content: 'El estudio de referentes no es imitación — es análisis técnico con el objetivo de entender los principios detrás del resultado. El boxeador estudia a Muhammad Ali para entender el footwork, no para copiar su estilo. El guitarrista estudia a Jimi Hendrix para entender el uso del espacio, no para copiar sus solos. El MC de nivel Legend estudia a sus referentes para extraer los principios técnicos universales que luego aplica en su propia voz.' },
-      { type: 'text', content: 'El método de estudio por categoría técnica permite aislar una dimensión específica del MCing y aprender de quien la ha llevado más lejos. No estudias a Eminem para rapear como Eminem: estudias a Eminem para entender cómo funciona la rima multisílaba a su nivel máximo y luego aplicar ese principio a tu propia identidad lírica.' },
+      { type: 'heading', content: 'Análisis Técnico de los Maestros' },
+      { type: 'video_embed', content: 'Deconstrucción de Referentes: Eminem, Big Pun y MF DOOM', videoId: 'PyW8h1XmkAk' },
+      { type: 'text', content: 'El estudio de referentes no es imitación — es análisis de principios. Decodificamos la ingeniería de rimas de Eminem, la densidad rítmica de Big Pun y la sofisticación léxica de MF DOOM para integrar sus hallazgos en nuestra propia identidad lírica.' },
       { type: 'heading', content: 'Eminem: Velocidad, Rimas Multisílaba y Arquitectura de Complejidad' },
       { type: 'text', content: 'Eminem es el referente absoluto de la ingeniería de rimas multisílaba en inglés. Su contribución técnica principal no es la velocidad (hay MCs más rápidos) sino la capacidad de mantener bloques de 4-6 sílabas rimando simultáneamente mientras construye argumentos narrativos coherentes y emocionalmente poderosos.' },
       { type: 'list', content: 'Características técnicas definitorias de Eminem:', items: [

@@ -43,14 +43,16 @@ export async function GET(request: NextRequest) {
       })
 
       return NextResponse.json(
-        leaderboard.map((entry, index) => ({
-          rank: index + 1,
-          userId: entry.userProgress.user.id,
-          name: entry.userProgress.user.name || 'Anónimo',
-          image: entry.userProgress.user.image,
-          points: entry.points,
-          branchId: entry.branchId,
-        })),
+        leaderboard
+          .filter(entry => entry.userProgress?.user) // Filter out incomplete data
+          .map((entry, index) => ({
+            rank: index + 1,
+            userId: entry.userProgress.user.id,
+            name: entry.userProgress.user.name || 'Anónimo',
+            image: entry.userProgress.user.image,
+            points: entry.points,
+            branchId: entry.branchId,
+          })),
         {
           headers: {
             'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600'
@@ -76,18 +78,20 @@ export async function GET(request: NextRequest) {
     })
 
     return NextResponse.json(
-      leaderboard.map((entry, index) => ({
-        rank: index + 1,
-        userId: entry.user.id,
-        name: entry.user.name || 'Anónimo',
-        image: entry.user.image,
-        totalPoints: entry.totalPoints,
-        currentStreak: entry.currentStreak,
-        branches: entry.branches.reduce(
-          (acc, b) => ({ ...acc, [b.branchId]: b.points }),
-          {}
-        ),
-      })),
+      leaderboard
+        .filter(entry => entry.user) // Filter out entries without associated users
+        .map((entry, index) => ({
+          rank: index + 1,
+          userId: entry.user.id,
+          name: entry.user.name || 'Anónimo',
+          image: entry.user.image,
+          totalPoints: entry.totalPoints,
+          currentStreak: entry.currentStreak,
+          branches: (entry.branches || []).reduce(
+            (acc, b) => ({ ...acc, [b.branchId]: b.points }),
+            {}
+          ),
+        })),
       {
         headers: {
           'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600'

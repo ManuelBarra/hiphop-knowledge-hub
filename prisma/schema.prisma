@@ -39,6 +39,7 @@ model User {
   barAnalyses      BarAnalysis[]
   crewMemberships  CrewMember[]
   ledCrews         Crew[]            @relation("CrewLeader")
+  loginSessions    UserLoginSession[]
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
 }
@@ -463,6 +464,22 @@ model Certificate {
   @@index([code])
 }
 
+// ==================== USER LOGIN SESSIONS ====================
+
+model UserLoginSession {
+  id         String    @id
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device     String?   // e.g. "Chrome on macOS"
+  ip         String?
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+
+  @@index([userId])
+  @@index([revokedAt])
+}
+
 // ==================== RATE LIMITING ====================
 
 model RateLimit {
@@ -473,48 +490,6 @@ model RateLimit {
   @@index([lastRefill])
 }
 
-// ==================== AI AGENT SYSTEM ====================
-
-model AgentMemory {
-  id        String   @id @default(cuid())
-  userId    String
-  agentId   String   // 'money-brain' | 'street-mentor' | 'graffiti-ai' | 'growth-ai'
-  context   String   // JSON serializado
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-
-  @@index([userId, agentId])
-  @@index([expiresAt])
-}
-
-model AgentOffer {
-  id          String    @id @default(cuid())
-  userId      String
-  agentId     String
-  offerType   String    // 'course_premium' | 'mentoria' | 'certificate' | 'community' | 'graffiti_skin'
-  message     String
-  accepted    Boolean   @default(false)
-  dismissed   Boolean   @default(false)
-  shownAt     DateTime  @default(now())
-  respondedAt DateTime?
-
-  @@index([userId])
-  @@index([agentId])
-  @@index([accepted])
-}
-
-model AgentInteraction {
-  id         String   @id @default(cuid())
-  userId     String
-  agentId    String
-  input      String
-  output     String
-  tokensUsed Int      @default(0)
-  createdAt  DateTime @default(now())
-
-  @@index([userId, agentId])
-  @@index([createdAt])
-}
 
 // ==================== CREWS ====================
 

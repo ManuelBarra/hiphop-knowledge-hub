@@ -8,7 +8,7 @@ import {
   ArrowLeft, PencilSimple, X, SpinnerGap, Crown,
   Microphone, VinylRecord, Person, PaintBrush, Brain, SlidersHorizontal,
   Trophy, Flame, BookOpen, Target, Medal, Lock, CheckCircle,
-  InstagramLogo, MapPin, Star, Sparkle,
+  InstagramLogo, MapPin, Star, Sparkle, DeviceMobile, ShieldCheck, SignOut,
 } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { Achievement, getRarityColor, getRarityGradient } from '@/data/achievements'
@@ -143,7 +143,14 @@ export default function ProfilePage() {
   const [achievements, setAchievements] = useState<AchievementWithStatus[]>([])
   const [achievementStats, setAchievementStats] = useState({ unlocked: 0, total: 0 })
   const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<'stats' | 'achievements'>('stats')
+  const [activeTab, setActiveTab] = useState<'stats' | 'achievements' | 'security'>('stats')
+
+  // Sessions state
+  type LoginSession = { id: string; device: string | null; ip: string | null; createdAt: string; lastSeenAt: string }
+  const [sessions, setSessions] = useState<LoginSession[]>([])
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null)
+  const [sessionsLoading, setSessionsLoading] = useState(false)
+  const [revokingId, setRevokingId] = useState<string | null>(null)
 
   // Edit modal
   const [showEditModal, setShowEditModal] = useState(false)
@@ -239,6 +246,42 @@ export default function ProfilePage() {
       setEditError('Error de conexión')
     } finally {
       setEditSaving(false)
+    }
+  }
+
+  const loadSessions = useCallback(async () => {
+    setSessionsLoading(true)
+    try {
+      const res = await fetch('/api/auth/sessions')
+      if (res.ok) {
+        const data = await res.json()
+        setSessions(data.sessions)
+        setCurrentSessionId(data.currentSessionId ?? null)
+      }
+    } catch {
+      // silent
+    } finally {
+      setSessionsLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (activeTab === 'security' && sessions.length === 0) {
+      loadSessions()
+    }
+  }, [activeTab, sessions.length, loadSessions])
+
+  const handleRevokeSession = async (id: string) => {
+    setRevokingId(id)
+    try {
+      const res = await fetch(`/api/auth/sessions/${id}`, { method: 'DELETE' })
+      if (res.ok) {
+        setSessions(prev => prev.filter(s => s.id !== id))
+      }
+    } catch {
+      // silent
+    } finally {
+      setRevokingId(null)
     }
   }
 
@@ -524,18 +567,22 @@ export default function ProfilePage() {
 
         {/* ── Tabs ── */}
         <div className="flex gap-2">
-          {(['stats', 'achievements'] as const).map(tab => (
+          {([
+            { id: 'stats', icon: <Target size={14} />, label: 'Estadísticas' },
+            { id: 'achievements', icon: <Medal size={14} />, label: `Logros (${achievementStats.unlocked}/${achievementStats.total})` },
+            { id: 'security', icon: <ShieldCheck size={14} />, label: 'Seguridad' },
+          ] as const).map(tab => (
             <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
               className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 ${
-                activeTab === tab
+                activeTab === tab.id
                   ? 'bg-[var(--surface-raised)] text-[var(--content-primary)] border border-[var(--border-default)]'
                   : 'text-[var(--content-muted)] hover:text-[var(--content-secondary)]'
               }`}
             >
-              {tab === 'stats' ? <Target size={14} /> : <Medal size={14} />}
-              {tab === 'stats' ? 'Estadísticas' : `Logros (${achievementStats.unlocked}/${achievementStats.total})`}
+              {tab.icon}
+              {tab.label}
             </button>
           ))}
         </div>

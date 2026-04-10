@@ -4,11 +4,36 @@ import Google from 'next-auth/providers/google'
 import Credentials from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
-import { rateLimiters, getClientIdentifier } from './rate-limit'
+import {
+  rateLimiters,
+  getClientIdentifier,
+  checkEmailLoginLock,
+  recordFailedLogin,
+  resetFailedLogins,
+} from './rate-limit'
 import { authConfig } from '@/auth.config'
 import type { Provider } from 'next-auth/providers'
 
 const SALT_ROUNDS = 12
+
+function parseDeviceInfo(userAgent: string): string {
+  if (!userAgent) return 'Dispositivo desconocido'
+  const ua = userAgent.toLowerCase()
+  const browser =
+    ua.includes('edg/') ? 'Edge' :
+    ua.includes('chrome') ? 'Chrome' :
+    ua.includes('firefox') ? 'Firefox' :
+    ua.includes('safari') ? 'Safari' :
+    ua.includes('opera') ? 'Opera' : 'Navegador'
+  const os =
+    ua.includes('windows') ? 'Windows' :
+    ua.includes('mac os') ? 'macOS' :
+    ua.includes('iphone') ? 'iPhone' :
+    ua.includes('ipad') ? 'iPad' :
+    ua.includes('android') ? 'Android' :
+    ua.includes('linux') ? 'Linux' : 'Sistema desconocido'
+  return `${browser} en ${os}`
+}
 
 export async function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, SALT_ROUNDS)
@@ -44,6 +69,15 @@ providers.push(
         return null
       }
 
+      const email = credentials.email as string
+      const password = credentials.password as string
+
+      // Check email lockout (10 failures → 15-min block)
+      const lock = await checkEmailLoginLock(email)
+      if (lock.locked) {
+        throw new Error(`account_locked:${lock.retryAfterSecs ?? 900}`)
+      }
+
       // Rate limit: 5 login attempts per minute per IP
       if (request) {
         const identifier = getClientIdentifier(request as Request)
@@ -51,16 +85,13 @@ providers.push(
         if (!rl.success) return null
       }
 
-      const email = credentials.email as string
-      const password = credentials.password as string
-
       // Find user by email
       const user = await prisma.user.findUnique({
         where: { email },
       })
 
       if (!user) {
-        // User not found - return null (will show "Invalid credentials")
+        await recordFailedLogin(email)
         return null
       }
 
@@ -71,7 +102,13 @@ providers.push(
 
       // Verify password
       const isValid = await verifyPassword(password, user.password)
-      if (!isValid) return null
+      if (!isValid) {
+        await recordFailedLogin(email)
+        return null
+      }
+
+      // Successful authentication — clear failure counter
+      await resetFailedLogins(email)
 
       // Block unverified accounts
       if (!user.emailVerified) {
@@ -83,6 +120,13 @@ providers.push(
         select: { id: true },
       })
 
+      // Get device info from request headers
+      const userAgent = (request as Request | undefined)?.headers?.get('user-agent') ?? ''
+      const device = parseDeviceInfo(userAgent)
+      const ip = request
+        ? getClientIdentifier(request as Request).replace(/^(ip:|user:)/, '')
+        : null
+
       return {
         id: user.id,
         email: user.email,
@@ -91,6 +135,8 @@ providers.push(
         role: user.role,
         isPremium: user.isPremium,
         isArtist: !!artistProfile,
+        _device: device,
+        _ip: ip,
       }
     },
   })
@@ -128,12 +174,22 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.isPremium = (user as { isPremium?: boolean }).isPremium ?? false
         token.isArtist = (user as { isArtist?: boolean }).isArtist ?? false
         token.premiumCheckedAt = Date.now()
+
+        // Create a login session record
+        const sessionId = crypto.randomUUID()
+        token.sessionId = sessionId
+        const device = (user as { _device?: string })._device ?? 'Dispositivo desconocido'
+        const ip = (user as { _ip?: string | null })._ip ?? null
+        prisma.userLoginSession
+          .create({ data: { id: sessionId, userId: token.id, device, ip } })
+          .catch(() => {})
       }
 
-      // Refresh isPremium and isArtist from DB every 15 minutes
+      // Refresh isPremium and isArtist from DB every 15 minutes;
+      // also check session revocation
       const FIFTEEN_MINUTES = 15 * 60 * 1000
       if (token.id && Date.now() - (token.premiumCheckedAt ?? 0) > FIFTEEN_MINUTES) {
-        const [dbUser, artistProfile] = await Promise.all([
+        const [dbUser, artistProfile, loginSession] = await Promise.all([
           prisma.user.findUnique({
             where: { id: token.id },
             select: { isPremium: true },
@@ -142,11 +198,31 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             where: { userId: token.id },
             select: { id: true },
           }),
+          token.sessionId
+            ? prisma.userLoginSession.findUnique({
+                where: { id: token.sessionId as string },
+                select: { revokedAt: true },
+              })
+            : Promise.resolve(null),
         ])
+
+        // Session was revoked remotely → force logout
+        if (loginSession?.revokedAt) return null
+
         if (dbUser) {
           token.isPremium = dbUser.isPremium
           token.isArtist = !!artistProfile
           token.premiumCheckedAt = Date.now()
+        }
+
+        // Update lastSeenAt (fire and forget)
+        if (token.sessionId) {
+          prisma.userLoginSession
+            .update({
+              where: { id: token.sessionId as string },
+              data: { lastSeenAt: new Date() },
+            })
+            .catch(() => {})
         }
       }
 
@@ -158,6 +234,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.role = token.role ?? 'user'
         session.user.isPremium = token.isPremium ?? false
         session.user.isArtist = token.isArtist ?? false
+        session.user.sessionId = token.sessionId
       }
       return session
     },
