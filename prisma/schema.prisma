@@ -423,6 +423,9 @@ model BarAnalysis {
   rhymeScheme  String?  // "AABB", "ABAB", etc.
   totalBars    Int      @default(0)
   avgSyllables Float    @default(0)
+  aiAnalysis   String?  // JSON completo del análisis IA (AILyricAnalysis)
+  score        Int?     // Puntuación global 0-100
+  flowType     String?  // "lento" | "medio" | "rápido" | "dobles"
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

@@ -43,6 +43,9 @@ export async function GET() {
         rhymeScheme: true,
         totalBars: true,
         avgSyllables: true,
+        aiAnalysis: true,
+        score: true,
+        flowType: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -62,7 +65,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
     }
 
-    const { rawText, syllableData, rhymeScheme, totalBars, avgSyllables, title } = await request.json()
+    const { rawText, syllableData, rhymeScheme, totalBars, avgSyllables, title, aiAnalysis, score, flowType } = await request.json()
 
     if (!rawText?.trim()) {
       return NextResponse.json({ error: 'Texto requerido' }, { status: 400 })
@@ -77,6 +80,9 @@ export async function POST(request: NextRequest) {
         rhymeScheme: rhymeScheme ?? null,
         totalBars: totalBars ?? 0,
         avgSyllables: avgSyllables ?? 0,
+        aiAnalysis: aiAnalysis ? JSON.stringify(aiAnalysis) : null,
+        score: score ?? null,
+        flowType: flowType ?? null,
       },
     })
 
@@ -115,7 +121,7 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
     }
 
-    const { id, rawText, syllableData, rhymeScheme, totalBars, avgSyllables, title } = await request.json()
+    const { id, rawText, syllableData, rhymeScheme, totalBars, avgSyllables, title, aiAnalysis, score, flowType } = await request.json()
 
     if (!id) return NextResponse.json({ error: 'ID requerido' }, { status: 400 })
     if (!rawText?.trim()) return NextResponse.json({ error: 'Texto requerido' }, { status: 400 })
@@ -134,6 +140,9 @@ export async function PUT(request: NextRequest) {
         rhymeScheme: rhymeScheme ?? null,
         totalBars: totalBars ?? 0,
         avgSyllables: avgSyllables ?? 0,
+        aiAnalysis: aiAnalysis ? JSON.stringify(aiAnalysis) : undefined,
+        score: score ?? undefined,
+        flowType: flowType ?? undefined,
       },
     })
 
