@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import Stripe from 'stripe'
 import { getStripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
+import { sendPremiumWelcomeEmail } from '@/lib/email'
 
 export async function POST(req: Request) {
   const body = await req.text()
@@ -103,6 +104,16 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
       },
     }),
   ])
+
+  // Retrieve user to get email and name for the welcome email
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { email: true, name: true }
+  })
+
+  if (user?.email) {
+    await sendPremiumWelcomeEmail(user.email, user.name || undefined)
+  }
 }
 
 async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAllLessons } from '../src/data/curriculum/index';
 import * as fs from 'fs';
 import * as path from 'path';

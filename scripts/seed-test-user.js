@@ -1,4 +1,5 @@
 // Quick script to create a test user with verified email and premium access
+/* eslint-disable @typescript-eslint/no-require-imports */
 const { PrismaClient } = require('@prisma/client')
 const bcrypt = require('bcryptjs')
 

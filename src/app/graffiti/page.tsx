@@ -13,6 +13,7 @@ const FILTERS = [
   { label: 'Piezas', value: 'piece' },
   { label: 'Wildstyle', value: 'wildstyle' },
   { label: 'Characters', value: 'character' },
+  { label: 'Reto: Underground', value: 'challenge:underground' },
 ]
 
 const tips = [
@@ -100,7 +101,10 @@ export default function GraffitiPage() {
       {/* Gallery */}
       <section className="px-6 lg:px-12 pb-24">
         <div className="max-w-[90rem] mx-auto">
-          <GraffitiWall style={activeFilter} />
+          <GraffitiWall
+            style={activeFilter.startsWith('challenge:') ? '' : activeFilter}
+            challenge={activeFilter.startsWith('challenge:') ? activeFilter.split(':')[1] : ''}
+          />
         </div>
       </section>
 

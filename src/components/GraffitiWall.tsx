@@ -369,20 +369,22 @@ type SortOption = 'recent' | 'popular';
 
 interface GraffitiWallProps {
   style?: string;
+  challenge?: string;
 }
 
-export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
+export default function GraffitiWall({ style = '', challenge = '' }: GraffitiWallProps) {
   const [pieces, setPieces] = useState<GraffitiPiece[]>([]);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<SortOption>('recent');
   const [selectedPieceId, setSelectedPieceId] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
 
-  const loadPieces = useCallback(async (sortOption: SortOption, styleFilter: string) => {
+  const loadPieces = useCallback(async (sortOption: SortOption, styleFilter: string, challengeFilter: string) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({ sort: sortOption, limit: '20' });
       if (styleFilter) params.set('style', styleFilter);
+      if (challengeFilter) params.set('challenge', challengeFilter);
       const response = await fetch(`/api/graffiti?${params}`);
       if (response.ok) {
         const data = await response.json();
@@ -397,8 +399,8 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
   }, []);
 
   useEffect(() => {
-    loadPieces(sort, style);
-  }, [sort, style, loadPieces]);
+    loadPieces(sort, style, challenge);
+  }, [sort, style, challenge, loadPieces]);
 
   const handleLike = (id: string) => {
     setPieces(prev =>
@@ -476,7 +478,7 @@ export default function GraffitiWall({ style = '' }: GraffitiWallProps) {
       {!loading && hasMore && (
         <div className="text-center pt-8">
           <button
-            onClick={() => loadPieces(sort, style)}
+            onClick={() => loadPieces(sort, style, challenge)}
             className="px-6 py-3 bg-[var(--surface-overlay)] text-[var(--content-primary)] rounded-lg hover:bg-[var(--surface-elevated)] transition-colors"
           >
             Cargar mas

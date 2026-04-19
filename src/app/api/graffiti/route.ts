@@ -8,11 +8,14 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const style = searchParams.get('style')
+    const challenge = searchParams.get('challenge')
     const sort = searchParams.get('sort') || 'recent'
     const limit = parseInt(searchParams.get('limit') || '20')
     const offset = parseInt(searchParams.get('offset') || '0')
 
-    const where = style && style !== 'all' ? { style } : {}
+    const where: { style?: string; challenge?: string } = {}
+    if (style && style !== 'all') where.style = style
+    if (challenge) where.challenge = challenge
 
     const orderBy = sort === 'popular'
       ? { likesCount: 'desc' as const }

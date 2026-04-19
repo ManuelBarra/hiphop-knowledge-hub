@@ -145,9 +145,6 @@ src/
 - `FreestyleSession + BarAnalysis` — herramientas del MC
 
 **IA y comunidad:**
-- `AgentMemory` — contexto persistente por agente (TTL)
-- `AgentOffer` — ofertas proactivas (accepted/dismissed)
-- `AgentInteraction` — log de interacciones + tokens usados
 - `Crew + CrewMember` — crews con XP compartido, roles (LEAD/ADMIN/MEMBER)
 
 **Premium y pagos:**
@@ -186,13 +183,10 @@ Token-bucket persistido en modelo `RateLimit`. Usar `src/lib/rate-limit.ts` en e
 ### Graffiti canvas
 `SprayCanvas.tsx` (R3F) + `spray-engine.ts`. Upload a Supabase Storage bucket `graffiti` (público). Se guarda full + thumbnail 400px. API: `POST /api/graffiti/upload`.
 
-### Sistema de agentes IA
-- Anthropic SDK (`claude-sonnet-4-5` o similar)
-- `AgentContext` — datos del usuario (XP, nivel, ramas, streak) construidos desde Prisma
-- `AgentMemory` — contexto persistente con TTL (modelo `AgentMemory`)
-- Agentes activos: `money-brain`, `street-mentor`
-- Agentes ID válidos: `'money-brain' | 'street-mentor' | 'graffiti-ai' | 'growth-ai' | 'seo-content' | 'qa-boss'`
-- Endpoint: `POST /api/agents/[agentId]`
+### Analizador de Barras IA (Bar Analyzer)
+- Usa Anthropic SDK (`claude-3-5-haiku` o similar)
+- Endpoint: `POST /api/tools/v2-ai-analyzer`
+- Funciones: Rimas, flow, diccionario de slang, metáforas, referencias culturales y puntuación global.
 
 ### Admin
 `user.role === 'admin'` verificado via `src/lib/admin.ts`. Todas las rutas `/api/admin/*` validan esto. Acciones auditadas en `AdminAuditLog`.

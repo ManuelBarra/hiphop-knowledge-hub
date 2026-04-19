@@ -69,7 +69,7 @@ describe('adminSessionGuard', () => {
 
   it('returns null (no error) for valid admin session', () => {
     const fakeSession = {
-      user: { id: 'a1', email: 'a@a.com', role: 'admin', name: 'A' },
+      user: { id: 'a1', email: 'a@a.com', role: 'admin', name: 'A', isPremium: true, isArtist: false },
       expires: '2099-01-01',
       adminEmail: 'a@a.com',
     }
@@ -103,7 +103,7 @@ describe('getAdminSession', () => {
 
   it("returns 'forbidden' when authenticated user is not admin", async () => {
     mockAuth.mockResolvedValue({
-      user: { id: 'u1', email: 'u@u.com', role: 'user' },
+      user: { id: 'u1', email: 'u@u.com', role: 'user', isPremium: false, isArtist: false },
       expires: '2099',
     } as never)
     mockFindUnique.mockResolvedValue({ role: 'user', email: 'u@u.com' } as never)
@@ -114,7 +114,7 @@ describe('getAdminSession', () => {
 
   it('returns session with adminEmail when user is admin', async () => {
     mockAuth.mockResolvedValue({
-      user: { id: 'a1', email: 'admin@test.com', role: 'admin' },
+      user: { id: 'a1', email: 'admin@test.com', role: 'admin', isPremium: true, isArtist: true },
       expires: '2099',
     } as never)
     mockFindUnique.mockResolvedValue({ role: 'admin', email: 'admin@test.com' } as never)
@@ -130,7 +130,7 @@ describe('getAdminSession', () => {
   it('queries DB with the session user id, not a hardcoded value', async () => {
     const dynamicId = 'dynamic-admin-id-' + Math.random()
     mockAuth.mockResolvedValue({
-      user: { id: dynamicId, email: 'a@a.com', role: 'admin' },
+      user: { id: dynamicId, email: 'a@a.com', role: 'admin', isPremium: true, isArtist: true },
       expires: '2099',
     } as never)
     mockFindUnique.mockResolvedValue({ role: 'admin', email: 'a@a.com' } as never)

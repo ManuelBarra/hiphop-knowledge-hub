@@ -11,6 +11,7 @@ import {
   X,
   Plus
 } from '@phosphor-icons/react'
+import TiptapEditor from '@/components/blog/TiptapEditor'
 
 const CATEGORIES = [
   { id: 'historia', name: 'Historia' },
@@ -165,11 +166,10 @@ export default function NewBlogPostPage() {
               </span>
               <h1 className="text-3xl font-bold text-[var(--content-primary)] mb-4">{formData.title || 'Título del post'}</h1>
               <p className="text-lg text-[var(--content-muted)] mb-8">{formData.excerpt || 'Extracto del post...'}</p>
-              <div className="prose prose-invert max-w-none">
-                {formData.content.split('\n').map((line, i) => (
-                  <p key={i} className="text-[var(--content-secondary)]">{line}</p>
-                ))}
-              </div>
+              <div 
+                className="prose prose-invert max-w-none text-[var(--content-secondary)]"
+                dangerouslySetInnerHTML={{ __html: formData.content }}
+              />
               {formData.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-[var(--border-subtle)]">
                   {formData.tags.map(tag => (
@@ -234,14 +234,11 @@ export default function NewBlogPostPage() {
               {/* Content */}
               <div>
                 <label className="block text-sm font-medium text-[var(--content-secondary)] mb-2">
-                  Contenido * (Markdown)
+                  Contenido *
                 </label>
-                <textarea
-                  value={formData.content}
-                  onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
-                  placeholder="Escribe el contenido del post en Markdown..."
-                  rows={20}
-                  className="w-full px-4 py-3 bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-lg text-[var(--content-primary)] placeholder:text-[var(--content-muted)] focus:outline-none focus:border-[var(--accent)] resize-none font-mono text-sm"
+                <TiptapEditor 
+                  content={formData.content} 
+                  onChange={(html) => setFormData(prev => ({ ...prev, content: html }))} 
                 />
               </div>
             </div>

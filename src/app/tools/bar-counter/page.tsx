@@ -88,9 +88,9 @@ export default function BarCounterPage() {
 
       const data = await res.json()
       setAnalysis(data)
-    } catch (err: any) {
-      if (err.name === 'AbortError') return
-      setError(err.message || 'Error al conectar con la IA')
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === 'AbortError') return
+      setError(err instanceof Error ? err.message : 'Error al conectar con la IA')
     } finally {
       setIsLoading(false)
     }

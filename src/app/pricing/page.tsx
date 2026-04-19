@@ -238,7 +238,7 @@ function PricingContent() {
                   {/* Promo Section - Hip Hop Head Highlight */}
                   <div className="p-8 rounded-2xl border border-[var(--accent)]/20 bg-gradient-to-br from-[var(--accent)]/[0.03] to-transparent">
                     <h3 className="text-base font-light text-[var(--accent)] mb-2 flex items-center gap-2">
-                      ¿Tienes un código "Hip Hop Head"?
+                      ¿Tienes un código &quot;Hip Hop Head&quot;?
                     </h3>
                     <p className="text-xs text-[var(--content-muted)] font-light mb-5">
                       Si eres artista invitado, canjea tu invitación vitalicia aquí.

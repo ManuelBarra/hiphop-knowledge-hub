@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
       headers: { 'Content-Type': 'application/json' },
     })
 
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('AI Analyzer error:', err)
     return new Response(JSON.stringify({ error: 'Error procesando el análisis con IA.' }), { status: 500 })
   }
