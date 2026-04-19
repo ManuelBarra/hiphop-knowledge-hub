@@ -13,6 +13,14 @@ export const MACHINE_TUTORIALS: MachineTutorial[] = [
     videoId: 'QYUVQpP3kDY',
     level: 'Toy',
   },
+  {
+    id: 'mpc-bit-depth',
+    machine: 'mpc',
+    title: 'MPC: Profundidad de bits — 12, 16 y 24 bits en contexto',
+    description: '12 bits = aliasing y distorsión armónica: la textura granulada de la era dorada (E-mu SP-1200, MPC 60). 16 bits = 96 dB de rango dinámico, impacto clásico sin ruido excesivo — el estándar del MPC 3000 y el Boom Bap definitivo. 24 bits = 144 dB de headroom, ideal para instrumentos en vivo y modo controlador hacia un DAW (Trap, R&B moderno). La profundidad de bits no es solo calidad: es una decisión estética que define la era sonora que buscas.',
+    videoId: 'QYUVQpP3kDY',
+    level: 'Toy',
+  },
 
   // WRITER
   {
@@ -132,6 +140,15 @@ export const MACHINE_TUTORIALS: MachineTutorial[] = [
     description: 'Carga Mother Ducker en la pista de bajo, Mother Ducker Input en el kick (mismo bus interno). Ajusta threshold bajo los picos del kick. Versión avanzada: sidechain solo en el bus sub-grave, los medios del bajo siguen sin tocar — ilusión de bajo monolítico ininterrumpido.',
     videoId: 'm_xpToGsuGA',
     level: 'King',
+  },
+  {
+    id: 'mpc-808-portamento',
+    machine: 'mpc',
+    title: 'MPC: 808 Glides y Portamento — deslizamientos de nota en Keygroups',
+    description: 'Carga un golpe de TR-808 o bajo acústico en un Keygroup Program. Capa 1: HP Filter a 90 Hz para limpiar graves fangosos. Capa 2: Sine Wave pura afinada con la Capa 1 (subgrave matemáticamente limpio que no distorsiona el master). Activa Portamento en Program Edit → modo Legato → ajusta el tiempo a 20-40 ms. Superpón notas MIDI en el piano roll: el MPC genera el clásico deslizamiento (whoop) del Drill y Trap moderno. El glide ocurre solo cuando las notas se solapan en el piano roll — notas separadas suenan sueltas, notas ligadas se deslizan.',
+    videoId: 'DxbpEWGtdmk',
+    level: 'King',
+    style: 'drill',
   },
   {
     id: 'mpc-drum-layering',
