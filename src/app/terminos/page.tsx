@@ -72,15 +72,9 @@ export default function TerminosPage() {
             </ul>
           </Block>
 
-          <Block title="5. Suscripción Premium">
-            <p>Hip Hop for Life ofrece una suscripción premium anual que desbloquea contenido avanzado (niveles King y Legend). Los términos de la suscripción son:</p>
-            <ul>
-              <li>El precio es de €10/año con renovación automática</li>
-              <li>Puedes cancelar en cualquier momento desde tu perfil o a través de Stripe</li>
-              <li>Al cancelar, mantienes el acceso hasta el final del periodo pagado</li>
-              <li>No se ofrecen reembolsos parciales por mes no utilizado</li>
-            </ul>
-            <p>Los pagos son procesados de forma segura a través de Stripe. Hip Hop for Life no almacena datos de tarjetas de crédito.</p>
+          <Block title="5. Acceso al Currículo">
+            <p>El currículo completo de Hip Hop for Life (las 6 ramas, todos los niveles) es gratuito para cualquier usuario con cuenta. El contenido se desbloquea de forma progresiva, lección por lección, a medida que avanzas — no requiere ningún pago.</p>
+            <p>Hip Hop Heads es un programa de invitación para artistas, otorgado manualmente por el equipo. No es una suscripción paga: el acceso se activa mediante un código de invitación.</p>
           </Block>
 
           <Block title="6. Sistema de Puntos (XP)">

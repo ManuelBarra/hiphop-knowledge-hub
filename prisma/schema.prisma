@@ -68,7 +68,7 @@ model BlogPost {
   category    String   // historia, tecnica, cultura, entrevistas, eventos
   tags        String   @default("[]") // JSON array of tags
   authorId    String?
-  authorName  String   @default("HHKH Team")
+  authorName  String   @default("HH4LIFE Team")
   published   Boolean  @default(false)
   featured    Boolean  @default(false)
   views       Int      @default(0)

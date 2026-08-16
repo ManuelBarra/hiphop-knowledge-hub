@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import {
-  Users, TrendUp, BookOpen, CurrencyDollar,
+  Users, TrendUp, BookOpen,
   SpinnerGap, CheckCircle, PaintBrush, FileText, Flame,
   Lightning, MagnifyingGlass,
 } from '@phosphor-icons/react'
@@ -14,7 +14,6 @@ type Stats = {
     verifiedUsers: number
     verificationRate: number
     activeSubscriptions: number
-    monthlyRevenue: string
   }
   growth: {
     today: number
@@ -171,19 +170,10 @@ export default function AdminOverview() {
         <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
           <div className="flex items-center gap-2 text-[var(--content-secondary)] mb-2">
             <TrendUp size={16} />
-            <span className="text-sm">Suscripciones</span>
+            <span className="text-sm">Hip Hop Heads</span>
           </div>
           <p className="text-3xl font-bold text-[var(--content-primary)]">{stats.overview.activeSubscriptions}</p>
-          <p className="text-xs text-[var(--content-secondary)] mt-1">activas</p>
-        </div>
-
-        <div className="bg-[var(--surface-raised)] border border-[var(--border-default)] rounded-xl p-4">
-          <div className="flex items-center gap-2 text-[var(--content-secondary)] mb-2">
-            <CurrencyDollar size={16} />
-            <span className="text-sm">MRR</span>
-          </div>
-          <p className="text-3xl font-bold text-[var(--content-primary)]">${stats.overview.monthlyRevenue}</p>
-          <p className="text-xs text-[var(--content-secondary)] mt-1">mensual</p>
+          <p className="text-xs text-[var(--content-secondary)] mt-1">acceso lifetime</p>
         </div>
       </div>
 

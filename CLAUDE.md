@@ -4,7 +4,7 @@ Guía para Claude Code al trabajar con este repositorio.
 
 ## Descripción
 
-Hip Hop Knowledge Hub (HHKH) — Academia digital inmersiva para cultura Hip Hop. Enseña las 6 ramas (MCing, DJing, Breaking, Graffiti, Conocimiento, Producción) con progresión gamificada (Toy → Writer → King → Legend), herramientas creativas y comunidad.
+HH4LIFE (HH4LIFE) — Academia digital inmersiva para cultura Hip Hop. Enseña las 6 ramas (MCing, DJing, Breaking, Graffiti, Conocimiento, Producción) con progresión gamificada (Toy → Writer → King → Legend), herramientas creativas y comunidad.
 
 ## Comandos
 

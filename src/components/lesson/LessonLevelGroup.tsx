@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { LessonRow } from '@/components/lesson/LessonRow'
 import type { Lesson, RankLevel } from '@/types'
 
@@ -11,14 +10,11 @@ const LEVEL_META: Record<RankLevel, { description: string; color: string }> = {
   Legend: { description: 'Maestría profesional y legado',             color: '#a855f7' },
 }
 
-const FREE_LEVELS: RankLevel[] = ['Toy', 'Writer']
-
 interface LessonLevelGroupProps {
   level: RankLevel
   lessons: Lesson[]
   allLessons: Lesson[]
   completedLessons: string[]
-  isPremium: boolean
   onStartLesson: (lesson: Lesson) => void
   watchedDocumentaries?: string[]
 }
@@ -28,15 +24,12 @@ export function LessonLevelGroup({
   lessons,
   allLessons,
   completedLessons,
-  isPremium,
   onStartLesson,
   watchedDocumentaries = [],
 }: LessonLevelGroupProps) {
   const meta = LEVEL_META[level]
   const completedCount = lessons.filter((l) => completedLessons.includes(l.id)).length
   const progress = lessons.length > 0 ? (completedCount / lessons.length) * 100 : 0
-  const isFree = FREE_LEVELS.includes(level)
-  const isLocked = !isFree && !isPremium
 
   return (
     <div>
@@ -54,18 +47,9 @@ export function LessonLevelGroup({
               {lessons.length} lecciones
             </span>
             {/* Access badge */}
-            {isFree ? (
-              <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--feedback-success)]/30 text-[var(--feedback-success)] bg-[var(--feedback-success)]/5 font-light uppercase tracking-wider">
-                Gratis
-              </span>
-            ) : isLocked ? (
-              <Link
-                href="/pricing"
-                className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--accent)]/40 text-[var(--accent)] bg-[var(--accent)]/5 font-light uppercase tracking-wider hover:bg-[var(--accent)]/10 transition-colors duration-200"
-              >
-                Premium
-              </Link>
-            ) : null}
+            <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--feedback-success)]/30 text-[var(--feedback-success)] bg-[var(--feedback-success)]/5 font-light uppercase tracking-wider">
+              Gratis
+            </span>
           </div>
           <p className="text-[12px] text-[var(--content-muted)] font-light pl-0.5">
             {meta.description}
@@ -97,7 +81,6 @@ export function LessonLevelGroup({
             globalIndex={allLessons.indexOf(lesson)}
             animationIndex={index}
             isCompleted={completedLessons.includes(lesson.id)}
-            isPremium={isPremium}
             onStart={onStartLesson}
             completedLessons={completedLessons}
             watchedDocumentaries={watchedDocumentaries}

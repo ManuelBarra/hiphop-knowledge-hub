@@ -1247,11 +1247,11 @@ export const BREAKING_LESSONS: Lesson[] = [
     estimatedPracticeTime: 'Estructura continua de entrenamiento',
     content: [
       { type: 'heading', content: 'Breaking: Deporte de Intervalos de Intensidad Suprema' },
-      { type: 'diagram', content: 'El breakdance como deporte olímpico oficial: fisiología y atletismo', imageUrl: 'https://img.youtube.com/vi/atRgAuBLM5Q/maxresdefault.jpg' },
+      { type: 'diagram', content: 'VO2 Max y umbral de lactato: fisiología del entrenamiento de alta intensidad', imageUrl: 'https://img.youtube.com/vi/5eDEDQv5glc/maxresdefault.jpg' },
       {
         type: 'video_embed',
-        content: 'El breakdance como deporte olímpico oficial: fisiología y atletismo',
-        videoId: 'atRgAuBLM5Q'
+        content: 'VO2 Max, Umbral de Lactato y Zonas de Entrenamiento',
+        videoId: '5eDEDQv5glc'
       },
       {
         type: 'text',
@@ -1346,7 +1346,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       }
     ],
     resources: [
-      { type: 'video', title: 'Breaking Dance Fitness Training - Physical Conditioning for B-Boys', url: 'https://www.youtube.com/watch?v=atRgAuBLM5Q', description: 'Acondicionamiento físico y fisiología del breaking como disciplina atlética' },
+      { type: 'video', title: 'Reality Check: VO2 Max, Lactate Threshold and New Training Zones', url: 'https://www.youtube.com/watch?v=5eDEDQv5glc', description: 'Explicación de VO2 max y umbral de lactato aplicable al entrenamiento de alta intensidad del breaking' },
       {
         type: 'document',
         title: 'Investigacion: Common Affected Body Regions in Breakdancers',
@@ -1369,11 +1369,11 @@ export const BREAKING_LESSONS: Lesson[] = [
     estimatedPracticeTime: 'Evalua tu actuacion despues de cada sesion',
     content: [
       { type: 'heading', content: 'El Trivium: Tres Dominios, Cinco Criterios' },
-      { type: 'diagram', content: 'Lección 5: Preparación física bboy - Etapa 1', imageUrl: 'https://img.youtube.com/vi/1d6xwoaL8LQ/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Lección 5: Preparación física bboy - Etapa 1', imageUrl: 'https://img.youtube.com/vi/Se-Q_beWWyQ/maxresdefault.jpg' },
       {
         type: 'video_embed',
         content: 'Lección 5: Preparación física bboy - Etapa 1',
-        videoId: '1d6xwoaL8LQ'
+        videoId: 'Se-Q_beWWyQ'
       },
       {
         type: 'text',
@@ -1503,7 +1503,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       }
     ],
     resources: [
-      { type: 'video', title: 'Breaking at the 2024 Olympics - Judging System Explained', url: 'https://www.youtube.com/watch?v=1d6xwoaL8LQ', description: 'El sistema de evaluación Trivium del breaking olímpico en París 2024' },
+      { type: 'video', title: 'Breaking at the 2024 Olympics - Judging System Explained', url: 'https://www.youtube.com/watch?v=Se-Q_beWWyQ', description: 'El sistema de evaluación Trivium del breaking olímpico en París 2024' },
       {
         type: 'document',
         title: 'WDSF Breaking Rules Manual',
@@ -2362,9 +2362,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     ],
     content: [
       { type: 'heading', content: 'Por Qué los Go-Downs Definen al Breaker' },
-      { type: 'diagram', content: 'Go-Downs y transiciones al suelo en Breaking: Kneedrop, Spindown y Propeller Kick', imageUrl: 'https://img.youtube.com/vi/HvXnbYqkA50/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Go-Downs y transiciones al suelo en Breaking: Kneedrop, Spindown y Propeller Kick', imageUrl: 'https://img.youtube.com/vi/LvSrDroGxQo/maxresdefault.jpg' },
       { type: 'text', content: 'Los go-downs o drops son los movimientos que permiten la transición fluida del nivel de pie (toprock) al nivel de suelo (footwork). Una formación profesional debe enfatizar que la calidad de un breaker se mide especialmente por la audacia y limpieza de estas transiciones. El objetivo técnico es descender sin interrumpir el flujo rítmico ni comprometer la integridad articular.' },
-      { type: 'video_embed', content: 'Go-Downs en Breaking: técnica de transición del toprock al footwork sin perder el ritmo', videoId: 'HvXnbYqkA50' },
+      { type: 'video_embed', content: 'Go-Downs en Breaking: técnica de transición del toprock al footwork sin perder el ritmo', videoId: 'LvSrDroGxQo' },
       { type: 'text', content: 'El error más común de los principiantes es tratar el go-down como una "parada" entre toprock y footwork. En breaking de nivel avanzado, el go-down es en sí mismo una declaración artística: es el momento en que tu cuerpo decide "entrar en el suelo" y esa decisión debe ser musical, audaz y técnicamente limpia. Los jueces del sistema Trivium evalúan las transiciones como indicadores directos del dominio de los 4 fundamentos.' },
       { type: 'heading', content: 'El Kneedrop: El Go-Down Fundamental' },
       { type: 'text', content: 'El Kneedrop es el go-down base que todo breaker debe dominar antes de aprender cualquier otro. La mecánica es aparentemente simple: desde el toprock, desciendes deslizando una rodilla al suelo mientras el otro pie permanece plantado como pivote. La dificultad real reside en que el movimiento debe ser completamente musical — la rodilla debe aterrizar exactamente en un acento del beat — y que el flujo hacia el footwork debe comenzar inmediatamente sin pausa.' },
@@ -2408,7 +2408,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE MUSICALIDAD: Toma "Think (About It)" de Lyn Collins. Esta es una de las canciones con el breakbeat más claro de la historia del breaking. Practica go-downs durante 3 minutos completos de la canción: cada vez que cae el snare, ejecuta un go-down diferente. El objetivo es hacer el go-down ANTES del snare — anticipar el beat — no después de escucharlo. Grábate y analiza si aterrizas en el acento o tarde.' }
     ],
     resources: [
-      { type: 'video', title: 'Breaking Go-Downs Tutorial: Kneedrop, Spindown y Propeller', url: 'https://www.youtube.com/watch?v=HvXnbYqkA50', description: 'Tutorial de go-downs y transiciones del toprock al downrock en breaking' },
+      { type: 'video', title: 'Breaking Go-Downs Tutorial: Kneedrop, Spindown y Propeller', url: 'https://www.youtube.com/watch?v=LvSrDroGxQo', description: 'Tutorial de go-downs y transiciones del toprock al downrock en breaking' },
       { type: 'video', title: 'Breaking Footwork: 6-step y Transiciones Fundamentales', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Cómo conectar go-downs con footwork de forma fluida y musical' }
     ]
   },
@@ -2424,9 +2424,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     prerequisites: ['breaking-fisiologia'],
     content: [
       { type: 'heading', content: 'El Breaking Exige una Nutrición de Atleta de Alto Rendimiento' },
-      { type: 'diagram', content: 'Nutrición para B-Boys: plan de macronutrientes y timing para rendimiento óptimo', imageUrl: 'https://img.youtube.com/vi/atRgAuBLM5Q/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Nutrición para B-Boys: plan de macronutrientes y timing para rendimiento óptimo', imageUrl: 'https://img.youtube.com/vi/-DO8_nCkE3M/maxresdefault.jpg' },
       { type: 'text', content: 'La dieta de un breaker profesional no difiere de la de un atleta de alto rendimiento. El bajo aporte energético (LEA — Low Energy Availability) es una preocupación común en la comunidad del breaking que puede derivar en fatiga crónica, mayor riesgo de fracturas por estrés y deterioro técnico gradual. Un b-boy que entrena 2-3 horas diarias sin cubrir sus requerimientos calóricos pierde músculo, reduce la densidad ósea y aumenta exponencialmente el riesgo de lesiones de muñeca y escafoides.' },
-      { type: 'video_embed', content: 'El breaking como deporte olímpico: demandas físicas y preparación atlética', videoId: 'atRgAuBLM5Q' },
+      { type: 'video_embed', content: 'Qué Deben Comer los Bailarines: Nutrición para Rendimiento', videoId: '-DO8_nCkE3M' },
       { type: 'heading', content: 'Distribución de Macronutrientes: La Base del Rendimiento' },
       { type: 'comparison', content: 'Requerimientos de macronutrientes para el B-Boy de entrenamiento intensivo', tableData: {
         header: ['Macronutriente', 'Requerimiento diario', 'Función en el breaking', 'Fuentes recomendadas'],
@@ -2473,7 +2473,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO PRÁCTICO: Durante una semana, lleva un diario nutricional simple. Escribe qué comes 1-2 horas antes de cada sesión de breaking y cómo te sientes durante la sesión (energía, calambres, concentración). Al final de la semana, identifica si hay correlaciones claras. Esta es la única manera de personalizar el protocolo nutricional a tu metabolismo específico.' }
     ],
     resources: [
-      { type: 'video', title: 'Breaking como Deporte Olímpico: Preparación Física y Nutricional', url: 'https://www.youtube.com/watch?v=atRgAuBLM5Q', description: 'Demandas físicas del breaking de élite y su implicación nutricional' },
+      { type: 'video', title: 'What Should Dancers Eat? | Dance Nutrition Explained', url: 'https://www.youtube.com/watch?v=-DO8_nCkE3M', description: 'Nutrición para bailarines de alto rendimiento, aplicable al breaking' },
       { type: 'document', title: 'ISSN - Nutrición Deportiva para Artes Marciales y Deportes de Combate', url: 'https://jissn.biomedcentral.com/', description: 'Journal of the International Society of Sports Nutrition — estudios sobre suplementación y nutrición de rendimiento' }
     ]
   },
@@ -2591,9 +2591,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     prerequisites: ['breaking-batalla-estrategia', 'breaking-trivium'],
     content: [
       { type: 'heading', content: 'El Campeón No es Solo el Más Técnico' },
-      { type: 'diagram', content: 'Bboy Menno: preparación mental y estrategia de élite para campeonatos mundiales de breaking', imageUrl: 'https://img.youtube.com/vi/xVa7INgVdBs/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Bboy Menno: preparación mental y estrategia de élite para campeonatos mundiales de breaking', imageUrl: 'https://img.youtube.com/vi/-ZzM4tCwghM/maxresdefault.jpg' },
       { type: 'text', content: 'Menno van Gorp es el b-boy más galardonado en la historia competitiva del breaking: tres veces campeón del Red Bull BC One (2014, 2017, 2019), múltiples veces ganador del Battle of the Year y uno de los favoritos en el circuito olímpico. Su dominio técnico es extraordinario, pero los propios competidores que han bailado contra él señalan algo diferente: su preparación mental. Menno no improvisa bajo presión — opera desde un sistema de herramientas psicológicas que le permiten rendir al máximo cuando el resto colapsa.' },
-      { type: 'video_embed', content: 'Bboy Menno: preparación mental, estrategia de batalla y filosofía de élite', videoId: 'xVa7INgVdBs' },
+      { type: 'video_embed', content: 'Bboy Menno: preparación mental, estrategia de batalla y filosofía de élite', videoId: '-ZzM4tCwghM' },
       { type: 'heading', content: 'Memory Castle: Recordar Bajo Presión Extrema' },
       { type: 'text', content: 'El "Memory Castle" (Palacio de la Memoria) es una técnica de memoria cognitiva adaptada por Menno al contexto de la batalla. En un torneo de alto nivel, un b-boy puede enfrentarse a 6-8 batallas en un día, con intervalos de descanso variables. Bajo la presión extrema de una final, el estrés hormonal (cortisol, adrenalina) interfiere directamente con la memoria de trabajo, haciendo que los sets más complejos "se borren" del acceso consciente exactamente cuando más se necesitan.' },
       { type: 'text', content: 'La solución de Menno: no memorizar sets completos como secuencias rígidas, sino construir un "palacio de la memoria" donde cada "habitación" contiene una combinación, un freeze o un momento musical específico. Bajo presión, en lugar de intentar recordar una secuencia lineal (que puede romperse si olvidas el paso 4), recorre el palacio mental y selecciona qué habitación visitar según lo que está haciendo el rival y lo que está tocando el DJ.' },
@@ -2640,7 +2640,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE BATTLE BREAKTHROUGH: Grábate durante una sesión de práctica libre de 20 minutos. Sin interrupciones, sin paradas para corregirte. Al terminar, cuenta: (a) cuántos errores técnicos tuviste, (b) en cuántos de esos errores lograste continuar sin pausa visible, (c) en cuántos el error te "detuvo" completamente. El objetivo a largo plazo es que el ratio (b)/(a) sea superior al 80%. Esto es lo que Menno llama "control total del cuerpo".' }
     ],
     resources: [
-      { type: 'video', title: 'Bboy Menno - Filosofía de Entrenamiento y Preparación Mental', url: 'https://www.youtube.com/watch?v=xVa7INgVdBs', description: 'Menno van Gorp explica su sistema de preparación mental para campeonatos mundiales' },
+      { type: 'video', title: 'Bboy Menno - Filosofía de Entrenamiento y Preparación Mental', url: 'https://www.youtube.com/watch?v=-ZzM4tCwghM', description: 'Menno van Gorp explica su sistema de preparación mental para campeonatos mundiales' },
       { type: 'video', title: 'Red Bull BC One Final - Menno vs. El Mundo', url: 'https://www.youtube.com/watch?v=8uLXqNcXn3k', description: 'Análisis de las técnicas de batalla y targeting de Menno en competición real' }
     ]
   },
@@ -2657,9 +2657,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     estimatedPracticeTime: '6 meses de práctica pedagógica supervisada',
     content: [
       { type: 'heading', content: 'El Instructor como Arquitecto del Potencial Humano' },
-      { type: 'diagram', content: 'Metodología de enseñanza del Breaking: pedagogía innovadora para instructores profesionales', imageUrl: 'https://img.youtube.com/vi/GTMtoye9UCY/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Metodología de enseñanza del Breaking: pedagogía innovadora para instructores profesionales', imageUrl: 'https://img.youtube.com/vi/fHiajoz9T2A/maxresdefault.jpg' },
       { type: 'text', content: 'La enseñanza del breaking requiere una estructura pedagógica que combine la técnica rigurosa con la libertad creativa. El error más frecuente de los instructores sin formación pedagógica es aplicar al breaking la misma metodología que funcionaría para enseñar matemáticas o natación: corrección constante, evaluación permanente, estándarización de los movimientos. Esta metodología mata la creatividad — el recurso más valioso del breaking — antes de que pueda desarrollarse.' },
-      { type: 'video_embed', content: 'Cómo enseñar breaking a principiantes: metodología de iniciación al b-boying', videoId: 'GTMtoye9UCY' },
+      { type: 'video_embed', content: 'Cómo enseñar breaking a principiantes: metodología de iniciación al b-boying', videoId: 'fHiajoz9T2A' },
       { type: 'heading', content: 'El Principio Fundamental: Separar Creación de Evaluación' },
       { type: 'text', content: 'El principio pedagógico más importante en la enseñanza del breaking es la separación temporal y contextual del acto de creación del acto de evaluación. Durante las fases de improvisación, exploración y práctica libre, el instructor debe suprimir completamente la evaluación externa y permitir que las ideas fluyan sin juicios internos ni externos. La corrección técnica se realiza en un momento separado, usando análisis de video, no interrupciones en tiempo real.' },
       { type: 'comparison', content: 'Pedagogía convencional vs. pedagogía de breaking', tableData: {

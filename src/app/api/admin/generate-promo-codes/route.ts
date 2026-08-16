@@ -7,7 +7,7 @@ function generateCode(): string {
   const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
   const segment = (len: number) =>
     Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join('')
-  return `HHKH-${segment(4)}-${segment(4)}`
+  return `HH4L-${segment(4)}-${segment(4)}`
 }
 
 export async function POST(req: NextRequest) {

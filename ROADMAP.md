@@ -1,4 +1,4 @@
-# Hip Hop Knowledge Hub - Roadmap y Pendientes
+# HH4LIFE - Roadmap y Pendientes
 
 ## Estado Actual del Proyecto: 75% Completo
 
@@ -273,4 +273,4 @@ jobs:
 ---
 
 *Documento generado el 25 de Febrero 2026*
-*Proyecto: Hip Hop Knowledge Hub v0.1.0*
+*Proyecto: HH4LIFE v0.1.0*

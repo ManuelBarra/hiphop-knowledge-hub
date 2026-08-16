@@ -158,9 +158,9 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     prerequisites: ['knowledge-genesis'],
     content: [
       { type: 'heading', content: 'El Conocimiento como Pegamento' },
-      { type: 'diagram', content: 'Los 5 elementos del Hip Hop - MCing, DJing, Breaking, Graffiti y Knowledge', imageUrl: 'https://img.youtube.com/vi/mi3MZ5aSNpw/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Los 5 elementos del Hip Hop - MCing, DJing, Breaking, Graffiti y Knowledge', imageUrl: 'https://img.youtube.com/vi/26ve5UYRCxo/maxresdefault.jpg' },
       { type: 'text', content: 'Sin el Conocimiento, el rap se reduce a balbuceo, el break a gimnasia y el graffiti a vandalismo. Este elemento cohesiona y da significado a todos los demas.' },
-      { type: 'video_embed', content: 'The 5 Elements of Hip Hop Culture Explained', videoId: 'mi3MZ5aSNpw' },
+      { type: 'video_embed', content: 'The 5 Elements of Hip Hop Culture Explained', videoId: '26ve5UYRCxo' },
       { type: 'list', content: 'Los cinco elementos:', items: [
         'MCing (Oratoria Ritmica): El arte de la palabra como herramienta de expresion y cambio social.',
         'DJing (Turntablism): La manipulacion del sonido como creacion de nuevas realidades musicales.',
@@ -183,7 +183,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'text', content: 'El Cipher (circulo) es el espacio sagrado donde el conocimiento fluye. A diferencia de las filas de pupitres, el Cipher democratiza: todos son iguales, el conocimiento circula, y cada uno entra al centro para demostrar su habilidad.' }
     ],
     resources: [
-      { type: 'video', title: 'The 5 Elements of Hip Hop Culture Explained', url: 'https://www.youtube.com/watch?v=mi3MZ5aSNpw', description: 'Los cinco elementos de la cultura hip hop y su interconexión' },
+      { type: 'video', title: 'The 5 Elements of Hip Hop Culture Explained', url: 'https://www.youtube.com/watch?v=26ve5UYRCxo', description: 'Los cinco elementos de la cultura hip hop y su interconexión' },
       { type: 'documentary', title: 'Style Wars (1983)', url: 'https://www.youtube.com/watch?v=5S0ZZ4lK7eU', description: 'Documental seminal sobre la cultura' },
       { type: 'documentary', title: 'Wild Style (1983)', url: 'https://www.youtube.com/watch?v=P6GW7dNmxh0', description: 'Primera pelicula de Hip Hop' }
     ],
@@ -265,9 +265,9 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     prerequisites: ['knowledge-documentales'],
     content: [
       { type: 'heading', content: 'Raices Latinas en el Bronx' },
-      { type: 'diagram', content: 'Hip Hop Latino - La escena latina desde el Bronx hasta LATAM', imageUrl: 'https://img.youtube.com/vi/lwQhBP6df44/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Hip Hop Latino - La escena latina desde el Bronx hasta LATAM', imageUrl: 'https://img.youtube.com/vi/biQRnThEbB4/maxresdefault.jpg' },
       { type: 'text', content: 'Los puertorriquenos del Bronx fueron co-creadores del Hip Hop desde el inicio. DJ Disco Wiz (primer DJ latino), Rock Steady Crew con su mayoria boricua, y la fusion de ritmos caribenos con funk fueron fundamentales.' },
-      { type: 'video_embed', content: 'Historia del Hip Hop Latino - Documental', videoId: 'lwQhBP6df44' },
+      { type: 'video_embed', content: 'Historia del Hip Hop Latino - Documental', videoId: 'biQRnThEbB4' },
       { type: 'timeline', content: 'Hip Hop Latino', timelineEvents: [
         { year: 1981, event: 'Vico C lanza primeros temas de rap en espanol' },
         { year: 1989, event: 'Muelle activo en Madrid' },
@@ -287,7 +287,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO: Investiga la historia del Hip Hop en tu pais. Identifica a los pioneros y crea una linea temporal local.' }
     ],
     resources: [
-      { type: 'video', title: 'Historia del Hip Hop Latino', url: 'https://www.youtube.com/watch?v=lwQhBP6df44', description: 'Documental sobre la escena latina' }
+      { type: 'video', title: 'Documental de Hip Hop Latinoamérica', url: 'https://www.youtube.com/watch?v=biQRnThEbB4', description: 'Documental sobre la escena latina' }
     ]
   },
 
@@ -303,9 +303,9 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     prerequisites: ['knowledge-latino', 'knowledge-gospel'],
     content: [
       { type: 'heading', content: 'El Deber del King' },
-      { type: 'diagram', content: 'Tradición oral del Hip Hop - Mentoría y transmisión del conocimiento', imageUrl: 'https://img.youtube.com/vi/w-c8AruKTck/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Tradición oral del Hip Hop - Mentoría y transmisión del conocimiento', imageUrl: 'https://img.youtube.com/vi/VtSOYeE6g6g/maxresdefault.jpg' },
       { type: 'text', content: 'Alcanzar el nivel King no es el final del camino: es el comienzo de tu responsabilidad con la cultura. Un King debe ensenar, preservar y expandir el conocimiento a las nuevas generaciones.' },
-      { type: 'video_embed', content: 'Hip Hop Mentorship - Oral Tradition and Legacy', videoId: 'w-c8AruKTck' },
+      { type: 'video_embed', content: 'Hip Hop Mentorship - Oral Tradition and Legacy', videoId: 'VtSOYeE6g6g' },
       { type: 'list', content: 'Responsabilidades del mentor:', items: [
         'Transmitir la historia correcta, sin distorsiones comerciales',
         'Corregir errores conceptuales en la comunidad',
@@ -319,7 +319,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO FINAL: Disena un taller de 2 horas para introducir a jovenes al elemento que dominas. Incluye teoria, practica y recursos.' }
     ],
     resources: [
-      { type: 'video', title: 'Hip Hop Mentorship - Oral Tradition and Legacy', url: 'https://www.youtube.com/watch?v=w-c8AruKTck', description: 'La tradición oral en el hip hop: mentoría, legado y transmisión del conocimiento' },
+      { type: 'video', title: 'Hip Hop Mentorship - Oral Tradition and Legacy', url: 'https://www.youtube.com/watch?v=VtSOYeE6g6g', description: 'La tradición oral en el hip hop: mentoría, legado y transmisión del conocimiento' },
       { type: 'document', title: 'Guia de Mentoria Hip Hop', url: 'https://www.alloftheabovehiphop.org/', description: 'Recursos para mentores' }
     ]
   },
@@ -555,9 +555,9 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     estimatedPracticeTime: '12 semanas',
     content: [
       { type: 'heading', content: 'Por Qué un Plan Estructurado de 12 Semanas' },
-      { type: 'diagram', content: 'Plan de 12 semanas - Roadmap de estudio de la cultura Hip Hop', imageUrl: 'https://img.youtube.com/vi/oR8W_MOvyrs/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Plan de 12 semanas - Roadmap de estudio de la cultura Hip Hop', imageUrl: 'https://img.youtube.com/vi/Gf1ae5vTkP4/maxresdefault.jpg' },
       { type: 'text', content: 'El Conocimiento de Sí Mismo no se puede "estudiar" en un fin de semana. Sin estructura, el aprendizaje tiende a centrarse en lo que ya conocemos y evitar lo que nos resulta difícil. Este plan garantiza cobertura sistemática de todos los pilares del Quinto Elemento.' },
-      { type: 'video_embed', content: 'Hip Hop Culture Study Guide - 12 Week Learning Plan', videoId: 'oR8W_MOvyrs' },
+      { type: 'video_embed', content: 'Hip Hop Culture Study Guide - 12 Week Learning Plan', videoId: 'Gf1ae5vTkP4' },
       { type: 'comparison', content: 'Programa de 12 semanas', tableData: {
         header: ['Semana', 'Enfoque', 'Tarea Principal'],
         rows: [
@@ -607,7 +607,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'PRIMER PASO HOY: Escribe una versión inicial de tu manifiesto (200 palabras) antes de comenzar el programa. Guárdala con fecha. Al terminar las 12 semanas, léela y observa cómo ha cambiado tu perspectiva.' }
     ],
     resources: [
-      { type: 'video', title: 'Hip Hop Culture Study Guide - 12 Week Learning Plan', url: 'https://www.youtube.com/watch?v=oR8W_MOvyrs', description: 'Guía de estudio de cultura hip hop en 12 semanas para entender sus raíces' },
+      { type: 'video', title: 'Hip Hop Culture Study Guide - 12 Week Learning Plan', url: 'https://www.youtube.com/watch?v=Gf1ae5vTkP4', description: 'Guía de estudio de cultura hip hop en 12 semanas para entender sus raíces' },
       { type: 'archive', title: 'Cornell Hip Hop Collection', url: 'https://rmc.library.cornell.edu/hiphop/', description: 'El mayor archivo mundial de cultura Hip Hop' },
       { type: 'document', title: "Can't Stop, Won't Stop — Jeff Chang", url: 'https://us.macmillan.com/books/9780312425791/cantsto-pwontstop', description: 'Historia cultural completa del Hip Hop' },
       { type: 'documentary', title: 'Hip-Hop Evolution (Netflix)', url: 'https://www.netflix.com/title/80141782', description: 'Serie documental de 4 temporadas' },
@@ -860,9 +860,9 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     estimatedPracticeTime: '1 semana',
     content: [
       { type: 'heading', content: 'Por Qué Importan las Definiciones' },
-      { type: 'diagram', content: 'Glosario crítico del Hip Hop - Terminología y vocabulario cultural', imageUrl: 'https://img.youtube.com/vi/U5v5vzpqzUE/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Glosario crítico del Hip Hop - Terminología y vocabulario cultural', imageUrl: 'https://img.youtube.com/vi/7qLLn3k9Knw/maxresdefault.jpg' },
       { type: 'text', content: 'El lenguaje del Hip Hop no es slang informal ni jerga de moda. Es un vocabulario técnico y filosófico desarrollado dentro de la cultura para nombrar realidades, prácticas y valores que los lenguajes disponibles fuera no podían nombrar con precisión. Definir estos términos desde fuera —desde diccionarios comerciales, desde medios de comunicación mainstream— produce inevitablemente distorsiones que falsifican la cultura.' },
-      { type: 'video_embed', content: 'Hip Hop Glossary - Key Terms Explained by Real Heads', videoId: 'U5v5vzpqzUE' },
+      { type: 'video_embed', content: 'Hip Hop Glossary - Key Terms Explained by Real Heads', videoId: '7qLLn3k9Knw' },
       { type: 'text', content: 'El glosario que sigue está construido desde la perspectiva interna de la cultura Hip Hop, a partir de las definiciones que los propios practicantes han elaborado. Donde las definiciones externas difieren de las internas, la diferencia es en sí misma significativa y merece análisis.' },
       { type: 'heading', content: 'Términos de Identidad y Rol' },
       { type: 'list', content: 'Quién es quién en el Hip Hop:', items: [
@@ -918,7 +918,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE VOCABULARIO: Escucha una canción de hip hop de tu elección y transcribe la letra. Identifica al menos 10 términos del vocabulario interno del Hip Hop que aparezcan. Para cada uno, escribe: (1) qué significa técnicamente, (2) qué valor cultural codifica, (3) si su significado ha cambiado respecto al uso original.' }
     ],
     resources: [
-      { type: 'video', title: 'Hip Hop Glossary - Key Terms Explained by Real Heads', url: 'https://www.youtube.com/watch?v=U5v5vzpqzUE', description: 'Glosario de términos del Hip Hop explicados por practicantes con contexto cultural real', duration: '20 min' },
+      { type: 'video', title: 'Hip Hop Glossary - Key Terms Explained by Real Heads', url: 'https://www.youtube.com/watch?v=7qLLn3k9Knw', description: 'Glosario de términos del Hip Hop explicados por practicantes con contexto cultural real', duration: '20 min' },
       { type: 'video', title: 'What is a Cypher? Hip Hop Culture Explained', url: 'https://www.youtube.com/watch?v=dPXSCsFsLKk', description: 'Explicación profunda del cypher como institución cultural y espacio pedagógico del Hip Hop', duration: '12 min' },
       { type: 'video', title: 'The Language of Hip Hop - KRS-One on Terminology', url: 'https://www.youtube.com/watch?v=hC8CH_7vGds', description: 'KRS-One explica la terminología del Hip Hop desde la perspectiva filosófica del Quinto Elemento', duration: '15 min' },
       { type: 'document', title: 'The Gospel of Hip Hop — KRS-One (2009), Glosario Final', url: 'https://www.powerhousebooks.com/books/the-gospel-of-hip-hop-the-first-instrument/', description: 'El glosario de 700 páginas de KRS-One contiene las definiciones más rigurosas desde dentro de la cultura' },

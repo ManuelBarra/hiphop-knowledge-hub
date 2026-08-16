@@ -1,4 +1,4 @@
-// Stripe configuration - Hip Hop Knowledge Hub
+// Stripe configuration - HH4LIFE
 import Stripe from 'stripe'
 
 // Lazy initialization to avoid build-time errors
@@ -25,18 +25,19 @@ export const stripe = {
 }
 
 export const PREMIUM_PLAN = {
-  name: 'Premium — Anual',
-  price: 10, // €10/año
-  priceId: process.env.STRIPE_ANNUAL_PRICE_ID,
+  name: 'Premium — Mensual',
+  price: 3.99, // €3.99/mes
+  priceId: process.env.STRIPE_MONTHLY_PRICE_ID,
   features: [
-    'Lecciones nivel King y Legend',
-    'Todo el contenido premium',
-    'Certificados avanzados de todas las ramas',
-    'Acceso ilimitado — renueva cada año',
+    'Acceso a las 6 ramas del currículo',
+    'Desbloqueo progresivo lección por lección',
+    'Certificados de todas las ramas',
+    'Cancela cuando quieras',
   ],
 }
 
-export function canAccessLevel(isPremium: boolean, level: string): boolean {
-  if (level === 'Toy' || level === 'Writer') return true
-  return isPremium // King y Legend requieren premium
+export function canAccessLevel(): boolean {
+  // El currículo es gratis para todos — el desbloqueo real es progresivo
+  // por lección (ver src/lib/prerequisites.ts), no por pago.
+  return true
 }

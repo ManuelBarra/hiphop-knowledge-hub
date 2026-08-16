@@ -1,4 +1,4 @@
-// POST /api/stripe/checkout - Create annual subscription checkout session
+// POST /api/stripe/checkout - Create monthly subscription checkout session
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { getStripe, PREMIUM_PLAN } from '@/lib/stripe'
@@ -44,7 +44,7 @@ export async function POST() {
       })
     }
 
-    // Create annual subscription checkout session
+    // Create monthly subscription checkout session
     const checkoutSession = await getStripe().checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',

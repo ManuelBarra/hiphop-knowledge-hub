@@ -1,4 +1,4 @@
-// Admin utilities - Hip Hop Knowledge Hub
+// Admin utilities - HH4LIFE
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'

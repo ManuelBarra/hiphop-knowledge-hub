@@ -1,6 +1,6 @@
 'use client'
 
-import { useParams, notFound, useRouter } from 'next/navigation'
+import { useParams, notFound } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { BRANCHES } from '@/data/hiphop-data'
@@ -8,13 +8,13 @@ import { getLessonsByBranch } from '@/data/curriculum'
 import { getDocumentariesByBranch } from '@/data/resources'
 import type { Lesson } from '@/types'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
-import { canAccessLevel } from '@/lib/stripe'
+import { canAccessLesson } from '@/lib/prerequisites'
+import { useToast } from '@/components/ui/Toast'
 import {
   XPPopup,
   LessonsHeader,
   LessonLevelGroup,
   QuizCTA,
-  UpgradeModal,
   LessonModal,
   DocumentaryCard,
 } from '@/components/lesson'
@@ -23,10 +23,10 @@ const LEVEL_ORDER = ['Toy', 'Writer', 'King', 'Legend'] as const
 
 export default function LessonsPage() {
   const params = useParams()
-  const router = useRouter()
   const branchId = params.branchId as string
   const { data: session } = useSession()
-  const { isPremium, refetch } = useUserProgress()
+  const { refetch } = useUserProgress()
+  const toast = useToast()
 
   const branch = BRANCHES.find((b) => b.id === branchId)
   const lessons = getLessonsByBranch(branchId)
@@ -41,10 +41,6 @@ export default function LessonsPage() {
   const [exerciseStreaks, setExerciseStreaks] = useState<Record<string, number>>({})
   const [showXPPopup, setShowXPPopup] = useState(false)
   const [earnedXP, setEarnedXP] = useState(0)
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false)
-  const [upgradePromoCode, setUpgradePromoCode] = useState('')
-  const [upgradePromoError, setUpgradePromoError] = useState('')
-  const [isRedeemingPromo, setIsRedeemingPromo] = useState(false)
   const [playingVideoUrl, setPlayingVideoUrl] = useState<string | null>(null)
 
   // Load progress from DB on mount
@@ -73,40 +69,17 @@ export default function LessonsPage() {
   }
 
   const handleStartLesson = (lesson: Lesson) => {
-    if (!canAccessLevel(isPremium, lesson.level)) {
-      setShowUpgradeModal(true)
+    const prereq = canAccessLesson(lesson.id, completedLessons, watchedDocumentaries)
+    if (!prereq.canAccess) {
+      const missing = [...prereq.blockedBy.lessons, ...prereq.blockedBy.documentaries]
+        .map((b) => b.title)
+        .join(', ')
+      toast.warning(`Completa primero: ${missing}`)
       return
     }
     setSelectedLesson(lesson)
     setCurrentStep(0)
     setPlayingVideoUrl(null)
-  }
-
-  const handleRedeemPromoInModal = async () => {
-    if (!upgradePromoCode.trim()) return
-
-    setIsRedeemingPromo(true)
-    setUpgradePromoError('')
-
-    try {
-      const res = await fetch('/api/promo/redeem', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: upgradePromoCode }),
-      })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setUpgradePromoError(data.error || 'Código no válido')
-      } else {
-        setShowUpgradeModal(false)
-        router.refresh()
-      }
-    } catch {
-      setUpgradePromoError('Error de conexión. Intenta de nuevo.')
-    } finally {
-      setIsRedeemingPromo(false)
-    }
   }
 
   const handleNextStep = () => {
@@ -188,11 +161,6 @@ export default function LessonsPage() {
     }
   }
 
-  const handleUpgradePromoCodeChange = (value: string) => {
-    setUpgradePromoCode(value)
-    setUpgradePromoError('')
-  }
-
   const lessonsByLevel = LEVEL_ORDER.reduce(
     (acc, level) => {
       acc[level] = lessons.filter((l) => l.level === level)
@@ -232,7 +200,6 @@ export default function LessonsPage() {
                 lessons={levelLessons}
                 allLessons={lessonsOrdered}
                 completedLessons={completedLessons}
-                isPremium={isPremium}
                 onStartLesson={handleStartLesson}
                 watchedDocumentaries={watchedDocumentaries}
               />
@@ -269,16 +236,6 @@ export default function LessonsPage() {
       )}
 
       <QuizCTA branchId={branchId} />
-
-      <UpgradeModal
-        show={showUpgradeModal}
-        promoCode={upgradePromoCode}
-        promoError={upgradePromoError}
-        isRedeeming={isRedeemingPromo}
-        onClose={() => setShowUpgradeModal(false)}
-        onPromoCodeChange={handleUpgradePromoCodeChange}
-        onRedeem={handleRedeemPromoInModal}
-      />
 
       <LessonModal
         lesson={selectedLesson}

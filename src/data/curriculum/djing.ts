@@ -98,9 +98,9 @@ export const DJING_LESSONS: Lesson[] = [
     estimatedPracticeTime: '1 mes',
     content: [
       { type: 'heading', content: 'La Percepción del Tiempo' },
-      { type: 'diagram', content: 'Beatmatching manual: sincronización de ondas y tempo', imageUrl: 'https://img.youtube.com/vi/XCawU6BE8P8/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Beatmatching manual: sincronización de ondas y tempo', imageUrl: 'https://img.youtube.com/vi/HGqG8tCDP-g/maxresdefault.jpg' },
       { type: 'text', content: 'El software hace el trabajo mediante algoritmos de detección de transitorios (sync), pero un DJ profesional debe entrenar su cerebro para procesar dos ritmos distintos simultáneamente. El beatmatching manual desarrolla una conexión íntima con la música que el botón Sync jamás podrá sustituir.' },
-      { type: 'video_embed', content: 'El Arte del Beatmatching: Sincronización Manual Paso a Paso', videoId: 'XCawU6BE8P8' },
+      { type: 'video_embed', content: 'El Arte del Beatmatching: Sincronización Manual Paso a Paso', videoId: 'HGqG8tCDP-g' },
       { type: 'heading', content: 'El Proceso Técnico' },
       { type: 'list', content: 'Pasos críticos:', items: [
         '1. Preescucha: El track B solo suena en tus cascos. Ajusta el volumen para no perder la referencia del track A (Master) que suena fuera.',
@@ -114,7 +114,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'warning', content: 'El uso excesivo del SYNC atrofia el desarrollo del oído rítmico. Úsalo solo cuando la técnica manual sea tan natural que no necesites pensar en ella.' }
     ],
     resources: [
-      { type: 'video', title: 'Beatmatching Tutorial', url: 'https://www.youtube.com/watch?v=XCawU6BE8P8', description: 'Tutorial de sincronizacion manual' },
+      { type: 'video', title: 'Beatmatching Tutorial', url: 'https://www.youtube.com/watch?v=HGqG8tCDP-g', description: 'Tutorial de sincronizacion manual' },
       { type: 'video', title: 'Manual Beatmatching sin Sync - DJ Tutorial', url: 'https://www.youtube.com/watch?v=YaqAEcCchXw', description: 'Entrenamiento de beatmatching por oído sin ayuda de software' }
     ]
   },
@@ -162,9 +162,9 @@ export const DJING_LESSONS: Lesson[] = [
     estimatedPracticeTime: '1 mes',
     content: [
       { type: 'heading', content: 'Arquitectura del Sonido: Corte vs Movimiento' },
-      { type: 'diagram', content: 'Stab, Chirp, Transformer: biomecánica del crossfader', imageUrl: 'https://img.youtube.com/vi/WBhLLHbxLDk/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Stab, Chirp, Transformer: biomecánica del crossfader', imageUrl: 'https://img.youtube.com/vi/_rBaJVO5FBA/maxresdefault.jpg' },
       { type: 'text', content: 'El crossfader es el "pulmón" del scratch. Mientras una mano manipula el tiempo (disco), la otra modula la amplitud (volumen) en pulsos precisos. El secreto de un buen scratch no es la velocidad, sino la limpieza de los cortes.' },
-      { type: 'video_embed', content: 'Dominando el Crossfader: Chirp, Stab y Técnicas Intermedias', videoId: 'WBhLLHbxLDk' },
+      { type: 'video_embed', content: 'Transformer Scratch con DJ Babu (Beat Junkies Institute of Sound)', videoId: '_rBaJVO5FBA' },
       { type: 'glossary', content: 'Vocabulario del Scratch Intermedio', glossaryTerms: [
         { term: 'Stab', definition: 'El movimiento comienza con el fader cerrado. Se abre justo al empujar el sonido (forward) y se cierra antes de terminar el movimiento. El sonido "apuñala" el beat.' },
         { term: 'Chirp', definition: 'Cierre del fader y retorno del disco coordinados. Produce un sonido agudo similar al canto de un pájaro. Exige sincronización milimétrica.' },
@@ -179,7 +179,7 @@ export const DJING_LESSONS: Lesson[] = [
     ],
     resources: [
       { type: 'video', title: 'Transformer Scratch', url: 'https://www.youtube.com/watch?v=4hVRMNJH3aY', description: 'Tecnica del transformer' },
-      { type: 'video', title: 'Chirp y Stab Scratch Tutorial', url: 'https://www.youtube.com/watch?v=WBhLLHbxLDk', description: 'Técnicas intermedias de scratch con crossfader: chirp, stab y sus variantes' }
+      { type: 'video', title: 'Transformer Scratch Tutorial con DJ Babu', url: 'https://www.youtube.com/watch?v=_rBaJVO5FBA', description: 'Técnica de transformer scratch explicada por DJ Babu, Beat Junkies Institute of Sound' }
     ]
   },
   {
@@ -315,9 +315,9 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-beat-juggling'],
     content: [
       { type: 'heading', content: 'Cifrado del Turntablismo: TTM' },
-      { type: 'diagram', content: 'Sistema de Notación TTM: el lenguaje gráfico del DJ', imageUrl: 'https://img.youtube.com/vi/vXNOZCm7_yA/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Sistema de Notación TTM: el lenguaje gráfico del DJ', imageUrl: 'https://img.youtube.com/vi/cfT0RZ1QaZk/maxresdefault.jpg' },
       { type: 'text', content: 'Al igual que un pianista usa partituras, el Turntablist dispone del Turntablist Transcription Method (TTM). Es un sistema gráfico donde el eje vertical representa la posición del disco y el horizontal el tiempo. Permite documentar rutinas complejas y compartirlas con la comunidad global.' },
-      { type: 'video_embed', content: 'Introducción al Sistema TTM: Lectura y Escritura de Scratches', videoId: 'vXNOZCm7_yA' },
+      { type: 'video_embed', content: 'Introducción al Sistema TTM: Lectura y Escritura de Scratches', videoId: 'cfT0RZ1QaZk' },
       { type: 'list', content: 'Simbología Vital:', items: [
         'Líneas ascendentes/descendentes: Dirección del disco (Fwd / Rev).',
         'Zonas de silencio: Bloques donde el crossfader está cerrado.',
@@ -327,7 +327,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO: Busca la "partitura" TTM de un Orbit y trata de ejecutarla leyendo solo el gráfico. Es el nivel máximo de comprensión técnica.' }
     ],
     resources: [
-      { type: 'video', title: 'TTM Notation Explained - Turntable Technique Markings', url: 'https://www.youtube.com/watch?v=vXNOZCm7_yA', description: 'Introducción al sistema de notación TTM para scratching' },
+      { type: 'video', title: 'TTM Notation Explained - Turntable Technique Markings', url: 'https://www.youtube.com/watch?v=cfT0RZ1QaZk', description: 'Introducción al sistema de notación TTM para scratching' },
       { type: 'document', title: 'TTM en Espanol', url: 'https://www.ttm-dj.com/TTM_Castellano.pdf', description: 'Sistema de notacion traducido' }
     ]
   },
@@ -533,9 +533,9 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-competencias'],
     content: [
       { type: 'heading', content: 'El Nuevo Paradigma: La IA como Exoesqueleto' },
-      { type: 'diagram', content: 'Algoriddim djay Pro AI: separación de stems y mezcla asistida por IA en tiempo real', imageUrl: 'https://img.youtube.com/vi/YgtWBqPBgNQ/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Algoriddim djay Pro AI: separación de stems y mezcla asistida por IA en tiempo real', imageUrl: 'https://img.youtube.com/vi/w_Po6gbYD70/maxresdefault.jpg' },
       { type: 'text', content: 'En 2026, la Inteligencia Artificial en el DJing trasciende la simple sincronización de ritmos (sync). Los asistentes de mezcla de nueva generación emplean algoritmos de aprendizaje automático capaces de analizar la microestructura de las composiciones sonoras y decodificar el impacto emocional intrínseco de cada pista.' },
-      { type: 'video_embed', content: 'IA en la Cabina: Deconstrucción por Stems en Tiempo Real', videoId: 'YgtWBqPBgNQ' },
+      { type: 'video_embed', content: 'IA en la Cabina: Deconstrucción por Stems en Tiempo Real', videoId: 'w_Po6gbYD70' },
       { type: 'heading', content: 'Separación de Stems en Tiempo Real' },
       { type: 'text', content: 'La tecnología de separación de stems en tiempo real es la innovación más disruptiva para la cabina desde el CDJ. Herramientas como el ecosistema Algoriddim djay Pro permiten aislar instantáneamente las frecuencias vocales, los arreglos instrumentales y la percusión de una pista estéreo pregrabada, facilitando la creación de mashups y remezclas exclusivas directamente en directo.' },
       { type: 'list', content: 'Capacidades de stems en tiempo real (2026):', items: [
@@ -567,7 +567,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO: Descarga la versión de prueba de Algoriddim djay Pro. Elige una pista conocida y activa el Neural Mix para separar sus stems en tiempo real. Experimenta mezclando los vocals de esa pista sobre el beat de otra completamente diferente. Documenta qué combinaciones suenan musicalmente coherentes y por qué.' }
     ],
     resources: [
-      { type: 'video', title: 'Algoriddim djay Pro AI - Neural Mix y Stems en Tiempo Real', url: 'https://www.youtube.com/watch?v=YgtWBqPBgNQ', description: 'Demo oficial de separación de stems e IA en djay Pro 5' },
+      { type: 'video', title: 'Algoriddim djay Pro AI - Neural Mix y Stems en Tiempo Real', url: 'https://www.youtube.com/watch?v=w_Po6gbYD70', description: 'Demo oficial de separación de stems e IA en djay Pro 5' },
       { type: 'tool', title: 'Algoriddim djay Pro', url: 'https://www.algoriddim.com/', description: 'Software DJ con IA para stems, neural mix y mezcla asistida' },
       { type: 'tool', title: 'Mubert', url: 'https://mubert.com/', description: 'Generación de música por IA para contextos de streaming y actuación' }
     ]
@@ -583,8 +583,8 @@ export const DJING_LESSONS: Lesson[] = [
     category: 'profesional',
     content: [
       { type: 'heading', content: 'La Profesionalización del Sector' },
-      { type: 'video_embed', content: 'Berklee Online: Programas de Certificación DJ Profesional', videoId: 'WBhLLHbxLDk' },
-      { type: 'diagram', content: 'Estándares Académicos en el DJing Moderno', imageUrl: 'https://img.youtube.com/vi/WBhLLHbxLDk/maxresdefault.jpg' },
+      { type: 'video_embed', content: 'Berklee Online: Programas de Certificación DJ Profesional', videoId: 'BiAfYdHhDu8' },
+      { type: 'diagram', content: 'Estándares Académicos en el DJing Moderno', imageUrl: 'https://img.youtube.com/vi/BiAfYdHhDu8/maxresdefault.jpg' },
       { type: 'text', content: 'La profesionalización definitiva del sector ha impulsado la creación de infraestructuras pedagógicas rigurosas y estandarizadas. La obtención de una certificación como DJ profesional exige la superación de módulos que integran destreza biomecánica, teoría musical, ingeniería de audio y estrategias de negocio en la industria musical.' },
       { type: 'heading', content: 'Berklee College of Music: El Estándar Internacional' },
       { type: 'text', content: 'Berklee ofrece programas de pregrado especializados en DJing moderno. Su curso "Learn to DJ with Traktor" (código mtec-365), estructurado como un curso online de 12 semanas con un valor de 3 créditos académicos ($1.575 USD), guía al estudiante desde los fundamentos de la mezcla hasta el diseño de actuaciones en directo complejas.' },
@@ -623,7 +623,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE AUTODIAGNÓSTICO: Aplica el marco del DJ Test a tu propio nivel actual. Puntúate del 0 al 10 en cada dimensión (equipamiento, descubrimiento musical, técnicas analógicas, lectura de audiencia, táctica comercial). Identifica tus dos dimensiones más débiles y diseña un plan de 3 meses para mejorarlas específicamente.' }
     ],
     resources: [
-      { type: 'video', title: 'Berklee Online - DJ Courses and Music Production', url: 'https://www.youtube.com/watch?v=WBhLLHbxLDk', description: 'Descripción general de los programas académicos de DJing en Berklee Online' },
+      { type: 'video', title: 'Berklee Online - DJ Courses and Music Production', url: 'https://www.youtube.com/watch?v=BiAfYdHhDu8', description: 'Descripción general de los programas académicos de DJing en Berklee Online' },
       { type: 'tool', title: 'Berklee Online - DJ Courses', url: 'https://online.berklee.edu/', description: 'Cursos certificados online de Berklee para DJs y productores' },
       { type: 'tool', title: 'DJP Music School', url: 'https://www.djpmusicschool.com/', description: 'Escuela DJ profesional en Madrid con certificación técnica' }
     ]
@@ -702,7 +702,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'heading', content: 'El Estándar Industrial: Pioneer CDJ-3000' },
       { type: 'diagram', content: 'Pioneer CDJ-3000: el reproductor profesional estándar de la industria en clubs y festivales', imageUrl: '' },
       { type: 'text', content: 'El ecosistema dominante en la infraestructura global de clubs de alta gama, grandes festivales y productoras de eventos recae sobre la arquitectura de Pioneer DJ (AlphaTheta). El reproductor insignia es el Pioneer CDJ-3000, considerado el pilar no negociable en los Riders Técnicos de los artistas top mundiales. Su supremacía se basa en unas especificaciones de ingeniería acústica de grado audiófilo y procesadores multinúcleo que garantizan cero latencia bajo estrés térmico.' },
-      { type: 'video_embed', content: 'El Arsenal del DJ Moderno: Equipamiento y Setup', videoId: 'S2WovXq9u3E' },
+      { type: 'video_embed', content: 'El Arsenal del DJ Moderno: Equipamiento y Setup', videoId: 'eMTsbk_EXfE' },
       { type: 'comparison', content: 'Especificaciones técnicas del Pioneer CDJ-3000', tableData: {
         header: ['Métrica', 'Especificación'],
         rows: [
@@ -763,8 +763,8 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-fundamentos'],
     content: [
       { type: 'heading', content: 'La Espina Dorsal del DJ: Su Biblioteca Musical' },
-      { type: 'video_embed', content: 'Estrategia de Gestión de Biblioteca y Record Pools', videoId: 'KjUn5JFp2HQ' },
-      { type: 'diagram', content: 'Record Pools profesionales: BPM Supreme, DJcity y gestión de biblioteca musical para DJs', imageUrl: 'https://img.youtube.com/vi/KjUn5JFp2HQ/maxresdefault.jpg' },
+      { type: 'video_embed', content: 'Estrategia de Gestión de Biblioteca y Record Pools', videoId: 'zogIlsdL0js' },
+      { type: 'diagram', content: 'Record Pools profesionales: BPM Supreme, DJcity y gestión de biblioteca musical para DJs', imageUrl: 'https://img.youtube.com/vi/zogIlsdL0js/maxresdefault.jpg' },
       { type: 'text', content: 'La capacidad de poseer el archivo fonográfico adecuado, en la calidad audiófila requerida y de manera lícita, es el prerrequisito ineludible del éxito.' },
       { type: 'heading', content: '¿Qué es un DJ Record Pool?' },
       { type: 'text', content: 'Un DJ Record Pool es una plataforma digital de consorcio donde, mediante el pago de una suscripción mensual o anual unificada, los DJs reciben acceso de tarifa plana y derechos de descarga ilimitada para mantener el audio perpetuamente en sus discos duros. La propuesta de valor reside en la optimización previa de las canciones para el uso en cabina: versiones Intro y Outro con rejillas de percusión extra, Acapellas aisladas, instrumentales, edits limpios (clean) sin blasfemias para radio y eventos.' },
@@ -798,7 +798,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE GESTIÓN: Toma tu biblioteca actual. Identifica cuántas canciones tienen: (a) BPM analizado, (b) tonalidad/key asignada, (c) etiqueta de energía, (d) versión clasificada (intro/outro/clean/remix). Diseña un protocolo de etiquetado para el 100% de tu biblioteca y comprométete a mantenerlo actualizado. El objetivo es poder construir un set de 60 minutos en 15 minutos de preparación.' }
     ],
     resources: [
-      { type: 'video', title: 'Los Mejores Record Pools para DJs - Comparativa 2024', url: 'https://www.youtube.com/watch?v=KjUn5JFp2HQ', description: 'Comparativa detallada de BPM Supreme, DJcity, zipDJ y otros record pools profesionales' },
+      { type: 'video', title: 'Los Mejores Record Pools para DJs - Comparativa 2024', url: 'https://www.youtube.com/watch?v=zogIlsdL0js', description: 'Comparativa detallada de BPM Supreme, DJcity, zipDJ y otros record pools profesionales' },
       { type: 'tool', title: 'BPM Supreme', url: 'https://www.bpmsupreme.com/', description: 'Record pool omnigénero, recomendado para DJs versátiles' },
       { type: 'tool', title: 'DJcity', url: 'https://www.djcity.com/', description: 'El pool de referencia para Hip-Hop, R&B y Reggaetón' },
       { type: 'tool', title: 'Bandcamp', url: 'https://bandcamp.com/', description: 'Plataforma de compra directa para material exclusivo y underground' }
@@ -816,8 +816,8 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-phrasing', 'djing-harmonic-mixing'],
     content: [
       { type: 'heading', content: 'La Habilidad que No Enseña el Software' },
-      { type: 'video_embed', content: 'Neuropsicología del Entretenimiento: Lectura de Pista', videoId: 'f4xDa-RR5QU' },
-      { type: 'diagram', content: 'Reading the crowd: neuropsicología del entretenimiento y lectura de la pista de baile', imageUrl: 'https://img.youtube.com/vi/f4xDa-RR5QU/maxresdefault.jpg' },
+      { type: 'video_embed', content: 'Neuropsicología del Entretenimiento: Lectura de Pista', videoId: 'isM2DcyBuAQ' },
+      { type: 'diagram', content: 'Reading the crowd: neuropsicología del entretenimiento y lectura de la pista de baile', imageUrl: 'https://img.youtube.com/vi/isM2DcyBuAQ/maxresdefault.jpg' },
       { type: 'text', content: 'Un dominio algorítmico del tempo y un conocimiento enciclopédico de la discografía son atributos vacíos si no están subordinados a la habilidad más valiosa del repertorio de un DJ: la capacidad para leer y manipular emocionalmente la pista de baile.' },
       { type: 'heading', content: 'La Metodología del Scan Visual Continuo' },
       { type: 'text', content: 'La metodología empírica descarta la permanencia del campo visual del DJ anclado en las ondas espectrales del monitor digital. Para procesar la retroalimentación biorrítmica de la audiencia, el profesional debe operar el hardware basándose puramente en la memoria táctil del controlador o el vinilo, permitiendo que sus ojos escaneen constantemente el entorno físico de la pista.' },
@@ -850,7 +850,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE OBSERVACIÓN: Ve a un evento de DJ como espectador (sin actuar). Dedica los primeros 30 minutos exclusivamente a observar la relación entre la música y el movimiento de la sala. Documenta: ¿qué tipo de pistas generan más densidad en pista? ¿En qué momento del set se producen los picos y valles de energía? ¿Cómo responde el DJ cuando la pista cae? Compara las decisiones del DJ con lo que tú habrías hecho.' }
     ],
     resources: [
-      { type: 'video', title: 'How to Read the Crowd as a DJ - Técnicas Profesionales', url: 'https://www.youtube.com/watch?v=f4xDa-RR5QU', description: 'Estrategias profesionales para leer y responder a la audiencia en tiempo real' },
+      { type: 'video', title: 'How to Read the Crowd as a DJ - Técnicas Profesionales', url: 'https://www.youtube.com/watch?v=isM2DcyBuAQ', description: 'Estrategias profesionales para leer y responder a la audiencia en tiempo real' },
       { type: 'video', title: 'DJ Energy and Crowd Control - Advanced Techniques', url: 'https://www.youtube.com/watch?v=Kn_1BSsz4Vw', description: 'Control de energía y gestión de la narrativa emocional del set' }
     ]
   },
@@ -866,8 +866,8 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-competencias'],
     content: [
       { type: 'heading', content: 'El DJ como Emprendedor' },
-      { type: 'video_embed', content: 'Estrategias de Branding y Marketing para DJs', videoId: '_3byEqeS9FU' },
-      { type: 'diagram', content: 'Construcción de marca para DJ: redes sociales, EPK, Spotify for Artists y ecosistema de booking', imageUrl: 'https://img.youtube.com/vi/_3byEqeS9FU/maxresdefault.jpg' },
+      { type: 'video_embed', content: 'Estrategias de Branding y Marketing para DJs', videoId: 'A2kEHixFpVM' },
+      { type: 'diagram', content: 'Construcción de marca para DJ: redes sociales, EPK, Spotify for Artists y ecosistema de booking', imageUrl: 'https://img.youtube.com/vi/A2kEHixFpVM/maxresdefault.jpg' },
       { type: 'text', content: 'La maestría acústica debe conjugarse con el espíritu empresarial para consolidar la viabilidad financiera en el competitivo mercado global de 2026. La figura del DJ ha trascendido el mero acto de reproducción musical para erigirse en el de un emprendedor, director de marketing y curador de su propia identidad corporativa.' },
       { type: 'heading', content: 'La Producción Original como Vector de Autoridad' },
       { type: 'text', content: 'Resulta estadísticamente inviable para un talento ascender a la escala de festivales y estadios masivos limitándose a reproducir el catálogo ajeno. La creación y el lanzamiento de producciones propias establece autoridad en la industria, inyecta un elemento diferenciador irreplicable en el directo y constituye el vector magnético principal para atraer patrocinadores y agencias.' },
@@ -911,7 +911,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE MARCA: Crea tu EPK básico. Incluye: foto profesional de cabina, bio de 150 palabras (primera persona, en español e inglés), lista de 5 venues donde has actuado, rider técnico simplificado (2 CDJ-3000 o similar + mezclador + booth monitors) y 2-3 links de sets grabados. Envíalo a 3 promotores locales de tu ciudad esta semana. El booking empieza con el primer email enviado.' }
     ],
     resources: [
-      { type: 'video', title: 'Cómo Construir tu Marca como DJ en 2024 - Estrategia Completa', url: 'https://www.youtube.com/watch?v=_3byEqeS9FU', description: 'Estrategia omnicanal para DJs: redes sociales, EPK, Spotify for Artists y booking' },
+      { type: 'video', title: 'Cómo Construir tu Marca como DJ en 2024 - Estrategia Completa', url: 'https://www.youtube.com/watch?v=A2kEHixFpVM', description: 'Estrategia omnicanal para DJs: redes sociales, EPK, Spotify for Artists y booking' },
       { type: 'video', title: 'Ghost Production en la Industria: La Verdad sobre los DJs Top', url: 'https://www.youtube.com/watch?v=k7V3_HkaYcY', description: 'Realidad del ghost production en el mundo del DJing profesional' },
       { type: 'tool', title: 'Bandsintown for Artists', url: 'https://artists.bandsintown.com/', description: 'Sincronización de fechas de gira para distribución en redes afiliadas' }
     ]
@@ -928,8 +928,8 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-marca-booking'],
     content: [
       { type: 'heading', content: 'El DJ Opera Sobre el Tejido Legal' },
-      { type: 'video_embed', content: 'Marco Legal del DJ: Contratos y Copyright', videoId: 'JGqx0hq48xs' },
-      { type: 'diagram', content: 'Anatomía Jurídica del DJ Profesional', imageUrl: 'https://img.youtube.com/vi/JGqx0hq48xs/maxresdefault.jpg' },
+      { type: 'video_embed', content: 'Marco Legal del DJ: Contratos y Copyright', videoId: '0m7rI_CQ0Hs' },
+      { type: 'diagram', content: 'Anatomía Jurídica del DJ Profesional', imageUrl: 'https://img.youtube.com/vi/0m7rI_CQ0Hs/maxresdefault.jpg' },
       { type: 'text', content: 'La inmersión en la élite comercial del DJ no escapa a la rigidez de las estructuras legales. Un artista moderno opera invariablemente sobre el tejido de la Propiedad Intelectual, los contratos mercantiles y la inminente frontera regulatoria de los modelos de IA generativa musical en 2026.' },
       { type: 'heading', content: 'El Contrato de Actuación: Anatomía Profesional' },
       { type: 'text', content: 'La relación entre la agencia representativa del DJ y el promotor local queda cementada a través de un contrato formal que establece inamoviblemente las fechas, la ubicación, el porcentaje de honorarios garantizados, la retención de impuestos, las disposiciones sobre videograbaciones o streaming, y el régimen sancionador en caso de incumplimiento flagrante.' },
@@ -977,7 +977,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO LEGAL: Revisa tus últimas 10 producciones o edits. Para cada una, documenta: (a) qué porcentaje del material es 100% humano, (b) qué porcentaje tiene contribución de IA, (c) qué transformación aplicaste al material de IA. Esto no es solo un ejercicio académico: si algún día hay una disputa de copyright, este registro será tu evidencia de autoría.' }
     ],
     resources: [
-      { type: 'video', title: 'Contratos DJ: Lo que Debes Saber Antes de Firmar', url: 'https://www.youtube.com/watch?v=JGqx0hq48xs', description: 'Guía de contratos de actuación para DJs: cláusulas esenciales y protección legal' },
+      { type: 'video', title: 'Contratos DJ: Lo que Debes Saber Antes de Firmar', url: 'https://www.youtube.com/watch?v=0m7rI_CQ0Hs', description: 'Guía de contratos de actuación para DJs: cláusulas esenciales y protección legal' },
       { type: 'tool', title: 'SGAE', url: 'https://www.sgae.es/', description: 'Gestión de derechos de autor en España para DJs y productores' },
       { type: 'document', title: 'US Copyright Office - AI and Copyright', url: 'https://www.copyright.gov/ai/', description: 'Guía oficial de la jurisprudencia de IA y copyright de la Oficina de Derechos de Autor de EE.UU.' }
     ]

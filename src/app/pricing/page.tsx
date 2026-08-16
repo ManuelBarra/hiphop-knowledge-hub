@@ -3,11 +3,10 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Crown, Check, ArrowUpRight, Zap, Lock, Loader2, X } from 'lucide-react'
+import { Crown, Check, ArrowUpRight, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import { useUserProgress } from '@/lib/hooks/useUserProgress'
-import { PREMIUM_PLAN } from '@/lib/stripe'
 import { jomorEase } from '@/lib/motion'
 
 function PricingContent() {
@@ -15,48 +14,16 @@ function PricingContent() {
   const router = useRouter()
   const { isPremium, isAuthenticated, isLoading } = useUserProgress()
 
-  const [isCheckingOut, setIsCheckingOut] = useState(false)
   const [promoCode, setPromoCode] = useState('')
   const [isRedeeming, setIsRedeeming] = useState(false)
   const [promoError, setPromoError] = useState('')
   const [promoSuccess, setPromoSuccess] = useState(false)
-  const [checkoutError, setCheckoutError] = useState('')
-
-  const canceled = searchParams.get('canceled')
 
   // Auto-fill promo code from ?code= URL param (e.g. from QR codes)
   useEffect(() => {
     const codeParam = searchParams.get('code')
     if (codeParam) setPromoCode(codeParam.toUpperCase())
   }, [searchParams])
-
-  const handleCheckout = async () => {
-    if (!isAuthenticated) {
-      router.push('/auth/login?callbackUrl=/pricing')
-      return
-    }
-
-    setIsCheckingOut(true)
-    setCheckoutError('')
-
-    try {
-      const res = await fetch('/api/stripe/checkout', { method: 'POST' })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setCheckoutError(data.error || 'Error al iniciar el pago')
-        return
-      }
-
-      if (data.url) {
-        window.location.href = data.url
-      }
-    } catch {
-      setCheckoutError('Error de conexión. Intenta de nuevo.')
-    } finally {
-      setIsCheckingOut(false)
-    }
-  }
 
   const handleRedeemCode = async () => {
     if (!promoCode.trim()) return
@@ -110,9 +77,9 @@ function PricingContent() {
             className="mb-12"
           >
             <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-extralight text-[var(--content-primary)] leading-[0.9] tracking-tight">
-              Si esto te importa,
+              El currículo es gratis.
               <br />
-              <span className="text-[var(--accent)] italic">invértete.</span>
+              <span className="text-[var(--accent)] italic">Siempre lo fue.</span>
             </h2>
           </motion.div>
 
@@ -126,21 +93,11 @@ function PricingContent() {
             >
               <div className="space-y-8">
                 <div className="flex gap-4">
-                  <Crown className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
+                  <Check className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">Acceso a King y Legend</h3>
+                    <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">Las 6 ramas, sin costo</h3>
                     <p className="text-sm text-[var(--content-secondary)] font-light leading-relaxed">
-                      Desbloquea el currículo avanzado de las 6 ramas. Sin límites de tiempo ni de nivel.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <Zap className="w-5 h-5 text-[var(--accent)] shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-lg font-light text-[var(--content-primary)] mb-2">IA Mentors & Money Brain</h3>
-                    <p className="text-sm text-[var(--content-secondary)] font-light leading-relaxed">
-                      Usa Street Mentor para analizar tus rimas y Money Brain para entender el negocio real.
+                      Todo el currículo — Toy, Writer, King y Legend — está abierto para cualquiera con cuenta.
                     </p>
                   </div>
                 </div>
@@ -158,9 +115,9 @@ function PricingContent() {
 
               <div className="py-8 border-t border-[var(--border-subtle)]">
                 <div className="flex items-start gap-3">
-                  <Lock className="w-4 h-4 text-[var(--content-muted)] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[var(--content-muted)] shrink-0 mt-0.5" />
                   <p className="text-sm text-[var(--content-secondary)] font-light">
-                    Toy y Writer son gratuitos para siempre. Premium desbloquea King y Legend — el nivel donde está la técnica real.
+                    El contenido se libera lección por lección a medida que avanzas — no por pago, por progreso.
                   </p>
                 </div>
               </div>
@@ -179,9 +136,9 @@ function PricingContent() {
               ) : isPremium ? (
                 <div className="border border-[var(--feedback-success)]/30 bg-[var(--feedback-success)]/5 rounded-xl p-8 text-center">
                   <Crown className="w-10 h-10 text-[var(--feedback-success)] mx-auto mb-4" />
-                  <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Ya eres Premium</h3>
+                  <h3 className="text-xl font-light text-[var(--content-primary)] mb-2">Eres Hip Hop Head</h3>
                   <p className="text-sm text-[var(--content-muted)] font-light mb-6">
-                    Tienes acceso completo a todo el contenido de nivel King y Legend. Ya no hay puertas cerradas.
+                    Tienes acceso lifetime a Hip Hop Heads. El currículo, como para todos, se va desbloqueando lección por lección.
                   </p>
                   <Link
                     href="/doforlove"
@@ -193,46 +150,18 @@ function PricingContent() {
                 </div>
               ) : (
                 <div className="space-y-8">
-                  {/* Payment card */}
-                  <div className="border border-[var(--border-default)] rounded-xl p-8">
-                    <div className="flex items-baseline gap-2 mb-2">
-                      <span className="text-[clamp(2.5rem,5vw,4rem)] font-extralight text-[var(--content-primary)] leading-none">€10</span>
-                      <span className="text-[var(--content-muted)] font-light">/ año</span>
-                    </div>
-                    <p className="text-sm text-[var(--content-muted)] font-light mb-8">
-                      Suscripción anual — cancela cuando quieras
+                  <div className="border border-[var(--border-default)] rounded-xl p-8 text-center">
+                    <Check className="w-8 h-8 text-[var(--accent)] mx-auto mb-4" />
+                    <p className="text-sm text-[var(--content-secondary)] font-light mb-6">
+                      No hay nada que pagar. Crea tu cuenta y empieza cuando quieras.
                     </p>
-
-                    <AnimatePresence>
-                      {checkoutError && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0 }}
-                          className="text-sm text-red-400 font-light mb-4"
-                        >
-                          {checkoutError}
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-
-                    <button
-                      onClick={handleCheckout}
-                      disabled={isCheckingOut}
-                      className="w-full flex items-center justify-center gap-3 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-4 hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+                    <Link
+                      href={isAuthenticated ? '/doforlove' : '/auth/login?callbackUrl=/doforlove'}
+                      className="inline-flex items-center justify-center gap-2 text-sm font-light text-[var(--gray-950)] bg-[var(--accent)] rounded-full px-6 py-3 hover:opacity-90 transition-opacity w-full"
                     >
-                      {isCheckingOut ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          Procesando…
-                        </>
-                      ) : (
-                        <>
-                          <Zap className="w-4 h-4" />
-                          {isAuthenticated ? 'Activar con tarjeta' : 'Entrar para activar'}
-                        </>
-                      )}
-                    </button>
+                      {isAuthenticated ? 'Ir a Do for Love' : 'Crear cuenta gratis'}
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
                   </div>
 
                   {/* Promo Section - Hip Hop Head Highlight */}

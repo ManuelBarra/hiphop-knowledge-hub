@@ -1,9 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Clock, Zap, CheckCircle, ArrowUpRight, Dumbbell, Crown } from 'lucide-react'
-import { canAccessLevel } from '@/lib/stripe'
+import { Clock, Zap, CheckCircle, ArrowUpRight, Dumbbell, Lock } from 'lucide-react'
 import { jomorEase } from '@/lib/motion'
+import { canAccessLesson } from '@/lib/prerequisites'
 import { PrerequisiteBadge } from '@/components/lesson/PrerequisiteGate'
 import type { Lesson } from '@/types'
 
@@ -12,7 +12,6 @@ interface LessonRowProps {
   globalIndex: number
   animationIndex: number
   isCompleted: boolean
-  isPremium: boolean
   onStart: (lesson: Lesson) => void
   completedLessons?: string[]
   watchedDocumentaries?: string[]
@@ -23,13 +22,12 @@ export function LessonRow({
   globalIndex,
   animationIndex,
   isCompleted,
-  isPremium,
   onStart,
   completedLessons = [],
   watchedDocumentaries = [],
 }: LessonRowProps) {
   const num = String(globalIndex + 1).padStart(2, '0')
-  const isLocked = !canAccessLevel(isPremium, lesson.level)
+  const isLocked = !canAccessLesson(lesson.id, completedLessons, watchedDocumentaries).canAccess
 
   return (
     <motion.button
@@ -52,7 +50,7 @@ export function LessonRow({
         {isCompleted ? (
           <CheckCircle className="w-4 h-4 text-[var(--feedback-success)]" />
         ) : isLocked ? (
-          <Crown className="w-3.5 h-3.5 text-[var(--content-muted)]" />
+          <Lock className="w-3.5 h-3.5 text-[var(--content-muted)]" />
         ) : (
           <span className="text-[11px] font-mono text-[var(--content-muted)] tabular-nums">{num}</span>
         )}
@@ -100,9 +98,9 @@ export function LessonRow({
       {/* Visual indicator (no longer the sole click target) */}
       <div className="flex-shrink-0">
         {isLocked ? (
-          <span className="inline-flex items-center gap-2 text-xs font-light rounded-full px-4 py-2.5 border border-[var(--border-subtle)] text-[var(--content-muted)] group-hover:border-[var(--accent)]/40 group-hover:text-[var(--accent)] transition-all duration-300">
-            <Crown className="w-3 h-3" />
-            <span className="hidden sm:inline">Premium</span>
+          <span className="inline-flex items-center gap-2 text-xs font-light rounded-full px-4 py-2.5 border border-[var(--border-subtle)] text-[var(--content-muted)]">
+            <Lock className="w-3 h-3" />
+            <span className="hidden sm:inline">Bloqueada</span>
           </span>
         ) : (
           <span

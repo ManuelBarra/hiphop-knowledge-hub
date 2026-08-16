@@ -1,4 +1,4 @@
-// Blog Posts Data - Hip Hop Knowledge Hub
+// Blog Posts Data - HH4LIFE
 
 export type BlogPost = {
   id: string
@@ -62,7 +62,7 @@ Pero nunca olvidemos: todo comenzo con un DJ, dos tornamesas, y un sueno de hace
     coverImage: '/blog/bronx-1973.jpg',
     category: 'historia',
     tags: ['historia', 'dj kool herc', 'bronx', 'origenes'],
-    authorName: 'HHKH Team',
+    authorName: 'HH4LIFE Team',
     published: true,
     featured: true,
     views: 1250,
@@ -129,7 +129,7 @@ El unico mal beat es el que nunca hiciste. Empieza hoy.
     coverImage: '/blog/beatmaking.jpg',
     category: 'tecnica',
     tags: ['produccion', 'beatmaking', 'daw', 'principiantes'],
-    authorName: 'HHKH Team',
+    authorName: 'HH4LIFE Team',
     published: true,
     featured: true,
     views: 890,
@@ -204,7 +204,7 @@ El Hip Hop no murio. Evolucionamos. Y con cada nueva generacion, los principios 
     coverImage: '/blog/krs-one.jpg',
     category: 'cultura',
     tags: ['filosofia', 'krs-one', 'temple of hip hop', 'cultura'],
-    authorName: 'HHKH Team',
+    authorName: 'HH4LIFE Team',
     published: true,
     featured: false,
     views: 567,
@@ -279,7 +279,7 @@ El scratching es un instrumento. Toma anos dominarlo, pero el viaje vale cada se
     coverImage: '/blog/scratching.jpg',
     category: 'tecnica',
     tags: ['djing', 'scratching', 'tecnicas', 'tutorial'],
-    authorName: 'HHKH Team',
+    authorName: 'HH4LIFE Team',
     published: true,
     featured: false,
     views: 423,
@@ -354,7 +354,7 @@ Lo que es innegable: el arte nacido en los trenes del subway de Nueva York cambi
     coverImage: '/blog/graffiti-art.jpg',
     category: 'cultura',
     tags: ['graffiti', 'arte urbano', 'historia', 'cultura'],
-    authorName: 'HHKH Team',
+    authorName: 'HH4LIFE Team',
     published: true,
     featured: false,
     views: 678,
@@ -433,7 +433,7 @@ Solo el tiempo lo dira.
     coverImage: '/blog/breaking-olympics.jpg',
     category: 'eventos',
     tags: ['breaking', 'olimpiadas', 'paris 2024', 'competencia'],
-    authorName: 'HHKH Team',
+    authorName: 'HH4LIFE Team',
     published: true,
     featured: true,
     views: 1023,

@@ -149,7 +149,7 @@ export const rateLimiters = {
   // Crews - 15 por minuto
   crews: rateLimit({ interval: 60_000, limit: 15 }),
 
-  // AI Feedback (free users) - 3 análisis cada 24 h
+  // AI Feedback - 3 análisis por día por usuario (todos, sin excepción)
   aiFeedbackFree: rateLimit({ interval: 24 * 60 * 60 * 1000, limit: 3 }),
 
   // Profile updates - 10 por minuto

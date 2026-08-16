@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
-import TrialBanner from "@/components/ui/TrialBanner";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "HHKH",
+    title: "HH4LIFE",
   },
   formatDetection: {
     telephone: false,
@@ -95,7 +94,6 @@ export default function RootLayout({
 
               {/* Main Content — padding-top matches fixed navbar height */}
               <main className="relative min-h-screen pt-16 sm:pt-[72px] lg:pt-20">
-                <TrialBanner />
                 {children}
               </main>
 
@@ -113,7 +111,6 @@ export default function RootLayout({
                       <li><Link href="/doforlove/djing" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">DJing</Link></li>
                       <li><Link href="/doforlove/breaking" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Breaking</Link></li>
                       <li><Link href="/doforlove/graffiti" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Graffiti</Link></li>
-                      <li><Link href="/pricing" className="text-xs sm:text-sm text-[var(--accent)] font-light hover:opacity-70 transition-opacity duration-300">Premium</Link></li>
                     </ul>
                   </div>
 
@@ -121,9 +118,7 @@ export default function RootLayout({
                   <div>
                     <h4 className="text-[10px] sm:text-[11px] text-[var(--content-muted)] font-light uppercase tracking-[0.15em] mb-4">Practicar</h4>
                     <ul className="space-y-2.5">
-                      <li><Link href="/tools/freestyle" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Freestyle Trainer</Link></li>
                       <li><Link href="/tools/bar-counter" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Contador de Barras</Link></li>
-                      <li><Link href="/graffiti" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Graffiti Canvas</Link></li>
                       <li><Link href="/tools/machines" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Máquinas</Link></li>
                       <li><Link href="/games" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Juegos</Link></li>
                     </ul>
@@ -135,8 +130,6 @@ export default function RootLayout({
                     <ul className="space-y-2.5">
                       <li><Link href="/blog" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Blog</Link></li>
                       <li><Link href="/leaderboard" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Ranking</Link></li>
-                      <li><Link href="/crews" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Crews</Link></li>
-                      <li><Link href="/hiphop-heads" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Hip Hop Heads</Link></li>
                       <li><Link href="/contacto" className="text-xs sm:text-sm text-[var(--content-secondary)] font-light hover:text-[var(--content-primary)] transition-colors duration-300">Contacto</Link></li>
                     </ul>
                   </div>

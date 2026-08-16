@@ -1,4 +1,4 @@
-# Guía de Implementación - Hip Hop Knowledge Hub
+# Guía de Implementación - HH4LIFE
 
 Esta guía te llevará paso a paso por todas las configuraciones necesarias para que el proyecto funcione correctamente en producción.
 
@@ -40,7 +40,7 @@ Esta guía te llevará paso a paso por todas las configuraciones necesarias para
 2. Click en **Start your project** → **Sign up with GitHub** (o email)
 3. Click en **New Project**
 4. Configura:
-   - **Name:** `hiphop-knowledge-hub`
+   - **Name:** `hh4life`
    - **Database Password:** Genera una contraseña segura y GUÁRDALA
    - **Region:** Elige la más cercana a tus usuarios (ej: `South America (São Paulo)`)
 5. Click **Create new project** (espera 2-3 minutos)
@@ -86,7 +86,7 @@ npx prisma generate
 1. Ve a [https://console.cloud.google.com](https://console.cloud.google.com)
 2. Inicia sesión con tu cuenta de Google
 3. Click en el selector de proyectos (arriba a la izquierda) → **New Project**
-4. Nombre: `Hip Hop Knowledge Hub` → **Create**
+4. Nombre: `HH4LIFE` → **Create**
 5. Selecciona el proyecto creado
 
 ### Paso 2: Configurar pantalla de consentimiento OAuth
@@ -94,7 +94,7 @@ npx prisma generate
 1. En el menú lateral: **APIs & Services** → **OAuth consent screen**
 2. Selecciona **External** → **Create**
 3. Completa:
-   - **App name:** `Hip Hop Knowledge Hub`
+   - **App name:** `HH4LIFE`
    - **User support email:** Tu email
    - **Developer contact email:** Tu email
 4. Click **Save and Continue**
@@ -241,14 +241,14 @@ npx prisma generate
 4. Click **Verify**
 5. Una vez verificado, actualiza `EMAIL_FROM`:
    ```
-   EMAIL_FROM="Hip Hop Knowledge Hub <noreply@tudominio.com>"
+   EMAIL_FROM="HH4LIFE <noreply@tudominio.com>"
    ```
 
 ### Mientras no tengas dominio propio:
 
 Usa el dominio de testing de Resend:
 ```
-EMAIL_FROM="Hip Hop Knowledge Hub <onboarding@resend.dev>"
+EMAIL_FROM="HH4LIFE <onboarding@resend.dev>"
 ```
 
 > ⚠️ Los emails de testing solo llegan a tu email de registro en Resend.
@@ -331,7 +331,7 @@ STRIPE_LEGEND_PRICE_ID="price_..."
 # RESEND (OPCIONAL - para emails)
 # ═══════════════════════════════════════════════════════════════
 RESEND_API_KEY="re_..."
-EMAIL_FROM="Hip Hop Knowledge Hub <noreply@tudominio.com>"
+EMAIL_FROM="HH4LIFE <noreply@tudominio.com>"
 ```
 
 ---
@@ -449,4 +449,4 @@ Si tienes problemas con la implementación:
 
 ---
 
-*Guía creada para Hip Hop Knowledge Hub - Febrero 2026*
+*Guía creada para HH4LIFE - Febrero 2026*

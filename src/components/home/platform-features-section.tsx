@@ -18,21 +18,12 @@ const tools = [
     featured: true,
   },
   {
-    name: 'Freestyle Trainer',
+    name: 'Máquinas',
     description:
-      'Beats reales, palabras aleatorias y temporizador. Practica cuando quieras.',
-    href: '/tools/freestyle',
+      'Tutoriales interactivos de MPC, SP-404 y las máquinas que definieron la producción hip hop.',
+    href: '/tools/machines',
     color: '#22c55e',
-    tag: 'MCing',
-    featured: false,
-  },
-  {
-    name: 'Graffiti Canvas',
-    description:
-      'Canvas de spray 3D. Elige fondo, caps y estilo. Guarda y comparte tu pieza.',
-    href: '/graffiti',
-    color: '#a855f7',
-    tag: 'Graffiti',
+    tag: 'Producción',
     featured: false,
   },
 ];

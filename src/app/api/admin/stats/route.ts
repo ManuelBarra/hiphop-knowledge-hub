@@ -69,16 +69,12 @@ export async function GET() {
       })
     ])
 
-    // Revenue estimate: €10 per premium user (one-time, approximate)
-    const estimatedRevenue = activePremiumUsers * 10
-
     return NextResponse.json({
       overview: {
         totalUsers,
         verifiedUsers,
         verificationRate: totalUsers > 0 ? Math.round((verifiedUsers / totalUsers) * 100) : 0,
-        activeSubscriptions: activePremiumUsers,
-        monthlyRevenue: estimatedRevenue.toFixed(2)
+        activeSubscriptions: activePremiumUsers
       },
       growth: {
         today: newUsersToday,

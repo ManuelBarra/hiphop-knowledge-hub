@@ -217,7 +217,7 @@ Integrar el análisis del audio ambiental para detectar la respuesta de la audie
 
 ---
 
-## Parámetros Técnicos Implementados en HHKH Bar Analyzer
+## Parámetros Técnicos Implementados en HH4LIFE Bar Analyzer
 
 Basado en este marco teórico, el analizador implementa:
 

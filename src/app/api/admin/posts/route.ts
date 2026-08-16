@@ -134,7 +134,7 @@ export async function POST(request: NextRequest) {
         tags: tags || [],
         coverImage,
         authorId: session.user.id,
-        authorName: user.name || 'HHKH Team',
+        authorName: user.name || 'HH4LIFE Team',
         published: published || false,
         featured: featured || false,
         publishedAt: published ? new Date() : null,

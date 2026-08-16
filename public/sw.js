@@ -1,4 +1,4 @@
-// Service Worker - Hip Hop Knowledge Hub
+// Service Worker - HH4LIFE
 const CACHE_NAME = 'hhkh-v1'
 const OFFLINE_URL = '/offline'
 
@@ -137,7 +137,7 @@ self.addEventListener('push', (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(data.title || 'HHKH', options)
+    self.registration.showNotification(data.title || 'HH4LIFE', options)
   )
 })
 

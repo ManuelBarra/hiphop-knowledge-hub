@@ -1,4 +1,4 @@
-# Hip Hop Knowledge Hub
+# HH4LIFE
 
 Academia digital inmersiva para la cultura Hip Hop. Aprende las 6 ramas con un sistema de progresión gamificado, herramientas creativas y comunidad.
 

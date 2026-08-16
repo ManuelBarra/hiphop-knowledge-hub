@@ -1,4 +1,4 @@
-// Sistema de Achievements - Hip Hop Knowledge Hub
+// Sistema de Achievements - HH4LIFE
 
 export type Achievement = {
   id: string

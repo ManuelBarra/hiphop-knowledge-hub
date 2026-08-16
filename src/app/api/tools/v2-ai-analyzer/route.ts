@@ -1,7 +1,6 @@
 import { NextRequest } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { auth } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
 import { rateLimiters } from '@/lib/rate-limit'
 
 const client = new Anthropic({
@@ -48,23 +47,17 @@ export async function POST(request: NextRequest) {
     return new Response(JSON.stringify({ error: 'No autenticado' }), { status: 401 })
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { isPremium: true },
-  })
-
-  // Rate Limiting
-  if (!user?.isPremium) {
-    const rl = await rateLimiters.aiFeedbackFree.check(`ai-analyzer:${session.user.id}`)
-    if (!rl.success) {
-      const resetIn = Math.ceil((rl.reset - Date.now()) / 3600000)
-      return new Response(
-        JSON.stringify({
-          error: `Has usado todos tus análisis gratuitos de hoy. Vuelve en ~${resetIn}h o mejora a Premium.`,
-        }),
-        { status: 429 }
-      )
-    }
+  // Rate Limiting — 3 análisis por día por usuario (cada llamada cuesta
+  // tokens reales de la API de Claude)
+  const rl = await rateLimiters.aiFeedbackFree.check(`ai-analyzer:${session.user.id}`)
+  if (!rl.success) {
+    const resetIn = Math.ceil((rl.reset - Date.now()) / 3600000)
+    return new Response(
+      JSON.stringify({
+        error: `Has usado tus 3 análisis del día. Vuelve en ~${resetIn}h.`,
+      }),
+      { status: 429 }
+    )
   }
 
   try {

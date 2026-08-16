@@ -437,5 +437,5 @@ Cuando necesitas pasar el instrumental a Pro Tools o Ableton para la mezcla voca
 
 ---
 
-*Masterclass creada para Hip Hop Knowledge Hub — Abril 2026*  
+*Masterclass creada para HH4LIFE — Abril 2026*  
 *Aplicable a: MPC X, MPC Live II, MPC One, MPC One+, MPC Key 61, MPC Key 37*
