@@ -42,7 +42,7 @@ export default function PrivacidadPage() {
         <div className="max-w-3xl mx-auto space-y-10">
 
           <Block title="1. Responsable del Tratamiento">
-            <p>Hip Hop for Life es responsable del tratamiento de los datos personales recogidos a través de esta plataforma.</p>
+            <p>Hip Hop 4 Life es responsable del tratamiento de los datos personales recogidos a través de esta plataforma.</p>
             <p>Para cualquier consulta relacionada con privacidad, puedes contactarnos a través de nuestra <Link href="/contacto" className="text-[var(--accent)] hover:underline">página de contacto</Link>.</p>
           </Block>
 
@@ -167,7 +167,7 @@ export default function PrivacidadPage() {
           </Block>
 
           <Block title="9. Menores de Edad">
-            <p>Hip Hop for Life está dirigido a un público general. Si eres menor de 16 años, necesitas el consentimiento de un tutor legal para utilizar la plataforma.</p>
+            <p>Hip Hop 4 Life está dirigido a un público general. Si eres menor de 16 años, necesitas el consentimiento de un tutor legal para utilizar la plataforma.</p>
           </Block>
 
           <Block title="10. Cambios en esta Política">

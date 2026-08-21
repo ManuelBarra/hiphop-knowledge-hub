@@ -1,4 +1,4 @@
-// Quiz KNOWLEDGE - Hip Hop for Life
+// Quiz KNOWLEDGE - Hip Hop 4 Life
 import type { QuizQuestion } from '@/types'
 
 export const KNOWLEDGE_QUIZ: QuizQuestion[] = [

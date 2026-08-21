@@ -1,4 +1,4 @@
-// Quiz GRAFFITI - Hip Hop for Life
+// Quiz GRAFFITI - Hip Hop 4 Life
 import type { QuizQuestion } from '@/types'
 
 export const GRAFFITI_QUIZ: QuizQuestion[] = [

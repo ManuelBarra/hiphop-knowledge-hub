@@ -1,4 +1,4 @@
-// Quiz MCING - Hip Hop for Life
+// Quiz MCING - Hip Hop 4 Life
 import type { QuizQuestion } from '@/types'
 
 export const MCING_QUIZ: QuizQuestion[] = [

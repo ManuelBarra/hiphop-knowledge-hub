@@ -1,4 +1,4 @@
-// Quiz DJING - Hip Hop for Life
+// Quiz DJING - Hip Hop 4 Life
 import type { QuizQuestion } from '@/types'
 
 export const DJING_QUIZ: QuizQuestion[] = [

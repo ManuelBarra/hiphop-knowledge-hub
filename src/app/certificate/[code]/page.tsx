@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cert) return { title: 'Certificado no encontrado' }
   return {
     title: `Certificado ${cert.branchName} — ${cert.userName}`,
-    description: `${cert.userName} ha completado el nivel ${cert.level} en ${cert.branchName} en Hip Hop for Life.`
+    description: `${cert.userName} ha completado el nivel ${cert.level} en ${cert.branchName} en Hip Hop 4 Life.`
   }
 }
 
@@ -64,7 +64,7 @@ export default async function CertificatePage({ params }: Props) {
           {/* Presents */}
           <div>
             <p className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.15em] mb-4">
-              Hip Hop for Life certifica que
+              Hip Hop 4 Life certifica que
             </p>
             <h1 className="text-3xl sm:text-4xl font-extralight text-[var(--content-primary)] tracking-tight">
               {cert.userName}
@@ -120,7 +120,7 @@ export default async function CertificatePage({ params }: Props) {
             href="/"
             className="uppercase tracking-[0.1em] hover:text-[var(--content-primary)] transition-colors duration-300"
           >
-            Hip Hop for Life
+            Hip Hop 4 Life
           </Link>
         </div>
       </div>

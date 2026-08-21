@@ -1,4 +1,4 @@
-// Hip Hop for Life - Tu Guia en la Cultura
+// Hip Hop 4 Life - Tu Guia en la Cultura
 
 export type RankLevel = 'Toy' | 'Writer' | 'King' | 'Legend';
 

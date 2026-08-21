@@ -95,7 +95,7 @@ export function HeroSection() {
         >
           <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] text-[var(--accent)] font-light tracking-[0.2em] uppercase">
             <span className="w-6 h-px bg-[var(--accent)]" aria-hidden="true" />
-            Hip Hop For Life
+            Hip Hop 4 Life
           </span>
         </motion.div>
 

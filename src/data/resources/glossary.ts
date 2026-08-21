@@ -1,4 +1,4 @@
-// Glosario Hip Hop - Hip Hop for Life
+// Glosario Hip Hop - Hip Hop 4 Life
 import type { GlossaryEntry } from '@/types'
 
 export const GLOSSARY: GlossaryEntry[] = [

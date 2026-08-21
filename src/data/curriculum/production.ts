@@ -1,4 +1,4 @@
-// Curriculum PRODUCTION - Hip Hop for Life
+// Curriculum PRODUCTION - Hip Hop 4 Life
 // Tu guia para crear beats: Sampling, Sound Design y Mezcla
 import type { Lesson, QuizQuestion } from '@/types'
 

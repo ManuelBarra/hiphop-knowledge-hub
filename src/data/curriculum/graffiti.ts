@@ -1,4 +1,4 @@
-// Curriculum GRAFFITI - Hip Hop for Life
+// Curriculum GRAFFITI - Hip Hop 4 Life
 // Tu guia en arte visual urbano: del tag al wildstyle
 import type { Lesson } from '@/types'
 

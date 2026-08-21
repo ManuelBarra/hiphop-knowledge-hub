@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { SpinnerGap, CaretLeft, CaretRight, Plus, X, QrCode, DownloadSimple, Star } from '@phosphor-icons/react'
 import QRCode from 'qrcode'
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://hiphop-for-life.com'
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://hh4.life'
 
 type PromoCode = {
   id: string

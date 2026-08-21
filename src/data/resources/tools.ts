@@ -1,4 +1,4 @@
-// Herramientas Externas Gratuitas - Hip Hop for Life
+// Herramientas Externas Gratuitas - Hip Hop 4 Life
 import type { ExternalTool } from '@/types'
 
 export const EXTERNAL_TOOLS: ExternalTool[] = [

@@ -1,4 +1,4 @@
-// Filmografia Obligatoria - Hip Hop for Life
+// Filmografia Obligatoria - Hip Hop 4 Life
 import type { Documentary } from '@/types'
 
 export const DOCUMENTARIES: Documentary[] = [

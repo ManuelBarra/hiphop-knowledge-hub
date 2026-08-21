@@ -1,4 +1,4 @@
-// Bibliografia - Hip Hop for Life
+// Bibliografia - Hip Hop 4 Life
 import type { BibliographyEntry } from '@/types'
 
 export const BIBLIOGRAPHY: BibliographyEntry[] = [

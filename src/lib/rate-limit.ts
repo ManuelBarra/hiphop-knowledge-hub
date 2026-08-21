@@ -1,6 +1,6 @@
 /**
  * Rate Limiter con Supabase/PostgreSQL
- * Hip Hop for Life
+ * Hip Hop 4 Life
  *
  * Usa la tabla RateLimit en Supabase para persistir los tokens.
  * Fallback in-memory cuando la BD no está disponible.

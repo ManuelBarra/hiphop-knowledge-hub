@@ -18,15 +18,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branchId } = await params
   const branch = BRANCHES.find((b) => b.id === branchId)
   const name = branch?.title ?? branchId
-  const description = BRANCH_DESCRIPTIONS[branchId] ?? `Lecciones de ${name} en Hip Hop for Life.`
+  const description = BRANCH_DESCRIPTIONS[branchId] ?? `Lecciones de ${name} en Hip Hop 4 Life.`
 
   return {
     title: name,
     description,
     openGraph: {
-      title: `${name} — Hip Hop for Life`,
+      title: `${name} — Hip Hop 4 Life`,
       description,
-      url: `https://hiphop-for-life.com/doforlove/${branchId}`,
+      url: `https://hh4.life/doforlove/${branchId}`,
       type: 'website',
     },
   }

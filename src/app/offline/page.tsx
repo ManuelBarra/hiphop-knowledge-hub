@@ -27,7 +27,7 @@ export default function OfflinePage() {
         </button>
 
         <p className="text-sm text-[var(--content-tertiary)] mt-8">
-          Hip Hop for Life funciona mejor con conexion a internet,
+          Hip Hop 4 Life funciona mejor con conexion a internet,
           pero algunas lecciones que ya visitaste pueden estar disponibles offline.
         </p>
       </div>

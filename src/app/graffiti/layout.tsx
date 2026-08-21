@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Graffiti Challenge — Crea tu Pieza',
     description: 'Canvas de spray 3D en el navegador. Elige tu fondo, tus caps y tu estilo.',
-    url: 'https://hiphop-for-life.com/graffiti',
+    url: 'https://hh4.life/graffiti',
     type: 'website',
   },
 }

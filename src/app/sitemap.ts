@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const BASE_URL = 'https://hiphop-for-life.com'
+const BASE_URL = 'https://hh4.life'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

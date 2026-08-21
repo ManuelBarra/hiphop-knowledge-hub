@@ -93,7 +93,7 @@ function LoginForm() {
         {/* Header */}
         <div className="text-center mb-12">
           <span className="text-[11px] text-[var(--content-muted)] uppercase tracking-[0.1em] block mb-6">
-            Hip Hop for Life
+            Hip Hop 4 Life
           </span>
           <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-extralight text-[var(--content-primary)] tracking-tight">
             Esto sigue aquí

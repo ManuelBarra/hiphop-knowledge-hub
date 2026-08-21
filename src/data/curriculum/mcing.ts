@@ -1,4 +1,4 @@
-// Curriculum MCING - Hip Hop for Life
+// Curriculum MCING - Hip Hop 4 Life
 // Tu guia en el arte de la palabra ritmica
 import type { Lesson } from '@/types'
 

@@ -49,7 +49,7 @@ export default function ContactoPage() {
                   Hablemos
                 </h2>
                 <p className="text-sm text-[var(--content-secondary)] font-light leading-relaxed">
-                  Hip Hop for Life es una plataforma educativa construida con amor por la cultura.
+                  Hip Hop 4 Life es una plataforma educativa construida con amor por la cultura.
                   Si quieres reportar un bug, sugerir una mejora o simplemente saludar, estamos aquí.
                 </p>
               </div>

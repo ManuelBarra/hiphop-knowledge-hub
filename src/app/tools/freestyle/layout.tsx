@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Freestyle Training — Practica tu Flow',
     description: 'Beats, palabras aleatorias y temporizador para practicar freestyle cuando quieras.',
-    url: 'https://hiphop-for-life.com/tools/freestyle',
+    url: 'https://hh4.life/tools/freestyle',
     type: 'website',
   },
 }

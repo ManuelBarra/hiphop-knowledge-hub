@@ -19,8 +19,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Hip Hop for Life",
-    template: "%s | Hip Hop for Life",
+    default: "Hip Hop 4 Life",
+    template: "%s | Hip Hop 4 Life",
   },
   description: "La mejor guia para aprender y vivir la cultura Hip Hop. Desde el Bronx hasta tu barrio: MCing, DJing, Breaking, Graffiti, Conocimiento y Produccion.",
   keywords: ["hip hop", "guia hip hop", "aprender hip hop", "MCing", "DJing", "breaking", "graffiti", "cultura urbana", "produccion musical", "do for love"],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#a855f7",
+  themeColor: "#101010",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -149,14 +149,14 @@ export default function RootLayout({
                 <div className="pt-8 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
                     <p className="text-[var(--content-primary)] text-xs sm:text-sm font-light tracking-wide">
-                      Hip Hop <span className="text-[var(--accent)]">for Life</span>
+                      Hip Hop <span className="text-[var(--accent)]">4 Life</span>
                     </p>
                     <p className="text-[var(--content-muted)] text-[10px] sm:text-xs font-light mt-1">
                       Peace. Love. Unity. Having Fun.
                     </p>
                   </div>
                   <p className="text-[var(--content-muted)] text-[10px] font-light">
-                    © {new Date().getFullYear()} Hip Hop For Life. Preservando la cultura.
+                    © {new Date().getFullYear()} Hip Hop 4 Life. Preservando la cultura.
                   </p>
                 </div>
               </div>

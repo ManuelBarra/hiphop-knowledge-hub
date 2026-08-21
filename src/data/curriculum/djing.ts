@@ -1,4 +1,4 @@
-// Curriculum DJING - Hip Hop for Life
+// Curriculum DJING - Hip Hop 4 Life
 // Tu guia en turntablism y manipulacion del sonido
 import type { Lesson } from '@/types'
 

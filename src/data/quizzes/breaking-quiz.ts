@@ -1,4 +1,4 @@
-// Quiz BREAKING - Hip Hop for Life
+// Quiz BREAKING - Hip Hop 4 Life
 import type { QuizQuestion } from '@/types'
 
 export const BREAKING_QUIZ: QuizQuestion[] = [

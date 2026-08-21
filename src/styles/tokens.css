@@ -8,7 +8,7 @@
 :root {
   /* ── GRAYSCALE PALETTE ──────────────────────────────────────── */
 
-  --gray-950: #0a0a0a;
+  --gray-950: #101010;
   --gray-900: #171717;
   --gray-800: #262626;
   --gray-700: #404040;
@@ -26,12 +26,22 @@
   --accent-light: #e8c97a;
   --accent-dark: #b8923f;
 
+  /*
+    Brand slate — from the HH4.LIFE Brand Identity Sheet (2026 refresh).
+    Cooler, tinted complement to the neutral grayscale above. Used for
+    elevated dark-mode surfaces (cards, hover states) to give the dark
+    theme a "slate" depth instead of a flat neutral gray.
+  */
+  --brand-slate: #323c41;
+  --brand-slate-light: #4a565c;
+  --brand-slate-dark: #23292d;
+
   /* ── SEMANTIC SURFACES ──────────────────────────────────────── */
 
   --surface-base: var(--gray-950);
   --surface-raised: var(--gray-900);
   --surface-overlay: var(--gray-800);
-  --surface-elevated: var(--gray-700);
+  --surface-elevated: var(--brand-slate);
 
   /* ── CONTENT / TEXT ─────────────────────────────────────────── */
 
@@ -40,8 +50,8 @@
   --content-tertiary: var(--gray-500);
   /*
     Raised from --gray-600 (#525252) to --gray-500 (#737373).
-    #737373 on #0a0a0a → 6.4:1 contrast (WCAG AA+).
-    #525252 on #0a0a0a → 4.5:1 — technically passes AA but reads too dim.
+    #737373 on #101010 → 6.3:1 contrast (WCAG AA+).
+    #525252 on #101010 → 4.4:1 — technically passes AA but reads too dim.
   */
   --content-muted: var(--gray-500);
   --content-inverse: var(--gray-950);

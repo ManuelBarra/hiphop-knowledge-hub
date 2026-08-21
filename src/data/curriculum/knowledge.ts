@@ -1,4 +1,4 @@
-// Curriculum KNOWLEDGE - Hip Hop for Life
+// Curriculum KNOWLEDGE - Hip Hop 4 Life
 // Tu guia en el quinto elemento: filosofia, historia y valores
 import type { Lesson } from '@/types'
 

@@ -42,11 +42,11 @@ export default function TerminosPage() {
         <div className="max-w-3xl mx-auto space-y-10">
 
           <Block title="1. Aceptación de los Términos">
-            <p>Al acceder y utilizar Hip Hop for Life (&quot;la Plataforma&quot;), aceptas quedar vinculado por estos Términos de Servicio. Si no estás de acuerdo con alguno de estos términos, no utilices la Plataforma.</p>
+            <p>Al acceder y utilizar Hip Hop 4 Life (&quot;la Plataforma&quot;), aceptas quedar vinculado por estos Términos de Servicio. Si no estás de acuerdo con alguno de estos términos, no utilices la Plataforma.</p>
           </Block>
 
           <Block title="2. Descripción del Servicio">
-            <p>Hip Hop for Life es una plataforma educativa dedicada a la enseñanza y difusión de la cultura Hip Hop en sus diversas disciplinas: MCing, DJing, Breaking, Graffiti, Conocimiento y Producción Musical.</p>
+            <p>Hip Hop 4 Life es una plataforma educativa dedicada a la enseñanza y difusión de la cultura Hip Hop en sus diversas disciplinas: MCing, DJing, Breaking, Graffiti, Conocimiento y Producción Musical.</p>
             <p>El servicio incluye contenido educativo, quizzes, herramientas interactivas, un muro de graffiti digital y funcionalidades sociales.</p>
           </Block>
 
@@ -62,7 +62,7 @@ export default function TerminosPage() {
           </Block>
 
           <Block title="4. Contenido de Usuario">
-            <p>Al publicar contenido en la Plataforma (graffiti digital, comentarios, perfiles de artista), otorgas a Hip Hop for Life una licencia no exclusiva, mundial y libre de regalías para mostrar dicho contenido dentro de la Plataforma.</p>
+            <p>Al publicar contenido en la Plataforma (graffiti digital, comentarios, perfiles de artista), otorgas a Hip Hop 4 Life una licencia no exclusiva, mundial y libre de regalías para mostrar dicho contenido dentro de la Plataforma.</p>
             <p>Te comprometes a no publicar contenido que sea:</p>
             <ul>
               <li>Ilegal, difamatorio u ofensivo</li>
@@ -73,7 +73,7 @@ export default function TerminosPage() {
           </Block>
 
           <Block title="5. Acceso al Currículo">
-            <p>El currículo completo de Hip Hop for Life (las 6 ramas, todos los niveles) es gratuito para cualquier usuario con cuenta. El contenido se desbloquea de forma progresiva, lección por lección, a medida que avanzas — no requiere ningún pago.</p>
+            <p>El currículo completo de Hip Hop 4 Life (las 6 ramas, todos los niveles) es gratuito para cualquier usuario con cuenta. El contenido se desbloquea de forma progresiva, lección por lección, a medida que avanzas — no requiere ningún pago.</p>
             <p>Hip Hop Heads es un programa de invitación para artistas, otorgado manualmente por el equipo. No es una suscripción paga: el acceso se activa mediante un código de invitación.</p>
           </Block>
 
@@ -83,12 +83,12 @@ export default function TerminosPage() {
           </Block>
 
           <Block title="7. Propiedad Intelectual">
-            <p>Todo el contenido educativo, diseño, código y materiales de Hip Hop for Life son propiedad de sus creadores y están protegidos por leyes de propiedad intelectual.</p>
+            <p>Todo el contenido educativo, diseño, código y materiales de Hip Hop 4 Life son propiedad de sus creadores y están protegidos por leyes de propiedad intelectual.</p>
             <p>No está permitido copiar, distribuir o utilizar comercialmente el contenido de la Plataforma sin autorización expresa.</p>
           </Block>
 
           <Block title="8. Limitación de Responsabilidad">
-            <p>Hip Hop for Life se proporciona &quot;tal cual&quot; sin garantías de ningún tipo. No nos hacemos responsables de:</p>
+            <p>Hip Hop 4 Life se proporciona &quot;tal cual&quot; sin garantías de ningún tipo. No nos hacemos responsables de:</p>
             <ul>
               <li>Interrupciones temporales del servicio</li>
               <li>Pérdida de datos o progreso del usuario</li>

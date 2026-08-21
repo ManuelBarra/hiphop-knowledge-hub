@@ -1,5 +1,5 @@
 /**
- * Sanitización de inputs – Hip Hop for Life
+ * Sanitización de inputs – Hip Hop 4 Life
  *
  * Helpers Server-side para prevenir XSS.
  * NO usa dependencias externas: escaping manual para texto plano

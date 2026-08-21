@@ -1,4 +1,4 @@
-// Curriculum BREAKING - Hip Hop for Life
+// Curriculum BREAKING - Hip Hop 4 Life
 // Tu guia en B-boying/B-girling, la danza del Hip Hop
 import type { Lesson } from '@/types'
 

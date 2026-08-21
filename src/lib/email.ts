@@ -1,4 +1,4 @@
-// Email configuration - Hip Hop for Life
+// Email configuration - HH4LIFE
 import { Resend } from 'resend'
 
 // Lazy initialization to avoid build-time errors
@@ -14,8 +14,8 @@ function getResendClient(): Resend {
   return resend
 }
 
-const FROM_EMAIL = process.env.EMAIL_FROM || 'Hip Hop for Life <noreply@hiphop-for-life.com>'
-const APP_URL = process.env.NEXTAUTH_URL || 'https://hiphop-for-life.com'
+const FROM_EMAIL = process.env.EMAIL_FROM || 'HH4LIFE <noreply@hh4.life>'
+const APP_URL = process.env.NEXTAUTH_URL || 'https://hh4.life'
 
 export async function sendVerificationEmail(email: string, token: string, name?: string) {
   const verifyUrl = `${APP_URL}/auth/verify?token=${token}`
@@ -32,11 +32,11 @@ export async function sendVerificationEmail(email: string, token: string, name?:
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="margin: 0; padding: 0; background-color: #09090b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <body style="margin: 0; padding: 0; background-color: #101010; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
           <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-            <div style="background: linear-gradient(135deg, #18181b 0%, #09090b 100%); border-radius: 16px; padding: 40px; border: 1px solid #27272a;">
+            <div style="background: linear-gradient(135deg, #323c41 0%, #101010 100%); border-radius: 16px; padding: 40px; border: 1px solid #262626;">
               <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 8px 0; font-weight: 700;">
-                Hip Hop <span style="color: #a855f7;">Knowledge Hub</span>
+                HH4<span style="color: #d4a853;">.</span>LIFE
               </h1>
               <p style="color: #a1a1aa; font-size: 14px; margin: 0 0 32px 0;">
                 La academia del asfalto.
@@ -50,7 +50,7 @@ export async function sendVerificationEmail(email: string, token: string, name?:
                 Estás a un paso de entrar a la crew. Para poder ganarte el respeto y empezar a subir de nivel, necesitamos confirmar que eres tú. Verifica tu acceso aquí abajo.
               </p>
 
-              <a href="${verifyUrl}" style="display: inline-block; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
+              <a href="${verifyUrl}" style="display: inline-block; background: #d4a853; color: #101010; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
                 Pisa el cypher (Verificar)
               </a>
 
@@ -82,7 +82,7 @@ export async function sendPasswordResetEmail(email: string, token: string, name?
     await getResendClient().emails.send({
       from: FROM_EMAIL,
       to: email,
-      subject: 'Recupera tu acceso - Hip Hop for Life',
+      subject: 'Recupera tu acceso - HH4LIFE',
       html: `
         <!DOCTYPE html>
         <html>
@@ -90,11 +90,11 @@ export async function sendPasswordResetEmail(email: string, token: string, name?
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="margin: 0; padding: 0; background-color: #09090b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <body style="margin: 0; padding: 0; background-color: #101010; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
           <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-            <div style="background: linear-gradient(135deg, #18181b 0%, #09090b 100%); border-radius: 16px; padding: 40px; border: 1px solid #27272a;">
+            <div style="background: linear-gradient(135deg, #323c41 0%, #101010 100%); border-radius: 16px; padding: 40px; border: 1px solid #262626;">
               <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 8px 0; font-weight: 700;">
-                Hip Hop <span style="color: #a855f7;">Knowledge Hub</span>
+                HH4<span style="color: #d4a853;">.</span>LIFE
               </h1>
 
               <h2 style="color: #ffffff; font-size: 20px; margin: 24px 0 16px 0;">
@@ -105,7 +105,7 @@ export async function sendPasswordResetEmail(email: string, token: string, name?
                 Nos llegó un aviso de que necesitas resetear tu contraseña para volver a entrar. Dale al botón para configurar una nueva y volver al trabajo.
               </p>
 
-              <a href="${resetUrl}" style="display: inline-block; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
+              <a href="${resetUrl}" style="display: inline-block; background: #d4a853; color: #101010; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
                 Recuperar acceso
               </a>
 
@@ -143,11 +143,11 @@ export async function sendWelcomeEmail(email: string, name?: string) {
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="margin: 0; padding: 0; background-color: #09090b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <body style="margin: 0; padding: 0; background-color: #101010; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
           <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-            <div style="background: linear-gradient(135deg, #18181b 0%, #09090b 100%); border-radius: 16px; padding: 40px; border: 1px solid #27272a;">
+            <div style="background: linear-gradient(135deg, #323c41 0%, #101010 100%); border-radius: 16px; padding: 40px; border: 1px solid #262626;">
               <h1 style="color: #ffffff; font-size: 28px; margin: 0 0 24px 0; font-weight: 700;">
-                Paz. Acabas de entrar al Knowledge Hub.
+                Paz. Acabas de entrar a HH4LIFE.
               </h1>
 
               <p style="color: #d4d4d8; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
@@ -168,7 +168,7 @@ export async function sendWelcomeEmail(email: string, name?: string) {
                 El cypher está abierto y el beat está sonando. Demuestra de qué estás hecho.
               </p>
 
-              <a href="${APP_URL}/doforlove" style="display: inline-block; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
+              <a href="${APP_URL}/doforlove" style="display: inline-block; background: #d4a853; color: #101010; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
                 Ir a la Academia
               </a>
             </div>
@@ -198,9 +198,9 @@ export async function sendPremiumWelcomeEmail(email: string, name?: string) {
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="margin: 0; padding: 0; background-color: #09090b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <body style="margin: 0; padding: 0; background-color: #101010; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
           <div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
-            <div style="background: linear-gradient(135deg, #3b0764 0%, #09090b 100%); border-radius: 16px; padding: 40px; border: 1px solid #7e22ce;">
+            <div style="background: linear-gradient(135deg, #b8923f 0%, #101010 100%); border-radius: 16px; padding: 40px; border: 1px solid #d4a853;">
               <h1 style="color: #ffffff; font-size: 28px; margin: 0 0 24px 0; font-weight: 700;">
                 Pase VIP al Cypher 👑
               </h1>
@@ -224,7 +224,7 @@ export async function sendPremiumWelcomeEmail(email: string, name?: string) {
                 La teoría se acabó. Es hora de hacer historia.
               </p>
 
-              <a href="${APP_URL}/doforlove" style="display: inline-block; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
+              <a href="${APP_URL}/doforlove" style="display: inline-block; background: #d4a853; color: #101010; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
                 Entrar al área Premium
               </a>
             </div>

@@ -182,7 +182,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="group flex-shrink-0">
             <span className="text-[var(--content-primary)] font-light tracking-[0.04em] text-[11px] sm:text-xs lg:text-sm uppercase transition-opacity duration-500 group-hover:opacity-60">
-              Hip Hop <span className="text-[var(--accent)]">for Life</span>
+              Hip Hop <span className="text-[var(--accent)]">4 Life</span>
             </span>
           </Link>
 
