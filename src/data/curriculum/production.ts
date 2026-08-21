@@ -464,7 +464,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     ],
     resources: [
       { type: 'video', title: 'Advanced Sample Flipping Techniques - Creative Sampling Tutorial', url: 'https://www.youtube.com/watch?v=jXYw7TpwBw0', description: 'Técnicas avanzadas de creative sampling: flip de samples y transformación creativa' },
-      { type: 'documentary', title: 'J Dilla: Still Shining', url: 'https://www.youtube.com/results?search_query=j+dilla+documentary', description: 'Documentales sobre J Dilla' }
+      { type: 'documentary', title: 'J Dilla: Still Shining', url: 'https://www.youtube.com/watch?v=2jhxIY3WNw0', description: 'Documental sobre la vida y el legado creativo de J Dilla, con testimonios de Pete Rock, Common, ?uestlove y otros colaboradores' }
     ]
   },
 
@@ -583,7 +583,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     xpReward: 100,
     level: 'Writer',
     category: 'tecnica',
-    prerequisites: ['production-sampling-intro'],
+    prerequisites: ['production-sampling-basics'],
     estimatedPracticeTime: '2-3 meses de práctica diaria',
     content: [
       { type: 'heading', content: 'El Chopping: Recontextualización Histórica' },
@@ -857,7 +857,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     duration: '50 min',
     xpReward: 90,
     level: 'King',
-    category: 'sound-design',
+    category: 'tecnica',
     prerequisites: ['production-sound-design'],
     estimatedPracticeTime: '4 semanas',
     content: [
@@ -871,7 +871,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
           ['Punto de partida', 'Onda rica en armonicos (saw, square)', 'Onda sinusoidal pura (sine)', ],
           ['Proceso central', 'Filtrar para eliminar frecuencias', 'Sumar sines con distintas amplitudes y fases'],
           ['Hardware clasico', 'Moog Minimoog, Roland SH-101, Prophet-5', 'Hammond Organ, Kawai K5'],
-          ['Software equivalente', 'Serum, Sylenth1, Massive', 'Camel Phat, Native Instruments FM8 (FM es una variante aditiva)'],
+          ['Software equivalente', 'Serum, Sylenth1, Massive', 'Camel Audio Alchemy, Native Instruments FM8 (FM es una variante aditiva)'],
           ['Ideal para hip hop', 'Sub-bass, leads, pads analogicos', 'Bells, texturas cristalinas, voces sinteticas'],
         ]
       }},
@@ -1000,7 +1000,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     duration: '40 min',
     xpReward: 75,
     level: 'King',
-    category: 'conocimiento',
+    category: 'profesional',
     prerequisites: ['production-sampling-basics'],
     estimatedPracticeTime: '2 semanas',
     content: [
@@ -1042,7 +1042,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'heading', content: 'Distribucion Digital y Registro de Derechos' },
       { type: 'text', content: 'Cuando distributes musica en plataformas digitales (Spotify, Apple Music, etc.), es tu responsabilidad declarar correctamente los samples que usas. Las plataformas usan sistemas como Content ID de YouTube que detectan automaticamente samples — si el propietario reclama el audio, las ganancias van a ellos o la cancion puede ser retirada.' },
       { type: 'list', content: 'Pasos para proteger tu musica en distribucion digital:', items: [
-        'Registra tus composiciones en ASCAP, BMI (USA) o SGAE/SAYCO (Latinoamerica) para cobrar royalties de ejecucion publica',
+        'Registra tus composiciones en ASCAP o BMI (USA), SGAE (Espana), o la entidad de gestion de tu pais en Latinoamerica — SAYCO (Colombia), SACM (Mexico), SADAIC (Argentina), entre otras — para cobrar royalties de ejecucion publica',
         'Declara todos los samples al distribuidor (DistroKid, TuneCore, CD Baby) — ellos verifican o te piden prueba de clearance',
         'Un sample no autorizado puede resultar en monetizacion tomada por el reclamante, eliminacion de plataformas, o demanda civil',
         'Los "sample packs" y loops comerciales incluyen licencias de uso — lee los terminos: algunos prohiben uso comercial sin licencia adicional',
@@ -1090,9 +1090,9 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     estimatedPracticeTime: '6 meses (aplicar gradualmente)',
     content: [
       { type: 'heading', content: 'Por Que Estudiar a los Maestros' },
-      { type: 'diagram', content: 'J Dilla en el MPC3000 - Workflow de productores legendarios', imageUrl: 'https://img.youtube.com/vi/SENzTt3ftiU/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Como J Dilla humanizo el groove en su MPC3000', imageUrl: 'https://img.youtube.com/vi/SENzTt3ftiU/maxresdefault.jpg' },
       { type: 'text', content: 'Un productor que solo escucha lo que ya sabe hacer nunca crece. Estudiar el flujo de trabajo de los maestros no significa copiarlos — significa entender las decisiones tecnicas y artisticas que crearon un sonido inconfundible, para luego tomar esas herramientas y hacer algo propio. Cada productor legendario resolvio el mismo problema (hacer musica que conecte) de una manera radicalmente diferente.' },
-      { type: 'video_embed', content: 'J Dilla - Beats That Changed Everything RBMA', videoId: 'SENzTt3ftiU' },
+      { type: 'video_embed', content: 'How J Dilla Humanized His MPC3000 - Vox Earworm', videoId: 'SENzTt3ftiU' },
       { type: 'heading', content: 'J Dilla: El Swing Humanizado y la MPC como Instrumento' },
       { type: 'text', content: 'James Yancey, conocido como J Dilla, es posiblemente el productor mas influyente de la historia del hip hop. Su impacto no viene de la tecnologia ni de los presupuestos — viene de una relacion completamente personal con el timing y el groove que desafio todas las convenciones de la produccion digital.' },
       { type: 'list', content: 'Elementos tecnicos del flujo de trabajo de J Dilla:', items: [
@@ -1155,8 +1155,8 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'PROYECTO DE ESTUDIO: Elige UNO de los productores de esta leccion. Busca un documental o entrevista extensa de ese productor (YouTube, Red Bull Music Academy, Genius). Mientras lo ves, toma notas de: (1) su hardware/software principal, (2) por donde empieza a construir un beat (ritmo, melodia, bass), (3) una decision estetica especifica que mencione. Luego crea un beat intentando aplicar SOLO esa decision estetica. Compara el resultado con tu estilo habitual.' },
     ],
     resources: [
-      { type: 'video', title: 'J Dilla - Beats That Changed Everything RBMA', url: 'https://www.youtube.com/watch?v=SENzTt3ftiU', description: 'Documental de Red Bull Music Academy sobre el legado de J Dilla y su tecnica de MPC', duration: '45 min' },
-      { type: 'video', title: 'How J Dilla Changed the Beat - Polyphonic', url: 'https://www.youtube.com/watch?v=SENzTt3ftiU', description: 'Analisis del "Dilla feel": el swing humanizado y por que nadie lo ha replicado igual', duration: '12 min' },
+      { type: 'video', title: 'How J Dilla Humanized His MPC3000 - Vox Earworm', url: 'https://www.youtube.com/watch?v=SENzTt3ftiU', description: 'Analisis del "Dilla feel": como J Dilla abandono la cuantizacion para humanizar el groove en su MPC3000', duration: '10 min' },
+      { type: 'video', title: 'Remembering The Genius of J Dilla - Red Bull Music Academy', url: 'https://www.youtube.com/watch?v=XK_NrMSg6Ks', description: 'Colaboradores y amigos de J Dilla (Erykah Badu, A Tribe Called Quest, Waajeed) recuerdan su legado' },
       { type: 'video', title: 'Metro Boomin Production Secrets - Genius', url: 'https://www.youtube.com/watch?v=DkeiKbqa5_M', description: 'Metro Boomin explica sus tecnicas de produccion en entrevista de Genius', duration: '20 min' },
       { type: 'video', title: 'Kaytranada Making A Beat - Red Bull Music Academy', url: 'https://www.youtube.com/watch?v=9zQROPMFniw', description: 'Kaytranada construye un beat en directo explicando su proceso creativo', duration: '30 min' },
       { type: 'video', title: 'Timbaland Production Techniques Breakdown - RBMA', url: 'https://www.youtube.com/watch?v=cZr0kGTFBkI', description: 'Analisis de las tecnicas ritmicas y sidechain creativo de Timbaland', duration: '25 min' },
@@ -1293,7 +1293,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     estimatedPracticeTime: '2-3 meses de mezclas reales',
     content: [
       { type: 'heading', content: 'Por Qué la Cadena Vocal Define el Sonido del Género' },
-      { type: 'diagram', content: 'Professional Rap Vocal Chain: Every Plugin Explained', imageUrl: 'https://img.youtube.com/vi/2WR-6Z9hf2s/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Professional Rap Vocal Chain for Industry Vocals', imageUrl: 'https://img.youtube.com/vi/8mhTXq-Epyw/maxresdefault.jpg' },
       { type: 'text', content: 'En la música urbana, el instrumental proporciona el lienzo pero la voz es el conducto primario de la emoción y el centro de gravedad comercial. El estándar del trap moderno requiere una producción vocal excepcionalmente presente, densa, saturada y con profundidad espacial. Ningún plugin por sí solo logra esto — requiere una arquitectura de cadena secuencial de 7 intervenciones acumulativas.' },
       { type: 'heading', content: 'La Arquitectura Completa de la Cadena Vocal (7 Etapas)' },
       { type: 'practice_routine', content: 'Orden de procesamiento vocal profesional', routineItems: [
@@ -1334,8 +1334,8 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'PROYECTO PRÁCTICO: Graba o descarga una vocal rap cruda sin procesar (puedes encontrar acapellas en Acapella Heaven o YouTube). Construye la cadena de 7 etapas desde cero. Documenta: (1) qué cambió en cada etapa, (2) qué parámetro tuvo más impacto, (3) cómo cambia la voz al activar/desactivar la compresión paralela. Exporta la versión "raw" y la versión procesada.' },
     ],
     resources: [
-      { type: 'video', title: 'Professional Rap Vocal Chain - Every Plugin Explained', url: 'https://www.youtube.com/watch?v=2WR-6Z9hf2s', description: 'Cadena vocal completa: gate, Auto-Tune, dual compression, de-esser, excitación armónica y efectos espaciales', duration: '35 min' },
-      { type: 'video', title: 'Ad-Libs Processing Tutorial - Trap and Hip Hop', url: 'https://www.youtube.com/watch?v=jgcORvsOepY', description: 'Cómo procesar ad-libs para que complementen la voz principal sin competir: EQ de radio, panning y reverb', duration: '20 min' },
+      { type: 'video', title: 'Professional Rap Vocal Chain for Industry Vocals - Pro Tools Mixing Tutorial', url: 'https://www.youtube.com/watch?v=8mhTXq-Epyw', description: 'Cadena vocal completa: gate, Auto-Tune, dual compression, de-esser, excitación armónica y efectos espaciales' },
+      { type: 'video', title: 'Mixing Hip Hop Chorus, Ad-Libs and Background Vocals Tutorial', url: 'https://www.youtube.com/watch?v=n9uF4LG0wM4', description: 'Cómo procesar ad-libs para que complementen la voz principal sin competir: EQ de radio, panning y reverb' },
       { type: 'tool', title: 'Soundtoys Little AlterBoy - Pitch Shifting Creativo', url: 'https://www.soundtoys.com/product/little-alterboy/', description: 'Plugin para alterar formantes y pitch de ad-libs en tiempo real' },
       { type: 'tool', title: 'Valhalla VintageVerb - Reverb de Referencia', url: 'https://valhalladsp.com/shop/reverb/valhalla-vintage-verb/', description: 'Reverberación de referencia para voces: plates y rooms con respuesta natural' },
     ]
@@ -1353,7 +1353,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
     estimatedPracticeTime: '2-4 semanas para configurar tu negocio',
     content: [
       { type: 'heading', content: 'De Productor a Empresario' },
-      { type: 'diagram', content: 'How to Sell Beats Online: BeatStars and Licensing Explained', imageUrl: 'https://img.youtube.com/vi/gHt_yTwNAiM/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Ultimate Guide to Online Beat Licensing: BeatStars Beat Licenses Explained', imageUrl: 'https://img.youtube.com/vi/50KzmCUFXcg/maxresdefault.jpg' },
       { type: 'text', content: 'Internet desplazó el poder corporativo de los sellos hacia los productores independientes. El modelo de beat leasing ha convertido un solo instrumental en un activo que genera ingresos recurrentes ilimitados. Entender la arquitectura legal y comercial de este ecosistema es tan importante como saber programar un beat.' },
       { type: 'heading', content: 'Plataformas de Beat Leasing: BeatStars y Airbit' },
       { type: 'text', content: 'Plataformas como BeatStars y Airbit son los mercados donde los productores venden licencias de sus instrumentales directamente a artistas de todo el mundo, sin intermediarios ni sellos. Un productor sube el beat, establece precios por tipo de licencia, y recibe pagos automáticos con contratos generados automáticamente.' },
@@ -1386,15 +1386,25 @@ export const PRODUCTION_LESSONS: Lesson[] = [
           ['Publishing Split', 'Composición (PA-Copyright)', 'Directamente desde PROs (SGAE, ASCAP, BMI) sin depender del sello', '50% del publishing de la melodía'],
         ]
       }},
-      { type: 'heading', content: 'SGAE: Registro para Productores en España' },
-      { type: 'text', content: 'La Sociedad General de Autores y Editores (SGAE) es la entidad oficial en España que gestiona y recauda los derechos de autor cuando tu música suena en radio, televisión, clubs, restaurantes o cines. Registrar tus beats en SGAE es el mecanismo único para cobrar estas regalías de ejecución pública y proteger legalmente tu obra contra plagios.' },
-      { type: 'list', content: 'Proceso actualizado de registro en SGAE (2025-2026):', items: [
+      { type: 'heading', content: 'Sociedades de Gestión de Derechos: SGAE (España) y Sus Equivalentes en Latinoamérica' },
+      { type: 'text', content: 'Cada país tiene su propia entidad de gestión colectiva que recauda los derechos de autor cuando tu música suena en radio, televisión, clubs, restaurantes o cines. En España es la SGAE (Sociedad General de Autores y Editores) — pero SGAE es exclusivamente española, no una entidad latinoamericana. Cada país de Latinoamérica tiene la suya propia: SAYCO en Colombia, SACM en México, SADAIC en Argentina, entre otras. Registrar tus beats en la entidad de tu país es el mecanismo para cobrar estas regalías de ejecución pública y proteger legalmente tu obra contra plagios.' },
+      { type: 'comparison', content: 'Entidades de gestión de derechos de autor por país', tableData: {
+        header: ['País', 'Entidad', 'Ámbito'],
+        rows: [
+          ['España', 'SGAE (Sociedad General de Autores y Editores)', 'Gestiona derechos de ejecución pública en todo el territorio español'],
+          ['Colombia', 'SAYCO (Sociedad de Autores y Compositores de Colombia)', 'Entidad equivalente para productores y compositores colombianos'],
+          ['México', 'SACM (Sociedad de Autores y Compositores de México)', 'Entidad equivalente para productores y compositores mexicanos'],
+          ['Argentina', 'SADAIC (Sociedad Argentina de Autores y Compositores de Música)', 'Entidad equivalente para productores y compositores argentinos'],
+          ['Resto de Latinoamérica', 'Entidad nacional propia de cada país (ej. APDAYC en Perú, SCD en Chile)', 'Consulta la sociedad de gestión de tu país — casi todos tienen la suya'],
+        ]
+      }},
+      { type: 'list', content: 'Proceso actualizado de registro en SGAE para productores en España (2025-2026):', items: [
         'AFILIACIÓN: entra en sgae.es → "Hazte socio" → elige categoría "Autor Musical" (no "Cesionario" ni "Editor" salvo que tengas empresa). El trámite es 100% digital desde 2023.',
         'FORMATO DE ENTREGA: ya no se requiere notación en pentagrama. SGAE acepta archivos MIDI o MP3 de las obras. Exporta el beat masterizado en MP3 desde tu DAW.',
         'REGISTRO DE OBRA: en el área privada de sgae.es → "Mis Obras" → "Registrar nueva obra" → sube el MP3, completa título, autores y porcentajes del split.',
         'PLATAFORMA SHAMUSIC: servicio asociado que agiliza el registro individual de beats y permite protección urgente en menos de 24 horas para distribuciones inminentes.',
         'ROYALTIES RECURRENTES: una vez registrado, SGAE recauda automáticamente cuando tu obra suena en emisoras nacionales, discotecas, tiendas y medios audiovisuales de España.',
-        'DISTRIBUCIÓN INTERNACIONAL: SGAE tiene acuerdos con más de 140 sociedades en el mundo (ASCAP, BMI, PRS, SACEM). Si tu canción suena en Francia o EE.UU., SGAE recauda en tu nombre y te transfiere el monto.',
+        'DISTRIBUCIÓN INTERNACIONAL: SGAE tiene acuerdos con más de 140 sociedades en el mundo (ASCAP, BMI, PRS, SACEM, y las entidades latinoamericanas como SAYCO, SACM y SADAIC). Si tu canción suena en otro país con el que existe convenio de reciprocidad, tu sociedad local recauda en tu nombre y te transfiere el monto — el proceso de afiliación es equivalente en SAYCO, SACM y SADAIC, aunque cada una tiene su propio portal y trámites.',
       ]},
       { type: 'heading', content: 'Plataformas de Samples con Licencia Clara: Alternativa Legal al Muestreo' },
       { type: 'comparison', content: 'Plataformas de samples legalmente seguros', tableData: {
@@ -1409,7 +1419,7 @@ export const PRODUCTION_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO PRÁCTICO: Si estás en España, ve a sgae.es y registra una cuenta (es gratuito). Navega hasta "Mis Obras" y analiza el formulario de registro. Identifica exactamente qué campos completarías para un beat tuyo: título, coautores, porcentajes, género musical. No tienes que registrar nada aún — el objetivo es conocer el proceso antes de que lo necesites urgentemente.' },
     ],
     resources: [
-      { type: 'video', title: 'How to Sell Beats Online - BeatStars Licensing Explained', url: 'https://www.youtube.com/watch?v=gHt_yTwNAiM', description: 'Guía completa de venta de beats en BeatStars: tipos de licencias, precios y configuración', duration: '30 min' },
+      { type: 'video', title: 'Ultimate Guide to Online Beat Licensing - BeatStars Beat Licenses Explained', url: 'https://www.youtube.com/watch?v=50KzmCUFXcg', description: 'Guía completa de venta de beats en BeatStars: tipos de licencias, precios y configuración' },
       { type: 'video', title: 'Producer Points Explained - Music Industry Contracts', url: 'https://www.youtube.com/watch?v=kI7RU4MbWKQ', description: 'Cómo negociar producer points con sellos discográficos: Letter of Direction y recoupment explicados', duration: '25 min' },
       { type: 'document', title: 'SGAE - Registro de obras musicales', url: 'https://www.sgae.es/', description: 'Portal oficial de la SGAE para registro de obras y gestión de derechos en España' },
       { type: 'document', title: 'BeatStars - Plataforma de venta de beats', url: 'https://www.beatstars.com/', description: 'La plataforma de beat leasing más grande del mundo: configura tu tienda y vende licencias' },

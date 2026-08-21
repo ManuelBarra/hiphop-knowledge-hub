@@ -31,7 +31,7 @@ export const GRAFFITI_LESSONS: Lesson[] = [
       },
       {
         type: 'text',
-        content: 'Lo que siguio fue una explosion caotica y organica al mismo tiempo. Writers como JULIO 204, STAY HIGH 149 (Tommy) y BARBARA 62 comenzaron a competir por ver quien tenia mas tags y en lugares mas visibles. STAY HIGH 149 fue el primero en anadir un elemento artistico mas alla de la firma pura: dibujo una figura de palo fumando junto a su tag, tomada del logo de la serie de TV "The Saint". Este pequeno icono fue el primer "character" en la historia del writing, y en 1971 ya habia cientos de writers compitiendo en las calles de Nueva York.'
+        content: 'Lo que siguio fue una explosion caotica y organica al mismo tiempo. Writers como JULIO 204, STAY HIGH 149 (Wayne Roberts) y BARBARA 62 comenzaron a competir por ver quien tenia mas tags y en lugares mas visibles. STAY HIGH 149 fue el primero en anadir un elemento artistico mas alla de la firma pura: dibujo una figura de palo fumando junto a su tag, tomada del logo de la serie de TV "The Saint". Este pequeno icono fue el primer "character" en la historia del writing, y en 1971 ya habia cientos de writers compitiendo en las calles de Nueva York.'
       },
       {
         type: 'text',
@@ -88,6 +88,25 @@ export const GRAFFITI_LESSONS: Lesson[] = [
         type: 'text',
         content: 'La escena espanola que siguio a Muelle fue rica y diversa. Ciudades como Barcelona, Valencia, Bilbao y Sevilla desarrollaron escenas locales fuertes con writers propios. Barcelona, en particular, se convirtio en una de las ciudades con mayor concentracion de arte urbano de calidad en Europa, con writers como KENOR, SIXE PAREDES y SHA desarrollando estilos que combinaban la tradicion del writing americano con influencias del arte contemporaneo europeo.'
       },
+      { type: 'heading', content: 'El Graffiti en America Latina: Escenas Propias' },
+      {
+        type: 'text',
+        content: 'El graffiti y el arte urbano tienen tambien una historia propia y rica en America Latina, con escenas que se desarrollaron a su propio ritmo y respondiendo a sus propias urgencias sociales, no como una simple copia de lo que ocurria en Nueva York o Europa. En Mexico, el graffiti llego durante la decada de 1980 y se consolido pocos anos despues como forma de expresion en barrios populares de la zona conurbada de la Ciudad de Mexico, especialmente en Ciudad Nezahualcoyotl. La relacion entre graffiti e hip hop fue alli distinta a la de Estados Unidos: en Mexico el graffiti ayudo a introducir el rap antes de que la cultura hip hop tuviera el arraigo que alcanzaria despues, y espacios como el Tianguis del Chopo, en la Ciudad de Mexico, funcionaron como puntos de encuentro tempranos para esta y otras expresiones juveniles alternativas.'
+      },
+      {
+        type: 'text',
+        content: 'En Argentina, las paredes de Buenos Aires tuvieron un uso politico desde la dictadura militar de los anos 70 y 80, cuando el espacio publico se convirtio en uno de los pocos lugares donde podian aparecer mensajes de memoria y disidencia. La escena de arte urbano contemporanea crecio con fuerza tras la crisis economica y social de 2001, y hoy Buenos Aires es reconocida, junto a Sao Paulo y Santiago de Chile, como una de las grandes capitales del arte urbano latinoamericano: es habitual ver murales de gran escala pintados con tolerancia o incluso apoyo de vecinos y gobiernos locales, un contraste notable con la persecucion sistematica que el graffiti sufrio historicamente en el subway de Nueva York.'
+      },
+      {
+        type: 'text',
+        content: 'En Colombia, Bogota desarrollo una de las escenas de graffiti y arte urbano mas reconocidas internacionalmente de la region. Un momento decisivo en la relacion entre la ciudad y el graffiti fue la muerte de Diego Felipe Becerra, un joven grafitero conocido como "Tripido", asesinado por un policia en 2011 mientras pintaba en un muro de Bogota. El caso, que incluyo un encubrimiento policial esclarecido anos despues por la justicia colombiana, genero un fuerte debate publico y contribuyo a que la ciudad ampliara su politica de muros legales y su tolerancia institucional hacia el arte urbano en los anos siguientes.'
+      },
+      { type: 'list', content: 'Algunas referencias de las escenas latinoamericanas:', items: [
+        'Mexico: graffiti consolidado desde los anos 80 en la periferia de la Ciudad de Mexico, con el Tianguis del Chopo como punto de encuentro cultural temprano',
+        'Argentina: tradicion de mensajes politicos en muros desde la dictadura militar, y una escena de arte urbano a gran escala consolidada tras la crisis de 2001',
+        'Colombia: Bogota como una de las capitales del arte urbano de la region, con una politica de muros legales fortalecida tras la muerte de Diego Felipe Becerra en 2011',
+        'Escenas activas tambien en Chile (Santiago, Valparaiso), Brasil (Sao Paulo, con un movimiento de pichacao y arte urbano entre los mas grandes del mundo) y Peru, cada una con identidad y trayectoria propias'
+      ]},
       {
         type: 'quote',
         content: '"El graffiti es la voz de los que no tienen voz." - Futura 2000'
@@ -605,7 +624,7 @@ export const GRAFFITI_LESSONS: Lesson[] = [
         'Legal Walls (legal-walls.net): Base de datos global de muros con geolocalizacion',
         'Grupos de Instagram y Facebook de la escena local de tu ciudad',
         'Asociaciones culturales de arte urbano en tu municipio',
-        'Programas de arte urbano de ayuntamientos y comunidades autonomas',
+        'Programas de arte urbano de gobiernos municipales, estatales/departamentales o regionales (la division administrativa cambia segun el pais)',
         'Negocios que quieren un mural: muchos propietarios de locales buscan writers',
         'Polideportivos, centros culturales, colegios: frecuentemente tienen proyectos de arte'
       ]},
@@ -619,7 +638,7 @@ export const GRAFFITI_LESSONS: Lesson[] = [
       },
       {
         type: 'warning',
-        content: 'Las consecuencias legales del graffiti no autorizado son serias en Espana: el articulo 263 del Codigo Penal tipifica los danos al patrimonio, con multas que pueden alcanzar decenas de miles de euros y en casos graves penas de prision. Ademas de las consecuencias penales, el writer puede ser obligado a pagar la limpieza o restauracion de la superficie danada. El riesgo no es hipotetico: la policia tiene protocolos especificos para la deteccion e identificacion de writers.'
+        content: 'Las consecuencias legales del graffiti no autorizado son serias, aunque varian mucho segun el pais. Como ejemplo, en Espana el articulo 263 del Codigo Penal tipifica los danos al patrimonio, con multas que pueden alcanzar decenas de miles de euros y en casos graves penas de prision, ademas de la obligacion de pagar la limpieza o restauracion de la superficie danada. Pero esto es solo un ejemplo del marco espanol: cada pais de America Latina (y a veces cada ciudad) tiene su propia legislacion, que puede ir desde sanciones administrativas o multas leves hasta procesos penales. El riesgo no es hipotetico en ningun lugar: antes de pintar sin permiso, infórmate sobre la legislacion especifica de tu pais y tu ciudad, no asumas que las reglas de otro lugar aplican donde vives.'
       }
     ],
     resources: [
@@ -756,7 +775,7 @@ export const GRAFFITI_LESSONS: Lesson[] = [
       },
       {
         type: 'warning',
-        content: 'NUNCA trabajes sin contrato por escrito, por mas pequeno que sea el proyecto o por mas conocida que sea la persona que te contrata. Los problemas de pago, los cambios de diseno no acordados y los conflictos de derechos son la norma, no la excepcion, cuando no hay contrato. Un contrato simple de una pagina es suficiente para protegerte. Hay modelos gratuitos disponibles en las asociaciones de artistas visuales de tu comunidad autonoma.'
+        content: 'NUNCA trabajes sin contrato por escrito, por mas pequeno que sea el proyecto o por mas conocida que sea la persona que te contrata. Los problemas de pago, los cambios de diseno no acordados y los conflictos de derechos son la norma, no la excepcion, cuando no hay contrato. Un contrato simple de una pagina es suficiente para protegerte. Hay modelos gratuitos disponibles en las asociaciones de artistas visuales de tu region o pais.'
       },
       {
         type: 'tip',
@@ -782,7 +801,7 @@ export const GRAFFITI_LESSONS: Lesson[] = [
     xpReward: 100,
     level: 'Writer',
     category: 'tecnica',
-    prerequisites: ['graffiti-letras-fundamentos'],
+    prerequisites: ['graffiti-estilos'],
     estimatedPracticeTime: '6-12 meses de bocetaje diario',
     content: [
       { type: 'heading', content: 'El Wildstyle: No es Caos, es Arquitectura' },
@@ -936,7 +955,7 @@ export const GRAFFITI_LESSONS: Lesson[] = [
       { type: 'video_embed', content: 'Spray Paint Chemistry Explained - How Aerosols Work', videoId: '26MYHE8wPMM' },
       {
         type: 'text',
-        content: 'La historia de las marcas de aerosol para graffiti es inseparable de la historia del arte urbano europeo. MTN (Montana Colors) fue fundada en Barcelona en 1994 por un writer llamado Artur Morales y un grupo de companeros. Su primer producto, el Montana Colors 94, fue un aerosol de baja presion pensado especificamente para las necesidades del writing: colores exactos y reproducibles, baja presion para mayor control, amplia paleta cromatica. Esto fue revolucionario: antes de MTN, los writers usaban aerosoles industriales disenados para pintar coches o estructuras metalicas, con colores limitados y comportamientos impredecibles. MTN cambio la ecuacion y convirtio Barcelona en el epicentro del graffiti europeo profesional.'
+        content: 'La historia de las marcas de aerosol para graffiti es inseparable de la historia del arte urbano europeo. MTN (Montana Colors) fue fundada en Barcelona en 1994 por Jordi Rubio Rocabert junto a su socio Miquel Galea, tras anos de experiencia de Rubio en la industria de la pintura y de observar de cerca el auge del graffiti en la ciudad. Su primer producto, el Montana Colors 94, fue un aerosol de baja presion pensado especificamente para las necesidades del writing: colores exactos y reproducibles, baja presion para mayor control, amplia paleta cromatica. Esto fue revolucionario: antes de MTN, los writers usaban aerosoles industriales disenados para pintar coches o estructuras metalicas, con colores limitados y comportamientos impredecibles. MTN cambio la ecuacion y convirtio Barcelona en el epicentro del graffiti europeo profesional.'
       },
       {
         type: 'text',
@@ -1080,7 +1099,7 @@ const GRAFFITI_LESSONS_ADVANCED: Lesson[] = [
     xpReward: 80,
     level: 'Writer',
     category: 'tecnica',
-    prerequisites: ['graffiti-quimica-aerosol'],
+    prerequisites: ['graffiti-throwups'],
     estimatedPracticeTime: '3-4 semanas de entrenamiento diario en carton',
     practicalExercises: [
       {
@@ -1174,7 +1193,7 @@ const GRAFFITI_LESSONS_ADVANCED: Lesson[] = [
     xpReward: 110,
     level: 'King',
     category: 'profesional',
-    prerequisites: ['graffiti-profesional', 'graffiti-tecnicas-avanzadas'],
+    prerequisites: ['graffiti-tecnicas-avanzadas'],
     estimatedPracticeTime: 'Aplicar en cada proyecto mural real',
     content: [
       { type: 'heading', content: 'Del Boceto al Muro: La Ingenieria del Escalado' },

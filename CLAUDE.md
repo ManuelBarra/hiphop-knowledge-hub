@@ -166,7 +166,7 @@ Contenido en `src/data/curriculum/` — TypeScript puro, no BD.
 
 **Ramas:** `mcing` · `djing` · `breaking` · `graffiti` · `knowledge` · `production`
 **XP:** Lecciones 25–100 · Ejercicios 10–25 · Quizzes 50–200 (proporcional a score)
-**LessonCategory:** `fundamentos | tecnica | historia | teoria | practica | profesional`
+**LessonCategory:** `fundamentos | tecnica | historia | teoria | practica | profesional | vocabulario | sound-design | conocimiento`
 
 ### Auth
 NextAuth v5 JWT. Credentials auto-crea usuario en primer login (bcryptjs). Verificación de email + reset por Resend. Sesión extendida en `src/types/next-auth.d.ts`.

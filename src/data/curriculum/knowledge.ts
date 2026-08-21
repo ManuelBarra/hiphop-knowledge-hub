@@ -202,9 +202,9 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     prerequisites: ['knowledge-cinco-elementos'],
     content: [
       { type: 'heading', content: 'De las Calles a los Movimientos' },
-      { type: 'diagram', content: 'Impacto cultural del Hip Hop - Transformación social global desde el Bronx', imageUrl: 'https://img.youtube.com/vi/lwQhBP6df44/maxresdefault.jpg' },
+      { type: 'diagram', content: 'El género más dominante del mundo - La historia del Rap/Hip Hop y su impacto cultural global', imageUrl: 'https://img.youtube.com/vi/lwQhBP6df44/maxresdefault.jpg' },
       { type: 'text', content: 'El Hip Hop ha sido vehiculo de transformacion social desde su genesis. No es solo entretenimiento: es activismo, educacion y empoderamiento comunitario.' },
-      { type: 'video_embed', content: 'Best Hip Hop Documentaries - El impacto cultural del Hip Hop', videoId: 'lwQhBP6df44' },
+      { type: 'video_embed', content: 'El género más dominante del mundo - La historia del Rap/Hip Hop (Documental)', videoId: 'lwQhBP6df44' },
       { type: 'list', content: 'Ejemplos de impacto social:', items: [
         'Public Enemy y el activismo politico en los 80s-90s',
         'Kendrick Lamar y la conversacion sobre racismo sistemico',
@@ -218,7 +218,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     ],
     resources: [
       { type: 'video', title: 'Hip Hop Education', url: 'https://www.pbs.org/show/fight-power-how-hip-hop-changed-world/', description: 'El Hip Hop en la educacion formal' },
-      { type: 'video', title: 'Best Hip Hop Documentaries You Must Watch', url: 'https://www.youtube.com/watch?v=lwQhBP6df44', description: 'Los mejores documentales de hip hop para entender el impacto cultural global del movimiento' }
+      { type: 'video', title: 'El género más dominante del mundo - La historia del Rap/Hip Hop', url: 'https://www.youtube.com/watch?v=lwQhBP6df44', description: 'Documental sobre la evolución del rap/hip hop y su impacto cultural global' }
     ]
   },
 
@@ -235,9 +235,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
     documentaryRequired: ['style-wars', 'wild-style', 'beat-street', 'art-of-rap', 'rubble-kings'],
     content: [
       { type: 'heading', content: 'El Canon Cinematografico' },
-      { type: 'diagram', content: 'Documentales esenciales del Hip Hop - Archivo audiovisual de la cultura', imageUrl: 'https://img.youtube.com/vi/lwQhBP6df44/maxresdefault.jpg' },
       { type: 'text', content: 'Estos documentales son el equivalente a los textos clasicos en literatura. No son opcionales: son REQUISITOS para entender la cultura en profundidad.' },
-      { type: 'video_embed', content: 'Best Hip Hop Documentaries You Must Watch', videoId: 'lwQhBP6df44' },
       { type: 'list', content: 'Filmografia esencial:', items: [
         'Style Wars (1983) - Graffiti y Breaking en su era dorada',
         'Wild Style (1983) - Primera pelicula de Hip Hop',
@@ -249,7 +247,6 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO: Ve Style Wars y escribe un analisis de 1000 palabras sobre como el documental presenta la tension entre arte y vandalismo.' }
     ],
     resources: [
-      { type: 'video', title: 'Best Hip Hop Documentaries You Must Watch', url: 'https://www.youtube.com/watch?v=lwQhBP6df44', description: 'Los mejores documentales de hip hop para entender la cultura en profundidad' },
       { type: 'documentary', title: 'Style Wars', url: 'https://www.youtube.com/watch?v=5S0ZZ4lK7eU', description: 'El documental seminal' },
       { type: 'documentary', title: 'Wild Style', url: 'https://www.youtube.com/watch?v=P6GW7dNmxh0', description: 'Primera pelicula de Hip Hop' }
     ]
@@ -269,7 +266,7 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'text', content: 'Los puertorriquenos del Bronx fueron co-creadores del Hip Hop desde el inicio. DJ Disco Wiz (primer DJ latino), Rock Steady Crew con su mayoria boricua, y la fusion de ritmos caribenos con funk fueron fundamentales.' },
       { type: 'video_embed', content: 'Historia del Hip Hop Latino - Documental', videoId: 'biQRnThEbB4' },
       { type: 'timeline', content: 'Hip Hop Latino', timelineEvents: [
-        { year: 1981, event: 'Vico C lanza primeros temas de rap en espanol' },
+        { year: 1989, event: 'Vico C lanza primeros temas de rap en espanol' },
         { year: 1989, event: 'Muelle activo en Madrid' },
         { year: 1996, event: 'Nace la escena de freestyle en Mexico' },
         { year: 2005, event: 'Primera Red Bull Batalla de los Gallos' },
@@ -355,8 +352,8 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
           ['Título oficial', 'Hip Hop Declaration of Peace'],
           ['Año', '2001'],
           ['Número de principios', '18'],
-          ['Promovido ante', 'Naciones Unidas — conferencia de Durban, Sudáfrica'],
-          ['Redactores principales', 'KRS-One y colaboradores de Stop the Violence Movement'],
+          ['Promovido ante', 'Naciones Unidas — sede de la ONU en Nueva York, 16 de mayo de 2001'],
+          ['Redactores principales', 'KRS-One y The Temple of Hip Hop'],
           ['Estatus', 'Documento de referencia en hip hop studies y políticas públicas juveniles']
         ]
       }},
@@ -364,24 +361,24 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       { type: 'comparison', content: 'Todos los principios de la Declaración', tableData: {
         header: ['N°', 'Principio', 'Dimensión'],
         rows: [
-          ['1', 'El Hip Hop es un órgano vivo de la cultura humana', 'Identidad'],
-          ['2', 'El Hip Hop exige respeto por todas las formas de vida', 'Ética'],
-          ['3', 'El Hip Hop exige respeto por el medio ambiente', 'Ecología'],
-          ['4', 'El Hip Hop promueve la no violencia entre sus practicantes', 'Paz'],
-          ['5', 'El Hip Hop promueve la salud y el bienestar de sus practicantes', 'Salud'],
-          ['6', 'El Hip Hop promueve el conocimiento de sí mismo y de la comunidad', 'Conocimiento'],
+          ['1', 'El Hip Hop es un término que describe nuestra conciencia colectiva independiente, expresada en sus elementos', 'Identidad'],
+          ['2', 'El Hip Hop respeta la dignidad y la santidad de la vida, sin discriminación ni prejuicio', 'Vida'],
+          ['3', 'El Hip Hop respeta las leyes y los acuerdos de su cultura, su país y sus instituciones', 'Legalidad'],
+          ['4', 'El Hip Hop reconoce su influencia en la sociedad, especialmente en los niños, y fomenta la hermandad, la familia y el respeto a mayores y ancestros', 'Conciencia'],
+          ['5', 'El Hip Hop fomenta la capacidad de definirnos, defendernos y educarnos a nosotros mismos', 'Educación'],
+          ['6', 'El Hip Hop rechaza participar en actividades que destruyan la capacidad de existencia pacífica y productiva de la cultura', 'Autopreservación'],
           ['7', 'La cultura no está a la venta', 'Economía / Soberanía'],
-          ['8', 'El Hip Hop se opone a la discriminación racial, sexual y religiosa', 'Igualdad'],
-          ['9', 'El Hip Hop respeta las tradiciones de los Cinco Elementos', 'Tradición'],
-          ['10', 'El Hip Hop promueve el diálogo en lugar del conflicto', 'Comunicación'],
-          ['11', 'El Hip Hop construye comunidades y no las destruye', 'Comunidad'],
-          ['12', 'El Hip Hop no promueve comportamientos criminales', 'Legalidad'],
-          ['13', 'El Hip Hop apoya la educación como herramienta de liberación', 'Educación'],
-          ['14', 'El Hip Hop promueve la autosuficiencia económica', 'Autonomía'],
-          ['15', 'El Hip Hop fomenta la responsabilidad social de sus líderes', 'Liderazgo'],
-          ['16', 'El Hip Hop valora la integridad ética en todos sus practicantes', 'Integridad'],
-          ['17', 'El Hip Hop apoya la igualdad de género', 'Género'],
-          ['18', 'El Hip Hop se compromete con la paz global', 'Paz global']
+          ['8', 'Quienes se benefician comercialmente del término Hip Hop deben emplear especialistas culturales certificados', 'Profesionalismo'],
+          ['9', '3 de mayo: Día del Rap. Tercera semana de mayo: Semana de Apreciación del Hip Hop. Noviembre: Mes de la Historia del Hip Hop', 'Conmemoración'],
+          ['10', 'El Hip Hop promueve relaciones basadas en el amor, la confianza, la igualdad y el respeto, sin engaño', 'Relaciones'],
+          ['11', 'El Hip Hop es una cultura internacional de conciencia que une a personas de toda raza, tribu, religión y estilo', 'Diversidad'],
+          ['12', 'El Hip Hop no participa en ninguna forma de odio, engaño, prejuicio o robo, ni en guerra violenta interna', 'No Violencia'],
+          ['13', 'El Hip Hop rechaza los actos de violencia injustificados y busca siempre estrategias diplomáticas y no violentas', 'Paz'],
+          ['14', 'El Hip Hop fomenta eliminar la pobreza y hablar en contra de la injusticia', 'Justicia social'],
+          ['15', 'Respeto por la naturaleza y el planeta como "padre nutricio"', 'Ecología'],
+          ['16', 'Los pioneros, leyendas y ancestros del Hip Hop no deben ser citados incorrectamente ni tergiversados', 'Legado'],
+          ['17', 'El Hip Hop fomenta compartir recursos y ayudarse mutuamente', 'Comunidad'],
+          ['18', 'El Hip Hop mantiene un organismo central con el poder de promover, enseñar, interpretar, modificar y defender estos principios', 'Gobernanza']
         ]
       }},
       { type: 'heading', content: 'Análisis del Principio 7: La Pregunta Más Difícil' },
@@ -398,11 +395,11 @@ export const KNOWLEDGE_LESSONS: Lesson[] = [
       }},
       { type: 'quote', content: '"Un artista puede ganar dinero con su arte sin vender su cultura, siempre que mantenga el control creativo, el compromiso ético y la autenticidad histórica." — Análisis del Principio 7' },
       { type: 'list', content: 'Aplicación concreta de los principios más accionables:', items: [
-        'Principio 4 (No violencia): Las batallas de rap son competencia simbólica, no incitación a la violencia',
-        'Principio 6 (Knowledge of Self): Estudiar la historia del Hip Hop no es opcional — es una obligación cultural',
-        'Principio 9 (Tradición): Respetar el trabajo de los pioneros. No usar técnicas sin conocer su origen',
-        'Principio 13 (Educación): Cada King tiene la obligación de enseñar a los Toys. "Each one teach one"',
-        'Principio 16 (Integridad): No plagiar, no mentir sobre tu nivel, no robar créditos de creación'
+        'Principio 13 (Paz): Las batallas de rap son competencia simbólica, no incitación a la violencia',
+        'Principio 5 (Educación): Estudiar la historia del Hip Hop no es opcional — es una obligación cultural',
+        'Principio 16 (Legado): Respetar el trabajo de los pioneros. No usar técnicas sin conocer su origen',
+        'Principio 17 (Comunidad): Cada King tiene la obligación de enseñar a los Toys. "Each one teach one"',
+        'Principio 6 (Autopreservación): No participar en dinámicas que erosionen la capacidad colectiva de la escena de sostenerse — sabotaje entre crews, piratería salvaje sin acreditar autoría'
       ]},
       { type: 'exercise', content: 'EJERCICIO: Descarga y lee la Declaración completa. Para cada principio, escribe en una frase cómo lo aplicarás en tu práctica artística. Son 18 frases: una por principio. Guárdalas como tu código personal.' }
     ],

@@ -219,7 +219,6 @@ export const MCING_LESSONS: Lesson[] = [
     prerequisites: ['mcing-metrica'],
     content: [
       { type: 'heading', content: 'La Matemática del Flow' },
-      { type: 'video_embed', content: 'Análisis de Flow: Ritmo, Entrega y Cadencia', videoId: 'V4c6VASWhQw' },
       { type: 'text', content: 'Visualiza o escribe puntos en una cuadrícula de 16 casillas por compás (semicorcheas) para encajar tus sílabas con precisión quirúrgica entre los pulsos del beat. Este método, popularizado por leyendas como Rakim, permite deconstruir cualquier cadencia.' },
       { type: 'heading', content: 'Variaciones Ritmicas' },
       { type: 'list', content: 'Estilos de flow que debes dominar:', items: [
@@ -411,8 +410,8 @@ export const MCING_LESSONS: Lesson[] = [
       }
     ],
     content: [
-      { type: 'heading', content: 'Criterios de Evaluación Profesional (FMS)', videoId: '-IjKKlqeuaE' },
-      { type: 'video_embed', content: 'La Ingeniería del Remate: Técnica de Punchline', videoId: '-IjKKlqeuaE' },
+      { type: 'heading', content: 'Criterios de Evaluación Profesional (FMS)' },
+      { type: 'video_embed', content: '¿Cómo Tirar Freestyle? Tutorial del Profesor Lococo', videoId: '-IjKKlqeuaE' },
       { type: 'text', content: 'En ligas como FMS, los jueces califican en escala del 0 al 10, partiendo de nota base 5. Los criterios son:' },
       { type: 'list', content: 'Criterios FMS:', items: [
         'Contenido: Calidad de rimas, originalidad, coherencia y profundidad argumental.',
@@ -436,7 +435,7 @@ export const MCING_LESSONS: Lesson[] = [
       { type: 'warning', content: 'El freestyle de elite requiere ANOS de practica. No hay atajos.' }
     ],
     resources: [
-      { type: 'video', title: 'How to Freestyle Rap: Techniques Used by the Pros', url: 'https://www.youtube.com/watch?v=-IjKKlqeuaE', description: 'Técnicas de freestyle: improvisación, conexión de palabras y criterios FMS' },
+      { type: 'video', title: '¿Cómo Tirar Freestyle? Tutorial del Profesor Lococo', url: 'https://www.youtube.com/watch?v=-IjKKlqeuaE', description: 'Tutorial de técnica de freestyle: cómo improvisar, conectar ideas y estructurar el flow' },
       { type: 'tool', title: 'RapScript', url: 'https://rapscript.net/es/', description: 'Generador de palabras para freestyle' },
       { type: 'tool', title: 'App Red Bull Batalla', url: 'https://www.redbull.com/co-es/Descarga-la-nueva-app-de-Red-Bull-Batalla-de-los-Gallos', description: 'Entrenador oficial de freestyle' },
       { type: 'document', title: 'Reglamento FMS', url: 'https://urbanroosters.news/reglamento-disciplinario-freestyle-master-series-2025-26/', description: 'Reglas oficiales de competencia' }
@@ -587,7 +586,6 @@ export const MCING_LESSONS: Lesson[] = [
     prerequisites: ['mcing-flow'],
     content: [
       { type: 'heading', content: 'El Sistema FAID de Evaluación' },
-      { type: 'video_embed', content: 'Análisis de Flow: Los 4 Ejes del Framework FAID', videoId: 'V4c6VASWhQw' },
       { type: 'text', content: 'El marco FAID (Flow, Acento, Intonación, Dinámicas) identifica los cuatro ejes críticos en la performance de un MC. Permite analizar con precisión las debilidades técnicas y diseñar un entrenamiento específico basado en datos, no en intuiciones.' },
       { type: 'comparison', content: 'Los 4 Parámetros del Marco FAID', tableData: {
         header: ['Parámetro', 'Qué Evalúa', 'Indicadores de Alto Nivel'],
@@ -623,12 +621,11 @@ export const MCING_LESSONS: Lesson[] = [
           ['Legend', '20-24+', 'Fusas / Chopper', 'Twista, Tech N9ne, Eminem fast']
         ]
       }},
-      { type: 'formula', content: 'Cálculo de densidad', formula: 'Sílabas por beat = total de sílabas en el compás ÷ 4 | A 140 BPM: 1 fusa = 41 ms ≈ límite humano' },
+      { type: 'formula', content: 'Cálculo de densidad', formula: 'Sílabas por beat = total de sílabas en el compás ÷ 4 | A 140 BPM: 1 fusa ≈ 54 ms ≈ límite humano' },
       { type: 'exercise', content: 'ANÁLISIS FAID: Graba una estrofa propia de 16 barras. Escúchala 4 veces, cada vez enfocándote exclusivamente en un parámetro: F (¿es rítmicamente estable?), A (¿los acentos están donde el contenido los necesita?), I (¿varía la entonación o es monótona?), D (¿hay contraste dinámico entre secciones?). Toma notas escritas.' },
       { type: 'tip', content: 'Referentes por parámetro FAID — F: Twista, Tech N9ne | A: Kendrick Lamar, Nas | I: DMX, Jay-Z | D: Eminem, André 3000. Estudiar referentes específicos por parámetro es más efectivo que escuchar sin criterio.' }
     ],
     resources: [
-      { type: 'video', title: 'Rap Flow Analysis: Understanding Rhythm and Delivery', url: 'https://www.youtube.com/watch?v=V4c6VASWhQw', description: 'Análisis del flow: ritmo, entrega y técnicas de respiración en el rap' },
       { type: 'documentary', title: 'The Art of Rap (Ice-T) — La Rejilla de Rakim', url: 'https://www.youtube.com/watch?v=10C-Q3NIlzU', description: 'Rakim explica su método de composición en rejilla' },
       { type: 'document', title: 'Flow: The Rhythmic Voice in Rap — Kyle Adams (Music Theory Spectrum)', url: 'https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.html', description: 'Análisis académico de estructuras rítmicas del rap' }
     ]
@@ -714,7 +711,7 @@ export const MCING_LESSONS: Lesson[] = [
     prerequisites: ['mcing-faid', 'mcing-protocolo-aire'],
     content: [
       { type: 'heading', content: 'Sistemas de Entrenamiento Profesional' },
-      { type: 'video_embed', content: 'Rutina Diaria y Métricas de Progreso para el MC', videoId: 'rgP_zKTvlE8' },
+      { type: 'video_embed', content: 'Ejercicio de calentamiento vocal de 10 minutos, la base de cualquier rutina diaria', videoId: 'rgP_zKTvlE8' },
       { type: 'text', content: 'La práctica libre genera placer pero raramente genera progreso. El MC de alto nivel entrena como un atleta: con rutinas periódicas, fases diferenciadas (calentamiento, técnica, performance) y métricas cuantificables de rendimiento.' },
       { type: 'heading', content: 'Rutina Diaria (45-60 minutos)' },
       { type: 'practice_routine', content: 'Sesión diaria estándar', routineItems: [
@@ -765,7 +762,7 @@ export const MCING_LESSONS: Lesson[] = [
       { type: 'tip', content: 'Método de estudio de referentes: escucha 1 canción de 1 referente por categoría cada domingo. No escuches pasivamente — usa auriculares, transcrip al menos 4 barras y analiza qué hacen con el parámetro específico que estás estudiando esa semana.' }
     ],
     resources: [
-      { type: 'video', title: 'Daily Rap Practice Routine - Train Like a Professional MC', url: 'https://www.youtube.com/watch?v=rgP_zKTvlE8', description: 'Rutina semanal de entrenamiento: métricas, ejercicios vocales y práctica' },
+      { type: 'video', title: 'Ejercicios de Calentamiento 10 min (Hombre) / Vocal Warm Up', url: 'https://www.youtube.com/watch?v=rgP_zKTvlE8', description: 'Rutina de calentamiento vocal de 10 minutos, el primer bloque de la rutina diaria del MC' },
       { type: 'tool', title: 'Metronome Online — Práctica de BPM', url: 'https://www.metronomeonline.com/', description: 'Metrónomo online gratuito con BPM ajustable' },
       { type: 'tool', title: 'Audacity — Análisis de forma de onda', url: 'https://www.audacityteam.org/', description: 'Analiza visualmente la dinámica de tus grabaciones' },
       { type: 'document', title: 'Flow: The Rhythmic Voice in Rap — Kyle Adams', url: 'https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.html', description: 'Paper académico sobre estructuras rítmicas del rap' }
@@ -1038,7 +1035,6 @@ export const MCING_LESSONS: Lesson[] = [
     estimatedPracticeTime: '3 semanas',
     content: [
       { type: 'heading', content: 'Ingeniería Acústica del MC' },
-      { type: 'video_embed', content: 'Técnica de Micrófono, Acústica y Sound Check', videoId: 'rgP_zKTvlE8' },
       { type: 'text', content: 'El MC de nivel King entiende los principios físicos del sonido: tipos de micrófono, efecto de proximidad y acústica de sala. Este conocimiento permite colaborar con el técnico y garantizar la máxima fidelidad sonora en cualquier contexto.' },
       { type: 'heading', content: 'Tipos de Micrófono: El Arsenal del MC en Vivo y Estudio' },
       { type: 'comparison', content: 'Micrófonos para el MC: comparativa técnica', tableData: {
@@ -1092,8 +1088,6 @@ export const MCING_LESSONS: Lesson[] = [
       { type: 'tip', content: 'James Brown tenía una relación instintiva con el micrófono que pocos estudiaron conscientemente: lo usaba como un tercer brazo, un instrumento expresivo autónomo. Sus variaciones de distancia durante la actuación eran completamente deliberadas y servían a la narrativa musical de cada momento. Para Brown, el micrófono no era un amplificador — era un instrumento de expresión dinámica. El MC de nivel King empieza a pensar en él exactamente de esa manera.' }
     ],
     resources: [
-      { type: 'video', title: 'How to Use a Microphone Like a Pro: Technique, Proximity and Angle', url: 'https://www.youtube.com/watch?v=rgP_zKTvlE8', description: 'Técnica profesional de micrófono: efecto de proximidad, ángulo y control vocal en vivo y estudio' },
-      { type: 'video', title: 'Sound Check Guide for Live Performers - Step by Step', url: 'https://www.youtube.com/watch?v=V4c6VASWhQw', description: 'Protocolo completo de sound check para artistas vocales con técnico de sonido' },
       { type: 'document', title: 'Sweetwater — Proximity Effect Explained', url: 'https://www.sweetwater.com/insync/proximity-effect/', description: 'Explicación técnica del efecto de proximidad con gráficas de respuesta de frecuencias reales' },
       { type: 'document', title: 'Shure — Vocal Microphone Technique Guide', url: 'https://pubs.shure.com/', description: 'Guía técnica oficial de Shure sobre selección y técnica de micrófono para voz en directo y estudio' }
     ]
@@ -1215,8 +1209,8 @@ export const MCING_LESSONS: Lesson[] = [
         'Flujo anticlimático deliberado: su flow raramente sigue los patrones esperados — los acentos caen en posiciones inesperadas creando una tensión entre el flow y el beat que es el sello de su estilo.',
         'Track de referencia: "Rapp Snitch Knishes", "Accordion", "Hoe Cakes" de MM..FOOD para análisis de double entendre. Cualquier tema de Madvillainy para análisis de complejidad fonética máxima.'
       ]},
-      { type: 'heading', content: 'Kase-O y Porta: Los Estándares del MCing en Castellano' },
-      { type: 'text', content: 'El español impone restricciones y abre posibilidades distintas al inglés. Las rimas asonantes son culturalmente más aceptadas en castellano, el español tiene vocales más puras que permiten armonías vocálicas más claras, y la riqueza léxica del castellano iberoamericano ofrece un campo de rimas enorme.' },
+      { type: 'heading', content: 'Los Estándares del MCing en Castellano: España y Latinoamérica' },
+      { type: 'text', content: 'El español impone restricciones y abre posibilidades distintas al inglés. Las rimas asonantes son culturalmente más aceptadas en castellano, el español tiene vocales más puras que permiten armonías vocálicas más claras, y la riqueza léxica del castellano iberoamericano ofrece un campo de rimas enorme. Este estándar técnico no pertenece a un solo país: España y Latinoamérica han aportado referentes igualmente decisivos.' },
       { type: 'comparison', content: 'Análisis técnico comparativo: referentes en castellano', tableData: {
         header: ['MC', 'Especialidad Técnica', 'Período de Referencia', 'Track Obligatorio'],
         rows: [
@@ -1224,7 +1218,10 @@ export const MCING_LESSONS: Lesson[] = [
           ['Porta (período técnico)', 'Ingeniería de rimas: densidad de rima interna y encadenada en castellano', '2007-2012 (Doble Cara, Ídolo)', '"El Rap Que Escucho" — transcribir y marcar cada posición de rima'],
           ['SFDK', 'Dualidad lírica (Zatu y Acción Sánchez), narrativa colectiva, flow callejero técnico', '2000-2010 (De Categoría, Siempre Fuertes)', '"Ni un paso atrás" — análisis de roles y transiciones de flow'],
           ['Nach', 'Storytelling de alta densidad semántica, vocabulario técnico extenso, estructura argumental', 'Toda su carrera (Poesia Difusa, Riot)', '"Introversión" y "Libre" — narrativa y construcción argumental en 16 barras'],
-          ['El Chojin', 'Denuncia social con técnica alta, slant rhymes creativas, conexión emocional directa', '2000-2015', '"25 de Noviembre" — uso de retórica al servicio del mensaje social']
+          ['El Chojin', 'Denuncia social con técnica alta, slant rhymes creativas, conexión emocional directa', '2000-2015', '"25 de Noviembre" — uso de retórica al servicio del mensaje social'],
+          ['Vico C (Puerto Rico)', 'Pionero fundacional del rap en castellano, narrativa social y flow silábico regular sobre el que se construyó la métrica moderna en español', '1989-presente (La Recta Final, Desahogo)', '"La Recta Final" — estructura narrativa y rima fundacional del rap hispano'],
+          ['Canserbero (Venezuela)', 'Metáforas filosóficas de alta densidad, storytelling introspectivo y doble sentido con carga existencial', '2010-2015 (Vida, Muerte)', '"Es Épico" — análisis de metáfora extendida y construcción de sentido en una narrativa completa'],
+          ['Wos (Argentina)', 'Origen en el freestyle de batalla (campeón Red Bull Batalla 2018), reconvertido en estudio: densidad léxica, flow melódico-poético y juego fonético', '2019-presente (Caravana, Descartable)', '"Canguro" — análisis de juego fonético y transición de flow de batalla a flow cantado']
         ]
       }},
       { type: 'heading', content: 'Método de Estudio por Categoría Técnica' },

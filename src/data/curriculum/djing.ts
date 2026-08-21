@@ -341,7 +341,7 @@ export const DJING_LESSONS: Lesson[] = [
     xpReward: 75,
     level: 'Writer',
     category: 'tecnica',
-    prerequisites: ['djing-scratch-basico'],
+    prerequisites: ['djing-scratches-basicos'],
     estimatedPracticeTime: '8 semanas de entrenamiento bilateral',
     content: [
       { type: 'heading', content: 'La Lateralidad en el Turntablismo' },
@@ -383,7 +383,7 @@ export const DJING_LESSONS: Lesson[] = [
     xpReward: 100,
     level: 'King',
     category: 'tecnica',
-    prerequisites: ['djing-scratch-basico'],
+    prerequisites: ['djing-scratches-basicos'],
     estimatedPracticeTime: '3-4 semanas por técnica',
     content: [
       { type: 'heading', content: 'Taxonomía del Scratch: Del Baby al Combo' },
@@ -700,7 +700,7 @@ export const DJING_LESSONS: Lesson[] = [
     prerequisites: ['djing-fundamentos'],
     content: [
       { type: 'heading', content: 'El Estándar Industrial: Pioneer CDJ-3000' },
-      { type: 'diagram', content: 'Pioneer CDJ-3000: el reproductor profesional estándar de la industria en clubs y festivales', imageUrl: '' },
+      { type: 'diagram', content: 'Pioneer CDJ-3000: el reproductor profesional estándar de la industria en clubs y festivales', imageUrl: 'https://img.youtube.com/vi/0v9gQP8p6NE/maxresdefault.jpg' },
       { type: 'text', content: 'El ecosistema dominante en la infraestructura global de clubs de alta gama, grandes festivales y productoras de eventos recae sobre la arquitectura de Pioneer DJ (AlphaTheta). El reproductor insignia es el Pioneer CDJ-3000, considerado el pilar no negociable en los Riders Técnicos de los artistas top mundiales. Su supremacía se basa en unas especificaciones de ingeniería acústica de grado audiófilo y procesadores multinúcleo que garantizan cero latencia bajo estrés térmico.' },
       { type: 'video_embed', content: 'El Arsenal del DJ Moderno: Equipamiento y Setup', videoId: 'eMTsbk_EXfE' },
       { type: 'comparison', content: 'Especificaciones técnicas del Pioneer CDJ-3000', tableData: {
@@ -747,7 +747,6 @@ export const DJING_LESSONS: Lesson[] = [
     ],
     resources: [
       { type: 'video', title: 'Pioneer CDJ-3000 - Overview Completo', url: 'https://www.youtube.com/watch?v=0v9gQP8p6NE', description: 'Tutorial oficial del CDJ-3000: todas las funciones del reproductor estándar de la industria' },
-      { type: 'video', title: 'PLX-CRSS12 vs Technics SL-1200 - Comparativa Técnica', url: 'https://www.youtube.com/watch?v=LBPpww37_f4', description: 'Comparativa de platos híbridos y analógicos para turntablismo moderno' },
       { type: 'tool', title: 'Pioneer DJ', url: 'https://www.pioneerdj.com/', description: 'Catálogo oficial de hardware CDJ, DJM y All-in-One' }
     ]
   },
@@ -900,6 +899,14 @@ export const DJING_LESSONS: Lesson[] = [
         'TT Music / Mixpeople: Representación 360° desde dance pop ibérico hasta operaciones masivas de alquiler de hardware audiovisual corporativo.',
         'Independencia inicial: Los primeros 2-3 años de carrera raramente involucran una agencia. Autogestión + networking directo con promotores locales es la ruta más frecuente.'
       ]},
+      { type: 'heading', content: 'El Ecosistema de Booking en Latinoamérica' },
+      { type: 'text', content: 'El modelo latinoamericano funciona de forma análoga al español, pero descentralizado en polos regionales en lugar de una única ciudad de referencia: México (CDMX, Guadalajara, Tulum), Colombia (Bogotá, Medellín), Argentina (Buenos Aires), Chile (Santiago) y Brasil (São Paulo, Río de Janeiro) sostienen escenas de club, reguetón, techno y música urbana con sus propias agencias de booking regionales, festivales insignia (como Tomorrowland Brasil/Chile, EDC México, Nrmal, Baum Festival) y circuitos de promotores locales. En lugar de depender de un nombre de agencia específico —que cambia rápido y varía por país—, lo relevante es el patrón: cada mercado nacional tiene 2-3 agencias dominantes por género que un DJ debe investigar localmente antes de plantear una gira.' },
+      { type: 'list', content: 'Cómo identificar agencias de booking regionales en Latinoamérica:', items: [
+        'Investiga el lineup de los festivales insignia de tu género en el país objetivo y rastrea qué agencia representa a los headliners nacionales.',
+        'Las agencias regionales suelen especializarse por género (urbano/reggaetón, techno/house, hip-hop) igual que en España — identifica cuál domina tu nicho en cada país.',
+        'El networking en showcases de festivales (BPM Latam, Nrmal, Baum) y comunidades de productores locales suele ser la puerta de entrada real, más que el contacto en frío.',
+        'Al igual que en España, la autogestión y el trabajo directo con promotores de club es la ruta inicial más común antes de firmar con una agencia regional.'
+      ]},
       { type: 'list', content: 'Fuentes de monetización del DJ moderno (diversificación requerida):', items: [
         'Gig fees (honorarios de espectáculos): La fuente principal. Variable según nivel, mercado y tipo de evento.',
         'Regalías mecánicas por streaming: Requiere producciones propias distribuidas en plataformas.',
@@ -935,7 +942,7 @@ export const DJING_LESSONS: Lesson[] = [
       { type: 'text', content: 'La relación entre la agencia representativa del DJ y el promotor local queda cementada a través de un contrato formal que establece inamoviblemente las fechas, la ubicación, el porcentaje de honorarios garantizados, la retención de impuestos, las disposiciones sobre videograbaciones o streaming, y el régimen sancionador en caso de incumplimiento flagrante.' },
       { type: 'list', content: 'Cláusulas imprescindibles en todo contrato de actuación DJ:', items: [
         'Honorario garantizado vs. porcentaje de taquilla: Establecer cuál prevalece y en qué condiciones.',
-        'Retención IRPF (España): El promotor está obligado a retener un porcentaje del caché para la declaración fiscal del artista.',
+        'Retención fiscal sobre el caché: El promotor suele estar obligado a retener un porcentaje del caché para la declaración fiscal del artista — en España es el IRPF; en Latinoamérica cada país tiene su propio régimen (retención en la fuente, ISR, etc.), así que verifica siempre la normativa fiscal vigente en el país donde actúas.',
         'Cláusula de grabación/streaming: Autorización explícita o denegación de grabar, retransmitir o distribuir la actuación.',
         'Cláusula de cancelación: Quién asume los costos si cancela el promotor vs. si cancela el artista, con plazos específicos.',
         'Rider técnico como anexo contractual: El rider forma parte del contrato; su incumplimiento puede ser motivo de rescisión con honorarios.',
@@ -959,6 +966,15 @@ export const DJING_LESSONS: Lesson[] = [
         'Streaming de actuaciones: La retransmisión online de sets con música comercial requiere licencias adicionales de la SGAE para el ámbito digital.',
         'Prohibición de mutilación: Los contratos de ejecución pública prohíben la deformación o mutilación de grabaciones (añadir efectos no consensuados, superponer letras con fines comerciales que violen los derechos morales del autor).',
         'Material propio: Si el DJ reproduce exclusivamente sus propias producciones registradas en la SGAE, puede reclamar las regalías generadas por esas actuaciones.'
+      ]},
+      { type: 'heading', content: 'Entidades de Gestión de Derechos en Latinoamérica' },
+      { type: 'text', content: 'El marco legal del DJ varía por país, y cada mercado latinoamericano grande tiene su propia entidad de gestión colectiva de derechos de autor, equivalente funcional de la SGAE española. El principio es el mismo en todos los casos: el recinto que comunica públicamente música grabada debe negociar y pagar una licencia de explotación, y el DJ debe conocer cuál entidad rige en el país donde actúa.' },
+      { type: 'list', content: 'Entidades de gestión de derechos equivalentes a la SGAE por país:', items: [
+        'México: SACM (Sociedad de Autores y Compositores de México) gestiona los derechos de comunicación pública y regalías por ejecución.',
+        'Argentina: SADAIC (Sociedad Argentina de Autores y Compositores de Música) cumple el mismo rol para venues, festivales y streaming de actuaciones.',
+        'Colombia: SAYCO (Sociedad de Autores y Compositores de Colombia) es la entidad de gestión colectiva equivalente.',
+        'España: SGAE, ya descrita arriba, para DJs y productores que trabajen o residan en territorio español.',
+        'Cada país latinoamericano tiene su propia entidad (además de las mencionadas: ABRAMUS/UBC en Brasil, SCD en Chile, APDAYC en Perú, entre otras) — el DJ debe verificar cuál aplica en su país de residencia y en cada país donde actúe, ya que las obligaciones de licencia recaen típicamente sobre el recinto, pero el registro de obras propias para cobrar regalías es responsabilidad del artista ante la entidad correspondiente.'
       ]},
       { type: 'heading', content: 'La Jurisprudencia de la IA Musical en 2026' },
       { type: 'text', content: 'El mayor terremoto legal del espectro creativo radica en la intersección de la producción musical y los modelos de IA generativa. La Oficina de Derechos de Autor de los Estados Unidos ha consolidado su doctrina sobre un criterio rector fundamental: la Autoría Humana Significativa (Meaningful Human Authorship).' },

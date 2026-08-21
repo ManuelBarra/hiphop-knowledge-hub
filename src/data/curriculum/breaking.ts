@@ -85,6 +85,26 @@ export const BREAKING_LESSONS: Lesson[] = [
         content:
           '"El breaking nos salvo la vida a muchos de nosotros. Habiamos perdido amigos en las guerras de pandillas. El baile nos dio algo por lo que vivir que no requeria hacerle dano a nadie." - Ken Swift, Rock Steady Crew'
       },
+      { type: 'heading', content: 'La Expansion a Latinoamerica' },
+      {
+        type: 'text',
+        content:
+          'El breaking se globalizo rapidamente durante los anos 80, y America Latina no fue la excepcion. Peliculas como Beat Street y Breakin (ambas de 1984), sumadas a la circulacion de videos VHS y a los primeros programas de television que mostraban la cultura hip hop, funcionaron como los principales canales de difusion en una epoca sin internet. La conexion tambien fue humana y directa: Crazy Legs, una de las figuras fundacionales de Rock Steady Crew, es de origen puertorriqueno, lo que genero un vinculo cultural temprano entre el breaking neoyorquino y la diaspora puertorriquena.'
+      },
+      {
+        type: 'list',
+        content: 'Algunos puntos clave del breaking en paises latinoamericanos:',
+        items: [
+          'Puerto Rico: su cercania cultural y geografica con Nueva York, junto con el origen puertorriqueno de figuras fundacionales como Crazy Legs, facilito una conexion temprana con el breaking neoyorquino, incluso antes de que la disciplina se masificara en el resto del continente.',
+          'Mexico: impulsado por el cine de los anos 80 y la circulacion de videos, el breaking arraigo con fuerza en Ciudad de Mexico y otras grandes urbes, donde hoy existe una de las escenas de b-boying/b-girling mas numerosas y activas de America Latina.',
+          'Colombia: el pais, y en particular la ciudad de Cali, ha desarrollado una solida reputacion internacional en power moves, apoyada en la fuerte tradicion local de gimnasia artistica que muchos breakers colombianos usan como base fisica, lo que ha llevado a b-boys y b-girls colombianos a destacar en circuitos de competicion internacional.'
+        ]
+      },
+      {
+        type: 'tip',
+        content:
+          'Si vives en Latinoamerica, investiga la historia especifica del breaking en tu propio pais o ciudad: es tan valida y tan digna de estudio como la historia del Bronx. Muchas escenas locales tienen decadas de trayectoria pero poca documentacion escrita — la memoria oral de los b-boys y b-girls fundadores de tu region es una fuente historica invaluable.'
+      },
       {
         type: 'exercise',
         content:
@@ -98,10 +118,10 @@ export const BREAKING_LESSONS: Lesson[] = [
     ],
     resources: [
       {
-        type: 'documentary',
-        title: 'Beat Street (1984)',
+        type: 'video',
+        title: 'La Historia del Breaking (Parte 1)',
         url: 'https://www.youtube.com/watch?v=GTMtoye9UCY',
-        description: 'Pelicula clasica de la cultura que retrata el Bronx original'
+        description: 'Repaso documental de los origenes y primera evolucion del breaking'
       },
       {
         type: 'video',
@@ -240,7 +260,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       }
     ],
     resources: [
-      { type: 'video', title: 'Breaking Fundamentals: The 4 Elements of B-Boying', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Los cuatro fundamentos del breaking: toprock, downrock, freezes y power moves' },
+      { type: 'video', title: 'Lección 1: ¡Iniciación al Breakdance! - Etapa 1', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Leccion introductoria en video para dar los primeros pasos en el breakdance' },
       {
         type: 'document',
         title: 'Encyclopedia of Breakdancing',
@@ -1101,7 +1121,7 @@ export const BREAKING_LESSONS: Lesson[] = [
     xpReward: 75,
     level: 'Writer',
     category: 'practica',
-    prerequisites: ['breaking-power-moves'],
+    prerequisites: ['breaking-power-basicos'],
     estimatedPracticeTime: 'Aplicacion diaria permanente',
     content: [
       { type: 'heading', content: 'El Breaking: Perfil de Riesgo Atletico' },
@@ -1983,9 +2003,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     resources: [
       {
         type: 'video',
-        title: 'Ken Swift Footwork Showcase - Rock Steady 40th Anniversary',
+        title: 'Red Bull BC One World Final 2024 - Hiro10 vs Samuka',
         url: 'https://www.youtube.com/watch?v=PjAFwiq9YvU',
-        description: 'Ken Swift demostrando el estilo denso neoyorquino que inspiró a los b-boys coreanos'
+        description: 'Batalla de elite mundial donde se puede analizar footwork de altisimo nivel en competicion actual'
       },
       {
         type: 'video',
@@ -2101,12 +2121,6 @@ export const BREAKING_LESSONS: Lesson[] = [
         title: 'Red Bull BC One 2023 Final - Menno vs. Phil Wizard',
         url: 'https://www.youtube.com/watch?v=_71a9MBgzwM',
         description: 'Final de alto nivel donde se puede analizar la estrategia táctica y gestión de energía en rounds múltiples'
-      },
-      {
-        type: 'video',
-        title: 'Breaking Battle Strategy Tips - How to Win in Competition',
-        url: 'https://www.youtube.com/watch?v=a4osmYEVYB8',
-        description: 'Análisis de estrategia de batalla: lectura del rival, timing y construcción del set competitivo'
       }
     ]
   },
@@ -2325,9 +2339,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     resources: [
       {
         type: 'documentary',
-        title: 'Style Wars (1983)',
+        title: 'A History of Breaking - EP01: Rock Steady Crew, The Origins',
         url: 'https://www.youtube.com/watch?v=5SjMhxjwexI',
-        description: 'Documental seminal de la cultura hip hop del Bronx. Contexto cultural esencial para entender las crews fundacionales.'
+        description: 'Documental sobre los origenes de Rock Steady Crew, la crew fundacional del breaking'
       },
       {
         type: 'video',
@@ -2408,8 +2422,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'EJERCICIO DE MUSICALIDAD: Toma "Think (About It)" de Lyn Collins. Esta es una de las canciones con el breakbeat más claro de la historia del breaking. Practica go-downs durante 3 minutos completos de la canción: cada vez que cae el snare, ejecuta un go-down diferente. El objetivo es hacer el go-down ANTES del snare — anticipar el beat — no después de escucharlo. Grábate y analiza si aterrizas en el acento o tarde.' }
     ],
     resources: [
-      { type: 'video', title: 'Breaking Go-Downs Tutorial: Kneedrop, Spindown y Propeller', url: 'https://www.youtube.com/watch?v=LvSrDroGxQo', description: 'Tutorial de go-downs y transiciones del toprock al downrock en breaking' },
-      { type: 'video', title: 'Breaking Footwork: 6-step y Transiciones Fundamentales', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Cómo conectar go-downs con footwork de forma fluida y musical' }
+      { type: 'video', title: 'Breaking Go-Downs Tutorial: Kneedrop, Spindown y Propeller', url: 'https://www.youtube.com/watch?v=LvSrDroGxQo', description: 'Tutorial de go-downs y transiciones del toprock al downrock en breaking' }
     ]
   },
 
@@ -2542,9 +2555,9 @@ export const BREAKING_LESSONS: Lesson[] = [
     prerequisites: ['breaking-historia'],
     content: [
       { type: 'heading', content: 'El Camino del Bronx a la Península Ibérica' },
-      { type: 'diagram', content: 'Historia del Hip Hop en España: llegada del breaking y la cultura urbana', imageUrl: 'https://img.youtube.com/vi/GTMtoye9UCY/maxresdefault.jpg' },
+      { type: 'diagram', content: 'Contexto general: La Historia del Breaking (Parte 1), antes de profundizar en el caso español', imageUrl: 'https://img.youtube.com/vi/GTMtoye9UCY/maxresdefault.jpg' },
       { type: 'text', content: 'La historia del breaking en España no puede entenderse sin su contexto geopolítico específico. A diferencia de la mayoría de países europeos donde la cultura hip hop llegó a través de los medios de comunicación, en España tuvo un vector único: las bases militares estadounidenses. Las bases de Torrejón de Ardoz (Madrid), Morón de la Frontera (Sevilla) y Rota (Cádiz) albergaban miles de militares y sus familias, muchos de ellos afroamericanos y latinos que habían crecido rodeados de la cultura hip hop neoyorquina.' },
-      { type: 'video_embed', content: 'Historia del Hip Hop y el Breaking: del Bronx a España', videoId: 'GTMtoye9UCY' },
+      { type: 'video_embed', content: 'Contexto general: La Historia del Breaking (Parte 1), antes de profundizar en el caso español', videoId: 'GTMtoye9UCY' },
       { type: 'heading', content: 'Las Bases Militares: El Primer Epicentro (1983-1988)' },
       { type: 'text', content: 'A principios de los años 80, los soldados jóvenes de las bases de Torrejón y Rota comenzaron a organizar block parties en los alrededores de las instalaciones que replicaban lo que conocían del Bronx y del sur de los Ángeles. Los jóvenes españoles de los barrios adyacentes — muchos de ellos de comunidades marginales en los extrarradios de Madrid y Cádiz — observaban y aprendían. Esta transmisión directa, de persona a persona, sin intermediarios mediáticos, garantizó que el breaking llegara a España con su dimensión cultural intacta, no como un producto de entretenimiento sino como una forma de vida.' },
       { type: 'text', content: 'El programa de televisión "La edad de Oro" (1983-1985), emitido por TVE y dirigido por Paloma Chamorro, fue el primer escaparate televisivo del hip hop en España. Su impacto fue extraordinario: jóvenes de Madrid, Barcelona, Bilbao y Valencia vieron por primera vez a b-boys actuando, a DJs scratching y a MCs rimando. Para muchos, fue el momento fundacional. La generación que creció viendo "La edad de Oro" construyó la primera escena hip hop española.' },
@@ -2575,8 +2588,8 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'exercise', content: 'INVESTIGACIÓN LOCAL: Investiga la historia del breaking en tu ciudad o región. Preguntas guía: ¿Cuándo llegó el breaking? ¿Quiénes fueron los primeros b-boys? ¿Qué espacios (parques, centros cívicos, calles) fueron los primeros cyphers? Si puedes, entrevista a un b-boy de la primera generación local — su testimonio oral es historia viva que no aparece en ningún libro.' }
     ],
     resources: [
-      { type: 'video', title: 'Historia del Hip Hop en España: La Edad de Oro y la Escena Urbana', url: 'https://www.youtube.com/watch?v=GTMtoye9UCY', description: 'Contexto histórico del hip hop y el breaking en España desde los años 80' },
-      { type: 'documentary', title: 'Hip Hop 50 - El Movimiento Global', url: 'https://www.youtube.com/watch?v=atRgAuBLM5Q', description: 'Documental sobre la expansión global del hip hop y cómo llegó a Europa e Iberoamérica' }
+      { type: 'video', title: 'La Historia del Breaking (Parte 1)', url: 'https://www.youtube.com/watch?v=GTMtoye9UCY', description: 'Repaso general de los orígenes del breaking, contexto previo recomendado antes de profundizar en el caso español' },
+      { type: 'video', title: 'El breakdance se convierte en deporte olímpico oficial', url: 'https://www.youtube.com/watch?v=atRgAuBLM5Q', description: 'Reportaje sobre el debut del breaking como disciplina olímpica en París 2024, el hito que menciona esta lección' }
     ]
   },
 
@@ -2714,10 +2727,7 @@ export const BREAKING_LESSONS: Lesson[] = [
       { type: 'tip', content: 'El error pedagógico más costoso en la enseñanza del breaking es avanzar a un alumno de nivel antes de que haya consolidado el nivel actual. Un breaker que pasa al intermedio sin dominar el 6-step fluido ni el go-down musical construye sobre arena. Los cimientos débiles colapsan bajo el peso de la complejidad técnica de los levels avanzados, y la corrección posterior es mucho más costosa que la consolidación original.' },
       { type: 'exercise', content: 'PRÁCTICA PEDAGÓGICA: Diseña una clase de 60 minutos para un alumno de nivel inicial (primer mes). Especifica: (a) estructura de tiempos (calentamiento, técnica, práctica libre, análisis), (b) qué movimientos enseñas y en qué orden, (c) cómo aplicas el principio de separación creación/evaluación, (d) qué criterio usas para determinar si el alumno está listo para avanzar al siguiente elemento. Si tienes acceso a un alumno real, implementa la clase y documenta los resultados.' }
     ],
-    resources: [
-      { type: 'video', title: 'How to Teach Breakdance to Beginners - Pedagogía del Breaking', url: 'https://www.youtube.com/watch?v=a4osmYEVYB8', description: 'Metodología de enseñanza del breaking a principiantes: fundamentos pedagógicos' },
-      { type: 'video', title: 'Breaking Education: From Street to Academy', url: 'https://www.youtube.com/watch?v=5SjMhxjwexI', description: 'Cómo la academia ha sistematizado el conocimiento del breaking sin perder su esencia cultural' }
-    ]
+    resources: []
   },
 ]
 
