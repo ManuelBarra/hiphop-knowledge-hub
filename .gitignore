@@ -61,3 +61,4 @@ public/*.pdf
 *.db-journal
 .env*.local
 .playwright-mcp/
+.env*
