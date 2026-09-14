@@ -80,8 +80,9 @@ async function handleCheckoutComplete(session: Stripe.Checkout.Session) {
   let premiumExpiresAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000) // fallback: +30 days
   if (subscriptionId) {
     const subscription = await getStripe().subscriptions.retrieve(subscriptionId)
-    if (subscription.current_period_end) {
-      premiumExpiresAt = new Date(subscription.current_period_end * 1000)
+    const currentPeriodEnd = subscription.items.data[0]?.current_period_end
+    if (currentPeriodEnd) {
+      premiumExpiresAt = new Date(currentPeriodEnd * 1000)
     }
   }
 
@@ -144,8 +145,9 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
   }
 
   const subscription = await getStripe().subscriptions.retrieve(subscriptionId)
-  const newExpiry = subscription.current_period_end
-    ? new Date(subscription.current_period_end * 1000)
+  const currentPeriodEnd = subscription.items.data[0]?.current_period_end
+  const newExpiry = currentPeriodEnd
+    ? new Date(currentPeriodEnd * 1000)
     : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // fallback: +30 days
 
   await prisma.$transaction([
