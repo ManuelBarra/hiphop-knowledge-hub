@@ -12,6 +12,8 @@ const config = {
   testPathIgnorePatterns: [
     '<rootDir>/node_modules/',
     '<rootDir>/.next/',
+    '<rootDir>/store/',
+    '<rootDir>/technique-pipeline/',
     '<rootDir>/src/__tests__/admin/helpers.ts',
   ],
   moduleNameMapper: {

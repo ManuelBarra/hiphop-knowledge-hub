@@ -1,0 +1,9 @@
+google-api-python-client==2.140.0
+youtube-transcript-api==0.6.2
+openai==1.51.0
+sentence-transformers==3.1.1
+scikit-learn==1.5.2
+numpy==1.26.4
+python-dotenv==1.0.1
+tqdm==4.66.5
+pip-system-certs==4.0

@@ -21,4 +21,4 @@ Next.js 16 (App Router), TypeScript, Stripe, Printful. Configuración y claves: 
 - Primer intento "boombapstore", con un escaparate más trabajado (header, footer, categorías y fichas) que se puede reutilizar: `Desktop/06_archivo/2026-12-01_boombapstore-web/web/boombapstore/src/`
 
 ## Estado
-MVP funcional sin diseño final y sin repositorio en GitHub. Siguiente paso: llevar el diseño de boombapstore a este código y crear el repo remoto.
+MVP funcional sin diseño final. Vive en `store/` del repo `hiphop-knowledge-hub`; ejecuta los comandos desde esta carpeta. Siguiente paso: llevar el diseño de boombapstore a este código.

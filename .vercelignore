@@ -3,3 +3,7 @@ public/curriculum/**/*.mp4
 public/curriculum/**/*.webm
 public/videos/**/*.mp4
 public/videos/**/*.webm
+
+# Subproyectos que no forman parte del despliegue del hub
+store/
+technique-pipeline/

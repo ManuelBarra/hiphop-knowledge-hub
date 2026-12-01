@@ -6,6 +6,13 @@ Guía para Claude Code al trabajar con este repositorio.
 
 HH4LIFE (HH4LIFE) — Academia digital inmersiva para cultura Hip Hop. Enseña las 6 ramas (MCing, DJing, Breaking, Graffiti, Conocimiento, Producción) con progresión gamificada (Toy → Writer → King → Legend), herramientas creativas y comunidad.
 
+## Subproyectos en este repo
+
+Además de la app principal (raíz), el repo agrupa dos proyectos independientes del universo hip hop. Cada uno tiene su propio CLAUDE.md, dependencias y comandos; trabaja dentro de su carpeta. Están excluidos del build, lint, tests y deploy del hub (tsconfig, eslint, jest, .vercelignore).
+
+- `store/`: tienda de ropa (Next.js 16 + Stripe Checkout + Printful). Historial importado con `git subtree`.
+- `technique-pipeline/`: pipeline Python (YouTube + DeepSeek) que genera un manual de técnicas de producción y un guion.
+
 ## Comandos
 
 ```bash

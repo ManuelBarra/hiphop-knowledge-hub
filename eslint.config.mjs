@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Subproyectos con su propia configuracion:
+    "store/**",
+    "technique-pipeline/**",
   ]),
 ]);
 
