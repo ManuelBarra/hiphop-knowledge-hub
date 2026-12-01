@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Underground.co — Tienda hip-hop (Next.js + Stripe + Printful)
 
-## Getting Started
+MVP funcional: catálogo, carrito, pago con Stripe Checkout y creación
+automática del pedido de producción/envío en Printful vía webhook.
 
-First, run the development server:
+## Arrancar en local
 
 ```bash
+npm install
+cp .env.example .env.local   # y rellena las claves, ver abajo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 1. Configurar Stripe
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Crea cuenta en [stripe.com](https://stripe.com) (modo test para empezar).
+2. Copia la **clave secreta** (`sk_test_...`) y la **publicable** (`pk_test_...`)
+   desde el Dashboard → Developers → API keys a tu `.env.local`.
+3. Para probar el webhook en local, instala el [Stripe CLI](https://docs.stripe.com/stripe-cli)
+   y ejecuta:
+   ```bash
+   stripe listen --forward-to localhost:3000/api/webhooks/stripe
+   ```
+   Te dará un `whsec_...` — ponlo en `STRIPE_WEBHOOK_SECRET`.
+4. En producción, crea el endpoint de webhook en el Dashboard de Stripe
+   apuntando a `https://tu-dominio.com/api/webhooks/stripe`, evento
+   `checkout.session.completed`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Configurar Printful
 
-## Learn More
+1. Crea cuenta en [printful.com](https://www.printful.com) y una tienda
+   "manual/API" (no uses la integración nativa de Shopify/etc.).
+2. Sube tus diseños y crea los productos (sync products) en el panel de
+   Printful — ahí generan un `sync_variant_id` numérico por cada
+   talla/color.
+3. Genera un token en Settings → API y ponlo en `PRINTFUL_API_KEY`. El
+   `PRINTFUL_STORE_ID` sale del Dashboard (Stores).
+4. **Importante**: en [`src/lib/products.ts`](src/lib/products.ts) los
+   productos son placeholders sin `printfulSyncVariantId`. Cuando tengas
+   los IDs reales de Printful, añádelos a cada variante en ese archivo
+   (o sustituye el catálogo por una llamada a la
+   [Sync Products API](https://developers.printful.com/docs/#tag/Sync-API/operation/getSyncProducts)
+   de Printful). Hasta entonces, el webhook detecta el pedido pero no lo
+   manda a producción automáticamente (queda logueado como "fulfillment
+   manual necesario" en los logs del servidor).
 
-To learn more about Next.js, take a look at the following resources:
+## 3. Desplegar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Recomendado: [Vercel](https://vercel.com) (mismo equipo que Next.js, deploy
+gratis para este volumen). Añade las variables de entorno del `.env.example`
+en el proyecto de Vercel y conecta el webhook de Stripe a la URL de
+producción.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/products.ts` — catálogo (mover a Printful API cuando esté listo)
+- `src/lib/cart-store.ts` — estado del carrito (zustand + localStorage)
+- `src/app/api/checkout/route.ts` — crea la Stripe Checkout Session
+- `src/app/api/webhooks/stripe/route.ts` — al confirmarse el pago, crea el
+  pedido en Printful
